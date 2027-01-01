@@ -100,15 +100,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 #bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar[hidden]{display:none}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.brow button{min-height:44px;padding:0 12px;text-decoration:underline;font-weight:700}
 </style>
-<div id="bk"><div class="bar"><h2 class="day">Back-up</h2><button id="bHulp" style="min-height:44px;padding:0 10px;text-decoration:underline;font-weight:700">Uitleg</button></div>
-<label class="check"><input type="checkbox" id="bA">Automatisch een back-up, elke 5 minuten</label>
-<p class="note" id="bTxt" role="status"></p>
-<dl id="bWaar" hidden></dl>
-<div class="chips"><button class="btn alt" id="bSave">Bewaar als bestand</button><button class="btn alt" id="bOpen">Zet terug uit bestand</button><button class="btn alt" id="bVast" hidden></button></div>
-<p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de back-up.</p>
-<p class="note" id="bTip" hidden>Tip voor iPhone: kies na Bewaar als bestand voor “Bewaar in Bestanden” en maak daar een map vogelVlug.</p>
-<details id="bLijst" hidden><summary>Automatische back-ups</summary><div style="display:block" id="bRij"></div></details></div>
-<input type="file" id="bFile" hidden></section>
+</section>
 
 <style>
 #vKlaar h2{font-size:32px;font-weight:800;line-height:1.05;margin:26px 0 8px}
@@ -174,7 +166,15 @@ a{color:inherit}
 <div class="lrow"><button class="lp" id="sP"></button><button class="loc" data-loc="nu" aria-label="Gebruik mijn huidige locatie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
 <label class="check"><input type="checkbox" id="sD">Direct opslaan na elke vogel</label></div>
 <div class="foot"><button class="btn" id="sOk" disabled>Voeg toe</button><button class="btn alt" id="sLeeg">Wis</button></div></dialog>
-<dialog id="dInst" aria-label="Instellingen"></dialog>
+<dialog id="dInst" aria-label="Instellingen"><div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" id="iIn"></div>
+<div style="padding:0 16px 24px"><div id="bk"><div class="bar"><h2 class="day">Back-up</h2><button id="bHulp" style="min-height:44px;padding:0 10px;text-decoration:underline;font-weight:700">Uitleg</button></div>
+<label class="check"><input type="checkbox" id="bA">Automatisch een back-up, elke 5 minuten</label>
+<p class="note" id="bTxt" role="status"></p>
+<dl id="bWaar" hidden></dl>
+<div class="chips"><button class="btn alt" id="bSave">Bewaar als bestand</button><button class="btn alt" id="bOpen">Zet terug uit bestand</button><button class="btn alt" id="bVast" hidden></button></div>
+<p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de back-up.</p>
+<p class="note" id="bTip" hidden>Tip voor iPhone: kies na Bewaar als bestand voor “Bewaar in Bestanden” en maak daar een map vogelVlug.</p>
+<details id="bLijst" hidden><summary>Automatische back-ups</summary><div style="display:block" id="bRij"></div></details></div></div><input type="file" id="bFile" hidden></dialog>
 <style>
 #dHelp details{border-bottom:1px solid var(--line)}#dHelp summary{color:var(--ink);font-size:18px;min-height:52px;list-style-position:inside;display:list-item;padding-block:13px}
 #dHelp details>div{display:block;padding:0 0 16px}#dHelp ol,#dHelp ul{margin:0;padding-left:22px}#dHelp li{margin-bottom:8px}#dHelp p{margin-bottom:10px}
@@ -221,19 +221,19 @@ a{color:inherit}
 <p><span id="hOpslag"></span></p>
 <p>Upload regelmatig en zorg voor een back-up als bestand. Hoe dat werkt, lees je bij Back-up.</p></div></details>
 <details id="hBack"><summary>Back-up</summary><div>
-<p><b>Automatisch.</b> Staat standaard aan. Zolang de app open is, maakt hij elke 5 minuten een back-up als je iets hebt gewijzigd. Dat gebeurt ook als je de app verlaat. Uitzetten kan onderaan Mijn lijst.</p>
-<p><b>Iets per ongeluk verwijderd?</b> Open onderaan Mijn lijst de automatische back-ups en tik op Zet terug.</p>
+<p><b>Automatisch.</b> Staat standaard aan. Zolang de app open is, maakt hij elke 5 minuten een back-up als je iets hebt gewijzigd. Dat gebeurt ook als je de app verlaat. Uitzetten kan bij Instellingen, de knop met de schuifjes rechtsboven.</p>
+<p><b>Iets per ongeluk verwijderd?</b> Open bij Instellingen de automatische back-ups en tik op Zet terug.</p>
 <p class="h" style="margin:16px 0 6px">De map vogelVlug</p>
 <ul><li><b>Android, Chrome:</b> tik één keer op Kies map en kies bijvoorbeeld Documenten. De app maakt daar de map vogelVlug en zet de back-ups er voortaan zelf in. Vraagt Chrome later opnieuw om toegang, kies dan voor toestaan bij elk bezoek.</li>
-<li><b>iPhone:</b> een website mag daar niet zelf in een map schrijven. Tik onderaan Mijn lijst op Bewaar als bestand, kies Bewaar in Bestanden en maak een map vogelVlug. Bestaat het weekbestand al, kies dan Vervang. Oude bestanden verwijder je zelf.</li></ul>
+<li><b>iPhone:</b> een website mag daar niet zelf in een map schrijven. Tik bij Instellingen op Bewaar als bestand, kies Bewaar in Bestanden en maak een map vogelVlug. Bestaat het weekbestand al, kies dan Vervang. Oude bestanden verwijder je zelf.</li></ul>
 <p class="h" style="margin:16px 0 6px">De bestanden</p>
-<ul><li>Onderaan Mijn lijst, bij Back-up, zie je de gekozen map en het laatste bestand.</li>
+<ul><li>Bij Instellingen, onder Back-up, zie je de gekozen map en het laatste bestand.</li>
 <li>Er is één bestand per week, bijvoorbeeld <b>vogelVlug-backup-2027-week03.csv</b>. Dat wordt elke 5 minuten overschreven met de nieuwste stand.</li>
 <li>Elk bestand bevat je hele lijst en je bewaarde plekken, niet alleen die week. Je hebt dus alleen het nieuwste nodig.</li>
 <li>De laatste 8 weken blijven staan. Oudere bestanden ruimt de app op, behalve als er vogels in staan die je hier niet hebt.</li>
 <li>Eigen foto’s zitten niet in het bestand.</li></ul>
 <p class="h" style="margin:16px 0 6px">Terugzetten</p>
-<ul><li>Tik onderaan Mijn lijst op Zet terug uit bestand en kies het nieuwste bestand. Dat kan ook op een andere telefoon.</li>
+<ul><li>Tik bij Instellingen op Zet terug uit bestand en kies het nieuwste bestand. Dat kan ook op een andere telefoon.</li>
 <li>Browsergegevens gewist op Android? Kies dezelfde map opnieuw. De app biedt dan aan om de ontbrekende vogels terug te zetten.</li>
 <li>Maak na elke upload een nieuwe back-up. Anders kun je na het terugzetten vogels dubbel uploaden.</li>
 <li>Gebruik voor waarneming.nl het bestand van Uploaden, niet de back-up.</li></ul></div></details>
@@ -2692,7 +2692,7 @@ $('cats').onclick=e=>{const b=e.target.closest('button');if(b){orden();cat=b.dat
 $('az').onclick=e=>{const b=e.target.closest('button');if(b){letter=b.dataset.l;max=36;grid()}};
 $('more').onclick=()=>{max+=60;grid()};
 const meerZien=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!$('more').hidden){max+=60;grid()}},{rootMargin:'500px'});meerZien.observe($('more'));
-let toastT;function toast(t,undo,lab='Ongedaan'){$('toast').lastChild.textContent=lab;const e=$('toast');e.hidden=false;e.firstChild.textContent=t;e.lastChild.hidden=!undo;e.lastChild.onclick=()=>{e.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,6000)}
+let toastT;function toast(t,undo,lab='Ongedaan'){$('toast').lastChild.textContent=lab;const e=$('toast');($('dInst').open?$('dInst'):document.body).append(e);e.hidden=false;e.firstChild.textContent=t;e.lastChild.hidden=!undo;e.lastChild.onclick=()=>{e.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,6000)}
 
 // ---------- Inspreken: haalt meerdere vogels uit gewone zinnen
 const EXACT={},kort=w=>stem(w.replace(/tjes?$/,'')),kort2=w=>stem(w.replace(/jes?$/,''));
@@ -2882,10 +2882,10 @@ $('dPlek').onclick=e=>{if(e.target===$('dPlek'))return $('dPlek').close();const 
 function tijdDlg(){const t=set.tijd;$('dTijd').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Wanneer zag je ze?</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db"><button class="btn" data-nu>Nu, elke vogel met de huidige tijd</button><p class="h" style="margin:6px 0 0">Of achteraf invoeren</p><div class="two"><label>Datum<input type="date" id="tD" max="${vandaag()}" value="${t?.d||vandaag()}"></label><label>Tijd (mag leeg)<input type="time" id="tT" value="${t?.t||''}"></label></div></div><div class="foot"><button class="btn alt" data-ok>Gebruik deze datum</button></div>`;$('dTijd').showModal()}
 $('tijdBtn').onclick=tijdDlg;
 $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
-function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
+function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('iIn').innerHTML=`<div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
  <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon het tabblad Exoten, met onder andere Nijlgans en Halsbandparkiet</label>
  ${Object.keys(leer).length?`<div><p class="h">Geleerde woorden</p>${Object.entries(leer).map(([k,x])=>`<div style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0">“${esc(x.w)}” is <b>${esc(x.n)}</b></span><button class="icon" data-vg="${esc(k)}" aria-label="Vergeet ${esc(x.w)}" style="font-size:24px">×</button></div>`).join('')}</div>`:''}
- <p class="note">${SP.length} vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
+ <p class="note">${SP.length} vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>`;bkToon();if(!$('dInst').open)$('dInst').showModal()}
 $('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
 function hulp(deel){for(const d of $('dHelp').querySelectorAll('details'))d.open=d.id===deel;$('dHelp').showModal();$('dHelp').scrollTop=0;if(deel!=='hStart')$(deel).scrollIntoView({block:'start'})}
 $('help').onclick=()=>hulp({Invoer:'hStart',Lijst:'hStart',Klaar:'hUp'}[view]);
@@ -2895,15 +2895,17 @@ $('dHelp').onclick=e=>{if(e.target===$('dHelp')||e.target.closest('[data-x]'))$(
 $('gear').onclick=instDlg;
 $('picS').onchange=e=>{set.pic=e.target.checked?'foto':'teken';fotoMis=false;saveSet();const y=scrollY;render();scrollTo(0,y);if(inClaude&&e.target.checked)toast('Binnen Claude zie je alleen je eigen foto’s. Op GitHub Pages komen ze van Wikipedia.')};
 $('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.vg){delete leer[b.dataset.vg];store.set('leer',leer);instDlg()}if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
+// Een melding moet boven het open venster staan
+$('dInst').addEventListener('close',()=>document.body.append($('toast')));
 $('dInst').onchange=e=>{if(e.target.id==='iE'){set.exo=e.target.checked;saveSet();render()}};
 
 // ---------- Lijst
 let lMax=150;
 function lijst(){const L=obs().sort((a,b)=>(b.d+(b.t||'')).localeCompare(a.d+(a.t||''))||b.u-a.u);let d='',h='';
- for(const o of L.slice(0,lMax)){if(o.d!==d){d=o.d;const D=L.filter(x=>x.d===d);h+=`<h2 class="day">${dagTxt(d)}, ${new Set(D.map(x=>x.s)).size} soorten</h2>`}
+ for(const o of L.slice(0,lMax)){if(o.d!==d){d=o.d;const D=L.filter(x=>x.d===d);const ns=new Set(D.map(x=>x.s)).size;h+=`<h2 class="day">${dagTxt(d)}, ${ns} ${ns===1?'soort':'soorten'}</h2>`}
   h+=`<button class="row" data-id="${esc(o.id)}">${pic(BY[o.s]||{n:o.n,s:o.s,f:'s'})}<span><b>${esc(o.n)}${o.q?' ?':''}</b><span class="meta">${[o.t,o.act==='baltsend / zingend'?'zingend':o.act,o.sex==='M'?'man':o.sex==='F'?'vrouw':'',o.p?.n].filter(Boolean).map(esc).join(', ')}${o.p?'':' <span class="bad">plek ontbreekt</span>'}${o.e?' (in importbestand)':''}</span></span><span class="n">${esc(o.c)}</span></button>`}
  if(L.length>lMax)h+='<button class="btn alt" data-m style="margin-top:16px">Toon oudere</button>';
- $('list').innerHTML=h||'<p class="empty note">Nog geen waarnemingen. Tik bij Invoeren op de naam van een vogel.</p>';bkToon();haalFotos()}
+ $('list').innerHTML=h||'<p class="empty note">Nog geen waarnemingen. Tik bij Invoeren op de naam van een vogel.</p>';haalFotos()}
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('m'in b.dataset){lMax+=200;lijst()}else if(items[b.dataset.id])open(items[b.dataset.id],false)};
 
 // ---------- Uploaden
@@ -2954,7 +2956,7 @@ async function autoBackup(){if(!set.auto||!vuil||!levend().length)return;vuil=fa
  try{const oud=await kv('get','autos')||[],alle=[{op:nu,n,items:levend()},...oud],gezien=new Set();
   autos=alle.filter((x,i)=>{const d=dag(x),eerste=!gezien.has(d);gezien.add(d);return i<8||(eerste&&gezien.size<=14)});await kv('put','autos',autos)}catch{vuil=true;vuilSinds=nu}
  if(map&&mapOk&&obs().length)await inMap();
- if(view==='Lijst')bkToon()}
+ if($('dInst').open)bkToon()}
 function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
 setInterval(()=>{if(vuil&&Date.now()-vuilSinds>=300000)autoBackup()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoBackup()});addEventListener('pagehide',autoBackup);
@@ -2990,7 +2992,7 @@ $('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)
 $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].items)};
 $('bVast').onclick=()=>{if(map&&mapOk)mapWeg=true;kiesMap()};
 $('banJa').onclick=kiesMap;$('banNee').onclick=()=>{banDicht=true;if(!map){set.mapNee=1;saveSet()}banier()};
-(async()=>{try{autos=await kv('get','autos')||[];if(mapKan){map=await kv('get','map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}mapKlaar=true;banier();if(view==='Lijst')bkToon()})();
+(async()=>{try{autos=await kv('get','autos')||[];if(mapKan){map=await kv('get','map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}mapKlaar=true;banier();if($('dInst').open)bkToon()})();
 
 const nieuwe=()=>obs().filter(o=>!o.e),klaar=()=>nieuwe().filter(o=>o.p).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,5000);
 function upl(){const k=klaar(),z=nieuwe().filter(o=>!o.p),p=plekNu(),l=Math.max(0,...obs().map(o=>o.e||0)),q=obs().filter(o=>l&&o.e===l);
@@ -3028,7 +3030,7 @@ async function bewaar(ext,k){if(!k.length)return;const f=`waarneming-${vandaag()
 function render(){telF();document.body.classList.toggle('nopic',set.pic==='uit');ctx();$('picSw').hidden=set.pic==='uit';$('picS').checked=set.pic==='foto';
  for(const v of['Invoer','Lijst','Klaar'])$('v'+v).hidden=v!==view;const n=nieuwe().length;
  document.querySelectorAll('nav button').forEach(b=>{b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');b.textContent={Invoer:'Invoeren',Lijst:'Mijn lijst',Klaar:n?`Uploaden (${n})`:'Uploaden'}[b.dataset.v]});
- if(view==='Invoer')grid();else if(view==='Lijst')lijst();else upl()}
+ if(view==='Invoer')grid();else if(view==='Lijst')lijst();else upl();if($('dInst').open)bkToon()}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){orden();view=b.dataset.v;$('toast').hidden=true;$('saveMsg').hidden=true;render();scrollTo(0,0)}};
 const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;land=d.land||'';$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI('');toonS(lees1())}};
 hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,land,q:$('q').value,S:$('dSpraak').open&&!set.direct?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
