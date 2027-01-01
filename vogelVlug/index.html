@@ -193,7 +193,7 @@ a{color:inherit}
 <p class="h" style="margin:14px 0 6px">Per toestel</p>
 <ul><li><b>Android, Chrome:</b> luistert door. Je kunt bij elke vogel een piepje horen.</li>
 <li><b>iPhone, Safari:</b> vraagt soms om voor de volgende vogel opnieuw te tikken.</li>
-<li><b>Andere browsers:</b> luistert de app niet, gebruik dan de microfoon van je toetsenbord. Gesproken opdrachten zoals “nee” en “stop” werken dan niet.</li></ul></div></details>
+<li><b>Andere browsers:</b> luistert de app niet, gebruik dan de microfoon van je toetsenbord. Gesproken opdrachten zoals “nee” en “stop” werken dan niet.</li><li>Tik je opnieuw op de microfoon, dan begint het tekstvak leeg. Wat al is opgeslagen blijft eronder staan.</li></ul></div></details>
 <details id="hPlek"><summary>Plek en tijd</summary><div><ul>
 <li>Het richtkruis volgt je GPS, ook als je doorloopt. Geef je browser daarvoor toestemming.</li>
 <li>Een vaste plek bewaar je met een naam en coördinaten uit Google Maps.</li>
@@ -1770,7 +1770,7 @@ function zin(t){t=t.trim();$('sT').value=vast0;if(!t)return;const k=norm(t);
  if(/^(stop|stoppen|klaar|einde)$/.test(k)){stopS();sHint('Gestopt.');return}
  if(/^(ja|ja hoor|klopt|goed)$/.test(k)){const x=zichtbaar().filter(x=>x.f&&!goed.has(x.k)).pop();if(x){goed.add(x.k);sync()}return}
  const m=k.match(/^(nee|ongedaan|ongedaan maken|maak ongedaan|verwijder|verwijderen|wis|wis laatste|verwijder laatste)(?: |$)(.*)$/);
- if(m){const x=zichtbaar().pop();if(x){weg.add(x.k);sync();sHint(`${x.s.n} verwijderd`)}t=t.replace(/^\s*\S+[\s,]*/,'');if(m[1]!=='nee'||!m[2])return}
+ if(m){const x=zichtbaar().pop();if(x){weg.add(x.k);sync();sHint(`${x.s.n} verwijderd`)}else{const id=eerder.filter(leeft).pop();if(id){const o=items[id];del(o);toonS();sHint(`${o.n} verwijderd`)}}t=t.replace(/^\s*\S+[\s,]*/,'');if(m[1]!=='nee'||!m[2])return}
  const een=ontleed(t);vast0=plak(t);halfOpen=!een.uit.length&&een.rest.length>0;$('sT').value=vast0;
  if(!sync()&&!een.uit.length)sHint(een.rest.length?`Niet verstaan: “${t}”. Zeg het nog eens.`:`${t}…`)}
 // Kies uit de alternatieven van de browser de zin met de meeste herkende vogels
@@ -1796,26 +1796,29 @@ if(window.claude)claude.use('dictation').then(d=>{if(!d)return;dict=d;spraakKan=
 function spoel(){clearTimeout(dT);clearTimeout(sT0);if(tussen||dbuf){const t=tussen||dbuf;tussen=dbuf='';zin(t)}else if($('sT').value!==vast0){vast0=$('sT').value;halfOpen=false;sync()}}
 function stopS(){if(dict&&luister){dict.stop().catch(()=>{});return}if(rec){luister=false;wakker(0);try{rec.stop()}catch{}micUI()}}
 function afbreken(){if(rec){const x=rec;rec=null;luister=false;wakker(0);try{x.abort()}catch{}}else if(luister)stopS()}
-function startS(){if(luister)return stopS();stil=0;
+// Opnieuw op de microfoon tikken begint met een leeg tekstvak; wat al is opgeslagen blijft eronder staan
+let eerder=[];const leeft=id=>items[id]&&!items[id].x;
+function ronde(){spoel();for(const l of live.values())if(leeft(l.id))eerder.push(l.id);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];toonS()}
+function startS(){if(luister)return stopS();if(set.direct)ronde();stil=0;
  if(dict&&spraakKan){luister=true;wakker(1);micUI('');dict.start({language:'nl'}).catch(x=>{luister=false;wakker(0);if(x?.code==='unavailable')spraakKan=false;micUI(x?.code==='not_granted'?'De microfoon staat uit voor deze app. Gebruik de microfoon op je toetsenbord.':x?.code==='stopped'?undefined:'Luisteren lukt nu niet. Gebruik de microfoon op je toetsenbord.')});return}
  if(Rec&&spraakKan){luister=true;gelukt=false;wakker(1);micUI('');try{webStart()}catch{luister=false;spraakKan=false;micUI('')}return}
  micUI('');$('sT').focus()}
 function toonS(rest=[]){const L=zichtbaar();
- $('sR').innerHTML=[...L].reverse().map(x=>{const l=live.get(x.k),o=l&&items[l.id],p=o&&!o.x?o:velden(x.p),open=x.f&&!goed.has(x.k);if(o?.x)return'';return`<div class="srow">${pic(x.s)}<button class="wat"${o?` data-e="${esc(o.id)}"`:''}><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[o?.t,p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm==='schatting'?'geschat':''].filter(Boolean).map(esc).join(', ')}${p.q?' <span class="bad">onzeker</span>':''}</span>${open?'<span class="bad">Klopt deze vogel?</span>':''}</button><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} ${o?'verwijderen':'weglaten'}" style="font-size:24px">×</button>${open&&set.direct?`<button class="ja" data-j="${esc(x.k)}" style="grid-column:1/-1;margin:0 0 4px">Ja, sla ${esc(x.s.n)} op</button>`:''}</div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
+ $('sR').innerHTML=[...L].reverse().map(x=>{const l=live.get(x.k),o=l&&items[l.id],p=o&&!o.x?o:velden(x.p),open=x.f&&!goed.has(x.k);if(o?.x)return'';return`<div class="srow">${pic(x.s)}<button class="wat"${o?` data-e="${esc(o.id)}"`:''}><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[o?.t,p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm==='schatting'?'geschat':''].filter(Boolean).map(esc).join(', ')}${p.q?' <span class="bad">onzeker</span>':''}</span>${open?'<span class="bad">Klopt deze vogel?</span>':''}</button><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} ${o?'verwijderen':'weglaten'}" style="font-size:24px">×</button>${open&&set.direct?`<button class="ja" data-j="${esc(x.k)}" style="grid-column:1/-1;margin:0 0 4px">Ja, sla ${esc(x.s.n)} op</button>`:''}</div>`}).join('')+[...eerder].reverse().filter(leeft).map(id=>{const o=items[id];return`<div class="srow">${pic(BY[o.s]||{n:o.n,s:o.s,f:'s'})}<button class="wat" data-e="${esc(id)}"><b>${esc(o.c)} ${esc(o.n)}</b><span class="note" style="display:block">${[o.t,o.act==='baltsend / zingend'?'zingend':o.act,o.met].filter(Boolean).map(esc).join(', ')}</span></button><button class="icon" data-v="${esc(id)}" aria-label="${esc(o.n)} verwijderen" style="font-size:24px">×</button></div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
  if(!set.direct){$('sOk').disabled=!L.length;$('sOk').textContent=L.length>1?`Voeg ${L.length} toe`:'Voeg toe'}else $('sOk').disabled=false;haalFotos()}
-function wisS(){clearTimeout(dT);clearTimeout(sT0);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];teller=0;toonS()}
+function wisS(){clearTimeout(dT);clearTimeout(sT0);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];eerder=[];teller=0;toonS()}
 $('mic').onclick=()=>{wisS();$('dSpraak').showModal();micUI('');startS()};
 $('sMic').onclick=startS;
 $('sT').oninput=()=>{if(luister){spoelStil();afbreken();micUI()}clearTimeout(sT0);if(set.direct)sT0=setTimeout(()=>{vast0=$('sT').value;halfOpen=false;sync()},1500);else{vast0=$('sT').value;halfOpen=false;toonS(lees1())}};
 const spoelStil=()=>{clearTimeout(dT);tussen=dbuf=''};
 $('sD').onchange=e=>{spoel();set.direct=e.target.checked;saveSet();if(set.direct)sync();else{wisS();afbreken()}micUI('')};
 $('sLeeg').onclick=()=>{spoelStil();afbreken();wisS();micUI('')};
-$('sR').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){weg.add(b.dataset.w);sync()}else if(b.dataset.j){goed.add(b.dataset.j);sync()}else if(b.dataset.e&&items[b.dataset.e]&&!items[b.dataset.e].x){spoel();afbreken();micUI();open(items[b.dataset.e],false)}};
+$('sR').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){weg.add(b.dataset.w);sync()}else if(b.dataset.v){del(items[b.dataset.v]);toonS(lees1())}else if(b.dataset.j){goed.add(b.dataset.j);sync()}else if(b.dataset.e&&items[b.dataset.e]&&!items[b.dataset.e].x){spoel();afbreken();micUI();open(items[b.dataset.e],false)}};
 $('dBird').addEventListener('close',()=>{if($('dSpraak').open)setTimeout(()=>toonS(lees1()),0)});
 $('sOk').onclick=()=>{if(set.direct){spoel();return $('dSpraak').close()}const L=zichtbaar().map(x=>nieuw(x.s,x.p));if(!L.length)return;spoelStil();vast0=$('sT').value;$('dSpraak').close();put(...L);if(L.length===1)meld(L[0]);else toast(`${L.length} waarnemingen toegevoegd${L[0].p?'':', nog zonder plek'}`,()=>put(...L.map(o=>({id:o.id,k:o.k,x:1}))))};
 $('sP').onclick=()=>plekDlg();
 $('dSpraak').onclick=e=>{if(e.target===$('dSpraak')||e.target.closest('[data-x]'))$('dSpraak').close()};
-$('dSpraak').addEventListener('close',()=>{if(set.direct)spoel();else spoelStil();afbreken();const n=[...live.values()].filter(l=>items[l.id]&&!items[l.id].x).length;if(set.direct&&n)toast(`${n} ${n===1?'waarneming':'waarnemingen'} ingesproken`)});
+$('dSpraak').addEventListener('close',()=>{if(set.direct)spoel();else spoelStil();afbreken();const n=[...live.values()].map(l=>l.id).concat(eerder).filter(leeft).length;if(set.direct&&n)toast(`${n} ${n===1?'waarneming':'waarnemingen'} ingesproken`)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){spoel();afbreken();micUI('Gestopt. Tik om verder te gaan.')}});
 
 // ---------- Vogelkaart: toevoegen en wijzigen
