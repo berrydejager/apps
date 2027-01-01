@@ -52,7 +52,7 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 .ctx svg{flex:none}
 </style>
 <header><div class="in">
- <div class="bar"><h1>vogelVlug</h1><label class="sw" id="picSw"><span>Tekening</span><input type="checkbox" role="switch" id="picS" aria-label="Foto’s in plaats van tekeningen"><span>Foto</span></label><button class="icon" id="gear" aria-label="Instellingen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+ <div class="bar"><h1><button id="naamBtn" aria-haspopup="dialog" aria-label="vogelVlug, versie en informatie">vogelVlug</button></h1><label class="sw" id="picSw"><span>Tekening</span><input type="checkbox" role="switch" id="picS" aria-label="Foto’s in plaats van tekeningen"><span>Foto</span></label><button class="icon" id="gear" aria-label="Instellingen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
  <div class="ctx"><button id="plekBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="plekTxt">Kies plek</span></button>
  <button id="tijdBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tijdTxt">Nu</span></button><button id="help" aria-label="Hulp en uitleg">?</button></div>
 </div></header>
@@ -140,9 +140,9 @@ nav button[aria-current=page]{background:var(--sky)}
 <div id="toast" role="status" hidden><span></span><button>Ongedaan</button></div>
 
 <style>
-dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border:2px solid light-dark(#38a3d1,#6ba6c4);border-bottom:0;border-radius:22px 22px 0 0;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
 dialog::backdrop{background:#001722a6}
-@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px;border-bottom:2px solid light-dark(#38a3d1,#6ba6c4)}}
 .dh{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:16px 16px 8px}
 .dh .pic{border-radius:12px}.dh>div{min-width:0}.dh h2{overflow-wrap:anywhere;hyphens:auto;font-size:25px;line-height:1.08;font-weight:800}
 .nopic .dh{grid-template-columns:minmax(0,1fr) 44px}.nopic .dh .pic{display:none}
@@ -157,7 +157,10 @@ details>summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .lijk{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:2px 14px}.lijk[open]{padding-bottom:12px}.lijk>div{gap:12px}.lr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;width:100%;text-align:left;border-radius:10px}.lr>span{min-width:0;overflow-wrap:break-word}.lr .pic{border-radius:10px;outline:2px solid var(--hot)}.lr>span:only-child{grid-column:1/-1}.lr:active{background:var(--sky)}.terugn{min-height:44px;padding:10px 16px 0;color:var(--hot);font-weight:700}
 .prow{display:flex;gap:8px}.prow .chip{flex:1;text-align:left;border-radius:12px}
 a{color:inherit}
+#naamBtn{min-height:44px;margin:-6px 0;padding:0;font:inherit;color:inherit;text-align:left}
+#dOver{width:calc(100% - 32px);max-width:400px;margin:auto;border-bottom:2px solid light-dark(#38a3d1,#6ba6c4);border-radius:22px}#dOver .kop{display:flex;align-items:center;gap:14px}#dOver .kop .tk{width:96px;height:auto;flex:none;border-radius:14px;display:block}#dOver .kop p{font-size:17px}#dOver .kop .note{font-size:15px}
 </style>
+<dialog id="dOver" aria-labelledby="oK"><div class="bar" style="padding:16px 16px 4px 20px"><h2 id="oK">vogelVlug</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" id="oIn" style="padding:6px 20px 24px"></div></dialog>
 <dialog id="dBird" aria-labelledby="bNaam"></dialog>
 <dialog id="dPlek" aria-label="Plek"></dialog>
 <dialog id="dTijd" aria-label="Datum en tijd"></dialog>
@@ -186,7 +189,7 @@ a{color:inherit}
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de backup.</p>
 <p class="note" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs daar de map aan, bijvoorbeeld een map vogelVlug. Doe dit na elke dag vogelen. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div><section id="over"><h2 class="day">Over vogelVlug</h2>
-<p><b>Versie 2027.01.010</b><span class="note"> van 1 januari 2027, 21:58</span></p>
+<p><b>Versie 2027.01.012</b><span class="note"> van 1 januari 2027, 22:06</span></p>
 <p class="note"><span id="ovN"></span> vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>
 <p class="note">De tekeningen zijn een geheugensteun, geen determinatiehulp. Foto’s komen van Wikipedia. Plaatsnamen: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers. vogelVlug is geen app van waarneming.nl.</p></section></div><input type="file" id="bFile" hidden></dialog>
 <style>
@@ -3221,6 +3224,10 @@ $('gear').onclick=instDlg;
 $('picS').onchange=e=>{set.pic=e.target.checked?'foto':'teken';fotoMis=false;saveSet();const y=scrollY;render();scrollTo(0,y);if(inClaude&&e.target.checked)toast('Binnen Claude zie je alleen je eigen foto’s. Op GitHub Pages komen ze van Wikipedia.')};
 $('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.vg){delete leer[b.dataset.vg];store.set('leer',leer);instDlg()}if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
 // Een melding moet boven het open venster staan
+// Versie-informatie achter de naam bovenaan, met dezelfde tekst als onderaan Instellingen
+$('naamBtn').onclick=()=>{$('ovN').textContent=SP.length;const[v,...t]=[...document.querySelectorAll('#over p')].map(p=>{const k=p.cloneNode(true);k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return k});
+ const k=document.createElement('div'),d=document.createElement('div');k.className='kop';k.innerHTML=teken(BY['Erithacus rubecula']);const n=v.querySelector('.note');n.style.display='block';d.append(v);k.append(d);$('oIn').replaceChildren(k,...t);$('dOver').showModal()};
+$('dOver').onclick=e=>{if(e.target===$('dOver')||e.target.closest('[data-x]'))$('dOver').close()};
 $('dInst').addEventListener('close',()=>document.body.append($('toast')));
 $('dInst').onchange=e=>{if(e.target.id==='iE'){set.exo=e.target.checked;saveSet();render()}};
 
