@@ -65,13 +65,14 @@ article h2{font-size:24px}article .r{margin-top:auto}article .r>*{flex:1 1 auto}
 <div class="w" id="list"></div>
 </main>
 <style>
-dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:2px solid var(--teal);border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#021a19b0}dialog form{display:grid;gap:14px}dialog h2{font-size:28px}
 .err{color:var(--acc);font-weight:600}.err:empty,.ok:empty{display:none}.ok{font-weight:600;color:var(--teal)}#eh a{color:var(--teal);font-weight:600;display:inline-block;padding-block:10px}
 .sec{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:grid;gap:12px}
 .sec ul{list-style:none;margin:0;padding:0}.sec li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sec li a{color:var(--teal);font-weight:600}
 .sec li button{border:0;flex:none;padding:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#zk{display:flex;align-items:end;gap:10px}#zk label{flex:1}#zk .b{flex:none}
 #cf{display:flex;align-items:end;gap:12px}#cf label{flex:1}
 #nw{display:flex;gap:16px;align-items:center;margin-block:18px}#nw>div{flex:1}#ovV .s{display:block}#nwTxt{min-height:4.5em;margin-top:6px}
 #nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn.bezig svg{animation:zoek .8s ease-in-out infinite alternate}@keyframes zoek{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -80,9 +81,9 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font
 #toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast button{color:inherit;border-color:currentColor}
 </style>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" novalidate><h2 id="edh">Vriend toevoegen</h2>
-<label>Profiellink of gebruikersnummer<input id="e-id" autocomplete="off" placeholder="https://waarneming.nl/users/…"></label>
-<p class="s">Open de pagina van je vriend op waarneming.nl en kopieer het adres.</p>
-<details id="eh"><summary>Naam en lid sinds ophalen</summary><p class="s">Open het profiel op waarneming.nl, selecteer alle tekst, kopieer die en plak hem hier.</p><p><a id="eh-l" href="https://waarneming.nl/users/search/" target="_blank" rel="noopener">Profiel openen</a></p><label>Gekopieerde tekst<textarea id="e-plak" rows="2"></textarea></label></details>
+<div id="zk"><label>Profiellink of gebruikersnummer<input id="e-id" autocomplete="off" placeholder="https://waarneming.nl/users/…"></label><a class="b p" id="eh-l" href="https://waarneming.nl/users/search/" target="_blank" rel="noopener" aria-label="Zoek naam en lid sinds op waarneming.nl">Zoek</a></div>
+<p class="s">Ken je het nummer niet? Laat het veld leeg en tik op Zoek. Zoeken op naam kan op waarneming.nl als je daar bent ingelogd.</p>
+<details id="eh"><summary>Of plak de profieltekst</summary><p class="s">Selecteer alle tekst op het profiel, kopieer die en plak hem hier.</p><label>Gekopieerde tekst<textarea id="e-plak" rows="2"></textarea></label></details>
 <p class="ok" id="e-ok" role="status"></p>
 <label>Naam<input id="e-name" autocomplete="off" maxlength="80"></label>
 <label>Lid sinds<input id="e-since" type="date"></label>
@@ -108,8 +109,9 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en “lid sinds” over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p>
-<p class="s"><b>Telefoon:</b> plakken werkt daar makkelijker. Kies bij een vriend “Naam en lid sinds ophalen”.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.003</b> <span class="s">van 1 januari 2027, 23:35</span></p>
+<p class="s"><b>Telefoon:</b> plakken werkt daar makkelijker. Kies bij een vriend “Of plak de profieltekst”.</p>
+<h3>Automatisch ophalen</h3><p class="s">Met een hulpscript haalt de knop Zoek de naam en “lid sinds” in één keer op. Je hebt daarvoor een extensie nodig, zoals Tampermonkey, of Userscripts in Safari.</p><p id="hsT"></p><div class="r"><a class="b" id="hsL" href="tureGluur.user.js" target="_blank" rel="noopener">Hulpscript installeren</a></div></section>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.006</b> <span class="s">van 1 januari 2027, 23:45</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></dialog>
 <dialog id="ov" aria-labelledby="ovh"><div class="top"><h2 id="ovh">tureGluur</h2><button data-x>Sluiten</button></div>
@@ -156,13 +158,16 @@ function detail(){const f=by(cur);$('dh').textContent=f.name;$('note').textConte
  $('cl').innerHTML=(f.counts||[]).map((c,i)=>`<li><span><b>${c.n.toLocaleString('nl-NL')}</b> op ${nice(c.d)}</span><button data-rc="${i}" aria-label="Verwijder aantal ${c.n}">Verwijderen</button></li>`).reverse().join('');
  $('sl').innerHTML=(f.finds||[]).map((s,i)=>`<li><span>${/^https:\/\//.test(s.u)?`<a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.sp)}</a>`:`<b>${E(s.sp)}</b>`}<br><span class="s">${E(nice(s.d))}</span></span><button data-rs="${i}" aria-label="Verwijder ${E(s.sp)}">Verwijderen</button></li>`).join('')}
 function openDt(id){cur=id;$('cf').reset();$('sf').reset();$('s-err').textContent='';$('s-d').value=ymd(Date.now());detail();$('dt').showModal()}
-function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=$('e-plak').value='';$('eh').open=false;$('eh-l').href=f?SITE+f.id+'/':SITE+'search/';$('e-since').value=f?.sinds||'';$('e-since').max=ymd(Date.now());
+function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=$('e-plak').value='';$('eh').open=false;link();$('e-since').value=f?.sinds||'';$('e-since').max=ymd(Date.now());
  $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';$('ed').showModal()}
 $('add').onclick=()=>openEd();$('q').oninput=$('so').onchange=draw;
 $('tags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tag=b.dataset.t;draw()}};
 $('list').onclick=e=>{const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');if(d)openDt(d.dataset.d);
  if(v){const id=v.dataset.v;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()})},0)}};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('toast')))document.body.append($('toast'))}));
+// Tik naast een venster: hetzelfde als Sluiten. Alleen als de tik daar ook begon, dus niet bij tekst selecteren.
+document.querySelectorAll('dialog').forEach(d=>{let naast=false;const buiten=e=>{const r=d.getBoundingClientRect();return e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)};
+ d.addEventListener('pointerdown',e=>{naast=buiten(e)});d.addEventListener('click',e=>{if(naast&&buiten(e))d.close();naast=false})});
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('ef').onsubmit=e=>{e.preventDefault();const raw=$('e-id').value.trim(),name=$('e-name').value.trim(),err=t=>$('e-err').textContent=t;
  const id=editing||(raw.match(/^\d+$/)||raw.match(/^(?:https?:\/\/)?(?:www\.)?waarneming\.nl\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.at(-1);
@@ -251,7 +256,7 @@ async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nw
  catch{nwZeg('Bijwerken lukt nu niet. Heb je internet?')}
  $('nwBtn').classList.remove('bezig');nwBezig=false}
 $('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').addEventListener('close',()=>{if(nwKlok)nwStop()});
-$('inst').onclick=()=>{bkToon();$('in').showModal()};
+$('inst').onclick=()=>{bkToon();$('hsT').textContent=hulp()?'Het hulpscript is actief.':'Het hulpscript is niet gevonden.';$('hsL').textContent=hulp()?'Opnieuw installeren':'Hulpscript installeren';$('in').showModal()};
 $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
  if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
@@ -272,14 +277,23 @@ function vul(naam,sinds,lang){if(naam)$('e-name').value=naam.slice(0,80);if(sind
  $('e-ok').textContent=!naam&&!sinds?'':sinds?naam?'Opgehaald. Controleer de gegevens en tik op Opslaan.':'Lid sinds is opgehaald. De naam is niet gevonden.':lang?'Naam opgehaald. Waarneming.nl heeft van dit lid geen begindatum.':'Naam opgehaald. Lid sinds is niet gevonden.'}
 $('e-plak').oninput=()=>{const t=$('e-plak').value;if(!t.trim())return;const R=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),i=R.findIndex(x=>/^\W*(Profiel|Profile)$/i.test(x)),naam=i>0?R[i-1]:'',sinds=datum(t.match(/(?:Lid sinds|Member since)\s*(\d{4}-\d\d-\d\d)/i)?.[1]||''),lang=/(?:Lid sinds|Member since)\s*(lang geleden|a long time ago)/i.test(t);
  if(!naam&&!sinds){$('e-ok').textContent='';$('e-err').textContent='Hierin staat geen naam of datum. Kopieer alle tekst van de profielpagina.';return}vul(naam,sinds,lang)};
-$('e-id').addEventListener('input',()=>{const m=$('e-id').value.match(/(\d+)\/?\s*$/);$('eh-l').href=SITE+(m?m[1]+'/':'search/')});
+const idUit=t=>{t=t.trim();return(t.match(/^(\d+)$/)||t.match(/^(?:https?:\/\/)?(?:www\.)?waarneming\.nl\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.[1]||''};
+function link(){const i=idUit($('e-id').value);$('eh-l').href=SITE+(i?i+'/':'search/')}
+$('e-id').addEventListener('input',link);
+$('e-id').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('e-name').value.trim()&&idUit($('e-id').value)){e.preventDefault();$('eh-l').click()}});
+// Met het hulpscript: naar het profiel en vanzelf terug. Zonder: het profiel in een nieuw tabblad.
+const hulp=()=>document.documentElement.dataset.turegluurHulp==='1';
+$('eh-l').onclick=e=>{const i=idUit($('e-id').value);$('e-err').textContent='';if(!i){if($('e-id').value.trim()){e.preventDefault();$('e-err').textContent='Vul een profiellink of gebruikersnummer in, of maak het veld leeg om op naam te zoeken.';$('e-id').focus()}else $('e-ok').textContent='Zoek je vriend op waarneming.nl, open het profiel en kopieer het adres hierheen.';return}
+ if(!hulp()){$('eh').open=true;$('e-ok').textContent='Het profiel staat in een nieuw tabblad. Kopieer daar alle tekst en plak die hierboven.';return}e.preventDefault();try{sessionStorage.setItem('turegluur-concept',JSON.stringify({id:i,tags:$('e-tags').value,note:$('e-note').value}))}catch{}
+ $('e-ok').textContent='Ophalen…';location.href=SITE+i+'/#tureGluur-'+location.protocol.slice(0,-1)};
+addEventListener('pageshow',e=>{if(e.persisted&&$('e-ok').textContent==='Ophalen…')$('e-ok').textContent=''});
 function ontvang(){const h=/^#profiel=(.+)$/.exec(location.hash)?.[1];if(!h||!ready)return;history.replaceState(null,'',location.pathname+location.search);
  let a;try{a=JSON.parse(decodeURIComponent(h))}catch{return}if(!Array.isArray(a)||!/^\d{1,12}$/.test(a[0])||typeof a[1]!=='string')return;
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());openEd(by(String(a[0])));$('e-id').value=SITE+a[0]+'/';vul(a[1].trim(),datum(String(a[2])),a[3]===1)}
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());openEd(by(String(a[0])));$('e-id').value=SITE+a[0]+'/';link();try{const c=JSON.parse(sessionStorage.getItem('turegluur-concept'));sessionStorage.removeItem('turegluur-concept');if(c?.id===String(a[0])){$('e-tags').value=c.tags;$('e-note').value=c.note}}catch{}vul(a[1].trim(),datum(String(a[2])),a[3]===1)}
 addEventListener('hashchange',ontvang);
 const BM='javascript:'+encodeURIComponent(`(()=>{const m=location.pathname.match(/^\\/users\\/(\\d+)/),h=document.querySelector('h1');if(!/(^|\\.)waarneming\\.nl$/.test(location.hostname)||!m||!h)return alert('Open eerst een profiel op waarneming.nl.');const d=[...document.querySelectorAll('dt')].find(x=>/^(Lid sinds|Member since)$/i.test(x.textContent.trim()));if(!d)return alert('Open het tabblad Profiel en probeer het opnieuw.');const t=d.nextElementSibling.textContent,s=(t.match(/\\d{4}-\\d\\d-\\d\\d/)||[''])[0],u='${location.href.split(/[?#]/)[0].replace(/'/g,'%27')}#profiel='+encodeURIComponent(JSON.stringify([m[1],h.textContent.trim(),s,s?0:1]));window.open(u,'tureGluur')||(location.href=u)})()`);
 $('bm').href=BM;$('bm').onclick=e=>{e.preventDefault();toast('Sleep deze knop naar je bladwijzerbalk')};
-$('bmK').onclick=()=>navigator.clipboard.writeText(BM).then(()=>toast('Code gekopieerd. Plak die als adres van een nieuwe bladwijzer.')).catch(()=>toast('Kopiëren lukt hier niet'));
+$('bmK').onclick=()=>(navigator.clipboard?.writeText(BM)??Promise.reject()).then(()=>toast('Code gekopieerd. Plak die als adres van een nieuwe bladwijzer.')).catch(()=>toast('Kopiëren lukt hier niet'));
 // keep half-typed forms when the page updates
 const ids=['e-id','e-name','e-since','e-tags','e-note','c-n','s-sp','s-d','s-u','q','so'];
 let back=null;const hot=window.claude?.hot;
