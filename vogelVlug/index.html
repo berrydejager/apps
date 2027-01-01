@@ -53,7 +53,7 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 .find{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:12px 8px}
 .qrow{display:flex;gap:8px}.lrow{display:flex;gap:8px;align-items:end}.lrow>label,.lrow>.lp{flex:1}.lrow .loc{height:48px}.lp{min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.loc{flex:none;width:50px;height:54px;border-radius:12px;border:2px solid var(--top);display:grid;place-items:center;background:var(--card)}.loc[aria-pressed=true]{background:var(--top);color:#fff}.loc.zoekt svg{animation:puls .8s ease-in-out infinite alternate}#mic{flex:none;width:54px;height:54px;border-radius:12px;background:var(--hot);color:var(--hotink);display:grid;place-items:center}.qbox{position:relative;flex:1}.qbox input{min-height:54px;font-size:18px;padding-right:44px;border-width:2px;border-color:var(--top)}
 .qbox button{position:absolute;right:4px;top:5px;font-size:26px;line-height:1}
-.cats button[data-l]{min-width:44px;padding-inline:10px}.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;margin-inline:-16px;scrollbar-width:none}.cats .chip{flex:none}
+.cats+#land{padding-top:4px}#land .chip{border-style:dashed}#land .chip[aria-pressed=true]{background:light-dark(#2f6b3a,#3f8a4d);border-color:light-dark(#2f6b3a,#3f8a4d);border-style:solid}.cats button[data-l]{min-width:44px;padding-inline:10px}.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;margin-inline:-16px;scrollbar-width:none}.cats .chip{flex:none}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:6px}
 .tile{position:relative}
 .tile{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--sky);border:1.5px solid var(--line)}
@@ -78,6 +78,8 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
  <p class="note" id="hint" hidden style="margin-top:6px"></p></div>
  <p class="note" id="uitleg">Stel het aantal in en tik op de naam om toe te voegen. Tik op het plaatje voor details.</p>
  <div class="cats" id="cats"></div>
+ <div class="cats" id="land" aria-label="Landschap"></div>
+ <p class="note" id="catU" style="margin:2px 0 6px"></p>
  <div id="az" class="cats" aria-label="Kies een letter" hidden></div>
  <div id="grid"></div><p class="empty note" id="none" hidden></p>
  <button class="btn alt" id="more" hidden>Toon meer vogels</button>
@@ -177,7 +179,7 @@ a{color:inherit}
 <div class="db" style="gap:0">
 <details id="hStart"><summary>Een vogel invoeren</summary><div><ol>
 <li>Kies bovenaan je plek, of tik op het richtkruis voor je huidige locatie.</li>
-<li>Zoek een vogel, of blader door de groepen.</li>
+<li>Zoek een vogel, of blader door de groepen. Met de tweede rij kies je het landschap waar je bent, zoals Bos, Kust of Tuin. Je kunt beide combineren, bijvoorbeeld Zangers en Heide.</li>
 <li>Stel met − en + het aantal in.</li>
 <li>Tik op de naam. De vogel staat in je lijst.</li></ol>
 <p style="margin-top:10px">Tik op het plaatje om gedrag, geslacht, leeftijd of een opmerking toe te voegen.</p>
@@ -956,11 +958,21 @@ j:'Alcedo Megaceryle',k:'Jynx Picus Dryocopus Dendrocoptes Dendrocopos Dryobates
 c:'Pyrrhocorax Garrulus Pica Nucifraga Coloeus Corvus Corvidae',
 t:'Remiz Cyanistes Parus Periparus Lophophanes Poecile Panurus Aegithalos Regulus Corthylio Nannus Paridae Regulidae Sitta',w:'Motacilla'};
 const SH={};for(const k in SHAPES)for(const g of SHAPES[k].split(' '))SH[g]=k;
-const CATS=[['veel','Vaak gezien'],['zeld','Zeldzaam'],['alle','Alle vogels'],['zang','Zangvogels'],['eend','Eenden, ganzen & zwanen'],['riet','Reigers & watervogels'],['stelt','Steltlopers'],['meeuw','Meeuwen & zeevogels'],['roof','Roofvogels & uilen'],['rest','Duiven, spechten & meer']];
-const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'riet',a:'riet',h:'riet',y:'riet',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'rest',k:'rest',j:'rest',f:'rest'};
-const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATOF[f],vaag:/onbekend| of /.test(n)}});
+// Eerst vier vaste tabs, daarna de groepen op alfabet: sleutel, naam, wat erin zit
+const CATS=[['alle','Alle',''],['veel','Vaak',''],['zeld','Zeldzaam','Zeldzame soorten en dwaalgasten'],['exoot','Exoten','Ingeburgerd, zoals Nijlgans en Fazant'],...[
+['duif','Duiven','Duiven en tortels'],['hoen','Hoenders','Patrijs, kwartel, korhoen en trappen'],['koek','Koekoeken',''],['specht','Spechten','Ook de draaihals'],['eend','Eenden','Eenden, ganzen en zwanen'],['meeuw','Meeuwen','Meeuwen, sterns, alken en andere zeevogels'],['roof','Roofvogels','Ook uilen'],['stelt','Steltlopers','Plevieren, strandlopers, ruiters en wulpen'],['riet','Waterkant','Reigers, futen, rallen en ijsvogel'],['zang','Zangers','Zangvogels, kraaien en (nacht)zwaluwen']
+].sort((a,b)=>a[1].localeCompare(b[1],'nl'))];
+const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'riet',a:'riet',h:'riet',y:'riet',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'duif',k:'specht',j:'riet',f:'hoen'};
+const CATG={Clamator:'koek',Coccyzus:'koek',Cuculus:'koek',Upupa:'los',Coracias:'los',Merops:'los',Caprimulgus:'zang'};
+const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATG[s.split(' ')[0]]||CATOF[f],vaag:/onbekend| of /.test(n)}});
 const BY={},BN={};for(const s of SP){BY[s.s]??=s;BN[s.n]=s}
 const COMMON='Merel;Koolmees;Pimpelmees;Roodborst;Huismus;Vink;Houtduif;Turkse Tortel;Ekster;Kauw;Zwarte Kraai;Gaai;Spreeuw;Heggenmus;Winterkoning;Groenling;Putter;Staartmees;Grote Bonte Specht;Wilde Eend;Meerkoet;Waterhoen;Fuut;Aalscholver;Blauwe Reiger;Grote Zilverreiger;Knobbelzwaan;Grauwe Gans;Kolgans;Brandgans;Kokmeeuw;Zilvermeeuw;Buizerd;Torenvalk;Sperwer;Kievit'.split(';').map(n=>BN[n]).filter(Boolean);
+
+// ---------- Landschappen: waar je de soort het meest mag verwachten, per geslacht en voor bekende soorten apart
+const LAND=[['','Overal'],['b','Bos'],['d','Duinen'],['h','Heide'],['k','Kust'],['m','Moeras'],['p','Plas'],['s','Stad'],['t','Tuin'],['w','Weide'],['z','Zee']];
+const LG={},LN={};for(const x of `Cygnus:pw Branta:wk Anser:wp Cairina:ps Aix:pb Alopochen:pw Tadorna:kw Clangula:zk Polysticta:z Somateria:zk Histrionicus:zk Melanitta:z Bucephala:pk Mergellus:p Mergus:p Marmaronetta:p Netta:p Aythya:p Sibirionetta:pm Spatula:pm Mareca:pw Anas:pm Oxyura:p Anatidae:pw Anatinae:p Tetrastes:b Lyrurus:h Perdix:w Phasianus:wd Coturnix:w Tachybaptus:p Podilymbus:p Podiceps:p Podicipedidae:p Otis:w Chlamydotis:w Tetrax:w Clamator:dh Coccyzus:bd Cuculus:mhd Syrrhaptes:d Zenaida:t Streptopelia:ts Columba:bt Columbidae:st Antigone:wh Grus:hw Rallus:m Crex:w Porzana:m Gallinula:pm Fulica:p Porphyrio:m Zapornia:m Burhinus:dw Recurvirostra:k Himantopus:mp Haematopus:kw Pluvialis:wk Eudromias:w Charadrius:k Thinornis:kp Vanellus:w Anarhynchus:k Bartramia:w Numenius:kw Limosa:wk Limnodromus:km Lymnocryptes:m Scolopax:b Gallinago:mw Xenus:k Actitis:p Phalaropus:kp Tringa:kpm Arenaria:k Calidris:k Dromas:k Cursorius:dw Glareola:w Scolopacidae:k Stercorarius:z Stercorariidae:z Fratercula:z Synthliboramphus:z Cepphus:z Alca:z Alle:z Uria:z Alcidae:z Onychoprion:zk Sternula:k Hydroprogne:kp Gelochelidon:kw Chlidonias:pm Thalasseus:kz Sterna:kz Hydrocoloeus:pz Rhodostethia:z Rissa:z Xema:z Pagophila:zk Chroicocephalus:kp Leucophaeus:k Ichthyaetus:kp Larus:k Laridae:kz Phaethon:z Gavia:z Oceanites:z Pelagodroma:z Hydrobates:z Hydrobatidae:z Fulmarus:z Bulweria:z Calonectris:z Ardenna:z Puffinus:z Pterodroma:z Fregata:z Morus:z Sula:z Ciconia:w Microcarbo:p Gulosus:kz Phalacrocorax:pk Phalacrocoracidae:pk Plegadis:mw Platalea:mk Threskiornis:mw Pelecanus:p Botaurus:m Egretta:mkp Nyctanassa:m Nycticorax:mp Butorides:mp Ardeola:m Ardea:pmw Ardeidae:pmw Caprimulgus:hd Hirundapus:s Chaetura:s Tachymarptis:s Apus:s Tyto:w Aegolius:b Athene:w Surnia:hb Glaucidium:b Otus:bt Asio:bw Bubo:db Strix:bt Strigidae:b Pandion:p Elanus:hw Gypaetus:h Neophron:h Pernis:b Aegypius:h Gyps:h Circaetus:h Clanga:mw Hieraaetus:bh Aquila:hw Tachyspiza:b Accipiter:bt Astur:b Circus:mw Milvus:wb Haliaeetus:mp Buteo:wbh Accipitridae:bw Falco:wh Upupa:dt Coracias:hw Merops:dw Alcedo:p Megaceryle:p Jynx:hd Picus:b Dryocopus:b Dendrocoptes:b Dendrocopos:b Dryobates:b Picidae:b Myiopsitta:s Psittacula:s Empidonax:bd Vireo:bd Oriolus:b Lanius:hd Pyrrhocorax:k Garrulus:bt Pica:ts Nucifraga:b Coloeus:sw Corvus:w Corvidae:ws Remiz:m Cyanistes:bt Parus:bt Periparus:b Lophophanes:b Poecile:b Paridae:bt Panurus:m Lullula:hd Alauda:wd Galerida:s Eremophila:k Calandrella:dw Melanocorypha:w Alaudala:dw Alaudidae:wh Cisticola:m Hippolais:bt Iduna:dt Acrocephalus:m Helopsaltes:m Locustella:m Riparia:p Progne:p Ptyonoprogne:p Hirundo:wp Delichon:sp Cecropis:pw Petrochelidon:pw Hirundinidae:pw Aegithalos:bt Cettia:m Phylloscopus:bd Sylvia:bt Curruca:d Bombycilla:ts Corthylio:bd Regulus:b Regulidae:b Tichodroma:s Sitta:bt Certhia:bt Certhiidae:b Nannus:tbm Dumetella:td Mimus:td Sturnus:tsw Pastor:td Agropsar:t Cinclus:p Zoothera:bd Catharus:bd Geokichla:bd Turdus:bd Turdidae:bt Cercotrichas:d Muscicapa:bt Erithacus:tb Irania:d Luscinia:bd Calliope:td Ficedula:bd Tarsiger:bd Phoenicurus:bt Monticola:sd Saxicola:hd Oenanthe:dh Prunella:tb Petronia:w Passer:ts Passeridae:ts Motacilla:w Anthus:w Fringilla:bt Coccothraustes:b Carpodacus:dm Pinicola:b Pyrrhula:bt Chloris:ts Linaria:w Acanthis:bh Loxia:b Carduelis:tw Serinus:st Spinus:bt Fringillidae:bt Plectrophenax:k Calcarius:k Schoeniclus:m Melophus:dt Emberiza:wh Emberizidae:wm Junco:td Zonotrichia:td Melospiza:td Xanthocephalus:mw Dolichonyx:wd Icterus:td Quiscalus:td Seiurus:bd Parkesia:pd Mniotilta:bd Leiothlypis:bd Oporornis:bd Geothlypis:bd Setophaga:bd Passerina:td Muscicapidae:b Passeriformes:tb Aves:bdhkmpstwz`.split(' ')){const[a,b]=x.split(':');LG[a]=b}
+for(const x of `Knobbelzwaan:pws;Grauwe Gans:wpm;Brandgans:wk;Rotgans:k;Roodhalsgans:wk;Grote Canadese Gans:pws;Canadese Gans onbekend:pw;Kleine Canadese Gans:pw;Parkgans:ps;Nijlgans:pws;Bergeend:kw;Wilde Eend:psmw;Parkeend:ps;Smient:wpk;Krakeend:pm;Slobeend:pm;Pijlstaart:kpm;Wintertaling:pmk;Mandarijneend:psb;Tafeleend:p;Kuifeend:ps;Topper:pz;Middelste Zaagbek:kz;Brilduiker:pk;Casarca:pw;Eider:zk;Fuut:ps;Kuifduiker:kz;Geoorde Fuut:ph;Roodhalsfuut:pz;Waterhoen:psmw;Meerkoet:ps;Koekoek:mhdb;Houtduif:tsbw;Holenduif:bwd;Turkse Tortel:ts;Zomertortel:bd;Stadsduif:s;Scholekster:kws;Kluut:k;Goudplevier:wk;Zilverplevier:k;Kleine Plevier:p;Kievit:w;Wulp:kwh;Regenwulp:khw;Grutto:w;Rosse Grutto:k;Watersnip:mw;Oeverloper:p;Witgat:pm;Bosruiter:pm;Tureluur:kw;Groenpootruiter:kp;Zwarte Ruiter:k;Kemphaan:wmk;Kleine Strandloper:kp;Temmincks Strandloper:pm;Morinelplevier:w;Steltkluut:mp;Kokmeeuw:spwkt;Stormmeeuw:wksp;Zilvermeeuw:ksz;Kleine Mantelmeeuw:ksw;Grote Mantelmeeuw:kz;Zwartkopmeeuw:kp;Dwergmeeuw:pz;Drieteenmeeuw:z;Visdief:pk;Noordse Stern:kz;Dougalls Stern:kz;Zwarte Stern:pm;Dwergstern:k;Grote Stern:kz;Pontische Meeuw:pk;Geelpootmeeuw:pk;Pontische of Geelpootmeeuw:pk;Meeuw (Larus) onbekend:ksw;Blauwe Reiger:pwsm;Grote Zilverreiger:wpm;Kleine Zilverreiger:km;Koereiger:w;Purperreiger:m;Ooievaar:ws;Lepelaar:mk;Kraanvogel:hw;Zwarte Ooievaar:wb;Aalscholver:pks;Kwak:mp;Kerkuil:w;Steenuil:w;Ransuil:bw;Velduil:dw;Bosuil:bts;Oehoe:bh;Sneeuwuil:dk;Gierzwaluw:s;Gierzwaluw (Apus) onbekend:s;Buizerd:wbhd;Sperwer:bts;Havik:b;Bruine Kiekendief:mw;Blauwe Kiekendief:dwh;Grauwe Kiekendief:w;Steppekiekendief:wh;Torenvalk:wsd;Slechtvalk:ks;Boomvalk:hmb;Smelleken:dkw;Roodpootvalk:h;Rode Wouw:w;Zwarte Wouw:w;Zeearend:mp;Visarend:p;Wespendief:b;Slangenarend:h;Ruigpootbuizerd:dhw;Groene Specht:bdt;Grote Bonte Specht:bts;Draaihals:hd;Halsbandparkiet:st;Ekster:tsw;Kauw:stw;Zwarte Kraai:wstb;Roek:ws;Raaf:bh;Bonte Kraai:dkw;Kraai onbekend:ws;Gaai:bt;Klapekster:h;Grauwe Klauwier:h;Roodkopklauwier:hd;Koolmees:tbs;Pimpelmees:tbs;Staartmees:tb;Matkop:bm;Glanskop:b;Zwarte Mees:b;Boomleeuwerik:hd;Veldleeuwerik:wdh;Strandleeuwerik:k;Oeverzwaluw:p;Boerenzwaluw:wp;Huiszwaluw:swp;Tjiftjaf:bt;Fitis:bdh;Fluiter:b;Zwartkop:bt;Tuinfluiter:bd;Grasmus:dwh;Braamsluiper:td;Sprinkhaanzanger:dhm;Spotvogel:tb;Bosrietzanger:mw;Winterkoning:tbsm;Roodborst:tbs;Nachtegaal:db;Blauwborst:m;Gekraagde Roodstaart:hbt;Zwarte Roodstaart:s;Paapje:wh;Roodborsttapuit:hdw;Tapuit:dh;Heggenmus:ts;Merel:tsb;Zanglijster:tb;Grote Lijster:bw;Kramsvogel:wt;Koperwiek:bwt;Beflijster:dh;Spreeuw:tsw;Huismus:ts;Ringmus:wt;Spaanse Mus:ts;Witte Kwikstaart:wsp;Gele Kwikstaart:w;Grote Gele Kwikstaart:ps;Graspieper:wdhk;Boompieper:hb;Duinpieper:dh;Oeverpieper:k;Waterpieper:mpw;Oever- of Waterpieper:km;Grote Pieper:dw;Siberische Boompieper:bd;Citroenkwikstaart:pm;Vink:tbs;Keep:bt;Groenling:ts;Putter:tws;Sijs:bt;Kneu:dwh;Frater:k;Barmsijs:bt;Goudvink:bt;Rietgors:m;Geelgors:hw;Grauwe Gors:w;Dwerggors:dh;Sneeuwgors:k;Roodmus:dm;Waterspreeuw:p;Appelvink:b;Kruisbek:b;Pestvogel:ts;Wielewaal:b;IJsvogel:ps;Hop:dt;Bijeneter:d;Nachtzwaluw:h;Porseleinhoen:m;Kwartelkoning:w;Houtsnip:b;Bokje:m;Patrijs:w;Fazant:wd`.split(';')){const i=x.lastIndexOf(':');LN[x.slice(0,i)]=x.slice(i+1)}
+for(const s of SP)s.l=LN[s.n]||LG[s.s.split(' ')[0]]||'';
 
 // ---------- Eigen getekende plaatjes. b lijf u buik h kop w vleugel i snavel l poot c pet m oogstreep r borst k wang n halsring t kuif g bef
 const COL={d:'ba98 ucba h765 w876 icb8',g:'b987 udcb h876 w765 if96 lf96',z:'bfff ufff hfff weee if80',f:'ba74 uc96 h964 w853 i998 l998',u:'b765 udcc h654 w654 i888',a:'b444 u555 h333 w333 icb6 l7a6',x:'ba99 ucbb ha99 w887 i555 lc66',h:'b999 uddd hccc w888 ida4 l776',y:'b333 u444 h333 w222 icb8 l333',p:'ba97 ufff ha97 w986 i333 l665',l:'ba87 ueee ha87 w876 i443 l665',m:'bfff ufff hfff wabc ieb3 ldb5',q:'b222 ufff h222 w111 i333 l555',e:'bfff ufff hfff wbcd id42 ld42 c111',v:'b333 ueee h333 w222 i222',o:'ba86 udca hb97 w875 icc9 lcb9',b:'b754 ueca h754 w643 i333 lec3',j:'b18b ue73 h17a w069 i222 le52',k:'b222 ueee heee w222 i444 l555',c:'b222 u222 h222 w111 i222 l222',t:'b9a7 uedb h998 w788 i333 l567',w:'baaa ufff hccc w777 i222 l222',s:'ba86 uedc ha86 w875 i765 la76'};
@@ -1700,8 +1712,9 @@ function draw(sp){
 const svgCache={};
 
 // ---------- Instellingen en opslag
-const set=Object.assign({pic:'teken',exo:false,plek:'',tijd:null},store.get('set',{}));
+const set=Object.assign({pic:'teken',exo:true,plek:'',tijd:null},store.get('set',{}));
 const saveSet=()=>store.set('set',set);
+if(!set.xv){set.exo=true;set.xv=1;saveSet()}
 if(set.pv!==2){if(set.pic!=='uit')set.pic='teken';set.pv=2;saveSet()}
 if(set.tijd&&set.tijd.op!==vandaag())set.tijd=null;
 let items=store.get('items',{}),fotos=store.get('fotos',{}),wiki=store.get('wiki',{}),db=null,base='',remote={},busy=false;
@@ -1795,7 +1808,7 @@ function zoek(z,exo=set.exo){if(!z)return[];const ws=z.split(' '),j=ws.join(''),
    if(i===ws.length)p=ws.length>1?70:60;
    else if(st.length>2&&(s.st.endsWith(st)))p=58;else if(j.length>2&&(s.j.includes(j)||(st.length>2&&s.st.includes(st))))p=40;else if(j.length>3&&s.sk.startsWith(z))p=50}
   if(p){if(p<95)p+=-s.z*4+Math.min(8,(freq[s.s]||0)*2)-(s.vaag?6:0)+(s.n.includes('/')?10:0);out.push([p,s])}}
- return out.sort((a,b)=>b[0]-a[0]||a[1].z-b[1].z||a[1].i-b[1].i).map(x=>x[1])}
+ return out.sort((a,b)=>(a[1].e&&a[0]<95)-(b[1].e&&b[0]<95)||b[0]-a[0]||a[1].z-b[1].z||a[1].i-b[1].i).map(x=>x[1])}
 
 // ---------- Plaatjes
 function pic(s){if(set.pic==='uit')return'';const f=set.pic==='foto'&&(fotos[s.s]||wiki[s.s]?.u);
@@ -1810,21 +1823,27 @@ function haalFotos(){if(inClaude||set.pic!=='foto')return;clearTimeout(wikiT);wi
 addEventListener('error',e=>{const t=e.target;if(t?.tagName==='IMG'&&t.parentNode?.dataset?.s){const s=BY[t.parentNode.dataset.s];if(s)t.parentNode.innerHTML=draw(s)}},true);
 
 // ---------- Invoerscherm
-const ALF=[...SP].sort((a,b)=>a.n.localeCompare(b.n,'nl')),L1=s=>s.n.normalize('NFD')[0].toUpperCase();let letter='';
+const ALF=[...SP].sort((a,b)=>a.n.localeCompare(b.n,'nl')),L1=s=>s.n.normalize('NFD')[0].toUpperCase();let letter='',land='';
+const s1=s=>{const c=COMMON.indexOf(s),l=s.l.indexOf(land);return(c<0?40:c)+l*12};
 let view='Invoer',cat='veel',max=36,laatst=null,cur=[];
-$('cats').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c[0]}">${esc(c[1])}</button>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c[0]}"${c[2]?` title="${esc(c[2])}"`:''}>${esc(c[1])}</button>`).join('');
+$('land').innerHTML=LAND.map(x=>`<button class="chip" data-h="${x[0]}">${x[1]}</button>`).join('');
+$('land').onclick=e=>{const b=e.target.closest('button');if(b){orden();land=b.dataset.h===land?'':b.dataset.h;max=36;grid();$('land').querySelector('[aria-pressed=true]').scrollIntoView({inline:'center',block:'nearest'})}};
 const ZZ={3:'zeldzaam',4:'zeer zeldzaam'};
-function grid(){const t=$('q').value,p=parse(t);$('qx').hidden=!t;
+function grid(){const t=$('q').value,p=parse(t);if(cat==='exoot'&&!set.exo)cat='veel';$('cats').querySelector('[data-c=exoot]').hidden=!set.exo;$('qx').hidden=!t;
  const telD=set.tijd?.d||vandaag(),tel={};for(const o of obs())if(o.d===telD)tel[o.s]=(tel[o.s]||0)+o.c;
- let L;if(p.zoek)L=zoek(p.zoek);else if(cat==='veel'){const eigen=SP.filter(s=>vast[s.s]).sort((a,b)=>vast[b.s]-vast[a.s]);L=[...new Set([...eigen.slice(0,18),...COMMON])]}
+ let L;if(p.zoek)L=zoek(p.zoek);else if(cat==='veel'&&land)L=SP.filter(s=>s.z<3&&s.l.includes(land)&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.vaag-b.vaag||a.z-b.z||s1(a)-s1(b)||a.i-b.i);
+ else if(cat==='veel'){const eigen=SP.filter(s=>vast[s.s]).sort((a,b)=>vast[b.s]-vast[a.s]);L=[...new Set([...eigen.slice(0,18),...COMMON])]}
  else if(cat==='zeld')L=ALF.filter(s=>s.z>2&&!s.vaag&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z);
  else if(cat==='alle')L=ALF.filter(s=>(set.exo||!s.e)&&(!letter||L1(s)===letter));
- else L=SP.filter(s=>s.cat===cat&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z||a.vaag-b.vaag||a.i-b.i);
+ else L=SP.filter(s=>cat==='exoot'?s.e:s.cat===cat&&!s.e).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z||a.vaag-b.vaag||a.i-b.i);
+ if(!p.zoek&&land)L=L.filter(s=>s.l.includes(land));
+ if(!p.zoek)L=[...L.filter(s=>!s.e),...L.filter(s=>s.e)];
  cur=L;
- document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',!p.zoek&&b.dataset.c===cat));$('cats').hidden=!!p.zoek;const az=cat==='alle'&&!p.zoek;$('az').hidden=!az;if(az&&!$('az').innerHTML)$('az').innerHTML=['',...new Set(ALF.map(L1))].map(x=>`<button class="chip" data-l="${x}">${x||'A–Z'}</button>`).join('');if(az)for(const b of $('az').children)b.setAttribute('aria-pressed',b.dataset.l===letter);
- stdC=p.c;$('grid').innerHTML=L.slice(0,max).map(s=>`<div class="tile" data-i="${s.i}">${set.pic==='uit'?'':`<button class="main" aria-label="${esc(s.n)}, details">${pic(s)}</button>`}<div class="tel"><button data-t="-1" aria-label="${esc(s.n)}, één minder"><i>−</i></button><b>${hoev(s)}</b><button data-t="1" aria-label="${esc(s.n)}, één meer"><i>+</i></button></div><button class="nm"><span>${esc(s.n)}${ZZ[s.z]&&!s.vaag?`<small>${ZZ[s.z]}</small>`:''}${tel[s.s]?`<small class="v">${tel[s.s]} in lijst</small>`:''}</span></button></div>`).join('');
+ document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',!p.zoek&&b.dataset.c===cat));$('cats').hidden=$('land').hidden=!!p.zoek;for(const b of $('land').children)b.setAttribute('aria-pressed',b.dataset.h===land);const cu=p.zoek?'':CATS.find(c=>c[0]===cat)[2];$('catU').hidden=!cu;$('catU').textContent=cu;const az=cat==='alle'&&!p.zoek;$('az').hidden=!az;if(az&&!$('az').innerHTML)$('az').innerHTML=['',...new Set(ALF.map(L1))].map(x=>`<button class="chip" data-l="${x}">${x||'A–Z'}</button>`).join('');if(az)for(const b of $('az').children)b.setAttribute('aria-pressed',b.dataset.l===letter);
+ stdC=p.c;$('grid').innerHTML=L.slice(0,max).map(s=>`<div class="tile" data-i="${s.i}">${set.pic==='uit'?'':`<button class="main" aria-label="${esc(s.n)}, details">${pic(s)}</button>`}<div class="tel"><button data-t="-1" aria-label="${esc(s.n)}, één minder"><i>−</i></button><b>${hoev(s)}</b><button data-t="1" aria-label="${esc(s.n)}, één meer"><i>+</i></button></div><button class="nm"><span>${esc(s.n)}${ZZ[s.z]&&!s.vaag?`<small>${ZZ[s.z]}</small>`:s.e?'<small>exoot</small>':''}${tel[s.s]?`<small class="v">${tel[s.s]} in lijst</small>`:''}</span></button></div>`).join('');
  $('more').hidden=L.length<=max;
- const exo=p.zoek&&!L.length&&!set.exo&&zoek(p.zoek,true)[0];$('none').hidden=!!L.length;$('none').textContent=exo?`${exo.n} is een ingeburgerde exoot. Zet die soorten aan bij Instellingen.`:'Geen vogel gevonden. Probeer een deel van de naam.';
+ const exo=p.zoek&&!L.length&&!set.exo&&zoek(p.zoek,true)[0];$('none').hidden=!!L.length;$('none').textContent=exo?`${exo.n} is een ingeburgerde exoot. Zet die soorten aan bij Instellingen.`:!p.zoek&&land?`Geen vogels uit deze groep bij ${LAND.find(x=>x[0]===land)[1]}. Kies een andere groep of Overal.`:'Geen vogel gevonden. Probeer een deel van de naam.';
  const d=[];if(p.num||p.c>1)d.push(p.c+'×');if(p.act)d.push(p.act);if(p.sex)d.push(p.sex==='M'?'man':'vrouw');if(p.ls)d.push(p.ls);if(p.met)d.push(p.met);if(p.cm)d.push(p.cm);if(p.q)d.push('onzeker');if(p.note)d.push('“'+p.note+'”');
  $('uitleg').hidden=!!t||obs().length>9;$('hint').hidden=!t||!(d.length||L.length);$('hint').textContent=(d.length?d.join(', ')+'. ':'')+(p.zoek&&L[0]?`Enter voegt ${L[0].n} toe.`:d.length?'Kies nu een vogel.':'');haalFotos()}
 let stdC=1,aantal={};const hoev=s=>aantal[s.i]??stdC;
@@ -2007,8 +2026,8 @@ function tijdDlg(){const t=set.tijd;$('dTijd').innerHTML=`<div class="bar" style
 $('tijdBtn').onclick=tijdDlg;
 $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
 function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
- <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon ook ingeburgerde exoten, zoals Nijlgans en Halsbandparkiet</label>
- <p class="note">${SP.length} vogels: inheems, trekvogels en dwaalgasten. Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
+ <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon het tabblad Exoten, met onder andere Nijlgans en Halsbandparkiet</label>
+ <p class="note">${SP.length} vogels: inheems, trekvogels, dwaalgasten en ingeburgerde exoten. Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
 $('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
 function hulp(deel){for(const d of $('dHelp').querySelectorAll('details'))d.open=d.id===deel;$('dHelp').showModal();$('dHelp').scrollTop=0;if(deel!=='hStart')$(deel).scrollIntoView({block:'start'})}
 $('help').onclick=()=>hulp({Invoer:'hStart',Lijst:'hStart',Klaar:'hUp'}[view]);
@@ -2144,8 +2163,8 @@ function render(){telF();document.body.classList.toggle('nopic',set.pic==='uit')
  document.querySelectorAll('nav button').forEach(b=>{b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');b.textContent={Invoer:'Invoeren',Lijst:'Mijn lijst',Klaar:n?`Uploaden (${n})`:'Uploaden'}[b.dataset.v]});
  if(view==='Invoer')grid();else if(view==='Lijst')lijst();else upl()}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){orden();view=b.dataset.v;$('toast').hidden=true;$('saveMsg').hidden=true;render();scrollTo(0,0)}};
-const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI('');toonS(lees1())}};
-hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,q:$('q').value,S:$('dSpraak').open&&!set.direct?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
+const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;land=d.land||'';$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI('');toonS(lees1())}};
+hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,land,q:$('q').value,S:$('dSpraak').open&&!set.direct?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
