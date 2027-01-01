@@ -177,9 +177,9 @@ a{color:inherit}
 <p class="h" style="margin:14px 0 6px">Per toestel</p>
 <ul><li><b>Android, Chrome:</b> luistert door. Je kunt bij elke vogel een piepje horen.</li>
 <li><b>iPhone, Safari:</b> vraagt soms om voor de volgende vogel opnieuw te tikken.</li>
-<li><b>Claude-app:</b> gebruik de microfoon van je toetsenbord. Na een korte pauze wordt elke vogel opgeslagen. “Nee”, “ja”, “ongedaan” en “stop” werken daar niet.</li></ul></div></details>
+<li><b>Andere browsers:</b> luistert de app niet, gebruik dan de microfoon van je toetsenbord. Gesproken opdrachten zoals “nee” en “stop” werken dan niet.</li></ul></div></details>
 <details id="hPlek"><summary>Plek en tijd</summary><div><ul>
-<li>Het richtkruis volgt je GPS, ook als je doorloopt. Dit werkt op je eigen site, niet binnen Claude.</li>
+<li>Het richtkruis volgt je GPS, ook als je doorloopt. Geef je browser daarvoor toestemming.</li>
 <li>Een vaste plek bewaar je met een naam en coördinaten uit Google Maps.</li>
 <li>Vergeten een plek te kiezen? Kies er alsnog een. Alle nieuwe vogels zonder plek krijgen die dan.</li>
 <li>Thuis invoeren? Tik op “Nu” en kies de datum en tijd van je wandeling.</li></ul></div></details>
@@ -192,7 +192,7 @@ a{color:inherit}
 <li>Foto’s voeg je na de import toe op waarneming.nl.</li></ul></div></details>
 <details id="hPic"><summary>Foto’s en tekeningen</summary><div><ul>
 <li>Wissel bovenaan met de schuif tussen Tekening en Foto.</li>
-<li>Foto’s komen van Wikipedia. Binnen Claude zie je alleen foto’s die je zelf kiest.</li>
+<li>Foto’s komen van Wikipedia.</li>
 <li>Een eigen foto kies je op de vogelkaart.</li>
 <li>De plaatjes helpen je zoeken, maar zijn niet bedoeld om een vogel te determineren.</li></ul></div></details>
 <details id="hData"><summary>Waar staan mijn gegevens?</summary><div>
@@ -1973,7 +1973,7 @@ $('dPlek').onclick=e=>{if(e.target===$('dPlek'))return $('dPlek').close();const 
 function tijdDlg(){const t=set.tijd;$('dTijd').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Wanneer zag je ze?</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db"><button class="btn" data-nu>Nu, elke vogel met de huidige tijd</button><p class="h" style="margin:6px 0 0">Of achteraf invoeren</p><div class="two"><label>Datum<input type="date" id="tD" max="${vandaag()}" value="${t?.d||vandaag()}"></label><label>Tijd (mag leeg)<input type="time" id="tT" value="${t?.t||''}"></label></div></div><div class="foot"><button class="btn alt" data-ok>Gebruik deze datum</button></div>`;$('dTijd').showModal()}
 $('tijdBtn').onclick=tijdDlg;
 $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
-function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Zonder foto of internet zie je een tekening.'}</p></div>
+function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
  <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon ook ingeburgerde exoten, zoals Nijlgans en Halsbandparkiet</label>
  <p class="note">${SP.length} vogels: inheems, trekvogels en dwaalgasten. Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
 $('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
