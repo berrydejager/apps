@@ -53,6 +53,8 @@ header .w>svg{position:absolute;right:0;bottom:0;height:190px;width:auto}
 #tags{padding-top:12px}#tags button{padding:8px 14px;border-radius:22px}#tags [aria-pressed=true]{background:var(--teal);color:var(--on)}
 #list{padding-block:18px 90px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
 article{background:var(--pan);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+#list{align-items:start}[data-w]::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}[data-w][aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+.wn{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.wn ul{list-style:none;margin:0;padding:0}.wn li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.wn li a,.al{color:var(--teal);font-weight:600}.al{padding-block:8px}.wn p a{color:inherit}
 article h2{font-size:24px}article .r{margin-top:auto}article .r>*{flex:1 1 auto}
 .n{font:700 30px/1 Gabarito,sans-serif}.up{color:var(--acc);font-weight:600}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.top>:last-child:not(:first-child){text-align:right;flex:none}
@@ -67,12 +69,11 @@ article h2{font-size:24px}article .r{margin-top:auto}article .r>*{flex:1 1 auto}
 <style>
 dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:2px solid var(--teal);border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#021a19b0}dialog form{display:grid;gap:14px}dialog h2{font-size:28px}
-.err{color:var(--acc);font-weight:600}.err:empty,.ok:empty{display:none}.ok{font-weight:600;color:var(--teal)}#eh a{color:var(--teal);font-weight:600;display:inline-block;padding-block:10px}
+.err{color:var(--acc);font-weight:600}.err:empty,.ok:empty{display:none}.ok{font-weight:600;color:var(--teal)}
 .sec{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:grid;gap:12px}
 .sec ul{list-style:none;margin:0;padding:0}.sec li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sec li a{color:var(--teal);font-weight:600}
 .sec li button{border:0;flex:none;padding:10px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
-#zk{display:flex;align-items:end;gap:10px}#zk label{flex:1}#zk .b{flex:none}
 #cf{display:flex;align-items:end;gap:12px}#cf label{flex:1}
 #nw{display:flex;gap:16px;align-items:center;margin-block:18px}#nw>div{flex:1}#ovV .s{display:block}#nwTxt{min-height:4.5em;margin-top:6px}
 #nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn.bezig svg{animation:zoek .8s ease-in-out infinite alternate}@keyframes zoek{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
@@ -81,12 +82,10 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font
 #toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast button{color:inherit;border-color:currentColor}
 </style>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" novalidate><h2 id="edh">Vriend toevoegen</h2>
-<div id="zk"><label>Profiellink of gebruikersnummer<input id="e-id" autocomplete="off" placeholder="https://waarneming.nl/users/…"></label><a class="b p" id="eh-l" href="https://waarneming.nl/users/search/" target="_blank" rel="noopener" aria-label="Zoek naam en lid sinds op waarneming.nl">Zoek</a></div>
-<p class="s">Ken je het nummer niet? Laat het veld leeg en tik op Zoek. Zoeken op naam kan op waarneming.nl als je daar bent ingelogd.</p>
-<details id="eh"><summary>Of plak de profieltekst</summary><p class="s">Selecteer alle tekst op het profiel, kopieer die en plak hem hier.</p><label>Gekopieerde tekst<textarea id="e-plak" rows="2"></textarea></label></details>
+<label>Profiellink of gebruikersnummer<input id="e-id" autocomplete="off" placeholder="https://waarneming.nl/users/…"></label>
+<p class="s">Open de pagina van je vriend op waarneming.nl en kopieer het adres.</p>
 <p class="ok" id="e-ok" role="status"></p>
 <label>Naam<input id="e-name" autocomplete="off" maxlength="80"></label>
-<label>Lid sinds<input id="e-since" type="date"></label>
 <label>Interesses, met komma’s ertussen<input id="e-tags" autocomplete="off" placeholder="Vogels, nachtvlinders"></label>
 <label>Notities<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
 <p class="err" id="e-err" role="alert"></p>
@@ -106,17 +105,15 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font
 <p class="s" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld tureGluur. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <p class="s">In een backup staan de namen en notities van je vrienden. Zet het bestand dus niet openbaar online.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
-<section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en “lid sinds” over in tureGluur.</p>
+<section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
-<p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p>
-<p class="s"><b>Telefoon:</b> plakken werkt daar makkelijker. Kies bij een vriend “Of plak de profieltekst”.</p>
-<h3>Automatisch ophalen</h3><p class="s">Met een hulpscript haalt de knop Zoek de naam en “lid sinds” in één keer op. Je hebt daarvoor een extensie nodig, zoals Tampermonkey, of Userscripts in Safari.</p><p id="hsT"></p><div class="r"><a class="b" id="hsL" href="tureGluur.user.js" target="_blank" rel="noopener">Hulpscript installeren</a></div></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.006</b> <span class="s">van 1 januari 2027, 23:45</span></p>
-<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet.</p>
+<p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.014</b> <span class="s">van 2 januari 2027, 00:15</span></p>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></dialog>
 <dialog id="ov" aria-labelledby="ovh"><div class="top"><h2 id="ovh">tureGluur</h2><button data-x>Sluiten</button></div>
 <div id="nw"><button id="nwBtn" aria-label="Zoek naar een nieuwe versie"></button><div><p id="ovV"></p><p class="s" id="nwTxt" role="status"></p></div></div>
-<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet.</p></dialog>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken.</p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>
 <script type="module">
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -148,21 +145,46 @@ function draw(){
  if(!F.length)say('Met wie ga jij het veld in?','Voeg een vriend toe met de link naar het profiel op waarneming.nl. Daarna open je de waarnemingen met één tik en houd je hier het aantal soorten en mooie vondsten bij.',1);
  else if(!L.length)say('Geen vrienden gevonden','Probeer een andere zoekterm of interesse.');
  $('list').innerHTML=L.map(f=>{const n=last(f),p=f.counts?.at(-2)?.n,s=f.finds?.[0],u=SITE+encodeURIComponent(f.id)+'/';
- return`<article><div class="top"><div><h2>${E(f.name)}</h2><p class="s">${seen(f.last)}</p>${f.sinds?`<p class="s">Lid sinds ${E(nice(f.sinds))}</p>`:''}</div>${n==null?'':`<div><div class="n">${n.toLocaleString('nl-NL')}</div><div class="s">${n===1?'soort':'soorten'}${n>p?` <span class="up">+${n-p}</span>`:''}</div></div>`}</div>
+ return`<article><div class="top"><div><h2>${E(f.name)}</h2><p class="s">${seen(f.last)}</p></div>${n==null?'':`<div><div class="n">${n.toLocaleString('nl-NL')}</div><div class="s">${n===1?'soort':'soorten'}${n>p?` <span class="up">+${n-p}</span>`:''}</div></div>`}</div>
  ${f.tags?.length?`<p class="s">${E(f.tags.join(', '))}</p>`:''}${s?`<p>Laatste vondst: <b>${E(s.sp)}</b></p>`:''}
- <div class="r"><a class="b p" data-k="o-${E(f.id)}" data-v="${E(f.id)}" href="${u}observations/" target="_blank" rel="noopener">Waarnemingen</a><a class="b" data-k="p-${E(f.id)}" data-v="${E(f.id)}" href="${u}" target="_blank" rel="noopener">Profiel</a><button data-k="d-${E(f.id)}" data-d="${E(f.id)}">Details</button></div></article>`}).join('');
+ <div class="r"><button class="p" data-k="o-${E(f.id)}" data-w="${E(f.id)}" aria-expanded="${open.has(f.id)}">Waarnemingen</button><a class="b" data-k="p-${E(f.id)}" data-v="${E(f.id)}" href="${u}" target="_blank" rel="noopener">Profiel</a><button data-k="d-${E(f.id)}" data-d="${E(f.id)}">Details</button></div>${open.has(f.id)?gbHtml(f.id,u):''}</article>`}).join('');
  if(foc)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===foc)?.focus({preventScroll:true});
  if($('dt').open){by(cur)?detail():$('dt').close()}
 }
 function detail(){const f=by(cur);$('dh').textContent=f.name;$('note').textContent=f.note||'';$('note').hidden=!f.note;
  $('cl').innerHTML=(f.counts||[]).map((c,i)=>`<li><span><b>${c.n.toLocaleString('nl-NL')}</b> op ${nice(c.d)}</span><button data-rc="${i}" aria-label="Verwijder aantal ${c.n}">Verwijderen</button></li>`).reverse().join('');
  $('sl').innerHTML=(f.finds||[]).map((s,i)=>`<li><span>${/^https:\/\//.test(s.u)?`<a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.sp)}</a>`:`<b>${E(s.sp)}</b>`}<br><span class="s">${E(nice(s.d))}</span></span><button data-rs="${i}" aria-label="Verwijder ${E(s.sp)}">Verwijderen</button></li>`).join('')}
+// ---------- Waarnemingen via GBIF: openbaar en zonder login. Waarneming.nl levert daar gegevens aan onder "User <nummer>"
+const GB='https://api.gbif.org/v1/',SET='8a863029-f435-446a-821e-275f4f641165',gbMem=new Map();
+// Bij te veel verzoeken (429) even wachten en opnieuw proberen
+const gbHaal=async(u,keer=0)=>{const r=await fetch(GB+u,{signal:AbortSignal.timeout(20000)});if(r.status===429&&keer<3){await new Promise(f=>setTimeout(f,[1500,4000,8000][keer]));return gbHaal(u,keer+1)}if(!r.ok)throw new Error(r.status);return r.json()};
+const nlMem=new Map();
+async function nlNaam(x){const k=x.speciesKey||x.taxonKey;if(!k)return'';if(!nlMem.has(k))nlMem.set(k,gbHaal(`species/${Number(k)}/vernacularNames?limit=300`).then(j=>{const t={};for(const v of j.results||[])if(v.language==='nld'&&v.vernacularName){const n=v.vernacularName.trim().toLowerCase();t[n]=(t[n]||0)+1}
+ const n=Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';return n&&n[0].toUpperCase()+n.slice(1)}).catch(()=>{nlMem.delete(k);return''}));return nlMem.get(k)}
+// Totaal, aantal soorten en de nieuwste waarnemingen van een gebruikersnummer
+function gbInfo(id){const h=gbMem.get(id);if(h&&Date.now()-h.op<36e5)return h.p;
+ const p=(async()=>{const wie=`occurrence/search?datasetKey=${SET}&recordedBy=${encodeURIComponent('User '+id)}`,t=await gbHaal(wie+'&limit=0&facet=speciesKey&facetLimit=1000');
+  const uit={aantal:t.count,soorten:(t.facets||[]).find(f=>f.field==='SPECIES_KEY')?.counts.length||0,rij:[]};if(!uit.aantal)return uit;
+  // Zoekt steeds verder terug tot er genoeg staat
+  for(const d of[10,20,40,120,400,0]){const per=d?`&eventDate=${ymd(Date.now()-d*DAY)},${ymd(Date.now()+DAY)}`:'';let R=[],n=0;
+   for(let o=0;o<900;o+=300){const j=await gbHaal(`${wie}${per}&limit=300&offset=${o}`);n=j.count;R.push(...j.results);if(j.endOfRecords||(d&&n<5))break}
+   const m=new Map();for(const x of R.sort((a,b)=>String(b.eventDate||'').localeCompare(String(a.eventDate||'')))){const dag=String(x.eventDate||'').slice(0,10),s=x.speciesKey||x.taxonKey||x.scientificName;if(dag&&!m.has(s+dag))m.set(s+dag,{x,dag})}
+   if(m.size>=5||!d){uit.rij=[...m.values()].slice(0,5);break}}
+  uit.rij=await Promise.all(uit.rij.map(async({x,dag})=>({naam:await nlNaam(x)||x.vernacularName||x.species||x.scientificName||'Onbekende soort',dag,wet:x.species||'',n:+x.individualCount||1,prov:typeof x.stateProvince==='string'?x.stateProvince:'',foto:!!x.media?.length,link:/^https:\/\/observation\.org\/observation\/\d+/.test(x.occurrenceID)?x.occurrenceID:''})));return uit})();
+ gbMem.set(id,{op:Date.now(),p});p.catch(()=>gbMem.delete(id));return p}
+const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTotaal=i=>`${getal(i.aantal,'waarneming','waarnemingen')}, ${i.soorten>=1000?'1.000 of meer soorten':getal(i.soorten,'soort','soorten')}`;
+// Uitklaplijst op de kaart, onder de knop Waarnemingen
+const open=new Set,uitk=new Map;
+function gbLaad(id){if(!uitk.get(id)?.ok)uitk.set(id,{t:'Laden…',rij:[]});
+ gbInfo(id).then(i=>uitk.set(id,{ok:1,t:i.aantal?`Bij GBIF: ${gbTotaal(i)}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',rij:i.rij}),()=>uitk.set(id,{t:'Laden lukt nu niet. Controleer je internet of probeer het zo nog eens.',rij:[]})).then(()=>{if(open.has(id))draw()})}
+function gbHtml(id,u){const i=uitk.get(id)||{t:'Laden…',rij:[]};return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${i.rij.map(r=>`<li>${r.link?`<a href="${E(r.link)}" target="_blank" rel="noopener">${E(r.naam)}</a>`:`<b>${E(r.naam)}</b>`}${r.n>1?` <b>${E(r.n.toLocaleString('nl-NL'))} ×</b>`:''}${r.wet?`<br><i>${E(r.wet)}</i>`:''}<br><span class="s">${E([nice(r.dag),r.prov,r.foto?'met foto':''].filter(Boolean).join(', '))}</span></li>`).join('')}</ul><p class="s" role="status">${E(i.t)}</p>
+ <a class="al" data-v="${E(id)}" href="${u}observations/" target="_blank" rel="noopener">Alle waarnemingen op waarneming.nl</a><p class="s">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet.</p></section>`}
 function openDt(id){cur=id;$('cf').reset();$('sf').reset();$('s-err').textContent='';$('s-d').value=ymd(Date.now());detail();$('dt').showModal()}
-function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=$('e-plak').value='';$('eh').open=false;link();$('e-since').value=f?.sinds||'';$('e-since').max=ymd(Date.now());
- $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';$('ed').showModal()}
+function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=''; $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';$('ed').showModal()}
 $('add').onclick=()=>openEd();$('q').oninput=$('so').onchange=draw;
 $('tags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tag=b.dataset.t;draw()}};
-$('list').onclick=e=>{const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');if(d)openDt(d.dataset.d);
+$('list').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const id=w.dataset.w,f=by(id);if(open.delete(id))return draw();open.add(id);gbLaad(id);return save({...f,last:Date.now()},1)}
+ const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');if(d)openDt(d.dataset.d);
  if(v){const id=v.dataset.v;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()})},0)}};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('toast')))document.body.append($('toast'))}));
 // Tik naast een venster: hetzelfde als Sluiten. Alleen als de tik daar ook begon, dus niet bij tekst selecteren.
@@ -170,13 +192,13 @@ document.querySelectorAll('dialog').forEach(d=>{let naast=false;const buiten=e=>
  d.addEventListener('pointerdown',e=>{naast=buiten(e)});d.addEventListener('click',e=>{if(naast&&buiten(e))d.close();naast=false})});
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('ef').onsubmit=e=>{e.preventDefault();const raw=$('e-id').value.trim(),name=$('e-name').value.trim(),err=t=>$('e-err').textContent=t;
- const id=editing||(raw.match(/^\d+$/)||raw.match(/^(?:https?:\/\/)?(?:www\.)?waarneming\.nl\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.at(-1);
+ const id=editing||idUit(raw);
  if(!id)return err('Vul een profiellink van waarneming.nl in, of het nummer daaruit.');
  if(!editing&&by(id))return err(`${by(id).name} heeft dit gebruikersnummer al.`);
  if(!name)return err('Vul een naam in voor je vriend.');
  const seenT=new Set(),tags=$('e-tags').value.split(',').map(t=>t.trim()).filter(t=>t&&!seenT.has(t.toLowerCase())&&seenT.add(t.toLowerCase()));
  const old=by(id)||{id,last:0,counts:[],finds:[]};
- save({...old,name,sinds:$('e-since').value,tags,note:$('e-note').value.trim()});$('ed').close()};
+ save({...old,name,tags,note:$('e-note').value.trim()});$('ed').close()};
 $('cf').onsubmit=e=>{e.preventDefault();const f=by(cur),t=$('c-n').value.replace(/[.,\s]/g,'');if(!/^\d{1,7}$/.test(t))return toast('Vul het aantal soorten in als heel getal.');
  const d=ymd(Date.now());save({...f,counts:[...(f.counts||[]).filter(c=>c.d!==d),{n:+t,d}]});$('cf').reset()};
 $('sf').onsubmit=e=>{e.preventDefault();const f=by(cur),sp=$('s-sp').value.trim(),u=$('s-u').value.trim();
@@ -201,14 +223,14 @@ const maak=()=>JSON.stringify({app:'tureGluur',versie:1,gemaakt:new Date().toISO
 // Alleen gegevens in de verwachte vorm overnemen
 function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return null;
  const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',g=v=>Number.isFinite(v)&&v>0&&v<1e14?v:0,L=v=>Array.isArray(v)?v.slice(0,5000):[],dag=d=>/^\d{4}-\d\d-\d\d$/.test(d),name=t(o.name,80);if(!name)return null;
- return{id:String(o.id),name,sinds:dag(o.sinds)?o.sinds:'',note:t(o.note,2000),tags:L(o.tags).map(x=>t(x,60)).filter(Boolean),last:g(o.last),u:g(o.u),
+ return{id:String(o.id),name,note:t(o.note,2000),tags:L(o.tags).map(x=>t(x,60)).filter(Boolean),last:g(o.last),u:g(o.u),
  counts:L(o.counts).filter(c=>c&&Number.isInteger(c.n)&&c.n>=0&&c.n<1e7&&dag(c.d)).map(c=>({n:c.n,d:c.d})),
  finds:L(o.finds).filter(f=>f&&t(f.sp,120)&&dag(f.d)).map(f=>({sp:t(f.sp,120),u:/^https:\/\//.test(f.u)?t(f.u,500):'',d:f.d}))}}
 function lees(t){try{const j=JSON.parse(t);return j?.app==='tureGluur'&&Array.isArray(j.vrienden)?j.vrienden.map(schoon).filter(Boolean):null}catch{return null}}
 // Voegt samen: de nieuwste gegevens tellen, en aantallen en vondsten die hier ontbreken komen terug
 function samen(a,b){const nw=b.u>a.u?b:a,oud=nw===a?b:a,un=(k,key)=>{const m=new Map();for(const x of[...oud[k],...nw[k]])m.set(key(x),x);return[...m.values()]};
- return{...nw,sinds:nw.sinds||oud.sinds,last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
-const kern=f=>JSON.stringify([f.name,f.sinds,f.note,f.tags,f.last,f.counts.map(c=>c.d+c.n).sort(),f.finds.map(x=>x.sp+x.d+x.u).sort()]);
+ return{...nw,last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
+const kern=f=>JSON.stringify([f.name,f.note,f.tags,f.last,f.counts.map(c=>c.d+c.n).sort(),f.finds.map(x=>x.sp+x.d+x.u).sort()]);
 function verschil(L){return L.map(b=>{const h=by(b.id),a=h&&schoon(h);if(!a)return b;const m=samen(a,b);return kern(m)===kern(a)?null:m}).filter(Boolean)}
 function zetTerug(L){if(!ready)return toast('Je lijst is nog niet geladen.');const P=verschil(L);if(!P.length)return toast('Alles uit deze backup staat al in je lijst');
  const oud=P.map(f=>by(f.id)||null);P.forEach(f=>save(f,1));
@@ -256,7 +278,7 @@ async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nw
  catch{nwZeg('Bijwerken lukt nu niet. Heb je internet?')}
  $('nwBtn').classList.remove('bezig');nwBezig=false}
 $('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').addEventListener('close',()=>{if(nwKlok)nwStop()});
-$('inst').onclick=()=>{bkToon();$('hsT').textContent=hulp()?'Het hulpscript is actief.':'Het hulpscript is niet gevonden.';$('hsL').textContent=hulp()?'Opnieuw installeren':'Hulpscript installeren';$('in').showModal()};
+$('inst').onclick=()=>{bkToon();$('in').showModal()};
 $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
  if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
@@ -271,31 +293,17 @@ $('bMap').onclick=()=>kiesMap(true);$('bToe').onclick=()=>kiesMap();
 (async()=>{try{autos=await haal('autos')||[];if(mapKan){map=await haal('map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}klaar=true;
  if(map&&!mapOk)toast('Geef opnieuw toegang tot de map tureGluur, dan gaat de backup daar door.',()=>kiesMap(),'Geef toegang');
  setTimeout(()=>{if(F.length&&(!autos.length||F.some(f=>f.u>autos[0].op)))gewijzigd()},500)})();
-// ---------- Naam en lid sinds van een profiel overnemen: geplakte tekst, of de bladwijzer op waarneming.nl
-const datum=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&d<=ymd(Date.now())?d:'';
-function vul(naam,sinds,lang){if(naam)$('e-name').value=naam.slice(0,80);if(sinds)$('e-since').value=sinds;$('e-err').textContent='';
- $('e-ok').textContent=!naam&&!sinds?'':sinds?naam?'Opgehaald. Controleer de gegevens en tik op Opslaan.':'Lid sinds is opgehaald. De naam is niet gevonden.':lang?'Naam opgehaald. Waarneming.nl heeft van dit lid geen begindatum.':'Naam opgehaald. Lid sinds is niet gevonden.'}
-$('e-plak').oninput=()=>{const t=$('e-plak').value;if(!t.trim())return;const R=t.split(/\r?\n/).map(x=>x.trim()).filter(Boolean),i=R.findIndex(x=>/^\W*(Profiel|Profile)$/i.test(x)),naam=i>0?R[i-1]:'',sinds=datum(t.match(/(?:Lid sinds|Member since)\s*(\d{4}-\d\d-\d\d)/i)?.[1]||''),lang=/(?:Lid sinds|Member since)\s*(lang geleden|a long time ago)/i.test(t);
- if(!naam&&!sinds){$('e-ok').textContent='';$('e-err').textContent='Hierin staat geen naam of datum. Kopieer alle tekst van de profielpagina.';return}vul(naam,sinds,lang)};
-const idUit=t=>{t=t.trim();return(t.match(/^(\d+)$/)||t.match(/^(?:https?:\/\/)?(?:www\.)?waarneming\.nl\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.[1]||''};
-function link(){const i=idUit($('e-id').value);$('eh-l').href=SITE+(i?i+'/':'search/')}
-$('e-id').addEventListener('input',link);
-$('e-id').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('e-name').value.trim()&&idUit($('e-id').value)){e.preventDefault();$('eh-l').click()}});
-// Met het hulpscript: naar het profiel en vanzelf terug. Zonder: het profiel in een nieuw tabblad.
-const hulp=()=>document.documentElement.dataset.turegluurHulp==='1';
-$('eh-l').onclick=e=>{const i=idUit($('e-id').value);$('e-err').textContent='';if(!i){if($('e-id').value.trim()){e.preventDefault();$('e-err').textContent='Vul een profiellink of gebruikersnummer in, of maak het veld leeg om op naam te zoeken.';$('e-id').focus()}else $('e-ok').textContent='Zoek je vriend op waarneming.nl, open het profiel en kopieer het adres hierheen.';return}
- if(!hulp()){$('eh').open=true;$('e-ok').textContent='Het profiel staat in een nieuw tabblad. Kopieer daar alle tekst en plak die hierboven.';return}e.preventDefault();try{sessionStorage.setItem('turegluur-concept',JSON.stringify({id:i,tags:$('e-tags').value,note:$('e-note').value}))}catch{}
- $('e-ok').textContent='Ophalen…';location.href=SITE+i+'/#tureGluur-'+location.protocol.slice(0,-1)};
-addEventListener('pageshow',e=>{if(e.persisted&&$('e-ok').textContent==='Ophalen…')$('e-ok').textContent=''});
+// ---------- Naam en nummer van een profiel overnemen met de bladwijzer op waarneming.nl
+const idUit=t=>{t=t.trim();return(t.match(/^(\d+)$/)||t.match(/^(?:https?:\/\/)?(?:www\.)?(?:waarneming\.nl|observation\.org|waarnemingen\.be)\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.[1]||''};
 function ontvang(){const h=/^#profiel=(.+)$/.exec(location.hash)?.[1];if(!h||!ready)return;history.replaceState(null,'',location.pathname+location.search);
  let a;try{a=JSON.parse(decodeURIComponent(h))}catch{return}if(!Array.isArray(a)||!/^\d{1,12}$/.test(a[0])||typeof a[1]!=='string')return;
- document.querySelectorAll('dialog[open]').forEach(d=>d.close());openEd(by(String(a[0])));$('e-id').value=SITE+a[0]+'/';link();try{const c=JSON.parse(sessionStorage.getItem('turegluur-concept'));sessionStorage.removeItem('turegluur-concept');if(c?.id===String(a[0])){$('e-tags').value=c.tags;$('e-note').value=c.note}}catch{}vul(a[1].trim(),datum(String(a[2])),a[3]===1)}
+ document.querySelectorAll('dialog[open]').forEach(d=>d.close());openEd(by(String(a[0])));$('e-id').value=SITE+a[0]+'/';$('e-name').value=a[1].trim().slice(0,80);$('e-ok').textContent='Opgehaald. Controleer de naam en tik op Opslaan.'}
 addEventListener('hashchange',ontvang);
-const BM='javascript:'+encodeURIComponent(`(()=>{const m=location.pathname.match(/^\\/users\\/(\\d+)/),h=document.querySelector('h1');if(!/(^|\\.)waarneming\\.nl$/.test(location.hostname)||!m||!h)return alert('Open eerst een profiel op waarneming.nl.');const d=[...document.querySelectorAll('dt')].find(x=>/^(Lid sinds|Member since)$/i.test(x.textContent.trim()));if(!d)return alert('Open het tabblad Profiel en probeer het opnieuw.');const t=d.nextElementSibling.textContent,s=(t.match(/\\d{4}-\\d\\d-\\d\\d/)||[''])[0],u='${location.href.split(/[?#]/)[0].replace(/'/g,'%27')}#profiel='+encodeURIComponent(JSON.stringify([m[1],h.textContent.trim(),s,s?0:1]));window.open(u,'tureGluur')||(location.href=u)})()`);
+const BM='javascript:'+encodeURIComponent(`(()=>{const m=location.pathname.match(/^\\/users\\/(\\d+)/),h=document.querySelector('h1');if(!/(^|\\.)waarneming\\.nl$/.test(location.hostname)||!m||!h)return alert('Open eerst een profiel op waarneming.nl.');const u='${location.href.split(/[?#]/)[0].replace(/'/g,'%27')}#profiel='+encodeURIComponent(JSON.stringify([m[1],h.textContent.trim()]));window.open(u,'tureGluur')||(location.href=u)})()`);
 $('bm').href=BM;$('bm').onclick=e=>{e.preventDefault();toast('Sleep deze knop naar je bladwijzerbalk')};
 $('bmK').onclick=()=>(navigator.clipboard?.writeText(BM)??Promise.reject()).then(()=>toast('Code gekopieerd. Plak die als adres van een nieuwe bladwijzer.')).catch(()=>toast('Kopiëren lukt hier niet'));
 // keep half-typed forms when the page updates
-const ids=['e-id','e-name','e-since','e-tags','e-note','c-n','s-sp','s-d','s-u','q','so'];
+const ids=['e-id','e-name','e-tags','e-note','c-n','s-sp','s-d','s-u','q','so'];
 let back=null;const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:ids.map(i=>[i,$(i).value]),tag,cur,editing,open:$('ed').open?'ed':$('dt').open?'dt':''}));
 const restore=()=>{const b=back;back=null;if(!b?.v)return;tag=b.tag;if(b.open==='ed')openEd(by(b.editing));if(b.open==='dt'&&by(b.cur))openDt(b.cur);b.v.forEach(([i,v])=>{if($(i))$(i).value=v});draw()};
@@ -306,6 +314,6 @@ try{
  const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const me=await user?.id();
  if(!db||!me)throw 0;
  const c=db.collection('data/users/'+me);
- c.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);col=c;F=s.docs.map(d=>({...d.data(),id:d.id})).filter(f=>f.name);const first=!ready;ready=true;draw();if(first){restore();ontvang()}},()=>{clearTimeout(timer);fail()});
+ c.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);col=c;F=s.docs.map(d=>{const{sinds,...f}=d.data();return{...f,id:d.id}}).filter(f=>f.name);const first=!ready;ready=true;draw();if(first){restore();ontvang()}},()=>{clearTimeout(timer);fail()});
 }catch{clearTimeout(timer);fail()}
 </script></body></html>
