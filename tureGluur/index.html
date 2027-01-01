@@ -92,7 +92,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.031</b> <span class="s">van 2 januari 2027, 00:50</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.032</b> <span class="s">van 2 januari 2027, 00:55</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -230,16 +230,12 @@ async function haalFotos(){if(wikiBezig)return;const nodig=[...new Set([...$('st
  wikiBezig=false;if(gelukt)haalFotos()}
 // Laadt een foto niet, dan de voorbeeldfoto proberen, en anders leeg laten
 $('stat').addEventListener('error',e=>{const f=e.target.closest?.('.ft');if(!f)return;if(f.dataset.f){f.dataset.f='';fotoVul(f);haalFotos()}else f.textContent=''},true);
-// Tekeningen komen uit het gedeelde bestand van vogelVlug. Wordt pas geladen als je Statistieken opent.
-let tekStand=0;
-function laadTek(){if(tekStand)return;tekStand=1;const k=document.createElement('script'),klaar=n=>{tekStand=n;if(tab==='s')draw()};k.src='../vogelVlug/vogeltekeningen.js';k.onload=()=>klaar(2);k.onerror=()=>{k.remove();klaar(3);setTimeout(()=>tekStand=0,60000)};document.head.append(k)}
-const tekening=(w,naam)=>{try{return window.vogelTekeningen?.img([w,naam],'',`Tekening: ${naam}`)||''}catch{return''}};
-// Tekeningenbestand niet beschikbaar: geen plaatjes, geen melding
-function soortPlaat(a){if(tekStand!==2)return'';const t=tekening(a.wet,a.s);return t?`<span class="ft tk">${t}</span>`:`<span class="ft tk" data-w="${E(a.wet)}" data-s="${E(a.s)}" data-k="" data-f="">${fotoHtml({w:a.wet,s:a.s,f:0})}</span>`}
+// Voorbeeldfoto van een soort, voor elke diergroep hetzelfde. Geen foto: geen vakje.
+const soortPlaat=a=>`<span class="ft tk" data-w="${E(a.wet)}" data-s="${E(a.s)}" data-k="" data-f="">${fotoHtml({w:a.wet,s:a.s,f:0})}</span>`;
 // Tabblad Statistieken: telt alle opgeslagen waarnemingen samen. Volgt de interesse en het zoekveld.
 let tab='v',alleN=30;
 const dagKop=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-function toonStat(L,q){laadTek();let R=L.flatMap(f=>{const naam=f.name.toLowerCase().includes(q)||f.tags?.join(' ').toLowerCase().includes(q);return obsRij(f).filter(o=>!q||naam||(o.s+' '+o.w).toLowerCase().includes(q)).map(o=>({...o,wie:f.name,id:f.id}))});
+function toonStat(L,q){let R=L.flatMap(f=>{const naam=f.name.toLowerCase().includes(q)||f.tags?.join(' ').toLowerCase().includes(q);return obsRij(f).filter(o=>!q||naam||(o.s+' '+o.w).toLowerCase().includes(q)).map(o=>({...o,wie:f.name,id:f.id}))});
  if(!R.length){$('stat').innerHTML=`<h2>Alle tureGluurders</h2><p>${q||tag?'Geen opgeslagen waarnemingen gevonden. Probeer een andere zoekterm of interesse.':'Er zijn nog geen waarnemingen opgeslagen. De app haalt ze op zodra je internet hebt.'}</p>`;return}
  R.sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);const S=new Map(),V=new Map(),nl=n=>n.toLocaleString('nl-NL');
  for(const o of R){const k=o.w||o.s,a=S.get(k)||{s:o.s,wet:o.w,n:0,w:new Set};a.n++;a.w.add(o.id);S.set(k,a);const v=V.get(o.id)||{s:o.wie,n:0,k:new Set};v.n++;v.k.add(k);V.set(o.id,v)}
@@ -248,7 +244,7 @@ function toonStat(L,q){laadTek();let R=L.flatMap(f=>{const naam=f.name.toLowerCa
   h+=`<li class="mf"><span class="ft" data-w="${E(o.w)}" data-s="${E(o.s)}" data-k="${E(o.k)}" data-f="${o.f>1?o.f:''}">${fotoHtml(o)}</span><div>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(nl(o.n))} ×</b>`:''}<br><span class="s"><b>${E(o.wie)}</b>${E([o.p,o.f?'eigen foto':''].filter(Boolean).map(x=>', '+x).join(''))}</span></div></li>`}
  $('stat').innerHTML=`<h2>Alle tureGluurders</h2><div class="cf"><div><b>${nl(R.length)}</b>${R.length===1?'waarneming':'waarnemingen'}</div><div><b>${nl(S.size)}</b>${S.size===1?'soort':'soorten'}</div><div><b>${nl(V.size)}</b>${V.size===1?'vriend':'vrienden'}</div></div><p class="s" style="margin-top:10px">Van ${E(nice(R.at(-1).d))} tot en met ${E(nice(R[0].d))}. Telt alleen wat tureGluur heeft opgeslagen, niet de hele geschiedenis.</p>
  <div class="duo"><section><h3>Meest gezien</h3>${staaf(rang(S).slice(0,10),a=>`${nl(a.n)} keer, ${getal(a.w.size,'vriend','vrienden')}`,soortPlaat)}</section><section><h3>Per vriend</h3>${staaf(rang(V),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}`)}</section></div>
- <section><h3>Alle waarnemingen</h3>${h}</ul>${R.length>alleN?`<p style="margin-top:14px"><button data-k="meer" id="st-m">Toon meer (nog ${nl(R.length-alleN)})</button></p>`:''}</section><p class="s bron">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet. ${tekStand===2?'De vogeltekeningen komen uit vogelVlug. ':''}Foto’s zijn van de waarnemer zelf of een voorbeeld van de soort via Wikipedia. Tik op een foto voor de maker en licentie.</p>`;haalFotos()}
+ <section><h3>Alle waarnemingen</h3>${h}</ul>${R.length>alleN?`<p style="margin-top:14px"><button data-k="meer" id="st-m">Toon meer (nog ${nl(R.length-alleN)})</button></p>`:''}</section><p class="s bron">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet. Foto’s zijn van de waarnemer zelf of een voorbeeld van de soort via Wikipedia. Tik op een foto voor de maker en licentie.</p>`;haalFotos()}
 $('stat').onclick=e=>{if(e.target.closest('#st-m')){alleN+=50;draw()}};
 function naarTab(t){if(tab===t)return;tab=t;alleN=30;if(t==='i')bkToon();draw()}
 $('t-v').onclick=()=>naarTab('v');$('t-s').onclick=()=>naarTab('s');$('t-i').onclick=()=>naarTab('i');
