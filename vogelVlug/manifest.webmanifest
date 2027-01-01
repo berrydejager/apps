@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "vogelVlug",
+ "short_name": "vogelVlug",
+ "description": "Vogels snel invoeren en uploaden naar waarneming.nl",
+ "lang": "nl",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#cdeaf6",
+ "theme_color": "#075a80",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
