@@ -2852,7 +2852,31 @@ Grauwe Klauwier|Roodkopklauwier|grijze kruin, roodbruine rug|roodbruine kruin, w
 Halsbandparkiet|Grote Alexanderparkiet|klein, geen rood op de vleugel|groter, zware snavel, rode schoudervlek
 Flamingo|Chileense Flamingo|bleekroze, geheel roze poten, zwart alleen op de snavelpunt|grijze poten met roze knieën, meer zwart op de snavel
 Flamingo|Caribische Flamingo|bleekroze|felroze tot oranje over het hele lijf
-Flamingo|Kleine Flamingo|groot, roze snavel met zwarte punt|klein, bijna geheel donkerrode snavel`.split('\n')){const[a,b,x,y]=r.split('|');(LIJKT[a]??=[]).push([b,x,y]);(LIJKT[b]??=[]).push([a,y,x])}
+Flamingo|Kleine Flamingo|groot, roze snavel met zwarte punt|klein, bijna geheel donkerrode snavel
+Koolmees|Pimpelmees|groter, zwarte kop met witte wang, zwarte streep over de gele buik|kleiner, blauwe kruin, wit gezicht met donkere oogstreep, blauwe vleugels en staart
+Koolmees|Zwarte Mees|gele buik met zwarte streep|veel kleiner, witte nekvlek, beige buik zonder geel
+Zwarte Mees|Matkop|witte nekvlek, twee witte vleugelstrepen|geen nekvlek, licht vleugelvlak zonder strepen
+Heggenmus|Huismus|dunne spitse snavel, loodgrijze kop en borst|dikke snavel, lichte borst, man met zwarte bef
+Heggenmus|Winterkoning|grijze kop, gestreepte rug, staart niet omhoog|heel klein en rond, korte staart rechtop, lichte wenkbrauw
+Witte Kwikstaart|Grote Gele Kwikstaart|zwart, wit en grijs, geen geel|gele onderstaart, nog langere staart, lichte poten
+Koekoek|Sperwer|spitse vleugels, dunne rechte snavel|ronde vleugels, haaksnavel, gele klauwen
+Blauwe Reiger|Kraanvogel|gele snavel, vliegt met ingetrokken hals|rode kruin, zwart-witte hals, vliegt met gestrekte hals
+Lepelaar|Grote Zilverreiger|lepelvormige zwarte snavel, vliegt met gestrekte hals|dolkvormige gele snavel, vliegt met ingetrokken hals
+Knobbelzwaan|Kleine Zwaan|veel groter, oranje snavel met knobbel|klein, rechte hals, geel met zwarte snavel
+Nijlgans|Casarca|bruine oogvlek, roze poten, witte vleugelvlek|egaal oranjebruin, zwarte snavel en poten
+Krakeend|Wilde Eend|grijs met zwart achterwerk, wit vierkantje op de vleugel|groene kop, gele snavel, blauwe spiegel
+Zeearend|Steenarend|heel grote gele snavel, korte witte staart|goudbruine nek, langere donkere staart
+Steenuil|Dwerguil|platte kop, witte wenkbrauwen, op erven en knotwilgen|spreeuwklein, ronde kop, lange staart, in naaldbos
+Bosuil|Ransuil|zwarte ogen, ronde kop zonder oorpluimen|oranje ogen, lange oorpluimen, slank
+Bosuil|Kerkuil|bruin, rond gezicht|wit hartvormig gezicht, goudgele rug
+Baardman|Staartmees|kaneelbruin, in riet, man met zwarte snor|zwart, wit en roze, rond lijfje, in bomen en struiken
+Grauwe Vliegenvanger|Bonte Vliegenvanger|grijsbruin met gestreept voorhoofd, geen vleugelvlek|zwart-wit of bruin-wit, duidelijke witte vleugelvlek
+Goudvink|Vink|zwarte kap, dikke zwarte snavel, witte stuit|blauwgrijze kruin, witte vleugelstrepen
+Appelvink|Vink|reusachtige snavel, korte staart, dikke kop|kleinere snavel, slanker, twee witte vleugelstrepen
+Patrijs|Kwartel|oranje gezicht, bruine buikvlek, gaat in groepjes|half zo groot, gestreepte flank, vooral te horen
+Kanoet|Bonte Strandloper|groter en ronder, rechte snavel, steenrode borst in zomerkleed|kleiner, iets gebogen snavel, zwarte buikvlek in zomerkleed
+Roodborst|Gekraagde Roodstaart|oranje gezicht en borst, bruine staart|zwarte keel, trillende oranje staart
+Ekster|Bonte Kraai|lange staart, witte buik|grijs lijf, korte staart, zwarte kop`.split('\n')){const[a,b,x,y]=r.split('|');(LIJKT[a]??=[]).push([b,x,y]);(LIJKT[b]??=[]).push([a,y,x])}
 for(const s of SP){const[en='',al='']=NAMEN[s.n]||[];s.en=en;s.al=al?al.split(';'):[];s.zn=[...s.al.map(n=>({n})),{n:en,e:1},{n:s.s,e:2}].filter(x=>x.n).map(x=>({...x,w:norm(x.n).split(' '),j:norm(x.n).replace(/ /g,''),st:norm(x.n).split(' ').map(stem).join('')}));s.k=norm(s.n);s.al1=s.al.find(a=>!norm(a).startsWith(s.k))||'';s.j=s.k.replace(/ /g,'');s.ws=s.k.split(' ');s.st=s.ws.map(stem).join('');s.sk=norm(s.s)}
 const NUM={een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,vijftien:15,twintig:20,dertig:30,veertig:40,vijftig:50,honderd:100};
 function getal(w){if(/^\d{1,5}$/.test(w))return+w;if(NUM[w])return NUM[w];const E='een twee drie vier vijf zes zeven acht negen'.split(' '),T={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
