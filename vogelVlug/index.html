@@ -189,7 +189,7 @@ a{color:inherit}
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de backup.</p>
 <p class="note" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs daar de map aan, bijvoorbeeld een map vogelVlug. Doe dit na elke dag vogelen. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div><section id="over"><h2 class="day">Over vogelVlug</h2>
-<p><b>Versie 2027.01.017</b><span class="note"> van 1 januari 2027, 22:21</span></p>
+<p><b>Versie 2027.01.018</b><span class="note"> van 1 januari 2027, 22:25</span></p>
 <p class="note"><span id="ovN"></span> vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>
 <p class="note">De tekeningen zijn een geheugensteun, geen determinatiehulp. Foto’s komen van Wikipedia. Plaatsnamen: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers. vogelVlug is geen app van waarneming.nl.</p></section></div><input type="file" id="bFile" hidden></dialog>
 <style>
@@ -3249,12 +3249,12 @@ m.innerHTML=NW.map((t,i)=>`<span${i?'':' class="aan"'}>${t}</span>`).join('');d.
 // Haal de pagina vers van internet en herlaad als daar een nieuwere versie staat. De vogellijst blijft op het toestel staan.
 let nwBezig=false,nwKlok=null;
 const nwStop=()=>{clearInterval(nwKlok);nwKlok=null;nwBezig=false};
-const NW=['Tik op het roodborstje om bij te werken.','Zoeken naar een nieuwe versie…','Versie 2027.01.000 is klaar. Herladen over 5 s, of tik nu.','Je hebt de nieuwste versie.','Bijwerken lukt nu niet. Heb je internet?'];
+const NW=['Tik op het roodborstje om bij te werken.','Zoeken naar een nieuwe versie…','Versie 2027.01.000 is klaar. Herlaadt over 10 s of tik.','Je hebt de nieuwste versie.','Bijwerken lukt nu niet. Heb je internet?'];NW.push(NW[2]); // de laatste houdt de hoogte vast tijdens het aftellen
 async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nwBezig=true;const z=(i,t)=>{const m=$('nwTxt');if(!m)return;[...m.children].forEach((x,j)=>x.classList.toggle('aan',i===j));if(t)m.children[i].textContent=t};$('nwBtn').classList.add('bezig');z(1);
  try{const a=await fetch(location.pathname,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!a.ok)throw 0;const n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1],nu=document.querySelector('#over b').textContent.replace('Versie ','');if(!n)throw 0;
   if(n!==nu){$('nwBtn')?.classList.remove('bezig');if(!$('dOver').open)return nwStop();
-   // Vijf tellen wachten, of meteen bij een tik. Popup dicht: niet herladen, dan ben je misschien aan het invoeren.
-   let over=5;const toon=()=>z(2,`Versie ${n} is klaar. Herladen over ${over} s, of tik nu.`);toon();nwKlok=setInterval(()=>{if(--over>0)toon();else{clearInterval(nwKlok);location.reload()}},1000);return}z(3)}
+   // Tien tellen wachten, of meteen bij een tik. Popup dicht: niet herladen, dan ben je misschien aan het invoeren.
+   let over=10;const toon=()=>z(2,`Versie ${n} is klaar. Herlaadt over ${over} s of tik.`);toon();nwKlok=setInterval(()=>{if(--over>0)toon();else{clearInterval(nwKlok);location.reload()}},1000);return}z(3)}
  catch{z(4)}
  $('nwBtn')?.classList.remove('bezig');nwBezig=false}
 $('dOver').addEventListener('close',()=>{if(nwKlok)nwStop()});
