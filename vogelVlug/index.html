@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vogelVlug</title>
+<meta name="claude:search" content="Nederlandse app om vogelwaarnemingen snel in te voeren met tikbare vogelkaarten, getekende plaatjes of door ze in te spreken, en ze als importbestand voor waarneming.nl op te slaan. Blauw met wit en oranje. Ook: vogellijst, turflijst, veldboekje, bulkimport.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a21);--ink:light-dark(#0d2330,#eaf4f8);--soft:light-dark(#4a6270,#a3bac6);--top:light-dark(#075a80,#073f59);--sky:light-dark(#cdeaf6,#1b4356);--line:light-dark(#c3d5de,#2b4654);--card:light-dark(#fff,#132730);--hot:light-dark(#c2410c,#ffa066);--hotink:light-dark(#fff,#2a0f00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Rethink Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:160px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.in{max-width:900px;margin:auto;padding-inline:16px}
+.btn{min-height:48px;padding:10px 18px;border-radius:12px;font-weight:700;background:var(--hot);color:var(--hotink);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.alt{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.chip[aria-pressed=true]{background:var(--top);border-color:var(--top);color:#fff}
+input,select,textarea{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px}
+label{display:block;font-weight:500}label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;text-align:left}
+label.check{display:flex;gap:10px;align-items:center;min-height:44px}label.check input{width:22px;min-height:22px;height:22px;margin:0;accent-color:var(--top)}
+.note{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--top);color:#fff;padding:14px 0 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{font-size:24px;font-weight:800;line-height:1.1}
+.icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.ctx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.ctx button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:12px;background:#ffffff26;text-align:left;font-weight:700}
+.ctx button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctx button.warn{background:#ffd9a8;color:#3a1a00}
+.ctx svg{flex:none}
+</style>
+<header><div class="in">
+ <div class="bar"><h1>vogelVlug</h1><button class="icon" id="gear" aria-label="Instellingen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
+ <div class="ctx"><button id="plekBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="plekTxt">Kies een plek</span></button>
+ <button id="tijdBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tijdTxt">Nu</span></button></div>
+</div></header>
+
+<style>
+.find{position:sticky;top:0;z-index:3;background:var(--bg);padding-block:12px 8px}
+.qrow{display:flex;gap:8px}.lrow{display:flex;gap:8px;align-items:end}.lrow>label,.lrow>.lp{flex:1}.lrow .loc{height:48px}.lp{min-height:48px;padding:8px 12px;border:1.5px solid var(--line);border-radius:12px;text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.loc{flex:none;width:50px;height:54px;border-radius:12px;border:2px solid var(--top);display:grid;place-items:center;background:var(--card)}.loc[aria-pressed=true]{background:var(--top);color:#fff}.loc.zoekt svg{animation:puls .8s ease-in-out infinite alternate}#mic{flex:none;width:54px;height:54px;border-radius:12px;background:var(--hot);color:var(--hotink);display:grid;place-items:center}.qbox{position:relative;flex:1}.qbox input{min-height:54px;font-size:18px;padding-right:44px;border-width:2px;border-color:var(--top)}
+.qbox button{position:absolute;right:4px;top:5px;font-size:26px;line-height:1}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;margin-inline:-16px;scrollbar-width:none}.cats .chip{flex:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:6px}
+.tile{position:relative}
+.tile .main{display:flex;flex-direction:column;width:100%;height:100%;text-align:center;border-radius:14px;overflow:hidden;background:var(--card);border:1.5px solid var(--line)}
+.pic{display:block;background:var(--sky);width:100%;aspect-ratio:4/3;overflow:hidden}
+.pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.tile .nm{flex:1;display:grid;place-items:center;padding:7px 5px 8px;font-weight:700;font-size:14.500px;line-height:1.18;overflow-wrap:break-word;hyphens:auto}
+.tile .nm small{display:block;font-weight:500;color:var(--soft);font-size:13px}
+.plus{position:absolute;top:0;left:0;width:44px;height:44px;display:grid;place-items:center}
+.plus i{width:32px;height:32px;border-radius:50%;background:var(--hot);color:var(--hotink);font:800 21px/31px system-ui;text-align:center}
+.seen{position:absolute;left:42px;top:9px;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--top);color:#fff;font-weight:800;font-size:14px;line-height:26px;text-align:center;pointer-events:none}
+.nopic .pic{display:none}.nopic .tile .nm{min-height:84px;padding:34px 6px 10px}
+#more{display:flex;margin:16px auto}
+.empty{padding:28px 0;text-align:center}
+</style>
+<main class="in">
+<section id="vInvoer">
+ <div class="find"><div class="qrow"><div class="qbox"><input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Zoek of typ een waarneming" placeholder="Zoek een vogel"><button class="icon" id="qx" aria-label="Wissen" hidden>×</button></div><button class="loc" data-loc="nu" aria-label="Gebruik mijn huidige locatie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button><button id="mic" aria-label="Waarnemingen inspreken"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+ <p class="note" id="hint" hidden style="margin-top:6px"></p></div>
+ <div class="cats" id="cats"></div>
+ <div id="grid"></div><p class="empty note" id="none" hidden></p>
+ <button class="btn alt" id="more" hidden>Toon meer vogels</button>
+</section>
+
+<style>
+.day{font-size:19px;margin:22px 0 4px;font-weight:800}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .pic{border-radius:9px}.row b{font-size:17px}.row .n{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.row .meta{display:block;color:var(--soft);font-size:14.500px}.row .bad{color:var(--hot);font-weight:700}
+.nopic .row{grid-template-columns:minmax(0,1fr) auto}
+</style>
+<section id="vLijst" hidden><div id="list"></div></section>
+
+<style>
+#vKlaar h2{font-size:32px;font-weight:800;line-height:1.05;margin:26px 0 8px}
+.step{display:grid;gap:10px;padding:18px 0;border-top:1px solid var(--line)}.step h3{font-size:19px}
+.step .btn{justify-self:start}
+.warnbox{background:light-dark(#ffe6c7,#4a2a0c);padding:14px 16px;border-radius:12px;margin:14px 0;display:grid;gap:10px;justify-items:start}
+</style>
+<section id="vKlaar" hidden>
+ <h2 id="kTitel"></h2><p class="note" id="kSub"></p><div id="kWarn"></div>
+ <div style="margin-top:18px">
+ <div class="step"><h3>Sla het importbestand op</h3><p class="note">Alle nieuwe waarnemingen in één Excel-bestand, in het formaat van waarneming.nl.</p><button class="btn" id="save">Bestand opslaan</button><p id="saveMsg" role="status" hidden></p></div>
+ <div class="step"><h3>Kies dat bestand op waarneming.nl</h3><p class="note">Log in, zet de site op Nederlands en kies het bestand. Je krijgt een e-mail als de import klaar is.</p><a class="btn alt" href="https://waarneming.nl/import/observations/" target="_blank" rel="noopener">Open de import</a></div>
+ <div class="step"><h3>Foto’s erbij?</h3><p class="note">De import neemt geen foto’s mee. Voeg ze daarna op waarneming.nl toe bij de waarneming.</p></div>
+ <div class="step" id="undoStep" hidden><h3>Import afgekeurd?</h3><p class="note" id="undoTxt"></p><button class="btn alt" id="undoExp">Zet terug bij nieuw</button></div>
+ </div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:4}
+nav .in{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-block:8px}
+nav button{min-height:52px;border-radius:12px;font-weight:700;font-size:15px;line-height:1.15}
+nav button[aria-current=page]{background:var(--sky)}
+#toast{position:fixed;left:16px;right:16px;bottom:82px;margin:auto;max-width:520px;background:#0d2330;color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:5;min-height:52px}
+#toast button{color:#ffbf8f;font-weight:800;min-height:44px;padding:0 12px}
+</style>
+<nav aria-label="Schermen"><div class="in"><button data-v="Invoer">Invoeren</button><button data-v="Lijst">Mijn lijst</button><button data-v="Klaar">Uploaden</button></div></nav>
+<div id="toast" role="status" hidden><span></span><button>Ongedaan</button></div>
+
+<style>
+dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border:0;border-radius:22px 22px 0 0;padding:0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#001722a6}
+@media(min-width:700px){dialog{margin:auto;border-radius:22px}}
+.dh{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:16px 16px 8px}
+.dh .pic{border-radius:12px}.dh h2{font-size:25px;line-height:1.08;font-weight:800}
+.nopic .dh{grid-template-columns:minmax(0,1fr) 44px}.nopic .dh .pic{display:none}
+.db{padding:6px 16px 12px;display:grid;gap:16px}
+.cnt{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:10px}
+.cnt button{height:60px;border-radius:14px;background:var(--sky);font-size:30px;font-weight:700}
+.cnt input{text-align:center;font-size:30px;font-weight:800;height:60px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 16px 16px;display:flex;gap:10px;border-top:1px solid var(--line)}.foot .btn:first-child{flex:1}
+details>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--hot)}details>div{display:grid;gap:14px;padding-top:6px}
+.h{font-weight:700;margin-bottom:8px}
+.prow{display:flex;gap:8px}.prow .chip{flex:1;text-align:left;border-radius:12px}
+a{color:inherit}
+</style>
+<dialog id="dBird" aria-labelledby="bNaam"></dialog>
+<dialog id="dPlek" aria-label="Plek"></dialog>
+<dialog id="dTijd" aria-label="Datum en tijd"></dialog>
+<style>
+.mbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:16px;background:var(--hot);color:var(--hotink);font-weight:800;font-size:18px}
+.mbtn.aan{background:var(--top);color:#fff}.mbtn.aan svg{animation:puls 1.1s ease-in-out infinite alternate}@keyframes puls{to{transform:scale(1.25)}}
+#sT{min-height:96px;font-size:18px;resize:vertical}
+.srow{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.nopic .srow{grid-template-columns:minmax(0,1fr) 44px}
+.srow .pic{border-radius:9px}.srow b{font-size:17px}.srow .bad{color:var(--hot);font-weight:700}
+</style>
+<dialog id="dSpraak" aria-labelledby="sK"><div class="bar" style="padding:16px 16px 4px"><h2 id="sK">Spreek je vogels in</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
+<div class="db"><button class="mbtn" id="sMic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="sMicT">Start</span></button><p class="note" id="sHint" role="status"></p>
+<div class="lrow"><button class="lp" id="sP"></button><button class="loc" data-loc="nu" aria-label="Gebruik mijn huidige locatie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+<label>Wat je zei<textarea id="sT" rows="3" autocomplete="off" placeholder="Drie houtduiven over, twee merels en een zanglijster zingend"></textarea></label>
+<div id="sR" aria-live="polite"></div></div>
+<div class="foot"><button class="btn" id="sOk" disabled>Voeg toe</button><button class="btn alt" id="sLeeg">Wis</button></div></dialog>
+<dialog id="dInst" aria-label="Instellingen"></dialog>
+<input type="file" id="foto" accept="image/*" hidden>
+
+<script>
+{
+const $=i=>document.getElementById(i), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('vogelinvoer.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('vogelinvoer.'+k,JSON.stringify(v));return true}catch{return false}}};
+const inClaude=!!window.claude||window.self!==window.top;
+
+// ---------- Soorten (naam | wetenschappelijk | zeldzaamheid 1-4 | 1 = ingeburgerde exoot). Bron: waarneming.nl
+const RAW=`Eend, Gans of Zwaan onbekend|Anatidae indet.|1
+Eend onbekend|Anatinae indet.|1
+Witkopeend|Oxyura leucocephala|4
+Rosse Stekelstaart|Oxyura jamaicensis|2|1
+Zwaan onbekend|Cygnus spec.|0
+Knobbelzwaan|Cygnus olor|1
+Zwarte Zwaan|Cygnus atratus|2|1
+Wilde of Kleine Zwaan|Cygnus cygnus / columbianus|2
+Kleine Zwaan|Cygnus columbianus|2
+Wilde Zwaan|Cygnus cygnus|2
+Gans (Branta) onbekend|Branta spec.|0
+Rotgans|Branta bernicla|2
+Roodhalsgans|Branta ruficollis|3
+Canadese Gans onbekend|Branta canadensis / hutchinsii|1|1
+Grote Canadese Gans|Branta canadensis|1|1
+Brandgans|Branta leucopsis|1
+Kleine Canadese Gans|Branta hutchinsii|1|1
+Gans (Anser) onbekend|Anser spec.|0
+Indische Gans|Anser indicus|1|1
+Ross' Gans|Anser rossii|4
+Sneeuwgans|Anser caerulescens|3
+Grauwe Gans|Anser anser|1
+Parkgans|Anser anser f. domesticus|1|1
+Zwaangans|Anser cygnoides|2|1
+Dwerggans|Anser erythropus|3
+Kolgans|Anser albifrons|1
+Taiga- of Toendrarietgans|Anser fabalis / serrirostris|2
+Toendrarietgans|Anser serrirostris|2
+Kleine Rietgans|Anser brachyrhynchus|2
+Taigarietgans|Anser fabalis|4
+Muskuseend (gedomesticeerd)|Cairina moschata f. domestica|1|1
+Mandarijneend|Aix galericulata|1|1
+Carolina-eend|Aix sponsa|1|1
+Nijlgans|Alopochen aegyptiaca|1|1
+Bergeend|Tadorna tadorna|1
+Casarca|Tadorna ferruginea|2|1
+IJseend|Clangula hyemalis|3
+Stellers Eider|Polysticta stelleri|4
+Brileider|Somateria fischeri|4
+Koningseider|Somateria spectabilis|4
+Eider|Somateria mollissima|2
+Harlekijneend|Histrionicus histrionicus|4
+Zwarte Zee-eend|Melanitta nigra|2
+Amerikaanse Zee-eend|Melanitta americana|4
+Brilzee-eend|Melanitta perspicillata|4
+Grote Zee-eend|Melanitta fusca|2
+Amerikaanse Grote Zee-eend|Melanitta deglandi|4
+Buffelkopeend|Bucephala albeola|4
+IJslandse Brilduiker|Bucephala islandica|4
+Brilduiker|Bucephala clangula|2
+Nonnetje|Mergellus albellus|2
+Zaagbek onbekend|Mergus spec.|0
+Middelste Zaagbek|Mergus serrator|2
+Grote Zaagbek|Mergus merganser|2
+Marmereend|Marmaronetta angustirostris|4
+Krooneend|Netta rufina|2
+Duikeend (Aythya) onbekend|Aythya spec.|1
+Witoogeend|Aythya nyroca|3
+Tafeleend|Aythya ferina|1
+Grote Tafeleend|Aythya valisineria|4
+Ringsnaveleend|Aythya collaris|4
+Amerikaanse Tafeleend|Aythya americana|4
+Kuifeend|Aythya fuligula|1
+Kleine Topper|Aythya affinis|4
+Topper|Aythya marila|2
+Siberische Taling|Sibirionetta formosa|4
+Zomertaling|Spatula querquedula|2
+Blauwvleugeltaling|Spatula discors|4
+Slobeend|Spatula clypeata|1
+Bronskopeend|Mareca falcata|4
+Krakeend|Mareca strepera|1
+Smient|Mareca penelope|1
+Amerikaanse Smient|Mareca americana|4
+Wilde Eend|Anas platyrhynchos|1
+Parkeend|Anas platyrhynchos f. domesticus|1|1
+Amerikaanse Zwarte Eend|Anas rubripes|4
+Pijlstaart|Anas acuta|1
+Wintertaling|Anas crecca|1
+Hazelhoen|Tetrastes bonasia|4
+Korhoen|Lyrurus tetrix|4
+Patrijs|Perdix perdix|2
+Fazant|Phasianus colchicus|1|1
+Kwartel|Coturnix coturnix|2
+Dodaars|Tachybaptus ruficollis|1
+Dikbekfuut|Podilymbus podiceps|4
+Kuifduiker|Podiceps auritus|3
+Roodhalsfuut|Podiceps grisegena|3
+Fuut|Podiceps cristatus|1
+Geoorde Fuut|Podiceps nigricollis|2
+Grote Trap|Otis tarda|4
+Oostelijke Kraagtrap|Chlamydotis macqueenii|4
+Kleine Trap|Tetrax tetrax|4
+Kuifkoekoek|Clamator glandarius|4
+Geelsnavelkoekoek|Coccyzus americanus|4
+Koekoek|Cuculus canorus|2
+Steppehoen|Syrrhaptes paradoxus|4
+Treurduif|Zenaida macroura|4
+Oosterse Tortel|Streptopelia orientalis|4
+Zomertortel|Streptopelia turtur|2
+Turkse Tortel|Streptopelia decaocto|1
+Houtduif|Columba palumbus|1
+Stadsduif|Columba livia f. domestica|1|1
+Holenduif|Columba oenas|1
+Canadese Kraanvogel|Antigone canadensis|4
+Jufferkraanvogel|Grus virgo|4
+Kraanvogel|Grus grus|2
+Waterral|Rallus aquaticus|1
+Kwartelkoning|Crex crex|3
+Soraral|Porzana carolina|4
+Porseleinhoen|Porzana porzana|2
+Waterhoen|Gallinula chloropus|1
+Meerkoet|Fulica atra|1
+Purperkoet|Porphyrio porphyrio|4
+Klein Waterhoen|Zapornia parva|4
+Kleinst Waterhoen|Zapornia pusilla|4
+Griel|Burhinus oedicnemus|4
+Kluut|Recurvirostra avosetta|1
+Steltkluut|Himantopus himantopus|2
+Scholekster|Haematopus ostralegus|1
+Zilver- of Goudplevier onbekend|Pluvialis spec.|2
+Zilverplevier|Pluvialis squatarola|2
+Goudplevier|Pluvialis apricaria|1
+Amerikaanse Goudplevier|Pluvialis dominica|4
+Aziatische Goudplevier|Pluvialis fulva|4
+Morinelplevier|Eudromias morinellus|3
+Plevier (Charadrius) onbekend|Charadrius spec.|0
+Killdeerplevier|Charadrius vociferus|4
+Bontbekplevier|Charadrius hiaticula|1
+Amerikaanse Bontbekplevier|Charadrius semipalmatus|4
+Kleine Plevier|Thinornis dubius|1
+Kievit|Vanellus vanellus|1
+Sporenkievit|Vanellus spinosus|4
+Grijskopkievit|Vanellus cinereus|4
+Indische Kievit|Vanellus indicus|4
+Steppekievit|Vanellus gregarius|4
+Witstaartkievit|Vanellus leucurus|4
+Kaspische Plevier|Anarhynchus asiaticus|4
+Steppeplevier|Anarhynchus veredus|4
+Mongoolse Plevier|Anarhynchus mongolus|4
+Woestijnplevier|Anarhynchus leschenaultii|4
+Strandplevier|Anarhynchus alexandrinus|2
+Bartrams Ruiter|Bartramia longicauda|4
+Wulp onbekend|Numenius spec.|1
+Kleine Regenwulp|Numenius minutus|4
+Amerikaanse Regenwulp|Numenius hudsonicus|4
+Regenwulp|Numenius phaeopus|2
+Dunbekwulp|Numenius tenuirostris|4
+Wulp|Numenius arquata|1
+Grutto onbekend|Limosa spec.|1
+Rosse Grutto|Limosa lapponica|2
+Grutto|Limosa limosa|1
+Rode Grutto|Limosa haemastica|4
+Grijze Snip onbekend|Limnodromus spec.|4
+Grote Grijze Snip|Limnodromus scolopaceus|4
+Kleine Grijze Snip|Limnodromus griseus|4
+Bokje|Lymnocryptes minimus|2
+Houtsnip|Scolopax rusticola|2
+Snip (Gallinago) onbekend|Gallinago spec.|1
+Poelsnip|Gallinago media|4
+Amerikaanse Watersnip|Gallinago delicata|4
+Watersnip|Gallinago gallinago|1
+Terekruiter|Xenus cinereus|4
+Oeverloper|Actitis hypoleucos|1
+Amerikaanse Oeverloper|Actitis macularius|4
+Franjepoot onbekend|Phalaropus spec.|3
+Grote Franjepoot|Phalaropus tricolor|4
+Rosse Franjepoot|Phalaropus fulicarius|3
+Grauwe Franjepoot|Phalaropus lobatus|3
+Witgat|Tringa ochropus|1
+Amerikaanse Bosruiter|Tringa solitaria|4
+Siberische Grijze Ruiter|Tringa brevipes|4
+Poelruiter|Tringa stagnatilis|3
+Bosruiter|Tringa glareola|2
+Tureluur|Tringa totanus|1
+Kleine Geelpootruiter|Tringa flavipes|4
+Oostelijke Willet|Tringa semipalmata|4
+Zwarte Ruiter|Tringa erythropus|2
+Groenpootruiter|Tringa nebularia|2
+Grote Geelpootruiter|Tringa melanoleuca|4
+Steenloper|Arenaria interpres|1
+Strandloper onbekend|Calidris spec.|1
+Kanoet|Calidris canutus|2
+Grote Kanoet|Calidris tenuirostris|4
+Kemphaan|Calidris pugnax|1
+Siberische Strandloper|Calidris acuminata|4
+Breedbekstrandloper|Calidris falcinellus|4
+Krombekstrandloper|Calidris ferruginea|2
+Steltstrandloper|Calidris himantopus|4
+Roodkeelstrandloper|Calidris ruficollis|4
+Temmincks Strandloper|Calidris temminckii|2
+Taigastrandloper|Calidris subminuta|4
+Blonde Ruiter|Calidris subruficollis|4
+Drieteenstrandloper|Calidris alba|2
+Bonte Strandloper|Calidris alpina|1
+Paarse Strandloper|Calidris maritima|2
+Bairds Strandloper|Calidris bairdii|4
+Gestreepte Strandloper|Calidris melanotos|3
+Grijze Strandloper|Calidris pusilla|4
+Alaskastrandloper|Calidris mauri|4
+Kleine Strandloper|Calidris minuta|2
+Kleinste Strandloper|Calidris minutilla|4
+Bonapartes Strandloper|Calidris fuscicollis|4
+Krabplevier|Dromas ardeola|4
+Renvogel|Cursorius cursor|4
+Vorkstaartplevier onbekend|Glareola spec.|4
+Oosterse Vorkstaartplevier|Glareola maldivarum|4
+Steppevorkstaartplevier|Glareola nordmanni|4
+Vorkstaartplevier|Glareola pratincola|4
+Kleine Jager|Stercorarius parasiticus|2
+Kleinste Jager|Stercorarius longicaudus|3
+Middelste Jager|Stercorarius pomarinus|3
+Grote Jager|Stercorarius skua|2
+Zuidpooljager|Stercorarius maccormicki|4
+Papegaaiduiker|Fratercula arctica|3
+Zilveralk|Synthliboramphus antiquus|4
+Zwarte Zeekoet|Cepphus grylle|4
+Alk|Alca torda|2
+Kleine Alk|Alle alle|3
+Kortbekzeekoet|Uria lomvia|4
+Zeekoet|Uria aalge|2
+Bonte Stern|Onychoprion fuscatus|4
+Brilstern|Onychoprion anaethetus|4
+Dwergstern|Sternula albifrons|2
+Reuzenstern|Hydroprogne caspia|2
+Lachstern|Gelochelidon nilotica|3
+Witwangstern|Chlidonias hybrida|3
+Witvleugelstern|Chlidonias leucopterus|3
+Zwarte Stern|Chlidonias niger|2
+Grote Stern|Thalasseus sandvicensis|2
+Sierlijke Stern|Thalasseus elegans|4
+Stern (Sterna) onbekend|Sterna spec.|1
+Forsters Stern|Sterna forsteri|4
+Noordse Stern|Sterna paradisaea|2
+Visdief|Sterna hirundo|1
+Dougalls Stern|Sterna dougallii|4
+Dwergmeeuw|Hydrocoloeus minutus|2
+Ross' Meeuw|Rhodostethia rosea|4
+Drieteenmeeuw|Rissa tridactyla|2
+Vorkstaartmeeuw|Xema sabini|3
+Ivoormeeuw|Pagophila eburnea|4
+Dunbekmeeuw|Chroicocephalus genei|4
+Kleine Kokmeeuw|Chroicocephalus philadelphia|4
+Kokmeeuw|Chroicocephalus ridibundus|1
+Lachmeeuw|Leucophaeus atricilla|4
+Franklins Meeuw|Leucophaeus pipixcan|4
+Reuzenzwartkopmeeuw|Ichthyaetus ichthyaetus|4
+Audouins Meeuw|Ichthyaetus audouinii|4
+Zwartkopmeeuw|Ichthyaetus melanocephalus|2
+Meeuw (Larus) onbekend|Larus spec.|1
+Ringsnavelmeeuw|Larus delawarensis|4
+Stormmeeuw|Larus canus|1
+Pontische Meeuw|Larus cachinnans|2
+Amerikaanse Zilvermeeuw|Larus smithsonianus|4
+Zilvermeeuw|Larus argentatus|1
+Geelpootmeeuw|Larus michahellis|2
+Grote Mantelmeeuw|Larus marinus|1
+Grote Burgemeester|Larus hyperboreus|3
+Kleine Mantelmeeuw|Larus fuscus|1
+Beringmeeuw|Larus glaucescens|4
+Kleine Burgemeester|Larus glaucoides|3
+Roodsnavelkeerkringvogel|Phaethon aethereus|4
+Duiker onbekend|Gavia spec.|2
+Roodkeelduiker|Gavia stellata|2
+IJsduiker|Gavia immer|3
+Geelsnavelduiker|Gavia adamsii|4
+Pacifische Parelduiker|Gavia pacifica|4
+Parelduiker|Gavia arctica|2
+Wilsons Stormvogeltje|Oceanites oceanicus|4
+Bont Stormvogeltje|Pelagodroma marina|4
+Stormvogeltje|Hydrobates pelagicus|4
+Chinees Stormvogeltje|Hydrobates monorhis|4
+Vaal Stormvogeltje|Hydrobates leucorhous|3
+Noordse Stormvogel|Fulmarus glacialis|3
+Bulwers Stormvogel|Bulweria bulwerii|4
+Kuhls Pijlstormvogel|Calonectris borealis|4
+Grauwe Pijlstormvogel|Ardenna grisea|2
+Grote Pijlstormvogel|Ardenna gravis|4
+Pijlstormvogel onbekend|Puffinus spec.|2
+Noordse Pijlstormvogel|Puffinus puffinus|3
+Mediterrane Pijlstormvogel|Puffinus yelkouan|4
+Vale Pijlstormvogel|Puffinus yelkouan mauretanicus|4
+Kleine Pijlstormvogel|Puffinus baroli|4
+Zwarte Ooievaar|Ciconia nigra|2
+Ooievaar|Ciconia ciconia|1
+Amerikaanse Fregatvogel|Fregata magnificens|4
+Jan-van-gent|Morus bassanus|2
+Bruine Gent|Sula leucogaster|4
+Dwergaalscholver|Microcarbo pygmaeus|4
+Kuifaalscholver|Gulosus aristotelis|3
+Aalscholver|Phalacrocorax carbo|1
+Zwarte Ibis|Plegadis falcinellus|3
+Lepelaar|Platalea leucorodia|1
+Heilige Ibis|Threskiornis aethiopicus|1|1
+Roze Pelikaan|Pelecanus onocrotalus|4
+Kroeskoppelikaan|Pelecanus crispus|4
+Roerdomp|Botaurus stellaris|2
+Noord-Amerikaanse Roerdomp|Botaurus lentiginosus|4
+Woudaap|Botaurus minutus|3
+Westelijke Rifreiger|Egretta gularis|4
+Kleine Zilverreiger|Egretta garzetta|2
+Geelkruinkwak|Nyctanassa violacea|4
+Kwak|Nycticorax nycticorax|3
+Groene Reiger|Butorides virescens|4
+Ralreiger|Ardeola ralloides|4
+Grote Zilverreiger|Ardea alba|1
+Koereiger|Ardea ibis|2
+Purperreiger|Ardea purpurea|2
+Blauwe Reiger|Ardea cinerea|1
+Nachtzwaluw|Caprimulgus europaeus|2
+Stekelstaartgierzwaluw|Hirundapus caudacutus|4
+Schoorsteengierzwaluw|Chaetura pelagica|4
+Alpengierzwaluw|Tachymarptis melba|4
+Gierzwaluw (Apus) onbekend|Apus spec.|1
+Siberische Gierzwaluw|Apus pacificus|4
+Pijlstaartgierzwaluw|Apus caffer|4
+Horusgierzwaluw|Apus horus|4
+Huisgierzwaluw|Apus affinis|4
+Gierzwaluw|Apus apus|1
+Vale Gierzwaluw|Apus pallidus|4
+Kerkuil|Tyto alba|2
+Ruigpootuil|Aegolius funereus|4
+Steenuil|Athene noctua|2
+Sperweruil|Surnia ulula|4
+Dwerguil|Glaucidium passerinum|4
+Dwergooruil|Otus scops|4
+Velduil|Asio flammeus|2
+Ransuil|Asio otus|2
+Sneeuwuil|Bubo scandiacus|4
+Oehoe|Bubo bubo|3
+Bosuil|Strix aluco|2
+Visarend|Pandion haliaetus|2
+Grijze Wouw|Elanus caeruleus|3
+Lammergier|Gypaetus barbatus|4
+Aasgier|Neophron percnopterus|4
+Wespendief|Pernis apivorus|2
+Monniksgier|Aegypius monachus|4
+Vale Gier|Gyps fulvus|4
+Slangenarend|Circaetus gallicus|3
+Bastaardarend|Clanga clanga|4
+Schreeuwarend|Clanga pomarina|4
+Dwergarend|Hieraaetus pennatus|4
+Arend (Aquila) onbekend|Aquila spec.|0
+Steppearend|Aquila nipalensis|4
+Keizerarend|Aquila heliaca|4
+Spaanse Keizerarend|Aquila adalberti|4
+Steenarend|Aquila chrysaetos|4
+Havikarend|Aquila fasciata|4
+Balkansperwer|Tachyspiza brevipes|4
+Havik of Sperwer (Accipiter) onbekend|Accipiter spec.|1
+Sperwer|Accipiter nisus|1
+Havik|Astur gentilis|1
+Kiekendief onbekend|Circus spec.|0
+Steppekiekendief|Circus macrourus|3
+Blauwe Kiekendief|Circus cyaneus|2
+Amerikaanse Blauwe Kiekendief|Circus hudsonius|4
+Grauwe Kiekendief|Circus pygargus|3
+Bruine Kiekendief|Circus aeruginosus|1
+Rode Wouw|Milvus milvus|2
+Zwarte Wouw|Milvus migrans|2
+Zeearend|Haliaeetus albicilla|2
+Ruigpootbuizerd|Buteo lagopus|3
+Buizerd|Buteo buteo|1
+Arendbuizerd|Buteo rufinus|4
+Hop|Upupa epops|3
+Scharrelaar|Coracias garrulus|4
+Bijeneter|Merops apiaster|3
+Groene Bijeneter|Merops persicus|4
+IJsvogel|Alcedo atthis|2
+Bandijsvogel|Megaceryle alcyon|4
+Draaihals|Jynx torquilla|2
+Grijskopspecht|Picus canus|4
+Groene Specht|Picus viridis|1
+Zwarte Specht|Dryocopus martius|2
+Middelste Bonte Specht|Dendrocoptes medius|2
+Grote Bonte Specht|Dendrocopos major|1
+Syrische Bonte Specht|Dendrocopos syriacus|4
+Kleine Bonte Specht|Dryobates minor|2
+Valk onbekend|Falco spec.|1
+Kleine Torenvalk|Falco naumanni|4
+Torenvalk|Falco tinnunculus|1
+Roodpootvalk|Falco vespertinus|3
+Amoerroodpootvalk|Falco amurensis|4
+Smelleken|Falco columbarius|2
+Eleonora's Valk|Falco eleonorae|4
+Boomvalk|Falco subbuteo|2
+Slechtvalk|Falco peregrinus|2
+Lannervalk|Falco biarmicus|4
+Giervalk|Falco rusticolus|4
+Sakervalk|Falco cherrug|4
+Monniksparkiet|Myiopsitta monachus|2|1
+Grote Alexanderparkiet|Psittacula eupatria|2|1
+Halsbandparkiet|Psittacula krameri|1|1
+Beukenfeetiran|Empidonax virescens|4
+Roodoogvireo|Vireo olivaceus|4
+Wielewaal|Oriolus oriolus|2
+Klapekster|Lanius excubitor|3
+Noordelijke Klapekster|Lanius borealis|4
+Maskerklauwier|Lanius nubicus|4
+Kleine Klapekster|Lanius minor|4
+Roodkopklauwier|Lanius senator|4
+Daurische Klauwier|Lanius isabellinus|4
+Grauwe Klauwier|Lanius collurio|2
+Turkestaanse Klauwier|Lanius phoenicuroides|4
+Langstaartklauwier|Lanius schach|4
+Bruine Klauwier|Lanius cristatus|4
+Alpenkauw|Pyrrhocorax graculus|4
+Alpenkraai|Pyrrhocorax pyrrhocorax|4
+Gaai|Garrulus glandarius|1
+Ekster|Pica pica|1
+Notenkraker|Nucifraga caryocatactes|4
+Daurische Kauw|Coloeus dauuricus|4
+Kauw|Coloeus monedula|1
+Kraai onbekend|Corvus spec.|1
+Roek|Corvus frugilegus|1
+Schildraaf|Corvus albus|4
+Raaf|Corvus corax|2
+Zwarte Kraai|Corvus corone|1
+Bonte Kraai|Corvus corone cornix|3
+Buidelmees|Remiz pendulinus|3
+Azuurmees|Cyanistes cyanus|4
+Pimpelmees|Cyanistes caeruleus|1
+Koolmees|Parus major|1
+Zwarte Mees|Periparus ater|1
+Kuifmees|Lophophanes cristatus|1
+Matkop of Glanskop onbekend|Poecile spec.|0
+Glanskop|Poecile palustris|1
+Matkop|Poecile montanus|2
+Baardman|Panurus biarmicus|2
+Boomleeuwerik|Lullula arborea|2
+Kleine Veldleeuwerik|Alauda gulgula|4
+Veldleeuwerik|Alauda arvensis|1
+Kuifleeuwerik|Galerida cristata|4
+Strandleeuwerik|Eremophila alpestris|2
+Kortteenleeuwerik|Calandrella brachydactyla|4
+Bergkalanderleeuwerik|Melanocorypha bimaculata|4
+Zwarte Leeuwerik|Melanocorypha yeltoniensis|4
+Kalanderleeuwerik|Melanocorypha calandra|4
+Kleine Kortteenleeuwerik|Alaudala rufescens|4
+Graszanger|Cisticola juncidis|3
+Spotvogel onbekend|Hippolais spec.|2
+Spotvogel|Hippolais icterina|2
+Orpheusspotvogel|Hippolais polyglotta|3
+Grote Vale Spotvogel|Hippolais languida|4
+Kleine Spotvogel|Iduna caligata|4
+Sykes' Spotvogel|Iduna rama|4
+Oostelijke Vale Spotvogel|Iduna pallida|4
+Westelijke Vale Spotvogel|Iduna opaca|4
+Rietzanger of karekiet onbekend|Acrocephalus spec.|1
+Rietzanger|Acrocephalus schoenobaenus|1
+Waterrietzanger|Acrocephalus paludicola|3
+Zwartkoprietzanger|Acrocephalus melanopogon|4
+Veldrietzanger|Acrocephalus agricola|4
+Struikrietzanger|Acrocephalus dumetorum|4
+Bosrietzanger|Acrocephalus palustris|2
+Kleine Karekiet|Acrocephalus scirpaceus|1
+Grote Karekiet|Acrocephalus arundinaceus|2
+Siberische Sprinkhaanzanger|Helopsaltes certhiola|4
+Kleine Sprinkhaanzanger|Locustella lanceolata|4
+Krekelzanger|Locustella fluviatilis|4
+Snor|Locustella luscinioides|2
+Sprinkhaanzanger|Locustella naevia|2
+Oeverzwaluw|Riparia riparia|1
+Purperzwaluw|Progne subis|4
+Rotszwaluw|Ptyonoprogne rupestris|4
+Boerenzwaluw|Hirundo rustica|1
+Huiszwaluw|Delichon urbicum|1
+Roodstuitzwaluw|Cecropis rufula|4
+Amoerroodstuitzwaluw|Cecropis daurica|4
+Amerikaanse Klifzwaluw|Petrochelidon pyrrhonota|4
+Staartmees|Aegithalos caudatus|1
+Cetti's Zanger|Cettia cetti|2
+Boszanger onbekend|Phylloscopus spec.|1
+Fluiter|Phylloscopus sibilatrix|2
+Bergfluiter|Phylloscopus bonelli|4
+Balkanbergfluiter|Phylloscopus orientalis|4
+Bladkoning|Phylloscopus inornatus|3
+Humes Bladkoning|Phylloscopus humei|3
+Pallas' Boszanger|Phylloscopus proregulus|3
+Raddes Boszanger|Phylloscopus schwarzi|4
+Bruine Boszanger|Phylloscopus fuscatus|3
+Fitis|Phylloscopus trochilus|1
+Iberische Tjiftjaf|Phylloscopus ibericus|4
+Tjiftjaf|Phylloscopus collybita|1
+Kroonboszanger|Phylloscopus coronatus|4
+Groene Fitis|Phylloscopus nitidus|4
+Swinhoes Boszanger|Phylloscopus plumbeitarsus|4
+Grauwe Fitis|Phylloscopus trochiloides|4
+Noordse Boszanger|Phylloscopus borealis|4
+Tuinfluiter|Sylvia borin|1
+Zwartkop|Sylvia atricapilla|1
+Sperwergrasmus|Curruca nisoria|3
+Braamsluiper|Curruca curruca|1
+Westelijke Orpheusgrasmus|Curruca hortensis|4
+Woestijngrasmus|Curruca nana|4
+Afrikaanse Woestijngrasmus|Curruca deserti|4
+Grasmus|Curruca communis|1
+Brilgrasmus|Curruca conspicillata|4
+Sardijnse Grasmus|Curruca sarda|4
+Provençaalse Grasmus|Curruca undata|4
+Kleine Zwartkop|Curruca melanocephala|4
+Moltoni's Baardgrasmus|Curruca subalpina|4
+Westelijke Baardgrasmus|Curruca iberiae|4
+Balkanbaardgrasmus|Curruca cantillans|4
+Pestvogel|Bombycilla garrulus|3
+Roodkroonhaan|Corthylio calendula|4
+Vuurgoudhaan|Regulus ignicapilla|1
+Goudhaan|Regulus regulus|1
+Rotskruiper|Tichodroma muraria|4
+Boomklever|Sitta europaea|1
+Taigaboomkruiper|Certhia familiaris|3
+Boomkruiper|Certhia brachydactyla|1
+Winterkoning|Nannus troglodytes|1
+Katvogel|Dumetella carolinensis|4
+Spotlijster|Mimus polyglottos|4
+Spreeuw|Sturnus vulgaris|1
+Roze Spreeuw|Pastor roseus|3
+Daurische Spreeuw|Agropsar sturninus|4
+Waterspreeuw|Cinclus cinclus|4
+Goudlijster|Zoothera aurea|4
+Dwerglijster|Catharus ustulatus|4
+Grijswangdwerglijster|Catharus minimus|4
+Heremietlijster|Catharus guttatus|4
+Siberische Lijster|Geokichla sibirica|4
+Grote Lijster|Turdus viscivorus|1
+Zanglijster|Turdus philomelos|1
+Koperwiek|Turdus iliacus|1
+Merel|Turdus merula|1
+Kramsvogel|Turdus pilaris|1
+Beflijster|Turdus torquatus|2
+Roodkeellijster|Turdus ruficollis|4
+Zwartkeellijster|Turdus atrogularis|4
+Naumanns Lijster|Turdus naumanni|4
+Bruine Lijster|Turdus eunomus|4
+Zwartborstlijster|Turdus dissimilis|2
+Vale Lijster|Turdus obscurus|4
+Roodborstlijster|Turdus migratorius|4
+Rosse Waaierstaart|Cercotrichas galactotes|4
+Roetvliegenvanger|Muscicapa sibirica|4
+Grauwe Vliegenvanger|Muscicapa striata|2
+Roodborst|Erithacus rubecula|1
+Perzische Roodborst|Irania gutturalis|4
+Noordse Nachtegaal|Luscinia luscinia|4
+Nachtegaal|Luscinia megarhynchos|2
+Blauwborst|Luscinia svecica|2
+Roodkeelnachtegaal|Calliope calliope|4
+Kleine Vliegenvanger|Ficedula parva|3
+Balkanvliegenvanger|Ficedula semitorquata|4
+Withalsvliegenvanger|Ficedula albicollis|4
+Bonte Vliegenvanger|Ficedula hypoleuca|2
+Blauwstaart|Tarsiger cyanurus|4
+Roodstaart onbekend|Phoenicurus spec.|2
+Zwarte Roodstaart|Phoenicurus ochruros|1
+Gekraagde Roodstaart|Phoenicurus phoenicurus|1
+Rode Rotslijster|Monticola saxatilis|4
+Blauwe Rotslijster|Monticola solitarius|4
+Paapje|Saxicola rubetra|2
+Aziatische Roodborsttapuit|Saxicola maurus|4
+Roodborsttapuit|Saxicola rubicola|1
+Tapuit onbekend|Oenanthe spec.|2
+Woestijntapuit|Oenanthe deserti|4
+Westelijke Blonde Tapuit|Oenanthe hispanica|4
+Bonte Tapuit|Oenanthe pleschanka|4
+Oostelijke Blonde Tapuit|Oenanthe melanoleuca|4
+Seebohms Tapuit|Oenanthe seebohmi|4
+Tapuit|Oenanthe oenanthe|1
+Izabeltapuit|Oenanthe isabellina|4
+Witkruintapuit|Oenanthe leucopyga|4
+Alpenheggenmus|Prunella collaris|4
+Heggenmus|Prunella modularis|1
+Bergheggenmus|Prunella montanella|4
+Rotsmus|Petronia petronia|4
+Ringmus|Passer montanus|1
+Spaanse Mus|Passer hispaniolensis|4
+Huismus|Passer domesticus|1
+Kwikstaart onbekend|Motacilla spec.|1
+Grote Gele Kwikstaart|Motacilla cinerea|1
+Gele Kwikstaart|Motacilla flava|1
+Citroenkwikstaart|Motacilla citreola|4
+Oostelijke Gele Kwikstaart|Motacilla tschutschensis|4
+Witte Kwikstaart|Motacilla alba|1
+Pieper onbekend|Anthus spec.|0
+Mongoolse Pieper|Anthus godlewskii|4
+Duinpieper|Anthus campestris|3
+Grote Pieper|Anthus richardi|3
+Petsjorapieper|Anthus gustavi|4
+Boompieper|Anthus trivialis|1
+Siberische Boompieper|Anthus hodgsoni|3
+Roodkeelpieper|Anthus cervinus|3
+Siberische Waterpieper|Anthus japonicus|4
+Amerikaanse Waterpieper|Anthus rubescens|4
+Graspieper|Anthus pratensis|1
+Oeverpieper|Anthus petrosus|2
+Waterpieper|Anthus spinoletta|2
+Keep|Fringilla montifringilla|1
+Vink|Fringilla coelebs|1
+Appelvink|Coccothraustes coccothraustes|2
+Roodmus|Carpodacus erythrinus|3
+Haakbek|Pinicola enucleator|4
+Goudvink|Pyrrhula pyrrhula|2
+Groenling|Chloris chloris|1
+Frater|Linaria flavirostris|2
+Kneu|Linaria cannabina|1
+Barmsijs|Acanthis flammea|2
+Kruisbek onbekend|Loxia spec.|2
+Witbandkruisbek|Loxia leucoptera|4
+Grote Kruisbek|Loxia pytyopsittacus|4
+Kruisbek|Loxia curvirostra|2
+Putter|Carduelis carduelis|1
+Europese Kanarie|Serinus serinus|3
+Roodvoorhoofdkanarie|Serinus pusillus|4
+Sijs|Spinus spinus|1
+Sneeuwgors|Plectrophenax nivalis|2
+IJsgors|Calcarius lapponicus|3
+Pallas' Rietgors|Schoeniclus pallasi|4
+Rietgors|Schoeniclus schoeniclus|1
+Geelbrauwgors|Schoeniclus chrysophrys|4
+Rosse Gors|Schoeniclus rutilus|4
+Wilgengors|Schoeniclus aureolus|4
+Dwerggors|Schoeniclus pusillus|3
+Bosgors|Schoeniclus rusticus|4
+Maskergors|Schoeniclus spodocephalus|4
+Zwartkopgors|Melophus melanocephalus|4
+Bruinkopgors|Melophus bruniceps|4
+Grauwe Gors|Emberiza calandra|3
+Steenortolaan|Emberiza buchanani|4
+Ortolaan|Emberiza hortulana|3
+Bruinkeelortolaan|Emberiza caesia|4
+Cirlgors|Emberiza cirlus|4
+Witkopgors|Emberiza leucocephalos|4
+Geelgors|Emberiza citrinella|1
+Grijze Junco|Junco hyemalis|4
+Witkeelgors|Zonotrichia albicollis|4
+Witkruingors|Zonotrichia leucophrys|4
+Zanggors|Melospiza melodia|4
+Geelkoptroepiaal|Xanthocephalus xanthocephalus|4
+Bobolink|Dolichonyx oryzivorus|4
+Baltimoretroepiaal|Icterus galbula|4
+Glanstroepiaal|Quiscalus quiscula|4
+Bootstaarttroepiaal|Quiscalus major|4
+Ovenvogel|Seiurus aurocapilla|4
+Noordse Waterlijster|Parkesia noveboracensis|4
+Bonte Zanger|Mniotilta varia|4
+Tennesseezanger|Leiothlypis peregrina|4
+Connecticutzanger|Oporornis agilis|4
+Grijskopzanger|Geothlypis philadelphia|4
+Sparrenzanger|Setophaga fusca|4
+Zwartkopzanger|Setophaga striata|4
+Gele Zanger|Setophaga aestiva|4
+Geelstuitzanger|Setophaga coronata|4
+Indigogors|Passerina cyanea|4
+Amerikaanse of Aziatische Goudplevier|Pluvialis dominica / fulva|4
+Gon-gon, Freira of Donsstormvogel|Pterodroma feae / madeira / mollis|4
+Alk of Zeekoet|Alca torda / Uria aalge|2
+Jager onbekend|Stercorariidae indet.|2
+Visdief of Noordse Stern|Sterna hirundo/paradisaea|1
+Daurische of Turkestaanse Klauwier|Lanius isabellinus / phoenicuroides|4
+Gans (Anser/Branta) onbekend|Anser / Branta spec.|1
+Vogel onbekend|Aves indet.|0
+Steltloper onbekend|Scolopacidae indet.|1
+Stormvogeltje onbekend|Hydrobatidae indet.|3
+Lijster onbekend|Turdidae indet.|1
+Pontische of Geelpootmeeuw|Larus cachinnans / michahellis|2
+Grote Valk onbekend of hybride|Falco rusticolus / cherrug / biarmicus / Falco x|3
+Uil onbekend|Strigidae indet.|2
+Witkeelkwikstaart|Motacilla flava iberiae / cinereocapilla|4
+Bergfluiter of Balkanbergfluiter|Phylloscopus bonelli / orientalis|4
+Meeuw of Stern onbekend|Laridae indet.|1
+Aalscholver onbekend|Phalacrocoracidae indet.|1
+Fuut onbekend|Podicipedidae indet.|0
+Reiger onbekend|Ardeidae indet.|1
+Bosrietzanger of Kleine Karekiet|Acrocephalus palustris / scirpaceus|1
+Oever- of Waterpieper|Anthus petrosus / spinoletta|2
+Tjiftjaf of Fitis|Phylloscopus collybita / trochilus|1
+Wouw, Havik of Arend onbekend|Accipitridae indet.|0
+Duif onbekend|Columbidae indet.|0
+Alkachtige onbekend|Alcidae indet.|0
+Specht onbekend|Picidae indet.|0
+Mees onbekend|Paridae indet.|0
+Kraaiachtige onbekend|Corvidae indet.|0
+Leeuwerik onbekend|Alaudidae indet.|0
+Zwaluw onbekend|Hirundinidae indet.|0
+Goudhaan onbekend|Regulidae indet.|1
+Gors onbekend|Emberizidae indet.|0
+Vink onbekend|Fringillidae indet.|1
+Mus onbekend|Passeridae indet.|0
+Vliegenvanger onbekend|Muscicapidae indet.|1
+Boomkruiper onbekend|Certhiidae indet.|1
+Blauwe of Rode Rotslijster|Monticola solitarius / saxatilis|4
+Aziatische of Stejnegers Roodborsttapuit|Saxicola maurus / stejnegeri|4
+Grauwe of Steppekiekendief|Circus pygargus / macrourus|3
+Westelijke, Moltoni's of Balkanbaardgrasmus|Curruca iberiae / subalpina / cantillans|4
+Zangvogel onbekend|Passeriformes indet.|0
+Oostelijke of Westelijke Blonde Tapuit|Oenanthe melanoleuca / hispanica|4
+Siberische, Vale of Humes Braamsluiper spec.|Curruca curruca blythi / halimodendri / althaea|4
+Noordse of Swinhoes Boszanger|Phylloscopus borealis / plumbeitarsus|4
+Kuhls of Scopoli's Pijlstormvogel|Calonectris borealis / diomedea|4
+Bastaard- of Schreeuwarend|Clanga clanga / pomarina|4
+Zwartkopgors of Bruinkopgors|Melophus melanocephala / bruniceps|4`;
+// Vorm per geslacht (genus), voor tekening en groep
+const SHAPES={
+d:'Anatinae Oxyura Cairina Aix Clangula Polysticta Somateria Histrionicus Melanitta Bucephala Mergellus Mergus Marmaronetta Netta Aythya Sibirionetta Spatula Mareca Anas',
+g:'Anatidae Branta Anser Alopochen Tadorna',z:'Cygnus',f:'Tetrastes Lyrurus Perdix Phasianus Coturnix Otis Chlamydotis Tetrax Syrrhaptes',
+u:'Tachybaptus Podilymbus Podiceps Gavia Podicipedidae',a:'Rallus Crex Porzana Gallinula Fulica Porphyrio Zapornia',
+x:'Clamator Coccyzus Cuculus Zenaida Streptopelia Columba Columbidae Upupa Coracias Merops Myiopsitta Psittacula Caprimulgus',
+h:'Antigone Grus Ciconia Plegadis Platalea Threskiornis Botaurus Egretta Nyctanassa Nycticorax Ixobrychus Botaurus Butorides Ardeola Ardea Ardeidae Pelecanus',
+y:'Morus Sula Microcarbo Gulosus Phalacrocorax Phalacrocoracidae',
+p:'Burhinus Haematopus Pluvialis Eudromias Charadrius Thinornis Vanellus Anarhynchus Arenaria Dromas Cursorius Glareola',
+l:'Recurvirostra Himantopus Bartramia Numenius Limosa Limnodromus Lymnocryptes Scolopax Gallinago Xenus Actitis Phalaropus Tringa Calidris Scolopacidae',
+m:'Stercorarius Stercorariidae Hydrocoloeus Rhodostethia Rissa Xema Pagophila Chroicocephalus Leucophaeus Ichthyaetus Larus Laridae Phaethon Oceanites Pelagodroma Hydrobates Hydrobatidae Fulmarus Bulweria Calonectris Ardenna Puffinus Fregata Pterodroma',
+q:'Fratercula Synthliboramphus Cepphus Alca Alle Uria Alcidae',e:'Onychoprion Sternula Hydroprogne Gelochelidon Chlidonias Thalasseus Sterna',
+v:'Hirundapus Chaetura Tachymarptis Apus Riparia Progne Ptyonoprogne Hirundo Delichon Cecropis Petrochelidon Hirundinidae',
+o:'Tyto Aegolius Athene Surnia Glaucidium Otus Asio Bubo Strix Strigidae',
+b:'Pandion Elanus Gypaetus Neophron Pernis Aegypius Gyps Circaetus Clanga Hieraaetus Aquila Tachyspiza Accipiter Astur Circus Milvus Haliaeetus Buteo Falco Accipitridae',
+j:'Alcedo Megaceryle',k:'Jynx Picus Dryocopus Dendrocoptes Dendrocopos Dryobates Picidae',
+c:'Pyrrhocorax Garrulus Pica Nucifraga Coloeus Corvus Corvidae',
+t:'Remiz Cyanistes Parus Periparus Lophophanes Poecile Panurus Aegithalos Regulus Corthylio Nannus Paridae Regulidae Sitta',w:'Motacilla'};
+const SH={};for(const k in SHAPES)for(const g of SHAPES[k].split(' '))SH[g]=k;
+const CATS=[['veel','Vaak gezien'],['zang','Zangvogels'],['eend','Eenden, ganzen & zwanen'],['riet','Reigers & watervogels'],['stelt','Steltlopers'],['meeuw','Meeuwen & zeevogels'],['roof','Roofvogels & uilen'],['rest','Duiven, spechten & meer']];
+const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'riet',a:'riet',h:'riet',y:'riet',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'rest',k:'rest',j:'rest',f:'rest'};
+const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATOF[f],vaag:/onbekend| of /.test(n)}});
+const BY={},BN={};for(const s of SP){BY[s.s]??=s;BN[s.n]=s}
+const COMMON='Merel;Koolmees;Pimpelmees;Roodborst;Huismus;Vink;Houtduif;Turkse Tortel;Ekster;Kauw;Zwarte Kraai;Gaai;Spreeuw;Heggenmus;Winterkoning;Groenling;Putter;Staartmees;Grote Bonte Specht;Wilde Eend;Meerkoet;Waterhoen;Fuut;Aalscholver;Blauwe Reiger;Grote Zilverreiger;Knobbelzwaan;Grauwe Gans;Kolgans;Brandgans;Kokmeeuw;Zilvermeeuw;Buizerd;Torenvalk;Sperwer;Kievit'.split(';').map(n=>BN[n]).filter(Boolean);
+
+// ---------- Eigen getekende plaatjes. b lijf u buik h kop w vleugel i snavel l poot c pet m oogstreep r borst k wang n halsring t kuif g bef
+const COL={d:'ba98 ucba h765 w876 icb8',g:'b987 udcb h876 w765 if96 lf96',z:'bfff ufff hfff weee if80',f:'ba74 uc96 h964 w853 i998 l998',u:'b765 udcc h654 w654 i888',a:'b444 u555 h333 w333 icb6 l7a6',x:'ba99 ucbb ha99 w887 i555 lc66',h:'b999 uddd hccc w888 ida4 l776',y:'b333 u444 h333 w222 icb8 l333',p:'ba97 ufff ha97 w986 i333 l665',l:'ba87 ueee ha87 w876 i443 l665',m:'bfff ufff hfff wabc ieb3 ldb5',q:'b222 ufff h222 w111 i333 l555',e:'bfff ufff hfff wbcd id42 ld42 c111',v:'b333 ueee h333 w222 i222',o:'ba86 udca hb97 w875 icc9 lcb9',b:'b754 ueca h754 w643 i333 lec3',j:'b18b ue73 h17a w069 i222 le52',k:'b222 ueee heee w222 i444 l555',c:'b222 u222 h222 w111 i222 l222',t:'b9a7 uedb h998 w788 i333 l567',w:'baaa ufff hccc w777 i222 l222',s:'ba86 uedc ha86 w875 i765 la76'};
+const ART={Merel:'b222 u222 h222 w111 if90 l543',Koolmees:'b7a4 ufd4 h112 w68a i222 l567 kfff',Pimpelmees:'b8b6 ufe5 hfff w49c i222 l468 c38c m124',Roodborst:'b986 ueee he73 w875 i443 l965 re73',Huismus:'ba75 uccc h864 w953 i333 la76 c888 g222',Ringmus:'ba75 uccc hfff w953 i222 la76 c842 g222',Vink:'bb75 ue98 hb76 w333 i9ab l876 c79b re98',Keep:'b333 ufff h222 w432 iea4 l876 re94',Houtduif:'b9ab uc9a h9ab w89a ie95 lc55 nfff rc9a','Holenduif':'b89b u9ab h89b w78a ie95 lc55 n5a8','Turkse Tortel':'bcba uddc hdcc wba9 i444 lb55 n222',Zomertortel:'bcaa uedd hbbc wc74 i444 lb55',Ekster:'b222 ufff h112 w146 i222 l222',Kauw:'b333 u444 h778 w222 i222 l222 c222','Zwarte Kraai':'b222 u222 h222 w111 i222 l222',Roek:'b224 u224 h224 w113 iccc l222',Raaf:'b111 u222 h111 w112 i111 l111',Gaai:'bc98 udba hc98 w38c i333 la86 g222','Bonte Kraai':'b999 u999 h222 w222 i222 l222',Spreeuw:'b324 u334 h245 w433 iec3 lb65',Heggenmus:'b864 ua98 h889 w642 i333 lb76',Winterkoning:'b953 uc97 h953 w842 i765 lb87',Groenling:'b8a4 uac5 h8a4 w894 iecb lc98',Putter:'bc96 ueee hfff wfc2 iedc lb98 mc12 c222',Sijs:'bab4 ueea hbb4 w454 iba8 l765 c222',Staartmees:'bd9a ufee hfff w333 i222 l333 m222',Kuifmees:'ba86 uedc heee w975 i222 l567 t333 g222',Matkop:'ba98 uedc hfff w987 i222 l567 c222 g222',Glanskop:'ba98 uedc hfff w987 i222 l567 c113 g222','Zwarte Mees':'b778 uedc h222 w667 i222 l567 kfff',Goudhaan:'b894 uddb ha96 w563 i222 l865 cfc0',Vuurgoudhaan:'b8a3 ueee hfff w563 i222 l865 cf80 m222',Boomklever:'b79b uda6 h79b w68a i666 l986 m111 gfff',Zanglijster:'b975 uffe h975 w864 ib97 lc98 redb',Koperwiek:'b864 ueee h864 w753 icb5 lc98 mffd rc63',Kramsvogel:'b953 ueee h89a w842 ieb4 l543 rda5','Grote Lijster':'b998 ufff h998 w887 iba8 lb97',Tapuit:'b9ab uedc h9ab w222 i222 l222 m111',Roodborsttapuit:'b432 ueca h111 w321 i222 l222 rd73 nfff','Gekraagde Roodstaart':'b89a ue84 h222 w875 i222 l222 re62','Zwarte Roodstaart':'b555 u777 h222 w444 i222 l222 r222',Blauwborst:'b875 ueed h875 w764 i222 l655 r26c',Nachtegaal:'bb75 uddc hb75 wa53 i876 lb98',Zwartkop:'b999 ubbb haaa w887 i444 l567 c111',Tjiftjaf:'b997 uddb h997 w886 i333 l222',Fitis:'bab7 ueeb hab7 w996 ib97 lc97',Rietgors:'b853 ueee h111 w742 i333 l655 nfff',Geelgors:'bb84 ufe5 hfe3 w853 i89a lc98','Witte Kwikstaart':'b999 ufff hfff w666 i222 l222 c111 r111','Gele Kwikstaart':'b9a5 ufe2 h78a w675 i222 l222','Grote Gele Kwikstaart':'b89a ufe3 h89a w444 i222 la87',Goudvink:'b89a ue65 h111 w334 i111 l543 re65',Kneu:'ba64 uedc h999 w853 i666 l765 rd55 cb33',Pestvogel:'bca8 ucba hc97 w776 i222 l222 m111 tc97',Wielewaal:'bfd1 ufe2 hfd1 w111 ib45 l567 m111','Kleine Bonte Specht':'b222 ueee heee w333 i444 l555 cc22','Grote Bonte Specht':'b222 ufed heee w222 i444 l555 c111 md22','Groene Specht':'b7a3 ucda h7a3 w583 i555 l787 cd22 m111','Zwarte Specht':'b111 u222 h111 w111 iddb l555 cd11',IJsvogel:'b19c uf73 h17a w068 i222 le42 kf84',Koekoek:'b89a uddd h89a w667 ica4 lec3',Hop:'beb9 ueca heb9 w222 i443 l777 tda5','Wilde Eend':'bbbb ucbb h174 w987 idc3 nfff r643',Krakeend:'b999 uaaa ha98 w776 i333',Smient:'baab uccc ha42 w999 i89b cfd9 rcab',Wintertaling:'baaa uddc ha42 w999 i333 m175',Slobeend:'bfff ub52 h163 w79b i222 rfff',Pijlstaart:'baab ufff h643 w999 i68a rfff',Bergeend:'bfff ufff h142 w222 id22 lda9 rc73',Kuifeend:'b112 ufff h213 w111 i79b t213',Tafeleend:'baab uccc ha42 wbbb i567 r222',Brilduiker:'bfff ufff h132 w222 i222 rfff kfff',Nonnetje:'bfff ueee hfff w222 i567 m111 tfff','Grote Zaagbek':'bfed ufed h143 w222 ic33',Eider:'bfff u222 hfff wfff i9a7 c111 rfdc',Meerkoet:'b333 u333 h111 w222 ifff l798',Waterhoen:'b334 u445 h223 w432 id22 lab3',Waterral:'b865 u78a h78a w753 ic43 lb87',Fuut:'b875 ufff hfff w653 ic88 c222 t222 kc63',Dodaars:'b654 ua87 h732 w543 i222','Geoorde Fuut':'b222 ua43 h111 w222 i222 kfb3',Aalscholver:'b223 u223 h222 w332 icb8 l222 gffd','Blauwe Reiger':'b9ab uddd hfff w78a ieb4 l987 m112 t112','Grote Zilverreiger':'bfff ufff hfff weee ifb2 l333','Kleine Zilverreiger':'bfff ufff hfff weee i222 l222 tfff',Koereiger:'bfff ufff hfeb wfff ida4 l776 rfda',Purperreiger:'b767 u643 hb63 w656 idb5 l975',Lepelaar:'bfff ufff hfff weee i222 l222 tfea rfd8',Ooievaar:'bfff ufff hfff w222 id32 ld32',Kraanvogel:'b99a uaaa h222 w889 iaa8 l222 cc22',Roerdomp:'bc95 udc9 hb84 w964 iba6 l9a6 c432','Zwarte Ibis':'b523 u523 h523 w354 i654 l543',Knobbelzwaan:'bfff ufff hfff weee if72 m111','Wilde Zwaan':'bfff ufff hfff weee ifd2','Kleine Zwaan':'bfff ufff hfff weee i332','Grauwe Gans':'ba98 uccb ha98 w876 if96 le99',Kolgans:'b987 uba9 h876 w765 ie98 lf82 kfff',Brandgans:'b99a ueee hffe w667 i222 l222 c111 r111',Rotgans:'b444 u666 h111 w333 i111 l222 r111 nfff',Nijlgans:'bc97 udcb hdca w853 id88 le88 m732','Grote Canadese Gans':'b976 udcb h111 w764 i111 l222 kfff',Kokmeeuw:'bfff ufff h532 wbcd ib22 lb22',Zwartkopmeeuw:'bfff ufff h111 wcde ic11 lc22',Stormmeeuw:'bfff ufff hfff w9ab icc5 lbb6',Zilvermeeuw:'bfff ufff hfff wabc iec2 leaa','Kleine Mantelmeeuw':'bfff ufff hfff w556 iec2 led3','Grote Mantelmeeuw':'bfff ufff hfff w223 iec2 leaa',Visdief:'bfff ueee hfff wbcd id42 ld32 c111','Grote Stern':'bfff ufff hfff wcde i222 l222 c111','Zwarte Stern':'b333 u333 h111 w888 i111 l433',Scholekster:'b111 ufff h111 w111 if62 le88',Kievit:'b163 ufff hfff w153 i222 la55 c111 r111 t111',Kluut:'bfff ufff hfff w222 i111 l79b c111',Wulp:'bb97 uedc hb97 wa86 i433 l788',Grutto:'bb74 ueee hc63 w875 ie95 l444 rc63',Tureluur:'b986 ueed h986 w875 id42 le42',Goudplevier:'bb93 u222 h222 wa83 i222 l555 cb93',Bontbekplevier:'ba87 ufff hfff w976 if92 lf92 r111 m111',Watersnip:'b964 uffe hb85 w853 ia86 l8a7 m432',Steenloper:'bb63 ufff hfff wa42 i111 lf72 r111',Houtsnip:'b964 uca8 hb86 w853 ib97 lb99 c432',Buizerd:'b643 ucba h643 w532 i333 lec3',Torenvalk:'bc74 uec9 h89a wb53 i456 lec3',Sperwer:'b78a uda8 h78a w679 i333 lec3',Havik:'b778 uddd h667 w667 i333 lec3',Slechtvalk:'b567 ueee h234 w456 i456 lec3 kfff','Bruine Kiekendief':'b743 u853 hdb7 w89a i333 lec3','Blauwe Kiekendief':'babc ueee habc w9ab i333 lec3','Rode Wouw':'bb52 uc63 hccc w732 iec4 lec3',Zeearend:'b864 u864 hca8 w753 iec3 lec3',Boomvalk:'b456 ueda h234 w345 i456 lec3 kfff',Visarend:'b643 ufff hfff w532 i222 l9ab m432',Kerkuil:'bda6 ufff hfff wca6',Bosuil:'b964 ucb9 ha86 w853',Ransuil:'bb74 uda6 hc95 w964 t643',Steenuil:'b876 uddc h987 w765',Velduil:'bca7 uedb hdb8 wb85',Boerenzwaluw:'b136 ufed h136 w125 i222 ga32',Huiszwaluw:'b136 ufff h136 w222 i222',Oeverzwaluw:'b876 ufff h876 w765 i222 r876',Gierzwaluw:'b332 u332 h443 w221 i222',Fazant:'bb63 ua42 h153 wa74 ied9 l887 kc22 nfff',Patrijs:'ba98 uccb hc74 w975 i9a9 l998',Halsbandparkiet:'b6b4 u8c5 h7b4 w5a3 ic23 l888 n222',Stadsduif:'b89a u9ab h567 w89a i444 lc55 n4a7',Papegaaiduiker:'b111 ufff heee w111 ie52 lf72 c111',Alk:'b111 ufff h111 w111 i111 l222',Zeekoet:'b432 ufff h432 w321 i222 l222','Jan-van-gent':'bfff ufff hfe9 wfff i9ab l333',Steltkluut:'bfff ufff hfff w222 i111 ld66','Kleine Plevier':'ba87 ufff hfff w976 i222 lc98 r111 m111',Bijeneter:'bc85 u3ab hc74 w396 i222 l543 gfd3 m111',Scharrelaar:'b4bc u5cc h4bc wb73 i222 l876',Draaihals:'ba98 udca ha98 w876 i776 l876',Krooneend:'ba87 ufff hd63 w875 id33 r222',Mandarijneend:'b842 ueca hfed we83 id34 cd62 r536 tc52'};
+// [lijf x,y,rx,ry,draai, kop x,y,r, nekdikte, snavellengte, snavelhoogte, staartlengte, staarthoek, zwemt]
+const FORM={s:[52,48,27,16,-20,78,31,12,18,10,6,30,22],t:[54,48,22,17,-22,74,32,13,20,7,6,26,24],c:[50,48,30,17,-16,81,28,12,18,16,9,32,18],w:[54,48,23,12,-12,77,35,9,13,9,4,42,12],x:[50,48,30,17,-14,81,27,9,15,8,5,32,16],d:[50,60,33,15,0,82,38,11,14,16,7,10,-22,1],g:[48,48,31,17,-6,86,18,9,12,13,8,14,-8],z:[48,58,36,18,0,88,16,8,10,14,7,12,-24,1],u:[50,62,28,14,0,79,34,9,9,15,5,5,-20,1],a:[50,56,28,17,-3,79,37,10,15,10,7,8,-25],h:[46,40,25,13,-18,82,15,7,8,23,5,12,20],y:[54,48,25,14,-32,82,16,8,10,16,5,18,40],p:[52,46,23,14,-10,77,30,10,13,10,4,13,6],l:[48,44,24,13,-12,76,26,8,9,26,4,13,10],m:[48,50,33,14,-6,81,35,11,16,14,6,18,4],e:[46,52,32,10,-4,77,44,9,11,16,5,32,2],b:[54,46,26,17,-62,67,19,12,16,9,9,34,68],k:[54,48,25,13,-62,68,20,10,14,15,5,26,62],j:[50,50,20,16,-28,69,33,14,20,25,6,9,30],q:[56,50,28,16,-72,68,19,11,16,13,8,7,40],f:[50,50,30,19,-6,81,27,8,13,8,6,18,6]};
+const LEG={h:1,l:1};
+function draw(sp){
+ const pal={};for(const t of (COL[sp.f]+' '+(ART[sp.n]||'')).split(' '))if(t)pal[t[0]]='#'+t.slice(1);
+ const {b,u,h,w,i,l,c,m,r,k,n,t,g}=pal,f=sp.f,E=(x,y,rx,ry,c,a=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`,W=s=>`<svg viewBox="0 0 120 90" aria-hidden="true">${s}</svg>`,L=(x1,y1,x2,y2,c,d)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`;
+ if(f==='o')return W(L(18,82,102,82,'#8a6a4c',5)+(t?`<path d="M44 16L42 2L54 10ZM76 16L78 2L66 10Z" fill="${t}"/>`:'')+E(60,54,21,27,b)+E(60,58,13,20,u)+E(41,55,7,21,w,8)+E(79,55,7,21,w,-8)+E(60,25,20,17,h)+E(52,25,9,9,'#fff8')+E(68,25,9,9,'#fff8')+E(52,25,5,5,'#fb2')+E(68,25,5,5,'#fb2')+E(52,25,3,3,'#111')+E(68,25,3,3,'#111')+`<path d="M57 29h6l-3 7z" fill="${i}"/>`+E(54,81,4,3,l)+E(66,81,4,3,l));
+ if(f==='v')return W(`<path d="M58 44Q40 14 12 8Q34 28 44 48Z" fill="${w}"/><path d="M40 46L8 50L26 53L10 62L44 54Z" fill="${w}"/>`+E(60,49,25,9,b,-8)+E(64,53,20,6,u,-8)+`<path d="M70 46Q66 14 42 2Q50 26 52 48Z" fill="${w}"/>`+(r?E(78,49,5,5,r):'')+E(84,43,9,8,h)+(g?E(87,48,5,3,g):'')+`<path d="M92 41l8 2-8 2z" fill="${i}"/>`+E(87,41,1.800,1.800,'#111'));
+ const[X,Y,rx,ry,a,hx,hy,hr,nw,bl,bh,tl,ta,sw]=FORM[f],rad=a*Math.PI/180,bx=X-rx*.8*Math.cos(rad),by=Y-rx*.8*Math.sin(rad),T=(180-ta)*Math.PI/180,tx=bx+tl*Math.cos(T),ty=by+tl*Math.sin(T),fx=X+rx*.62*Math.cos(rad),fy=Y+rx*.62*Math.sin(rad);
+ let s='';
+ const tree=f==='k',perch='stcxbj'.includes(f);
+ if(tree)s+=L(88,2,82,90,'#8a6a4c',13);
+ if(perch)s+=L(14,82,108,79,'#8a6a4c',5);
+ if(!sw){const ly=perch?79:86,l0=Y+ry*.5;if(tree)s+=L(66,46,80,44,l,3)+L(62,60,78,60,l,3);else s+=L(X+1,l0,X+2,ly,l,LEG[f]?2.400:3)+L(X+10,l0,X+12,ly,l,LEG[f]?2.400:3)+(perch?'':L(X+2,ly,X+8,ly,l,2.400)+L(X+12,ly,X+18,ly,l,2.400))}
+ const th=f==='w'?3:f==='e'?4:6,nx=-Math.sin(T)*th,ny=Math.cos(T)*th;
+ if(tl)s+=f==='e'||sp.n==='Rode Wouw'?`<path d="M${bx+nx} ${by+ny}L${tx} ${ty-7}L${(bx+tx)/2} ${(by+ty)/2}L${tx} ${ty+6}L${bx-nx} ${by-ny}Z" fill="${w}"/>`:`<path d="M${bx+nx} ${by+ny}L${tx+nx*.7} ${ty+ny*.7}L${tx-nx*.7} ${ty-ny*.7}L${bx-nx} ${by-ny}Z" fill="${w}"/>`;
+ if(t)s+=`<path d="M${hx-hr*.2} ${hy-hr*.8}L${hx-hr*2} ${hy-hr*1.300}L${hx-hr*.8} ${hy+hr*.1}Z" fill="${t}"/>`;
+ const longneck='gzhuy'.includes(f);
+ s+=longneck?`<path d="M${fx} ${fy}Q${hx-2} ${(fy+hy)/2+6} ${hx-1} ${hy}" fill="none" stroke="${f==='z'||f==='h'?h:r||h}" stroke-width="${nw}" stroke-linecap="round"/>`:L(fx,fy,hx-2,hy+2,h,nw);
+ s+=E(X,Y,rx,ry,b,a)+E(X+rx*.1+Math.sin(-rad)*ry*.3,Y+ry*.34,rx*.8,ry*.62,u,a);
+ if(r)s+=E(fx+1,fy+2,ry*.72,ry*.78,r);
+ if(n)s+=`<path d="M${hx-hr*1.050} ${hy+hr*.55}L${hx+hr*.5} ${hy+hr*1.150}" stroke="${n}" stroke-width="3.500" stroke-linecap="round"/>`;
+ s+=E(X-rx*.16,Y-ry*.14,rx*.74,ry*.5,w,a+5);
+ const up=f==='p'&&0;
+ const be=hx+hr*.8,curve=/^(Wulp|Regenwulp|Zwarte Ibis)$/.test(sp.n)?9:sp.n==='Kluut'?-8:0;
+ s+=f==='b'?`<path d="M${be-2} ${hy-4}Q${be+9} ${hy-3} ${be+6} ${hy+7}Q${be+3} ${hy+3} ${be-2} ${hy+4}Z" fill="${i}"/>`:f==='d'||sp.n==='Lepelaar'?`<path d="M${be-3} ${hy-2}L${be+bl-3} ${hy+2}q5 2 1 5L${be-3} ${hy+bh-1}Z" fill="${i}"/>`:curve?`<path d="M${be-2} ${hy}Q${be+bl*.6} ${hy} ${be+bl} ${hy+curve}" fill="none" stroke="${i}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M${be-3} ${hy-bh/2}L${be+bl} ${hy+1.500}L${be-3} ${hy+bh/2+1}Z" fill="${i}"/>`;
+ s+=E(hx,hy,hr,hr*.94,h);
+ if(c)s+=`<path d="M${hx-hr} ${hy-1}A${hr} ${hr*.94} 0 0 1 ${hx+hr*.96} ${hy-hr*.25}Z" fill="${c}"/>`;
+ if(k)s+=E(hx-hr*.1,hy+hr*.35,hr*.5,hr*.42,k);
+ if(g)s+=E(hx+hr*.5,hy+hr*.75,hr*.5,hr*.4,g);
+ if(m)s+=L(hx-hr*.7,hy+1,hx+hr*.8,hy-1,m,hr*.3);
+ s+=E(hx+hr*.3,hy-hr*.12,2.300,2.300,'#fff')+E(hx+hr*.3,hy-hr*.12,1.700,1.700,'#111');
+ if(sw)s+=`<path d="M0 70q15-5 30 0t30 0 30 0 30 0V90H0Z" fill="#4f9fc0"/>`;
+ return W(s);
+}
+const svgCache={};
+
+// ---------- Instellingen en opslag
+const set=Object.assign({pic:inClaude?'teken':'foto',exo:false,plek:'',tijd:null},store.get('set',{}));
+if(inClaude&&set.pic==='foto')set.pic='teken';
+if(set.tijd&&set.tijd.op!==vandaag())set.tijd=null;
+const saveSet=()=>store.set('set',set);
+let items=store.get('items',{}),fotos=store.get('fotos',{}),wiki=store.get('wiki',{}),db=null,base='',remote={},busy=false;
+const pend=new Set();
+function vandaag(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const klok=(d=new Date())=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+function uid(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}
+function put(...list){for(const o of list){o.u=Math.max(Date.now(),(items[o.id]?.u||0)+1);items[o.id]=o;pend.add(o.id)}
+ if(!store.set('items',items)&&!db)toast('Let op: opslaan op dit apparaat lukt niet');push();render()}
+const del=o=>put({id:o.id,k:o.k,x:1});
+async function push(){if(!db||busy)return;busy=true;
+ try{while(pend.size){const id=pend.values().next().value;pend.delete(id);try{await db.doc(base+'/'+id).set(JSON.parse(JSON.stringify(items[id])))}catch(e){pend.add(id);break}}}finally{busy=false}}
+(async()=>{if(!window.claude)return;try{const[d,u]=await Promise.all([claude.use('db'),claude.use('user')]);if(!d||!u)return;const id=await u.id();if(!id)return;base='data/users/'+id;db=d;let first=true;
+ d.collection(base).onSnapshot(s=>{let ch=false;const seen={};for(const q of s.docs){const o=q.data();if(!o||!o.id||!o.u)continue;seen[o.id]=o.u;if(!items[o.id]||o.u>items[o.id].u){items[o.id]={...o};ch=true}}
+  if(ch){store.set('items',items);if(first)orden();render()}
+  if(first&&!s.metadata?.fromCache){first=false;for(const i in items)if(!(seen[i]>=items[i].u))pend.add(i);push()}},()=>{})}catch{}})();
+addEventListener('online',push);setInterval(push,30000);
+const obs=()=>Object.values(items).filter(o=>o.k==='o'&&!o.x),plekken=()=>Object.values(items).filter(o=>o.k==='p'&&!o.x).sort((a,b)=>a.n.localeCompare(b.n));
+
+// ---------- Plek
+const LOC=document.querySelector('.qrow .loc').innerHTML,GEENGPS=inClaude?'Binnen Claude krijgt de app je locatie niet. Kies een bewaarde plek of plak coördinaten. In je versie op GitHub Pages werkt GPS wel.':'GPS werkt alleen op een https-adres. Kies een plek of plak coördinaten.';
+let fix=null,watch=null;
+const gpsKan=!inClaude&&isSecureContext&&!!navigator.geolocation;
+const GO={enableHighAccuracy:true,maximumAge:10000,timeout:30000},afm=p=>({n:'GPS',lat:p.coords.latitude,lng:p.coords.longitude,a:Math.round(p.coords.accuracy)});
+function gpsUit(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;fix=null}
+function gps(){if(!gpsKan||watch!==null)return;watch=navigator.geolocation.watchPosition(p=>{fix={...afm(p),op:Date.now()};
+  const w=obs().filter(o=>!o.p&&!o.e&&o.wg&&Date.now()-o.wg<120000);if(w.length)put(...w.map(o=>{const q={...o,p:plekNu()};delete q.wg;return q}));else ctx()},
+ e=>{if(e.code!==1){if(!fix)toast('GPS zoekt nog. Buiten gaat het sneller.');return}gpsUit();if(set.plek==='gps'){set.plek='';saveSet()}ctx();toast('Locatie staat uit. Geef toestemming in je browser of kies een plek.')},GO)}
+function hier(){return new Promise((ok,no)=>{if(fix&&Date.now()-fix.op<15000)return ok({n:'GPS',lat:fix.lat,lng:fix.lng,a:fix.a});navigator.geolocation.getCurrentPosition(p=>ok(afm(p)),no,GO)})}
+const locFout=e=>toast(e?.code===1?'Locatie staat uit. Geef toestemming in je browser.':'Je locatie is nu niet te vinden. Probeer het buiten nog eens.');
+document.addEventListener('click',async e=>{const b=e.target.closest('.loc');if(!b)return;const m=b.dataset.loc;
+ if(!gpsKan){if(m==='nu')plekDlg(GEENGPS);else toast(GEENGPS);return}
+ if(m==='nu'){if(set.plek==='gps'){gpsUit()}set.plek='gps';saveSet();ctx();gps();return}
+ b.classList.add('zoekt');try{const p=await hier();
+  if(m==='veld'&&$('pC')){$('pC').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);$('pA').value=Math.min(1000,Math.max(1,p.a));$('pE').hidden=true}
+  if(m==='kaart'&&$('dBird').open){lees();F.p=p;delete F.wg;const y=$('dBird').scrollTop;kaart();$('dBird').scrollTop=y}}catch(x){locFout(x)}b.classList.remove('zoekt')});
+function plekNu(){if(set.plek==='gps')return fix&&Date.now()-fix.op<180000?{n:'GPS',lat:fix.lat,lng:fix.lng,a:fix.a}:null;const p=items[set.plek];return p&&!p.x?{n:p.n,lat:p.lat,lng:p.lng,a:p.a}:null}
+function coords(t){const ok=(a,b)=>{a=+a;b=+b;return Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lng:b}:null};
+ let m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/mlat=(-?\d+\.\d+)&mlon=(-?\d+\.\d+)/)||t.match(/#map=[\d.]+\/(-?\d+\.\d+)\/(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d{2,})\s*[,;\s]\s*(-?\d{1,3}\.\d{2,})/)||t.match(/(-?\d{1,2}),(\d{2,})\s*[;\s]\s*(-?\d{1,3}),(\d{2,})/);
+ if(!m)return null;return m.length===5?ok(m[1]+'.'+m[2],m[3]+'.'+m[4]):ok(m[1],m[2])}
+const MND='jan feb mrt apr mei jun jul aug sep okt nov dec'.split(' ');
+function dagTxt(d){const g=new Date();g.setDate(g.getDate()-1);if(d===vandaag())return'Vandaag';if(d===vandaag(g))return'Gisteren';const[y,m,a]=d.split('-');return+a+' '+MND[m-1]+(+y===new Date().getFullYear()?'':' '+y)}
+function ctx(){const p=plekNu();$('plekTxt').textContent=set.plek==='gps'?(p?'GPS, ± '+p.a+' m':'GPS zoekt…'):p?p.n:'Kies een plek';$('plekBtn').className=p?'':'warn';$('sP').textContent='Plek: '+$('plekTxt').textContent;document.querySelectorAll('[data-loc=nu]').forEach(b=>{b.setAttribute('aria-pressed',set.plek==='gps');b.classList.toggle('zoekt',set.plek==='gps'&&!p)});
+ $('tijdTxt').textContent=set.tijd?dagTxt(set.tijd.d)+(set.tijd.t?' '+set.tijd.t:''):'Nu';$('tijdBtn').className=set.tijd?'warn':''}
+
+// ---------- Zoeken en typen: "3 houtduif over", "zanglijster zingend", "ca 40 kol gans naar zuid"
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’]s\b/g,'').replace(/[^a-z0-9 ]+/g,' ').trim();
+const stem=w=>{w=w.replace(/(.{3,}(?:er|el|ar|eeuw|tje|je))s$/,'$1').replace(/(.{3,})en$/,'$1').replace(/v$/,'f').replace(/z$/,'s').replace(/([a-z])\1/g,'$1').replace(/ie/g,'i');return w};
+for(const s of SP){s.k=norm(s.n);s.j=s.k.replace(/ /g,'');s.ws=s.k.split(' ');s.st=s.ws.map(stem).join('');s.sk=norm(s.s)}
+const NUM={een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,vijftien:15,twintig:20,dertig:30,veertig:40,vijftig:50,honderd:100};
+function getal(w){if(/^\d{1,5}$/.test(w))return+w;if(NUM[w])return NUM[w];const E='een twee drie vier vijf zes zeven acht negen'.split(' '),T={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
+ if(T[w])return T[w];const t={dertien:13,veertien:14,zestien:16,zeventien:17,achttien:18,negentien:19,duizend:1000}[w];if(t)return t;
+ for(const k in T)if(w.endsWith('en'+k)){const i=E.indexOf(w.slice(0,-k.length-2));if(i>=0)return T[k]+i+1}
+ const m=w.match(/^(.+)honderd$/);if(m){const i=E.indexOf(m[1]);if(i>=0)return(i+1)*100}return 0}
+const ACTW={overgevlogen:'overvliegend',langsvliegend:'overvliegend',roepende:'roepend',zingende:'baltsend / zingend',baltsende:'baltsend / zingend',foeragerende:'foeragerend',jagende:'jagend',rustende:'rustend',alarmerende:'alarmerend',dode:'vondst (dood)',over:'overvliegend',overvliegend:'overvliegend',overvliegende:'overvliegend',vliegend:'overvliegend',roepend:'roepend',roept:'roepend',roep:'roepend',zingend:'baltsend / zingend',zingt:'baltsend / zingend',zang:'baltsend / zingend',baltsend:'baltsend / zingend',foeragerend:'foeragerend',etend:'foeragerend',jagend:'jagend',rustend:'rustend',slapend:'rustend',alarmerend:'alarmerend',nestbouw:'nestbouw',dood:'vondst (dood)'};
+const DIR={n:'noord',noord:'noord',z:'zuid',zuid:'zuid',o:'oost',oost:'oost',w:'west',west:'west',no:'noordoost',noordoost:'noordoost',nw:'noordwest',noordwest:'noordwest',zo:'zuidoost',zuidoost:'zuidoost',zw:'zuidwest',zuidwest:'zuidwest'};
+const GEH=['roepend','baltsend / zingend','alarmerend'];
+function parse(t){const r={c:1},rest=[];let note='';t=t.replace(/\(([^)]*)\)/,(_,a)=>{note=a.trim();return' '});if(note)r.note=note;
+ if(/\?/.test(t))r.q=1;if(/♂/.test(t))r.sex='M';if(/♀/.test(t))r.sex='F';
+ t=t.replace(/(\d+)\s*[x×](?=\s|$)/gi,'$1 ').replace(/(\d+)([a-z])/gi,'$1 $2').replace(/~\s*/,'ca ').replace(/(\d)\+/,'ca $1');
+ const w=norm(t).split(' ').filter(Boolean);
+ for(let i=0;i<w.length;i++){const a=w[i];
+  if(getal(a)){r.c=getal(a);r.num=1}
+  else if(/^(ca|circa|ongeveer)$/.test(a))r.cm='schatting';
+  else if(/^(man|mannetje|mannetjes)$/.test(a))r.sex='M';else if(/^(vrouw|vrouwtje|vrouwtjes)$/.test(a))r.sex='F';
+  else if(/^(juv|juveniel|juveniele)$/.test(a))r.ls='juveniel';else if(/^(ad|adult|adulte)$/.test(a))r.ls='adult';
+  else if(/^(misschien|onzeker)$/.test(a))r.q=1;
+  else if(ACTW[a])r.act=ACTW[a];else if(a==='gezien'&&w[i+1]==='en'&&w[i+2]==='gehoord'){r.met='gezien en gehoord';i+=2}else if(a==='gehoord')r.met='gehoord';else if(a==='gezien')r.met='gezien';
+  else if(a==='naar'&&DIR[w[i+1]]){r.act='overvliegend '+DIR[w[++i]]}
+  else if(r.act==='overvliegend'&&DIR[a])r.act='overvliegend '+DIR[a];
+  else rest.push(a)}
+ if(GEH.includes(r.act))r.met??='gehoord';
+ r.zoek=rest.join(' ');return r}
+let freq={},vast={};const telF=()=>{freq={};for(const o of obs())freq[o.s]=(freq[o.s]||0)+1};const orden=()=>{telF();vast={...freq}};
+function zoek(z,exo=set.exo){if(!z)return[];const ws=z.split(' '),j=ws.join(''),st=ws.map(stem).join(''),out=[];
+ for(const s of SP){if(s.e&&!exo)continue;let p=0;
+  if(s.j===j)p=100;else if(s.st===st)p=95;else if(s.j.startsWith(j))p=80;else if(st.length>2&&s.st.startsWith(st))p=75;
+  else{let i=0;for(const x of s.ws)if(i<ws.length&&(x.startsWith(ws[i])||(ws[i].length>3&&stem(x).startsWith(stem(ws[i])))))i++;
+   if(i===ws.length)p=ws.length>1?70:60;
+   else if(st.length>2&&(s.st.endsWith(st)))p=58;else if(j.length>2&&(s.j.includes(j)||(st.length>2&&s.st.includes(st))))p=40;else if(j.length>3&&s.sk.startsWith(z))p=50}
+  if(p){if(p<95)p+=-s.z*4+Math.min(8,(freq[s.s]||0)*2)-(s.vaag?6:0)+(s.n.includes('/')?10:0);out.push([p,s])}}
+ return out.sort((a,b)=>b[0]-a[0]||a[1].z-b[1].z||a[1].i-b[1].i).map(x=>x[1])}
+
+// ---------- Plaatjes
+function pic(s){if(set.pic==='uit')return'';const f=fotos[s.s]||(set.pic==='foto'&&wiki[s.s]?.u);
+ return`<span class="pic" data-s="${esc(s.s)}">${f?`<img alt="" loading="lazy" src="${esc(f)}">`:svgCache[s.s]??=draw(s)}</span>`}
+let wikiT;const gevraagd=new Set();
+function haalFotos(){if(inClaude||set.pic!=='foto')return;clearTimeout(wikiT);wikiT=setTimeout(async()=>{
+ const nodig=[...new Set([...document.querySelectorAll('.pic')].map(e=>e.dataset.s))].filter(s=>!(s in wiki)&&!gevraagd.has(s)&&!fotos[s]).slice(0,50);if(!nodig.length)return;nodig.forEach(s=>gevraagd.add(s));
+ try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'330',pilimit:'50',titles:nodig.join('|')}));if(!r.ok)return;const q=(await r.json()).query||{},map={};
+  for(const x of[...q.normalized||[],...q.redirects||[]])map[x.from]=x.to;const pg={};for(const p of q.pages||[])pg[p.title]=p;
+  for(const s of nodig){let t=s;for(let i=0;i<4&&map[t];i++)t=map[t];const p=pg[t];wiki[s]=p?.thumbnail?.source?.startsWith('https://')?{u:p.thumbnail.source,f:p.pageimage}:0}
+  store.set('wiki',wiki);document.querySelectorAll('.pic').forEach(e=>{const w=wiki[e.dataset.s];if(w&&!fotos[e.dataset.s]&&!e.querySelector('img'))e.innerHTML=`<img alt="" src="${esc(w.u)}">`});haalFotos()}catch{}},250)}
+addEventListener('error',e=>{const t=e.target;if(t?.tagName==='IMG'&&t.parentNode?.dataset?.s){const s=BY[t.parentNode.dataset.s];if(s)t.parentNode.innerHTML=draw(s)}},true);
+
+// ---------- Invoerscherm
+let view='Invoer',cat='veel',max=36,laatst=null,cur=[];
+$('cats').innerHTML=CATS.map(c=>`<button class="chip" data-c="${c[0]}">${esc(c[1])}</button>`).join('');
+const ZZ={3:'zeldzaam',4:'zeer zeldzaam'};
+function grid(){const t=$('q').value,p=parse(t);$('qx').hidden=!t;
+ const telD=set.tijd?.d||vandaag(),tel={};for(const o of obs())if(o.d===telD)tel[o.s]=(tel[o.s]||0)+o.c;
+ let L;if(p.zoek)L=zoek(p.zoek);else if(cat==='veel'){const eigen=SP.filter(s=>vast[s.s]).sort((a,b)=>vast[b.s]-vast[a.s]);L=[...new Set([...eigen.slice(0,18),...COMMON])]}
+ else L=SP.filter(s=>s.cat===cat&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z||a.vaag-b.vaag||a.i-b.i);
+ cur=L;
+ document.querySelectorAll('#cats button').forEach(b=>b.setAttribute('aria-pressed',!p.zoek&&b.dataset.c===cat));$('cats').hidden=!!p.zoek;
+ $('grid').innerHTML=L.slice(0,max).map(s=>`<div class="tile"><button class="main" data-o="${s.i}">${pic(s)}<span class="nm"><span>${esc(s.n)}${ZZ[s.z]&&!s.vaag?`<small>${ZZ[s.z]}</small>`:''}</span></span></button><button class="plus" data-p="${s.i}" aria-label="${p.c} ${esc(s.n)} toevoegen"><i>+</i></button>${tel[s.s]?`<span class="seen">${tel[s.s]}</span>`:''}</div>`).join('');
+ $('more').hidden=L.length<=max;
+ const exo=p.zoek&&!L.length&&!set.exo&&zoek(p.zoek,true)[0];$('none').hidden=!!L.length;$('none').textContent=exo?`${exo.n} is een ingeburgerde exoot. Zet die soorten aan bij Instellingen.`:'Geen vogel gevonden. Probeer een deel van de naam.';
+ const d=[];if(p.num||p.c>1)d.push(p.c+'×');if(p.act)d.push(p.act);if(p.sex)d.push(p.sex==='M'?'man':'vrouw');if(p.ls)d.push(p.ls);if(p.met)d.push(p.met);if(p.cm)d.push(p.cm);if(p.q)d.push('onzeker');if(p.note)d.push('“'+p.note+'”');
+ $('hint').hidden=!t||!(d.length||L.length);$('hint').textContent=(d.length?d.join(', ')+'. ':'')+(p.zoek&&L[0]?`Enter voegt ${L[0].n} toe.`:d.length?'Kies nu een vogel.':'');haalFotos()}
+function nieuw(s,p={}){const n=new Date();return{id:uid(),k:'o',s:s.s,n:s.n,c:p.c||1,d:set.tijd?.d||vandaag(n),t:set.tijd?set.tijd.t||'':klok(n),p:plekNu(),act:p.act||'ter plaatse',met:p.met||'gezien',sex:p.sex||'U',ls:p.ls||'',cm:p.cm||'exact aantal',q:p.q?1:0,note:p.note||'',ob:0,e:0,...(set.plek==='gps'&&!plekNu()?{wg:Date.now()}:{})}}
+function voeg(s){const o=nieuw(s,parse($('q').value));$('q').value='';put(o);meld(o)}
+const meld=o=>toast(`${o.c} ${o.n} toegevoegd${o.p?'':', '+(o.wg?'plek volgt via GPS':'nog zonder plek')}`,()=>del(o));
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)voeg(SP[b.dataset.p]);else open(nieuw(SP[b.dataset.o],parse($('q').value)),true)};
+$('q').oninput=()=>{max=36;grid()};
+$('q').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(parse($('q').value).zoek&&cur[0]){voeg(cur[0])}}};
+$('qx').onclick=()=>{$('q').value='';grid();$('q').focus()};
+$('cats').onclick=e=>{const b=e.target.closest('button');if(b){orden();cat=b.dataset.c;max=36;grid();b.scrollIntoView({inline:'center',block:'nearest'})}};
+$('more').onclick=()=>{max+=60;grid()};
+let toastT;function toast(t,undo){const e=$('toast');e.hidden=false;e.firstChild.textContent=t;e.lastChild.hidden=!undo;e.lastChild.onclick=()=>{e.hidden=true;undo()};clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,6000)}
+
+// ---------- Inspreken: haalt meerdere vogels uit gewone zinnen
+const EXACT={},kort=w=>stem(w.replace(/tjes?$/,'')),kort2=w=>stem(w.replace(/jes?$/,''));
+for(const x of SP)EXACT[x.st]??=x;for(const x of SP){if(/^\S+ (\(.*\) )?onbekend$/.test(x.n)){const k=x.ws[0],e=EXACT[stem(k)];if(!e||(e.vaag&&x.n.includes('/')))EXACT[stem(k)]=x}}
+for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','bosuil mannetje':'Bosuil'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
+const STOP=new Set('en de het een ik zag hoorde heb daar hier nog ook met van op in er is was zijn waren ca circa ongeveer naar dan die dat deze stuk stuks of te maar toen weer net man mannetje mannetjes vrouw vrouwtje vrouwtjes juv juveniel juveniele ad adult adulte misschien onzeker gezien gehoord boven langs wat paar'.split(' '));
+const isSt=w=>STOP.has(w)||!!getal(w)||w in ACTW;
+function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
+const FUZ=SP.filter(x=>!x.vaag&&x.z<4),fuzC={};
+function lijkt(k){if(k.length<6)return null;if(k in fuzC)return fuzC[k];const m=k.length>=9?2:1;let best=null,d=m+1;for(const x of FUZ){const l=lev(k,x.st,m);if(l<d){d=l;best=x}}return fuzC[k]=best}
+function vogelBij(w,i){for(let n=Math.min(5,w.length-i);n;n--){const p=w.slice(i,i+n);if(n===1&&isSt(p[0]))continue;const x=EXACT[p.map(stem).join('')]||EXACT[p.map(kort).join('')]||EXACT[p.map(kort2).join('')];if(x)return{x,n}}
+ if(!isSt(w[i]))for(let n=Math.min(3,w.length-i);n;n--){const p=w.slice(i,i+n);if(p.some(isSt))continue;const x=lijkt(p.map(stem).join(''));if(x)return{x,n,f:1}}return null}
+function ontleed(tekst){const uit=[],rest=[];let c=null;const SX=/^(man|vrouw)(netjes?|tjes?)?$/,sluit=()=>{if(c?.x){const i=c.w.findIndex(a=>SX.test(a)),z=i<0?'':c.w[i][0],j=i<0?-1:c.w.findIndex((a,n)=>n>i&&SX.test(a)&&a[0]!==z);
+  if(j>0){const over=c.w.slice(j+1);for(const d of[[...c.w.slice(0,i+1),...over],c.w.slice(i+1)])uit.push({s:c.x,p:parse(d.join(' ')),f:c.f})}else uit.push({s:c.x,p:parse(c.w.join(' ')),f:c.f})}c=null};
+ tekst=tekst.toLowerCase().replace(/gezien en gehoord/g,'gezien_en_gehoord').replace(/(\d)\.(\d{3})\b/g,'$1$2').replace(/(\d+)\s*[x×](?=\s|$)/g,'$1 ');
+ for(const deel of tekst.split(/[.,;:!\n]+|\ben\b/)){const w=norm(deel.replace(/\?/g,' onzeker ').replace(/gezien_en_gehoord/g,'gezienengehoord')).split(' ').filter(Boolean);if(!w.length)continue;
+  const V=[];for(let i=0;i<w.length;){const v=vogelBij(w,i);if(v){V.push({i,...v});i+=v.n}else i++}
+  if(V.length&&c?.x)sluit();
+  for(let i=0;i<w.length;){const v=V.find(v=>v.i===i);
+   if(v){if(c?.x)sluit();c??={w:[]};c.x=v.x;c.f=v.f;i+=v.n;continue}
+   const a=w[i++];if(c?.x&&getal(a)&&V.some(v=>v.i>=i))sluit();
+   c??={w:[]};if(a==='gezienengehoord')c.w.push('gezien','en','gehoord');else if(isSt(a)||(DIR[a]&&a.length>2))c.w.push(a);else rest.push(a)}}
+ sluit();return{uit,rest}}
+const Rec=!inClaude&&(window.SpeechRecognition||window.webkitSpeechRecognition);
+let dict=null,rec=null,luister=false,stil=0,vast0='',weg=new Set(),spraakKan=!!Rec,rij0=[];
+if(window.claude)claude.use('dictation').then(d=>{if(!d)return;dict=d;spraakKan=true;
+ d.onPartial(({text})=>{if(luister){$('sT').value=vast0+text;toonS()}});d.onFinal(({text})=>{if(!$('dSpraak').open)return;vast0=(vast0+text).trimStart();$('sT').value=vast0;toonS()});
+ d.onState(({state,reason})=>{const was=luister;luister=state!=='idle';if(!luister&&reason==='unavailable')spraakKan=false;if(was!==luister)micUI(luister||['stopped','viewer_stopped','hidden'].includes(reason)?'':'Luisteren stopte. Tik nog eens, of gebruik de microfoon op je toetsenbord.')})}).catch(()=>{});
+const TB='Tik in het tekstvak en gebruik de microfoon op je toetsenbord. Noem gerust meerdere vogels achter elkaar.';
+function micUI(t){$('sMic').classList.toggle('aan',luister);$('sMicT').textContent=luister?'Ik luister, tik om te stoppen':spraakKan?'Start met praten':'Open toetsenbord';$('sHint').textContent=t||(luister?'Zeg aantal, vogel en wat hij deed. Noem gerust meerdere vogels.':spraakKan?'':TB)}
+function plak(t){return vast0+(vast0&&!/[\s,]$/.test(vast0)?', ':'')+t}
+function webStart(){rec=new Rec();rec.lang='nl-NL';rec.interimResults=true;rec.continuous=false;let t='',fout='';const ik=rec;
+ rec.onresult=e=>{if(ik!==rec)return;t=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();stil=0;$('sT').value=plak(t);toonS()};
+ rec.onerror=e=>{fout=e.error};
+ rec.onend=()=>{if(ik!==rec)return;if(t){vast0=plak(t);$('sT').value=vast0;toonS()}
+  if(luister&&(!fout||fout==='no-speech')&&++stil<4){setTimeout(()=>{if(luister&&ik===rec)try{webStart()}catch{luister=false;micUI()}},150);return}
+  luister=false;rec=null;if(['not-allowed','service-not-allowed','language-not-supported'].includes(fout))spraakKan=false;
+  micUI(fout==='not-allowed'||fout==='service-not-allowed'?'De microfoon mag hier niet gebruikt worden. Geef toestemming in je browser, of gebruik de microfoon op je toetsenbord.':fout==='audio-capture'?'Geen microfoon gevonden.':fout==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':'')};
+ rec.start()}
+function stopS(){if(dict&&luister){dict.stop().catch(()=>{});return}if(rec){luister=false;try{rec.stop()}catch{}micUI()}}
+function startS(){if(luister)return stopS();vast0=$('sT').value.trim();stil=0;
+ if(dict&&spraakKan){if(vast0)vast0+=', ';luister=true;micUI();dict.start({language:'nl'}).catch(x=>{luister=false;if(x?.code==='unavailable')spraakKan=false;micUI(x?.code==='not_granted'?'De microfoon staat uit voor deze app. Gebruik de microfoon op je toetsenbord.':x?.code==='stopped'?'':'Luisteren lukt nu niet. Gebruik de microfoon op je toetsenbord.')});return}
+ if(Rec&&spraakKan){luister=true;micUI();try{webStart()}catch{luister=false;spraakKan=false;micUI()}return}
+ micUI();$('sT').focus()}
+function toonS(){const{uit,rest}=ontleed($('sT').value);rij0=uit.map((x,i)=>({...x,k:i+x.s.n})).filter(x=>!weg.has(x.k));
+ $('sR').innerHTML=rij0.map(x=>{const p=x.p;return`<div class="srow">${pic(x.s)}<span><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm].filter(Boolean).map(esc).join(', ')}${x.f?' <span class="bad">Klopt deze vogel?</span>':p.q?' <span class="bad">onzeker</span>':''}</span></span><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} weglaten" style="font-size:24px">×</button></div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
+ $('sOk').disabled=!rij0.length;$('sOk').textContent=rij0.length>1?`Voeg ${rij0.length} toe`:'Voeg toe';haalFotos()}
+function wisS(){vast0='';$('sT').value='';weg.clear();toonS()}
+$('mic').onclick=()=>{wisS();$('dSpraak').showModal();micUI();startS()};
+$('sMic').onclick=startS;
+$('sT').oninput=()=>{if(luister&&rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}micUI()}else if(luister)stopS();vast0=$('sT').value;toonS()};
+$('sLeeg').onclick=()=>{if(rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}micUI()}else stopS();wisS()};
+$('sR').onclick=e=>{const b=e.target.closest('[data-w]');if(b){weg.add(b.dataset.w);toonS()}};
+$('sOk').onclick=()=>{const L=rij0.map(x=>nieuw(x.s,x.p));if(!L.length)return;$('dSpraak').close();put(...L);if(L.length===1)meld(L[0]);else toast(`${L.length} waarnemingen toegevoegd${L[0].p?'':', nog zonder plek'}`,()=>put(...L.map(o=>({id:o.id,k:o.k,x:1}))))};
+$('sP').onclick=()=>plekDlg();
+$('dSpraak').onclick=e=>{if(e.target===$('dSpraak')||e.target.closest('[data-x]'))$('dSpraak').close()};
+$('dSpraak').addEventListener('close',()=>{if(rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}}else stopS()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec)stopS()});
+
+// ---------- Vogelkaart: toevoegen en wijzigen
+let F=null,isNieuw=true,meer=false;
+const ACTS=['ter plaatse','overvliegend','roepend','baltsend / zingend','foeragerend'];
+const ACTX='rustend;jagend;pleisterend;opvliegend;alarmerend;overvliegend noord;overvliegend noordoost;overvliegend oost;overvliegend zuidoost;overvliegend zuid;overvliegend zuidwest;overvliegend west;overvliegend noordwest;paar in broedbiotoop;baltsend paar (ook paring);nestbouw;transport voedsel of ontlasting;bezet nest;bezet nest met jongen;pas uitgevlogen/dons jongen;slaapplaats;ziek/gewond;vondst (dood);slachtoffer verkeer;slachtoffer raambotsing'.split(';');
+const METS=['gezien','gehoord','gezien en gehoord'],LS=['adult','adult zomerkleed','adult winterkleed','juveniel','eerste winter','eerste kalenderjaar','tweede kalenderjaar','onvolwassen','pullus','zomerkleed','winterkleed'];
+const chips=(k,a,lab=x=>x)=>`<div class="chips">${a.map(x=>`<button class="chip" data-k="${k}" data-v="${esc(x)}" aria-pressed="${String(F[k])===String(x)}">${esc(lab(x))}</button>`).join('')}</div>`;
+const opt=(a,v,leeg)=>(leeg!=null?`<option value="">${leeg}</option>`:'')+a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+function open(o,nw){F=JSON.parse(JSON.stringify(o));isNieuw=nw;meer=!nw;kaart();$('dBird').showModal()}
+function kaart(){const s=BY[F.s]||{n:F.n,s:F.s,f:'s'},vast=F.e,w=set.pic==='foto'&&!fotos[F.s]&&wiki[F.s];
+ $('dBird').innerHTML=`<div class="dh">${pic(s)}<div><h2 id="bNaam">${esc(F.n)}</h2><p class="note"><i>${esc(F.s)}</i></p></div><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
+ <div class="db">${vast?`<p class="note">Deze staat al in een importbestand. Zet hem terug om te wijzigen.</p>`:''}<fieldset ${vast?'disabled':''} style="border:0;margin:0;padding:0;display:grid;gap:16px">
+ <div><div class="cnt"><button data-n="-1" aria-label="Eén minder">−</button><input id="fC" inputmode="numeric" aria-label="Aantal" value="${F.c}"><button data-n="1" aria-label="Eén meer">+</button></div>
+ <div class="chips" style="margin-top:10px">${[2,5,10,20,50,100].map(x=>`<button class="chip" data-k="c" data-v="${x}" aria-pressed="${F.c===x}">${x}</button>`).join('')}</div></div>
+ <div><p class="h">Wat deed hij?</p>${chips('act',F.act&&!ACTS.includes(F.act)?[...ACTS,F.act]:ACTS,x=>x==='baltsend / zingend'?'zingend':x)}</div>
+ <div><p class="h">Hoe opgemerkt?</p>${chips('met',METS)}</div>
+ <div class="lrow"><label>Plek<select id="fP"><option value="">${F.p?esc(F.p.n==='GPS'?'GPS-locatie, ± '+F.p.a+' m':F.p.n):F.wg?'GPS zoekt je plek…':'Nog geen plek'}</option>${plekken().map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join('')}</select></label><button class="loc" data-loc="kaart" aria-label="Gebruik mijn huidige locatie">${LOC}</button></div>
+ <details id="fM"${meer?' open':''}><summary>Meer details</summary><div>
+ <div>${chips('sex',['U','M','F'],x=>({U:'Geslacht onbekend',M:'Man',F:'Vrouw'})[x])}</div>
+ <div class="two"><label>Ander gedrag<select id="fAct">${opt(ACTX,F.act,'Kies…')}</select></label><label>Kleed of leeftijd<select id="fLs">${opt(LS,F.ls,'Onbekend')}</select></label></div>
+ <div class="two"><label>Datum<input type="date" id="fD" max="${vandaag()}" value="${esc(F.d)}"></label><label>Tijd<input type="time" id="fT" value="${esc(F.t)}"></label></div>
+ <label>Opmerking<textarea id="fN" rows="2">${esc(F.note)}</textarea></label>
+ <div><label class="check"><input type="checkbox" id="fQ"${F.q?' checked':''}>Ik twijfel over de soort</label><label class="check"><input type="checkbox" id="fS"${F.cm==='schatting'?' checked':''}>Aantal is geschat</label><label class="check"><input type="checkbox" id="fO"${F.ob?' checked':''}>Plek afschermen op waarneming.nl</label></div>
+ </div></details></fieldset>
+ ${set.pic!=='uit'?`<p class="note"><button data-foto style="text-decoration:underline;min-height:44px">${fotos[F.s]?'Andere eigen foto':'Eigen foto als plaatje'}</button>${fotos[F.s]?' <button data-fotoweg style="text-decoration:underline;min-height:44px;margin-left:12px">Verwijder foto</button>':''}${w?` <a style="margin-left:12px" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(w.f||''))}">Foto: maker en licentie</a>`:''}</p>`:''}</div>
+ <div class="foot">${vast?'<button class="btn" data-terug>Zet terug bij nieuw</button>':`<button class="btn" data-ok>${isNieuw?'Voeg toe':'Bewaar'}</button>`}${isNieuw?'':'<button class="btn alt" data-weg>Verwijder</button>'}</div>`;haalFotos()}
+function lees(){const c=parseInt($('fC').value,10);F.c=c>0?Math.min(c,999999):1;F.note=$('fN').value.trim();F.d=$('fD').value||F.d;F.t=$('fT').value;F.q=$('fQ').checked?1:0;F.cm=$('fS').checked?'schatting':'exact aantal';F.ob=$('fO').checked?1:0;F.ls=$('fLs').value;if($('fAct').value)F.act=$('fAct').value;const p=items[$('fP').value];if(p){F.p={n:p.n,lat:p.lat,lng:p.lng,a:p.a};delete F.wg}meer=$('fM').open}
+$('dBird').onclick=e=>{if(e.target===$('dBird'))return $('dBird').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset;if('x'in a)return $('dBird').close();
+ lees();if(a.n)F.c=Math.max(1,F.c+ +a.n);
+ if(a.k){F[a.k]=a.k==='c'?+a.v:a.v;if(a.k==='act'&&GEH.includes(a.v)&&F.met==='gezien')F.met='gehoord';if(a.k==='act'&&!GEH.includes(a.v)&&F.met==='gehoord')F.met='gezien'}
+ if(a.n||a.k){const y=$('dBird').scrollTop;if(a.k==='act')$('fAct').value='';kaart();$('dBird').scrollTop=y;const q=a.n?`[data-n="${a.n}"]`:`[data-k="${a.k}"][data-v="${CSS.escape(a.v)}"]`;$('dBird').querySelector(q)?.focus();return}
+ if('ok'in a){$('dBird').close();if(isNieuw)$('q').value='';put(F);isNieuw?meld(F):toast('Bewaard')}
+ if('weg'in a){const o=items[F.id];$('dBird').close();del(o);toast(o.n+' verwijderd',()=>put({...o}))}
+ if('terug'in a){F.e=0;put(F);kaart()}
+ if('foto'in a)$('foto').click();
+ if('fotoweg'in a){delete fotos[F.s];store.set('fotos',fotos);kaart();render()}};
+$('dBird').addEventListener('change',e=>{if(e.target.id==='fAct'){lees();const y=$('dBird').scrollTop;kaart();$('dBird').scrollTop=y}});
+$('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!F)return;try{const b=await createImageBitmap(f),c=document.createElement('canvas');c.width=320;c.height=240;const k=Math.max(320/b.width,240/b.height);c.getContext('2d').drawImage(b,(320-b.width*k)/2,(240-b.height*k)/2,b.width*k,b.height*k);fotos[F.s]=c.toDataURL('image/jpeg',.75);if(!store.set('fotos',fotos)){delete fotos[F.s];toast('Geen ruimte meer voor foto’s op dit apparaat')}kaart();render()}catch{toast('Deze foto kan niet worden gelezen')}};
+
+// ---------- Plek, tijd, instellingen
+function plekDlg(uitleg){$('dPlek').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Waar ben je?</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db">
+ ${typeof uitleg==='string'?`<p class="note">${uitleg}</p>`:''}${gpsKan?`<button class="btn" data-gps>Gebruik mijn GPS</button>`:''}
+ ${plekken().map(p=>`<div class="prow"><button class="chip" data-id="${esc(p.id)}" aria-pressed="${set.plek===p.id}">${esc(p.n)}</button><button class="icon" data-d="${esc(p.id)}" aria-label="Verwijder ${esc(p.n)}" style="font-size:24px">×</button></div>`).join('')}
+ <p class="h" style="margin:6px 0 0">Nieuwe plek</p>
+ <label>Naam<input id="pN" autocomplete="off" placeholder="Tuin, Oostvaardersplassen…"></label>
+ <div class="lrow"><label>Coördinaten of kaartlink<input id="pC" autocomplete="off" placeholder="52.4512, 5.3561"></label>${gpsKan?`<button class="loc" data-loc="veld" aria-label="Vul mijn huidige locatie in">${LOC}</button>`:''}</div>
+ <p class="note">Houd in Google Maps de plek ingedrukt, kopieer de coördinaten en plak ze hier.</p>
+ <label>Nauwkeurigheid in meters<input id="pA" inputmode="numeric" value="50"></label><p id="pE" role="alert" class="h" style="color:var(--hot);margin:0" hidden></p></div>
+ <div class="foot"><button class="btn" data-ok>Bewaar en gebruik</button></div>`;if(!$('dPlek').open)$('dPlek').showModal()}
+$('plekBtn').onclick=()=>plekDlg();
+function kies(id){if(id!=='gps')gpsUit();set.plek=id;saveSet();$('dPlek').close();render()}
+$('dPlek').onclick=e=>{if(e.target===$('dPlek'))return $('dPlek').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset;if('x'in a)$('dPlek').close();if(a.id)kies(a.id);if('gps'in a){kies('gps');gps()}
+ if(a.d){const p=items[a.d];del(p);plekDlg();toast(p.n+' verwijderd',()=>put({...p}))}
+ if('ok'in a){const t=$('pC').value.trim(),c=coords(t),n=$('pN').value.trim(),er=x=>{$('pE').hidden=false;$('pE').textContent=x};if(!c)return er(/goo\.gl/.test(t)?'Een korte kaartlink bevat geen coördinaten. Plak de coördinaten zelf.':'Plak coördinaten zoals 52.4512, 5.3561.');
+  const p={id:uid(),k:'p',n:n||c.lat.toFixed(4)+', '+c.lng.toFixed(4),...c,a:Math.min(1000,Math.max(1,parseInt($('pA').value,10)||50))};put(p);kies(p.id)}};
+function tijdDlg(){const t=set.tijd;$('dTijd').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Wanneer zag je ze?</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db"><button class="btn" data-nu>Nu, elke vogel met de huidige tijd</button><p class="h" style="margin:6px 0 0">Of achteraf invoeren</p><div class="two"><label>Datum<input type="date" id="tD" max="${vandaag()}" value="${t?.d||vandaag()}"></label><label>Tijd (mag leeg)<input type="time" id="tT" value="${t?.t||''}"></label></div></div><div class="foot"><button class="btn alt" data-ok>Gebruik deze datum</button></div>`;$('dTijd').showModal()}
+$('tijdBtn').onclick=tijdDlg;
+$('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
+function instDlg(){const P=inClaude?[['teken','Tekening'],['uit','Uit']]:[['foto','Foto’s'],['teken','Tekening'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Per soort kun je op de vogelkaart een eigen foto kiezen.':'Foto’s komen van Wikipedia. Zonder internet zie je een tekening.'}</p></div>
+ <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon ook ingeburgerde exoten, zoals Nijlgans en Halsbandparkiet</label>
+ <p class="note">${SP.length} vogels: inheems, trekvogels en dwaalgasten. Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
+$('gear').onclick=instDlg;
+$('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
+$('dInst').onchange=e=>{if(e.target.id==='iE'){set.exo=e.target.checked;saveSet();render()}};
+
+// ---------- Lijst
+let lMax=150;
+function lijst(){const L=obs().sort((a,b)=>(b.d+(b.t||'')).localeCompare(a.d+(a.t||''))||b.u-a.u);let d='',h='';
+ for(const o of L.slice(0,lMax)){if(o.d!==d){d=o.d;const D=L.filter(x=>x.d===d);h+=`<h2 class="day">${dagTxt(d)}, ${new Set(D.map(x=>x.s)).size} soorten</h2>`}
+  h+=`<button class="row" data-id="${esc(o.id)}">${pic(BY[o.s]||{n:o.n,s:o.s,f:'s'})}<span><b>${esc(o.n)}${o.q?' ?':''}</b><span class="meta">${[o.t,o.act==='baltsend / zingend'?'zingend':o.act,o.sex==='M'?'man':o.sex==='F'?'vrouw':'',o.p?.n].filter(Boolean).map(esc).join(', ')}${o.p?'':' <span class="bad">plek ontbreekt</span>'}${o.e?' (in importbestand)':''}</span></span><span class="n">${esc(o.c)}</span></button>`}
+ if(L.length>lMax)h+='<button class="btn alt" data-m style="margin-top:16px">Toon oudere</button>';
+ $('list').innerHTML=h||'<p class="empty note">Nog geen waarnemingen. Tik bij Invoeren op de + van een vogel.</p>';haalFotos()}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('m'in b.dataset){lMax+=200;lijst()}else if(items[b.dataset.id])open(items[b.dataset.id],false)};
+
+// ---------- Uploaden
+const nieuwe=()=>obs().filter(o=>!o.e),klaar=()=>nieuwe().filter(o=>o.p).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,5000);
+function upl(){const k=klaar(),z=nieuwe().filter(o=>!o.p),p=plekNu(),l=Math.max(0,...obs().map(o=>o.e||0)),q=obs().filter(o=>l&&o.e===l);
+ $('kTitel').textContent=k.length?`${k.length} ${k.length===1?'waarneming':'waarnemingen'} klaar`:'Niets nieuws te uploaden';$('kSub').textContent=k.length?`${new Set(k.map(o=>o.s)).size} soorten, ${new Set(k.map(o=>o.d)).size===1?dagTxt(k[0].d).toLowerCase():new Set(k.map(o=>o.d)).size+' dagen'}`:'Voer eerst vogels in, dan maak je hier het bestand.';
+ $('kWarn').innerHTML=z.length?`<div class="warnbox"><p><b>${z.length} zonder plek.</b> Waarneming.nl vraagt altijd een plek, dus deze gaan nog niet mee.</p><button class="btn" id="geef">${p?'Geef ze '+esc(p.n):'Kies een plek'}</button></div>`:'';
+ if(z.length)$('geef').onclick=()=>p?put(...z.map(o=>({...o,p}))):plekDlg();
+ $('save').disabled=!k.length;$('undoStep').hidden=!q.length;$('undoTxt').textContent=`Bij een fout neemt waarneming.nl niets over. Zet de laatste ${q.length} dan terug en verbeter de fout uit de e-mail. Doe dit niet na een gelukte import.`}
+$('undoExp').onclick=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));put(...obs().filter(o=>l&&o.e===l).map(o=>({...o,e:0})));$('saveMsg').hidden=true};
+const KOL=['date','time','scientific name','lat','lng','accuracy','number','notes','sex','is certain','activity','life stage','method','counting method','uuid','obscurity'];
+const rij=o=>[o.d,o.t||'',o.s,+(+o.p.lat).toFixed(6),+(+o.p.lng).toFixed(6),o.p.a<=1000?Math.max(1,Math.round(o.p.a)):999,o.c,o.note||'',o.sex||'U',o.q?'False':'True',o.act||'',o.ls||'',o.met||'',o.cm||'',o.id,o.ob?1:''];
+function crc(b){let c=~0;for(const x of b){c^=x;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}return~c>>>0}
+function zip(files){const en=new TextEncoder,out=[],cen=[];let off=0;for(const[n,t]of files){const N=en.encode(n),D=en.encode(t),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46)),s=crc(D);
+  h.setUint32(0,0x04034b50,1);c.setUint32(0,0x02014b50,1);c.setUint16(4,20,1);for(const[v,o]of[[h,4],[c,6]]){v.setUint16(o,20,1);v.setUint16(o+2,2048,1);v.setUint16(o+8,33,1);v.setUint32(o+10,s,1);v.setUint32(o+14,D.length,1);v.setUint32(o+18,D.length,1);v.setUint16(o+22,N.length,1)}
+  h.setUint16(10,0,1);h.setUint16(12,33,1);c.setUint16(12,0,1);c.setUint16(14,33,1);c.setUint32(42,off,1);out.push(new Uint8Array(h.buffer),N,D);cen.push(new Uint8Array(c.buffer),N);off+=30+N.length+D.length}
+ const cl=cen.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,1);e.setUint16(8,files.length,1);e.setUint16(10,files.length,1);e.setUint32(12,cl,1);e.setUint32(16,off,1);return new Blob([...out,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function xlsx(rows){const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',N='http://schemas.openxmlformats.org/',cel=(v,c,r)=>{const a=String.fromCharCode(65+c)+(r+1);return v===''?'':typeof v==='number'?`<c r="${a}"><v>${v}</v></c>`:`<c r="${a}" t="inlineStr"><is><t xml:space="preserve">${esc(String(v).replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,''))}</t></is></c>`};
+ return zip([['[Content_Types].xml',H+`<Types xmlns="${N}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`],
+ ['_rels/.rels',H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',H+`<workbook xmlns="${N}spreadsheetml/2006/main" xmlns:r="${N}officeDocument/2006/relationships"><sheets><sheet name="observations" sheetId="1" r:id="rId1"/></sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`],
+ ['xl/worksheets/sheet1.xml',H+`<worksheet xmlns="${N}spreadsheetml/2006/main"><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,c)=>cel(v,c,i)).join('')}</row>`).join('')}</sheetData></worksheet>`]])}
+const dl=window.claude?claude.use('downloads').catch(()=>null):null;
+$('save').onclick=async()=>{const k=klaar();if(!k.length)return;const f=`waarneming-${vandaag()}-${klok().replace(':','')}.xlsx`,b=xlsx([KOL,...k.map(rij)]),M=t=>{$('saveMsg').hidden=false;$('saveMsg').textContent=t};$('save').disabled=true;
+ try{if(dl){const d=await dl;if(!d)throw{code:'unavailable'};await d.save({filename:f,data:b})}else if(navigator.standalone&&navigator.canShare?.({files:[new File([b],f,{type:b.type})]})){try{await navigator.share({files:[new File([b],f,{type:b.type})]})}catch(x){throw{code:x?.name==='AbortError'?'declined':'unavailable'}}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  const nu=Date.now();put(...k.map(o=>({...items[o.id],e:nu})));M(`${f} is opgeslagen. Open nu de import.`)}
+ catch(x){M(x?.code==='declined'?'Niet opgeslagen. Je waarnemingen staan nog klaar.':x?.code==='rate_limited'?'Er staat al een vraag open. Probeer het zo nog eens.':'Opslaan lukt hier niet. Open deze app in je browser en probeer het daar. Je waarnemingen staan nog klaar.');$('save').disabled=false}};
+
+// ---------- Samen
+function render(){telF();document.body.classList.toggle('nopic',set.pic==='uit');ctx();
+ for(const v of['Invoer','Lijst','Klaar'])$('v'+v).hidden=v!==view;const n=nieuwe().length;
+ document.querySelectorAll('nav button').forEach(b=>{b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');b.textContent={Invoer:'Invoeren',Lijst:'Mijn lijst',Klaar:n?`Uploaden (${n})`:'Uploaden'}[b.dataset.v]});
+ if(view==='Invoer')grid();else if(view==='Lijst')lijst();else upl()}
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){orden();view=b.dataset.v;$('toast').hidden=true;$('saveMsg').hidden=true;render();scrollTo(0,0)}};
+const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI();toonS()}};
+hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,q:$('q').value,S:$('dSpraak').open?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body></html>
