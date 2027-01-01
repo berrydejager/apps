@@ -88,7 +88,18 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 .row .meta{display:block;color:var(--soft);font-size:14.500px}.row .bad{color:var(--hot);font-weight:700}
 .nopic .row{grid-template-columns:minmax(0,1fr) auto}
 </style>
-<section id="vLijst" hidden><div id="list"></div></section>
+<section id="vLijst" hidden><div id="list"></div>
+<style>
+#bk{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}#bk>*+*{margin-top:12px}
+.brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.brow button{min-height:44px;padding:0 12px;text-decoration:underline;font-weight:700}
+</style>
+<div id="bk"><h2 class="day">Back-up</h2>
+<label class="check"><input type="checkbox" id="bA">Automatisch een back-up, elke 5 minuten</label>
+<p class="note" id="bTxt" role="status"></p>
+<div class="chips"><button class="btn alt" id="bSave">Bewaar als bestand</button><button class="btn alt" id="bOpen">Zet terug uit bestand</button><button class="btn alt" id="bVast" hidden></button></div>
+<p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt.</p>
+<details id="bLijst" hidden><summary>Automatische back-ups</summary><div style="display:block" id="bRij"></div></details></div>
+<input type="file" id="bFile" hidden></section>
 
 <style>
 #vKlaar h2{font-size:32px;font-weight:800;line-height:1.05;margin:26px 0 8px}
@@ -190,13 +201,21 @@ a{color:inherit}
 <ul style="margin-top:12px"><li>Is het bestand grijs op Android? Sla het dan op als Excel.</li>
 <li>Import afgekeurd? Tik op Zet terug bij nieuw, verbeter de fout en sla opnieuw op.</li>
 <li>Foto’s voeg je na de import toe op waarneming.nl.</li></ul></div></details>
-<details id="hPic"><summary>Foto’s en tekeningen</summary><div><ul>
-<li>Wissel bovenaan met de schuif tussen Tekening en Foto.</li>
-<li>Foto’s komen van Wikipedia.</li>
-<li>Een eigen foto kies je op de vogelkaart.</li>
+<details id="hPic"><summary>Tekeningen, foto’s en data</summary><div><ul>
+<li><b>Tekening</b> is de standaard. De tekeningen zitten in de app, dus ze verschijnen direct en gebruiken geen data.</li>
+<li><b>Foto</b> haalt de foto’s van Wikipedia zodra je ze in beeld krijgt. Dat gebruikt wel data, dus zet de schuif buiten liever op Tekening.</li>
+<li>De app onthoudt je keuze. Plaatjes helemaal uitzetten kan bij Instellingen.</li>
+<li>Een eigen foto kies je op de vogelkaart. Je ziet hem in de stand Foto.</li>
 <li>De plaatjes helpen je zoeken, maar zijn niet bedoeld om een vogel te determineren.</li></ul></div></details>
-<details id="hData"><summary>Waar staan mijn gegevens?</summary><div>
-<p><span id="hOpslag"></span></p><p>Upload regelmatig, dan staan je waarnemingen ook veilig op waarneming.nl.</p></div></details>
+<details id="hData"><summary>Gegevens en back-up</summary><div>
+<p><b>Waar staan je waarnemingen?</b> <span id="hOpslag"></span></p>
+<p><b>Automatische back-up.</b> Staat standaard aan. De app maakt binnen ongeveer 5 minuten na een wijziging een back-up in de browser, en ook als je de app verlaat. Uitzetten kan onderaan Mijn lijst.</p>
+<p><b>Iets per ongeluk verwijderd?</b> Open onderaan Mijn lijst de automatische back-ups en tik op Zet terug.</p>
+<p><b>Back-up als bestand.</b> De automatische back-up verdwijnt als je browsergegevens worden gewist. Een bestand niet. Zo maak je er een:</p>
+<ol><li>Ga naar Mijn lijst en tik onderaan op Bewaar als bestand.</li>
+<li>Terugzetten, ook op een andere telefoon, doe je met Zet terug uit bestand.</li></ol>
+<p style="margin-top:10px">Maak na elke upload een nieuw bestand. Anders kun je na het terugzetten vogels dubbel uploaden.</p>
+<p>Zie je de knop “Kies vast bestand voor auto-back-up”? Dan werkt de app dat bestand vanzelf bij.</p></div></details>
 </div><div class="foot"><button class="btn" data-x>Sluiten</button></div></dialog>
 <input type="file" id="foto" accept="image/*" hidden>
 
@@ -1668,17 +1687,18 @@ function draw(sp){
 const svgCache={};
 
 // ---------- Instellingen en opslag
-const set=Object.assign({pic:'foto',exo:false,plek:'',tijd:null},store.get('set',{}));
-if(!set.pv){if(set.pic!=='uit')set.pic='foto';set.pv=1}
-if(set.tijd&&set.tijd.op!==vandaag())set.tijd=null;
+const set=Object.assign({pic:'teken',exo:false,plek:'',tijd:null},store.get('set',{}));
 const saveSet=()=>store.set('set',set);
+if(set.pv!==2){if(set.pic!=='uit')set.pic='teken';set.pv=2;saveSet()}
+if(set.tijd&&set.tijd.op!==vandaag())set.tijd=null;
 let items=store.get('items',{}),fotos=store.get('fotos',{}),wiki=store.get('wiki',{}),db=null,base='',remote={},busy=false;
 const pend=new Set();
 function vandaag(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const klok=(d=new Date())=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
 function uid(){if(crypto.randomUUID)return crypto.randomUUID();const b=crypto.getRandomValues(new Uint8Array(16));b[6]=b[6]&15|64;b[8]=b[8]&63|128;const h=[...b].map(x=>x.toString(16).padStart(2,'0')).join('');return h.replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')}
 function put(...list){for(const o of list){o.u=Math.max(Date.now(),(items[o.id]?.u||0)+1);items[o.id]=o;pend.add(o.id)}
- if(!store.set('items',items)&&!db)toast('Let op: opslaan op dit apparaat lukt niet');push();render()}
+ if(!store.set('items',items)&&!db)toast('Let op: opslaan op dit apparaat lukt niet');push();gewijzigd();render();if(!inClaude&&!blijf){blijf=true;navigator.storage?.persist?.().catch(()=>{})}}
+let blijf=false;
 const del=o=>put({id:o.id,k:o.k,x:1});
 async function push(){if(!db||busy)return;busy=true;
  try{while(pend.size){const id=pend.values().next().value;pend.delete(id);try{await db.doc(base+'/'+id).set(JSON.parse(JSON.stringify(items[id])))}catch(e){pend.add(id);break}}}finally{busy=false}}
@@ -1770,10 +1790,10 @@ function pic(s){if(set.pic==='uit')return'';const f=set.pic==='foto'&&(fotos[s.s
 let fotoMis=false,wikiT;const gevraagd=new Set();
 function haalFotos(){if(inClaude||set.pic!=='foto')return;clearTimeout(wikiT);wikiT=setTimeout(async()=>{
  const nodig=[...new Set([...document.querySelectorAll('.pic')].map(e=>e.dataset.s))].filter(s=>!(s in wiki)&&!gevraagd.has(s)&&!fotos[s]).slice(0,50);if(!nodig.length)return;nodig.forEach(s=>gevraagd.add(s));
- try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'330',pilimit:'50',titles:nodig.join('|')}));if(!r.ok)throw 0;const q=(await r.json()).query||{},map={};
+ try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'250',pilimit:'50',titles:nodig.join('|')}));if(!r.ok)throw 0;const q=(await r.json()).query||{},map={};
   for(const x of[...q.normalized||[],...q.redirects||[]])map[x.from]=x.to;const pg={};for(const p of q.pages||[])pg[p.title]=p;
   for(const s of nodig){let t=s;for(let i=0;i<4&&map[t];i++)t=map[t];const p=pg[t];wiki[s]=p?.thumbnail?.source?.startsWith('https://')?{u:p.thumbnail.source,f:p.pageimage}:0}
-  store.set('wiki',wiki);document.querySelectorAll('.pic').forEach(e=>{const w=wiki[e.dataset.s];if(w&&!fotos[e.dataset.s]&&!e.querySelector('img'))e.innerHTML=`<img alt="" src="${esc(w.u)}">`});haalFotos()}catch{nodig.forEach(s=>gevraagd.delete(s));if(!fotoMis&&$('toast').hidden){fotoMis=true;toast('Foto’s laden lukt nu niet. Je ziet zolang tekeningen.')}}},250)}
+  store.set('wiki',wiki);document.querySelectorAll('.pic').forEach(e=>{const w=wiki[e.dataset.s];if(w&&!fotos[e.dataset.s]&&!e.querySelector('img'))e.innerHTML=`<img alt="" loading="lazy" src="${esc(w.u)}">`});haalFotos()}catch{nodig.forEach(s=>gevraagd.delete(s));if(!fotoMis&&$('toast').hidden){fotoMis=true;toast('Foto’s laden lukt nu niet. Je ziet zolang tekeningen.')}}},250)}
 addEventListener('error',e=>{const t=e.target;if(t?.tagName==='IMG'&&t.parentNode?.dataset?.s){const s=BY[t.parentNode.dataset.s];if(s)t.parentNode.innerHTML=draw(s)}},true);
 
 // ---------- Invoerscherm
@@ -1992,10 +2012,49 @@ function lijst(){const L=obs().sort((a,b)=>(b.d+(b.t||'')).localeCompare(a.d+(a.
  for(const o of L.slice(0,lMax)){if(o.d!==d){d=o.d;const D=L.filter(x=>x.d===d);h+=`<h2 class="day">${dagTxt(d)}, ${new Set(D.map(x=>x.s)).size} soorten</h2>`}
   h+=`<button class="row" data-id="${esc(o.id)}">${pic(BY[o.s]||{n:o.n,s:o.s,f:'s'})}<span><b>${esc(o.n)}${o.q?' ?':''}</b><span class="meta">${[o.t,o.act==='baltsend / zingend'?'zingend':o.act,o.sex==='M'?'man':o.sex==='F'?'vrouw':'',o.p?.n].filter(Boolean).map(esc).join(', ')}${o.p?'':' <span class="bad">plek ontbreekt</span>'}${o.e?' (in importbestand)':''}</span></span><span class="n">${esc(o.c)}</span></button>`}
  if(L.length>lMax)h+='<button class="btn alt" data-m style="margin-top:16px">Toon oudere</button>';
- $('list').innerHTML=h||'<p class="empty note">Nog geen waarnemingen. Tik bij Invoeren op de naam van een vogel.</p>';haalFotos()}
+ $('list').innerHTML=h||'<p class="empty note">Nog geen waarnemingen. Tik bij Invoeren op de naam van een vogel.</p>';bkToon();haalFotos()}
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('m'in b.dataset){lMax+=200;lijst()}else if(items[b.dataset.id])open(items[b.dataset.id],false)};
 
 // ---------- Uploaden
+// ---------- Back-up: automatisch in de browser (IndexedDB), en als bestand
+if(set.auto===undefined)set.auto=true;
+let autos=[],greep=null,greepOk=false,vuil=false,vuilSinds=0,idb=null;
+const IDB=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('vogelvlug',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>{idb=null;no(q.error)}});
+const kv=async(m,k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=d.transaction('kv',m==='get'?'readonly':'readwrite'),q=m==='get'?t.objectStore('kv').get(k):m==='del'?t.objectStore('kv').delete(k):t.objectStore('kv').put(v,k);if(m==='get')q.onsuccess=()=>ok(q.result);else t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
+const levend=()=>Object.values(items).filter(o=>!o.x),maak=()=>JSON.stringify({app:'vogelVlug',versie:1,gemaakt:new Date().toISOString(),items:levend(),fotos});
+const wanneer=ms=>{const d=new Date(ms);return dagTxt(vandaag(d))+' '+klok(d)};
+async function autoBackup(){if(!set.auto||!vuil||!levend().length)return;vuil=false;
+ const n=obs().length,nu=Date.now(),dag=x=>vandaag(new Date(x.op));
+ try{const oud=await kv('get','autos')||[],alle=[{op:nu,n,items:levend()},...oud],gezien=new Set();
+  autos=alle.filter((x,i)=>{const d=dag(x),eerste=!gezien.has(d);gezien.add(d);return i<8||(eerste&&gezien.size<=14)});await kv('put','autos',autos)}catch{vuil=true;vuilSinds=nu}
+ if(greep&&greepOk)try{const w=await greep.createWritable();await w.write(maak());await w.close();set.bestand=nu;saveSet()}catch{greepOk=false}
+ if(view==='Lijst')bkToon()}
+function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
+setInterval(()=>{if(vuil&&Date.now()-vuilSinds>=300000)autoBackup()},15000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)autoBackup()});addEventListener('pagehide',autoBackup);
+function bkToon(){$('bA').checked=set.auto;const a=autos[0],los=set.bestand?obs().filter(o=>o.u>set.bestand).length:obs().length;
+ $('bTxt').textContent=(set.auto?a?`Laatste automatische back-up: ${wanneer(a.op).toLowerCase()}. `:'De eerste automatische back-up volgt binnen 5 minuten na een wijziging. ':'Automatische back-up staat uit. ')+(set.bestand?`Laatste bestand: ${wanneer(set.bestand).toLowerCase()}${los?`, daarna ${los} ${los===1?'vogel':'vogels'} nieuw of gewijzigd`:''}.`:'Je hebt nog geen back-upbestand.');
+ $('bSave').disabled=!levend().length;const kan=!inClaude&&!!window.showSaveFilePicker;$('bVast').hidden=!kan||!set.auto||(greep&&greepOk);$('bVast').textContent=greep?'Hervat vast bestand':'Kies vast bestand voor auto-back-up';
+ if(greep&&greepOk&&set.auto)$('bTxt').textContent+=` Wordt ook bijgewerkt in ${greep.name}.`;
+ $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<div class="brow"><span>${esc(wanneer(x.op))}<span class="note">, ${+x.n} ${x.n===1?'vogel':'vogels'}</span></span><button data-i="${i}">Zet terug</button></div>`).join('')}
+// Alleen gegevens in de verwachte vorm overnemen
+function schoon(o){const t=(v,n=80)=>typeof v==='string'?v.slice(0,n):'',g=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b,P=p=>p&&g(p.lat,-90,90)&&g(p.lng,-180,180)?{n:t(p.n)||'Plek',lat:p.lat,lng:p.lng,a:g(p.a,0,1e6)?p.a:999}:null;
+ if(!o||typeof o!=='object'||!/^[0-9a-f]{8}-[0-9a-f-]{27}$/i.test(o.id))return null;const u=g(o.u,0,1e14)?o.u:0;
+ if(o.k==='p'){const p=P(o);return p&&{id:o.id,k:'p',u,...p}}
+ if(o.k!=='o'||!t(o.s)||!/^\d{4}-\d\d-\d\d$/.test(o.d))return null;
+ return{id:o.id,k:'o',u,s:t(o.s),n:BY[o.s]&&!BN[o.n]?BY[o.s].n:t(o.n)||t(o.s),c:g(o.c,1,999999)?Math.round(o.c):1,d:o.d,t:/^\d\d:\d\d$/.test(o.t)?o.t:'',p:P(o.p),act:t(o.act)||'ter plaatse',met:t(o.met)||'gezien',sex:/^[UMF]$/.test(o.sex)?o.sex:'U',ls:t(o.ls),cm:t(o.cm)||'exact aantal',q:o.q?1:0,note:t(o.note,5000),ob:o.ob?1:0,e:g(o.e,0,1e14)?o.e:0}}
+function zetTerug(lijst,ft){const P=[],oud=[];for(const r of Array.isArray(lijst)?lijst:[]){const o=schoon(r);if(!o)continue;const h=items[o.id];if(h&&!h.x&&h.u>=o.u)continue;if(h?.e)o.e=h.e;oud.push(h?{...h}:{id:o.id,k:o.k,x:1});P.push(o)}
+ let nf=0;if(ft&&typeof ft==='object')for(const k in ft)if(BY[k]&&!fotos[k]&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(ft[k])){fotos[k]=ft[k];nf++}if(nf&&!store.set('fotos',fotos))toast('Niet alle foto’s passen op dit toestel');
+ if(!P.length){toast(nf?`${nf} eigen foto’s teruggezet`:'Alles uit deze back-up staat al in je lijst');render();return}
+ const n=P.filter(o=>o.k==='o').length,m=P.length-n;orden();put(...P);toast(`${n} ${n===1?'waarneming':'waarnemingen'}${m?` en ${m} ${m===1?'plek':'plekken'}`:''} teruggezet`,()=>put(...oud))}
+$('bA').onchange=e=>{set.auto=e.target.checked;saveSet();if(set.auto&&levend().length){gewijzigd();autoBackup()}bkToon()};
+$('bSave').onclick=async()=>{try{await bewaarBestand(`vogelVlug-backup-${vandaag()}-${klok().replace(':','')}.json`,new Blob([maak()],{type:'application/json'}));set.bestand=Date.now();saveSet();bkToon();toast('Back-upbestand opgeslagen')}catch(x){toast(x?.code==='declined'?'Niet opgeslagen':'Opslaan lukt hier niet')}};
+$('bOpen').onclick=()=>$('bFile').click();
+$('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let j;try{j=JSON.parse(await f.text())}catch{}if(j?.app!=='vogelVlug'||!Array.isArray(j.items))return toast('Dit is geen back-up van vogelVlug');zetTerug(j.items,j.fotos)};
+$('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].items)};
+$('bVast').onclick=async()=>{try{if(greep){greepOk=await greep.requestPermission({mode:'readwrite'})==='granted'}else{greep=await showSaveFilePicker({suggestedName:'vogelVlug-backup.json',types:[{description:'Back-up',accept:{'application/json':['.json']}}]});greepOk=true;kv('put','greep',greep).catch(()=>{})}if(greepOk){gewijzigd();await autoBackup()}}catch{}bkToon()};
+(async()=>{try{autos=await kv('get','autos')||[];if(!inClaude&&window.showSaveFilePicker){greep=await kv('get','greep')||null;if(greep)greepOk=await greep.queryPermission({mode:'readwrite'})==='granted'}}catch{}if(view==='Lijst')bkToon()})();
+
 const nieuwe=()=>obs().filter(o=>!o.e),klaar=()=>nieuwe().filter(o=>o.p).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,5000);
 function upl(){const k=klaar(),z=nieuwe().filter(o=>!o.p),p=plekNu(),l=Math.max(0,...obs().map(o=>o.e||0)),q=obs().filter(o=>l&&o.e===l);
  $('kTitel').textContent=k.length?`${k.length} ${k.length===1?'waarneming':'waarnemingen'} klaar`:z.length?`${z.length} ${z.length===1?'vogel wacht':'vogels wachten'} op een plek`:'Niets nieuws te uploaden';$('kSub').textContent=k.length?`${new Set(k.map(o=>o.s)).size} soorten, ${new Set(k.map(o=>o.d)).size===1?dagTxt(k[0].d).toLowerCase():new Set(k.map(o=>o.d)).size+' dagen'}`:z.length?'Kies waar je was, dan kun je het bestand opslaan.':'Voer eerst vogels in, dan maak je hier het bestand.';
@@ -2021,9 +2080,10 @@ const csv=rows=>new Blob([rows.map(r=>r.map(v=>{v=String(v);return/[",\r\n]/.tes
 const laatste=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));return obs().filter(o=>l&&o.e===l&&o.p)};
 $('save').onclick=()=>{const k=klaar(),p=plekNu();if(k.length)bewaar('csv',k);else if(p)geefPlek(p);else plekDlg()};
 $('saveX').onclick=()=>{const k=klaar();bewaar('xlsx',k.length?k:laatste())};
+async function bewaarBestand(f,b){if(dl){const d=await dl;if(!d)throw{code:'unavailable'};await d.save({filename:f,data:b})}else if(navigator.standalone&&navigator.canShare?.({files:[new File([b],f,{type:b.type})]})){try{await navigator.share({files:[new File([b],f,{type:b.type})]})}catch(x){throw{code:x?.name==='AbortError'?'declined':'unavailable'}}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}}
 async function bewaar(ext,k){if(!k.length)return;const f=`waarneming-${vandaag()}-${klok().replace(':','')}.${ext}`,R=[KOL,...k.map(rij)],b=ext==='csv'?csv(R):xlsx(R),M=t=>{$('saveMsg').hidden=false;$('saveMsg').textContent=t};$('save').disabled=true;
- try{if(dl){const d=await dl;if(!d)throw{code:'unavailable'};await d.save({filename:f,data:b})}else if(navigator.standalone&&navigator.canShare?.({files:[new File([b],f,{type:b.type})]})){try{await navigator.share({files:[new File([b],f,{type:b.type})]})}catch(x){throw{code:x?.name==='AbortError'?'declined':'unavailable'}}}
-  else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+ try{await bewaarBestand(f,b)
   const nu=Date.now();put(...k.map(o=>({...items[o.id],e:nu})));M(`${f} is opgeslagen. Open nu de import.`)}
  catch(x){M(x?.code==='declined'?'Niet opgeslagen. Je waarnemingen staan nog klaar.':x?.code==='rate_limited'?'Er staat al een vraag open. Probeer het zo nog eens.':'Opslaan lukt hier niet. Open deze app in je browser en probeer het daar. Je waarnemingen staan nog klaar.');$('save').disabled=!klaar().length}}
 
