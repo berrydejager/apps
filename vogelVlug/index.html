@@ -97,7 +97,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <section id="vLijst" hidden><div id="list"></div>
 <style>
 #bk{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}#bk>*+*{margin-top:12px}
-#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#bWaar button{flex:none;min-height:44px;margin:-10px -6px -10px 0;padding:0 6px;color:var(--hot);font-weight:800;text-decoration:underline}#bUit:empty{display:none}#bLeeg{padding:12px 14px;border-radius:14px;border:1.5px solid var(--hot)}
+#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere}#bWaar[hidden]{display:none}#bLeeg{padding:12px 14px;border-radius:14px;border:1.5px solid var(--hot)}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.brow button{min-height:44px;padding:0 12px;text-decoration:underline;font-weight:700}
 </style>
 </section>
@@ -171,9 +171,8 @@ a{color:inherit}
 <label>Automatische backup<select id="bA"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
 <p id="bLeeg" hidden><b>Je lijst is nog leeg.</b> Er is nog niets om een backup van te maken. Voeg eerst bij Invoeren een vogel toe.</p>
 <p class="note" id="bTxt" role="status"></p>
-<dl id="bWaar"></dl>
-<p class="note" id="bUit"></p>
-<div class="chips"><button class="btn alt" id="bSave">Backup maken</button><button class="btn alt" id="bOpen">Backup terugzetten</button></div>
+<dl id="bWaar" hidden></dl>
+<div class="chips"><button class="btn alt" id="bSave">Backup maken</button><button class="btn alt" id="bOpen">Backup terugzetten</button><button class="btn alt" id="bMap" hidden></button><button class="btn alt" id="bToe" hidden>Geef toegang tot de map</button></div>
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de backup.</p>
 <p class="note" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs daar de map aan, bijvoorbeeld een map vogelVlug. Doe dit na elke dag vogelen. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div></div><input type="file" id="bFile" hidden></dialog>
@@ -226,10 +225,10 @@ a{color:inherit}
 <p><b>Automatisch.</b> Staat standaard op elke 5 minuten. Bij Instellingen, de knop met de schuifjes rechtsboven, kies je elke minuut, 5 minuten, uur, dag of week, of Uit. De app maakt alleen een backup als je iets hebt gewijzigd en de app open is. Was de app dicht, dan volgt de backup zodra je hem weer opent. Bij elke minuut en elke 5 minuten gebeurt het ook als je de app verlaat.</p>
 <p><b>Iets per ongeluk verwijderd?</b> Open bij Instellingen de automatische backups en tik op Zet terug.</p>
 <p class="h" style="margin:16px 0 6px">De map vogelVlug</p>
-<ul><li><b>Android, Chrome:</b> tik bij Instellingen, achter Locatie, op Kies en wijs bijvoorbeeld Documenten aan. De app maakt daar de map vogelVlug en zet de backups er voortaan zelf in. Vraagt Chrome later opnieuw om toegang, kies dan voor toestaan bij elk bezoek.</li>
+<ul><li><b>Android, Chrome:</b> tik bij Instellingen op Map kiezen en wijs bijvoorbeeld Documenten aan. De app maakt daar de map vogelVlug en zet de backups er voortaan zelf in. Vraagt Chrome later opnieuw om toegang, kies dan voor toestaan bij elk bezoek.</li>
 <li><b>iPhone:</b> een website mag daar niet zelf in een map schrijven. Tik bij Instellingen op Backup maken, kies Bewaar in Bestanden en maak een map vogelVlug. Bestaat het weekbestand al, kies dan Vervang. Oude bestanden verwijder je zelf.</li></ul>
 <p class="h" style="margin:16px 0 6px">De bestanden</p>
-<ul><li>Bij Instellingen, onder Backup, zie je de locatie en het laatste bestand. Met Wijzig kies je een andere locatie. Oude bestanden blijven op de vorige plek staan.</li>
+<ul><li>Bij Instellingen, onder Backup, zie je het laatste bestand. In Chrome en Edge kies je daar ook een andere map. Oude bestanden blijven in de vorige map staan.</li>
 <li>Er is één bestand per week, bijvoorbeeld <b>vogelVlug-backup-2027-week03.csv</b>. Dat wordt bij elke automatische backup overschreven met de nieuwste stand.</li>
 <li>Elk bestand bevat je hele lijst en je bewaarde plekken, niet alleen die week. Je hebt dus alleen het nieuwste nodig.</li>
 <li>De laatste 8 weken blijven staan. Oudere bestanden ruimt de app op, behalve als er vogels in staan die je hier niet hebt.</li>
@@ -2966,17 +2965,14 @@ async function autoBackup(){if(!set.auto||!vuil||!levend().length)return;vuil=fa
 function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
 setInterval(()=>{if(aanDeBeurt())autoBackup()},10000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&aanDeBeurt(1))autoBackup()});addEventListener('pagehide',()=>{if(aanDeBeurt(1))autoBackup()});
-// Gekozen map en laatste bestand. De browser geeft alleen mapnamen door, nooit het volledige pad.
-function waarToon(){const R=[],inM=set.bestW==='map'||(!set.bestW&&map&&set.bk),n=set.bestN||(inM?set.bk?.n:''),kn=(k,t)=>` <button data-loc="${k}">${t}</button>`;
- if(map){R.push(['Locatie',(set.mapIn?set.mapIn+' › ':'')+map.name,kn('wijzig','Wijzig')]);if(!mapOk)R.push(['Toegang','de app mag hier nu niet schrijven',kn('toegang','Geef toegang')])}
- else if(mapKan)R.push(['Locatie','nog niet gekozen',kn('wijzig','Kies')]);
- else R.push(['Locatie',n?set.bestW==='deel'?'de plek die je koos bij het bewaren':'de map Downloads, of de plek die je zelf koos':'kies je zelf bij het bewaren']);
- if(n)R.push(['Bestand',n]);else if(map)R.push(['Bestand','volgt bij de eerste backup']);
+// Laatste bestand
+function waarToon(){const R=[],n=set.bestN||(!set.bestW&&map?set.bk?.n:'');
+ if(n)R.push(['Bestand',n]);
  if(n&&set.bestand)R.push(['Bewaard',wanneer(set.bestand)]);
- if(map&&n&&!inM)R.push(['Let op','dit bestand staat nog niet in de gekozen map']);
  if(set.terug)R.push(['Teruggezet uit',`${set.terug.n}, ${wanneer(set.terug.op).toLowerCase()}`]);
- $('bWaar').innerHTML=R.map(([a,b,k=''])=>`<dt>${a}</dt><dd><span>${esc(b)}</span>${k}</dd>`).join('');
- $('bUit').textContent=map?(set.mapIn?'':'Kies de locatie opnieuw om ook de map erboven te zien. ')+'Je browser geeft alleen de namen van de mappen door, niet het volledige pad. Wijzig je de locatie, dan blijven oude bestanden op de vorige plek staan.':mapKan?'':inClaude?'Hier kan de app geen vaste map gebruiken. Dat kan wel als je de app op GitHub Pages opent in Chrome of Edge.':iOS?'Op een iPhone of iPad mag een website geen vaste map gebruiken, in geen enkele browser. Je kiest de map zelf bij Backup maken, via Bewaar in Bestanden.':'In deze browser kan de app geen vaste map gebruiken. Dat kan wel in Chrome of Edge, op een computer of Android.'}
+ $('bWaar').hidden=!R.length;$('bWaar').innerHTML=R.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+ // Alleen waar de browser een vaste map toelaat (Chrome en Edge, niet op iPhone)
+ $('bMap').hidden=!mapKan;$('bMap').textContent=!map?'Map kiezen':'Andere map kiezen';$('bToe').hidden=!map||mapOk}
 function bkToon(){$('bA').value=set.auto?set.elke:0;const a=autos[0],los=set.bestand?obs().filter(o=>o.u>set.bestand).length:obs().length;
  $('bTxt').hidden=!obs().length&&!a&&!set.bestand;$('bTxt').textContent=(set.auto?a?`Laatste automatische backup: ${wanneer(a.op).toLowerCase()}. `:`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `:'Automatische backup staat uit. ')+(set.bestand?`Laatste bestand: ${wanneer(set.bestand).toLowerCase()}${los?`, daarna ${los} ${los===1?'vogel':'vogels'} nieuw of gewijzigd`:''}.`:'Je hebt nog geen backupbestand.');
  const leeg=!obs().length;$('bSave').setAttribute('aria-disabled',leeg);$('bSave').style.opacity=leeg?.5:'';$('bLeeg').hidden=!leeg;
@@ -2998,7 +2994,7 @@ $('bSave').onclick=async()=>{if(!obs().length)return toast('Je lijst is nog leeg
 $('bOpen').onclick=()=>$('bFile').click();
 $('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const j=leesBackup(await f.text());if(!j)return toast('Dit is geen backup van vogelVlug');set.terug={n:f.name,op:Date.now()};saveSet();zetTerug(j.items,j.fotos);bkToon()};
 $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].items)};
-$('bWaar').onclick=e=>{const k=e.target.closest('[data-loc]')?.dataset.loc;if(k)kiesMap(k==='wijzig')};
+$('bMap').onclick=()=>kiesMap(true);$('bToe').onclick=()=>kiesMap();
 $('banJa').onclick=()=>kiesMap();$('banNee').onclick=()=>{banDicht=true;if(!map){set.mapNee=1;saveSet()}banier()};
 (async()=>{try{autos=await kv('get','autos')||[];if(mapKan){map=await kv('get','map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}mapKlaar=true;if(Object.values(items).some(o=>o.u>(autos[0]?.op||0)))gewijzigd();banier();if($('dInst').open)bkToon()})();
 
