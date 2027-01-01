@@ -135,7 +135,7 @@ dialog{width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border:0;b
 dialog::backdrop{background:#001722a6}
 @media(min-width:700px){dialog{margin:auto;border-radius:22px}}
 .dh{display:grid;grid-template-columns:112px minmax(0,1fr) 44px;gap:14px;align-items:center;padding:16px 16px 8px}
-.dh .pic{border-radius:12px}.dh h2{font-size:25px;line-height:1.08;font-weight:800}
+.dh .pic{border-radius:12px}.dh>div{min-width:0}.dh h2{overflow-wrap:anywhere;hyphens:auto;font-size:25px;line-height:1.08;font-weight:800}
 .nopic .dh{grid-template-columns:minmax(0,1fr) 44px}.nopic .dh .pic{display:none}
 .db{padding:6px 16px 12px;display:grid;gap:16px}
 .cnt{display:grid;grid-template-columns:60px minmax(0,1fr) 60px;gap:10px}
@@ -145,6 +145,7 @@ dialog::backdrop{background:#001722a6}
 .foot{position:sticky;bottom:0;background:var(--bg);padding:10px 16px 16px;display:flex;gap:10px;border-top:1px solid var(--line)}.foot .btn:first-child{flex:1}
 details>summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--hot)}details>div{display:grid;gap:14px;padding-top:6px}
 .h{font-weight:700;margin-bottom:8px}
+.lijk{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:2px 14px}.lijk[open]{padding-bottom:12px}.lijk>div{gap:12px}.lr{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;width:100%;text-align:left;border-radius:10px}.lr>span{min-width:0;overflow-wrap:break-word}.lr .pic{border-radius:10px;outline:2px solid var(--hot)}.lr>span:only-child{grid-column:1/-1}.lr:active{background:var(--sky)}.terugn{min-height:44px;padding:10px 16px 0;color:var(--hot);font-weight:700}
 .prow{display:flex;gap:8px}.prow .chip{flex:1;text-align:left;border-radius:12px}
 a{color:inherit}
 </style>
@@ -186,6 +187,7 @@ a{color:inherit}
 <details id="hStart"><summary>Een vogel invoeren</summary><div><ol>
 <li>Kies bovenaan je plek, of tik op het richtkruis voor je huidige locatie.</li>
 <li>Zoek een vogel, of blader door de groepen. Zoeken kan ook op een andere naam: “distelvink” vindt de Putter, “mallard” de Wilde Eend, en “Turdus merula” of alleen “merula” de Merel. Met de tweede rij kies je het landschap waar je bent, zoals Bos, Kust of Tuin. Je kunt beide combineren, bijvoorbeeld Zangers en Heide.</li>
+<li>Lijkt een vogel op een andere? Tik op het plaatje. Op de vogelkaart staat dan waar je op let. Tik op het plaatje van de andere vogel om die te bekijken of in plaats daarvan toe te voegen.</li>
 <li>Stel met − en + het aantal in.</li>
 <li>Tik op de naam. De vogel staat in je lijst.</li></ol>
 <p style="margin-top:10px">Tik op het plaatje om gedrag, geslacht, leeftijd of een opmerking toe te voegen.</p>
@@ -828,8 +830,8 @@ for(const s of SP)s.l=LN[s.n]||LG[s.s.split(' ')[0]]||'';
 const COL={d:'ba98 ucba h765 w876 icb8',g:'b987 udcb h876 w765 if96 lf96',z:'bfff ufff hfff weee if80',f:'ba74 uc96 h964 w853 i998 l998',u:'b765 udcc h654 w654 i888',a:'b444 u555 h333 w333 icb6 l7a6',x:'ba99 ucbb ha99 w887 i555 lc66',h:'b999 uddd hccc w888 ida4 l776',y:'b333 u444 h333 w222 icb8 l333',p:'ba97 ufff ha97 w986 i333 l665',l:'ba87 ueee ha87 w876 i443 l665',m:'bfff ufff hfff wabc ieb3 ldb5',q:'b222 ufff h222 w111 i333 l555',e:'bfff ufff hfff wbcd id42 ld42 c111',v:'b333 ueee h333 w222 i222',o:'ba86 udca hb97 w875 icc9 lcb9',b:'b754 ueca h754 w643 i333 lec3',j:'b18b ue73 h17a w069 i222 le52',k:'b222 ueee heee w222 i444 l555',c:'b222 u222 h222 w111 i222 l222',t:'b9a7 uedb h998 w788 i333 l567',w:'baaa ufff hccc w777 i222 l222',s:'ba86 uedc ha86 w875 i765 la76'};
 const ART={};for(const r of `Witkopeend:ba64 ub75 hfff w963 i59c c111 j222
 Knobbelzwaan:bfff ufff hfff weee if72 S222
-Kleine Zwaan:bfff ufff hfff weee i222 Ufd2 A9 x12
-Wilde Zwaan:bfff ufff hfff weee ifd2 S222 x19
+Kleine Zwaan:bfff ufff hfff weee i1c1c1c A9 x13
+Wilde Zwaan:bfff ufff hfff weee i1c1c1c x19
 Rotgans:b444 uaaa h111 w333 i111 l222 r111 nfff
 Roodhalsgans:b222 u222 ha43 w222 i111 l222 ra43 nfff Hfff
 Grote Canadese Gans:b976 udcb h111 w764 i111 l222
@@ -840,9 +842,9 @@ Sneeuwgans:bfff ufff hfff weee ie89 le78 qfff p222
 Grauwe Gans:ba98 uccb ha98 w876 if96 le99
 Dwerggans:b875 ua98 h654 w654 ie89 lf82 D432 Gfd3 A8
 Kolgans:b987 uba9 h876 w765 ie98 lf82 D432
-Toendrarietgans:b876 ucba h543 w654 if83 lf83 U222 S222
-Kleine Rietgans:ba99 ucb9 h643 w99a id78 le89 S222
-Taigarietgans:b876 ucba h543 w654 if83 lf83 S222 x17
+Toendrarietgans:b85776a ucba h4e3c2e w654 if83 lf83 U222 S222 x10
+Kleine Rietgans:bb0a79e ucb9 h5a3f30 wa2a6ab ie58a90 le58a90 S222 x9
+Taigarietgans:b8a7c6e ucba h5c4836 w654 if83 lf83 S222 x17
 Mandarijneend:b842 ueca hfed we83 id34 r426 tc63
 Nijlgans:bc97 udcb hdca w853 id88 le88 p222 Ye83
 Bergeend:bfff ufff h142 w222 id22 lda9 j142 qfff oda7 v222
@@ -879,11 +881,11 @@ Bronskopeend:baaa uccc h364 w999 i222 t643
 Krakeend:b999 uaaa ha98 w776 i333 v222
 Smient:baab uccc ha42 w999 i89b rcab v222 S222
 Amerikaanse Smient:bb98 ucaa hccb w987 i89b v222 S222
-Wilde Eend:bccc uddd h174 w998 idc3 nfff r643 v222 qeee
+Wilde Eend:b9b9a98 uddd h174 w8d8478 ic9b522 nfff r5d3038 v222 qeee S222
 Pijlstaart:baab ufff h643 wbbb i68a rfff T19 q333 v222 jfff
 Wintertaling:baaa uddc ha42 w999 i333 vec7
-Korhoen:b224 u224 h224 w223 i222 cc33
-Patrijs:ba98 uccb hc74 w975 i9a9 l998
+Korhoen:b1d2138 u14161f h1c2444 w2a2622 i222
+Patrijs:ba98 uc9c2b2 hc74 w975 i9a9 l998 r9c9c98 c8a6a48
 Fazant:bb63 ua42 h153 wa74 ied9 l887 nfff T45 q974 Z321
 Kwartel:bb96 uec9 ha85 w974 i887 mfed V543 M432 Z654
 Flamingo:bfbc ufcd hfcd wf9a if9a lf8a x11 y7 qf97
@@ -923,7 +925,7 @@ Klein Waterhoen:b864 u79b h79b w753 i9b4 l7a5 M432 Deee Ud33 A9
 Kleinst Waterhoen:b864 u79b h79b w753 i9b4 lc98 M432 Dfff Offf A8
 Griel:bca8 ufed hdb9 wa86 iec4 ldc5 mfff M432 Z654 Yfb2
 Kluut:bfff ufff hfff wfff i111 l79b c111 qfff
-Steltkluut:bfff ufff hfff w222 i222 le57 x22 qfff
+Steltkluut:bfff ufff hfff w15181a i222 le57 x22 qfff
 Scholekster:b111 ufff h111 w111 if62 le88 Ye22
 Zilverplevier:bccc u222 h222 waaa i222 l444 r222 O555 cddd Hfff
 Goudplevier:bb93 u222 h222 wa83 i222 l555 cb93 Ofd6 Hfff
@@ -944,7 +946,7 @@ Woestijnplevier:ba87 ufff hcba w976 i222 lba7 rd84 m111
 Strandplevier:bcb9 ufff hdb9 wba8 i222 l333 m222
 Bartrams Ruiter:bba7 ueed hcb8 w986 icb5 lcb5 x10 M432 Z654
 Kleine Regenwulp:bcb8 uedc hb97 wa86 i433 l788 c543 x13 M432 Z654
-Regenwulp:ba86 uedc hb97 wa86 i433 l788 c543 x20 M432 Z654
+Regenwulp:ba86 uedc hb97 wa86 i433 l788 c543 x20 M432 Z654 Qeadcbc
 Dunbekwulp:bba9 ufff hb97 wa86 i433 l788 M432 V443 x18
 Wulp:bb97 uedc hb97 wa86 i433 l788 M432 Z654 x27
 Rosse Grutto:bb74 uc63 hc63 w875 i444 l333 rc63 M432 y-2 T10 x27
@@ -973,13 +975,13 @@ Grote Geelpootruiter:baa9 ufff hccc w998 i789 lec3 y-3 x20 Z654 Oeee
 Steenloper:bb63 ufff hfff wa42 i111 lf72 r111 M222
 Kanoet:b998 uc64 hc64 w887 i222 l565 x11 M432
 Grote Kanoet:ba98 ufff hbba w887 i333 l575 r544 x14 M432 V543
-Kemphaan:bb86 ueee hc97 w975 id84 le84 x12 M432
+Kemphaan:bb86 ueee hc97 w975 id84 le07a2e x12 M432
 Siberische Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11 cb52 M432 mfff V654
 Breedbekstrandloper:b765 ufff h876 w654 i222 l444 mfff x13 y4 M432 D653
 Krombekstrandloper:bb64 ub43 hb43 w987 i222 l222 x17 y5
 Steltstrandloper:b987 ueee hcba w876 i333 l886 kb53 x16 y4 M432
 Roodkeelstrandloper:bb85 ufff hda7 w975 i222 l222 x8 rc64 M432
-Temmincks Strandloper:b998 ufff h998 w887 i333 lbb6 x8 A9
+Temmincks Strandloper:ba09482 ufff ha09482 w887 i333 lc2ad5a x8 A9 ra59b8c Efff
 Taigastrandloper:bb85 ufff hda7 w975 i222 lcb5 x8 M222 mfed A9
 Blonde Ruiter:bdb8 udb9 hdb9 wb96 i222 ldb4 x8 M432
 Drieteenstrandloper:bddd ufff hfff wbbb i222 l222 x10
@@ -989,7 +991,7 @@ Bairds Strandloper:bba8 ufff hcb9 w987 i222 l222 x10 M432 P222 rcb9
 Gestreepte Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11 M432 Z432 Ubb6
 Grijze Strandloper:ba99 ufff hba9 w998 i222 l222 x8
 Alaskastrandloper:ba99 ufff hba9 w998 i222 l222 x12 cb64 M432
-Kleine Strandloper:bb85 ufff hda7 w975 i222 l222 x8 M432 A9
+Kleine Strandloper:bb87a44 ufff hc88d58 w975 i222 l15151a x8 M432 A9
 Bonapartes Strandloper:ba99 ufff hba9 w998 i222 l222 x11 M432 P222 Jfff Z765
 Renvogel:bdb8 udca hdb8 wca7 i222 lccb mfff c9ab y3 x10
 Oosterse Vorkstaartplevier:ba97 uda7 ha97 w875 ic33 l333 gec9 x7 n222 T9 Jfff
@@ -1016,8 +1018,8 @@ Zwarte Stern:b333 u333 h111 w889 i111 l433
 Grote Stern:bfff ufff hfff wcde i222 l222 c111 Sec2 t111 x18
 Sierlijke Stern:bfff ufff hfff wcde if92 l222 c111 t111 x18 y2
 Forsters Stern:bfff ufff hfff wdde if72 ld32 c111 T14 S222
-Noordse Stern:bfff ubcd hfff wbcd ib11 ld32 c111 x12 T14
-Visdief:bfff ueee hfff wbcd id42 ld32 c111 S222
+Noordse Stern:bfff uc3ced9 hfff wb6c2ce ib3121c ld32 c111 x10 T16
+Visdief:bfff uf3f3f5 hfff wbcd ie0481e ld32 c111 S222 T11 x13
 Dougalls Stern:bfff ufdd hfff wcde i222 ld32 c111 T18 Uc33
 Dwergmeeuw:bfff ufff h222 wbcd i522 lc33 x9 qfff A8
 Ross' Meeuw:bfed ufdd hfee wbcd i222 lc33 n222 x7 qfff
@@ -1034,9 +1036,9 @@ Audouins Meeuw:bfff ufff hfff wabc ib22 l676 qfff p111 S222
 Zwartkopmeeuw:bfff ufff h111 wcde ic11 lc22 qfff
 Ringsnavelmeeuw:bfff ufff hfff w9ab iec3 lbb6 x13 qfff p111 Yfb2 S222
 Stormmeeuw:bfff ufff hfff w9ab icc5 lbb6 qfff p111 A9 x9
-Pontische Meeuw:bfff ufff hfff wabc iec2 ldba x17 qfff p111 Sd22
-Zilvermeeuw:bfff ufff hfff wabc iec2 leaa qfff p111 Yfb2 Sd22
-Geelpootmeeuw:bfff ufff hfff w9ab iec2 lec3 qfff p111 Yfb2 Sd22 Gd33
+Pontische Meeuw:bfff ufff hfff wa3b1be iec2 le6c4b2 x19 qfff p111 Sd8402a
+Zilvermeeuw:bfff ufff hfff wb4c0cb iec2 lf0a0a4 qfff p111 Yfb2 Sd22 Ge0a63a
+Geelpootmeeuw:bfff ufff hfff w8c9aa9 iec2 lf4c020 qfff p111 Yf6e04a Sd22 Ge02a20
 Grote Mantelmeeuw:bfff ufff hfff w223 iec2 leaa qfff p111 Yfb2 Sd22
 Grote Burgemeester:bfff ufff hfff wdee iec4 leaa x16 qfff Yfb2 Sd22
 Kleine Mantelmeeuw:bfff ufff hfff w556 iec2 led3 qfff p111 Yfb2 Sd22 Gd33 A9
@@ -1087,7 +1089,7 @@ Horusgierzwaluw:b332 u332 h443 w221 i222 gfff T11 Jfff
 Huisgierzwaluw:b111 u332 h443 w221 i222 gfff T5 Jfff A9
 Gierzwaluw:b332 u332 h443 w221 i222 gccb
 Vale Gierzwaluw:b876 u876 h443 w765 i222 gccb
-Kerkuil:bda6 ufff hfff wca6 e111
+Kerkuil:bd9a860 ufffaf0 hfffdf6 wb99562 e111
 Ruigpootuil:b765 uddc hccb w654
 Steenuil:b876 uddc h987 w765 A9
 Sperweruil:b665 ueee hddd w554 ccba
@@ -1096,35 +1098,35 @@ Dwergooruil:b987 uba9 ha98 w876 t876 A8
 Velduil:bca7 uedb hdb8 wb85
 Ransuil:bb74 uda6 hc95 w964 t643 ef72
 Sneeuwuil:bfff ufff hfff weee i333
-Oehoe:ba74 uca6 hb85 w853 t432 ef72
+Oehoe:b8a6d4c uc9ab7c h9a7a50 w6b4a2e t2e1f16 ef47a1c i222
 Bosuil:b964 ucb9 ha86 w853 e111
-Visarend:b643 ufff hfff w532 i222 l9ab m432 Yfb2
+Visarend:b57412e ufff hfff w4f3a28 i1f1f22 lc5d0d6 m432 Ye8b93a p2b2018
 Grijze Wouw:babc ufff hfff w89a i222 lec3 Ye22
 Lammergier:b333 ud95 hec9 w333 i666 l999 m222
-Aasgier:bfff ufff hec6 w333 iea4 ldbb tfff qfff
-Wespendief:b654 udcb h89a w543 i333 lec3 T8 D864 Yfb2
-Monniksgier:b321 u321 h987 w321 i79a l9ab
-Vale Gier:bb97 uca8 heee w543 icb9 l888 nfff
+Aasgier:bfff ufff hefc75a wf1eee6 ie9a765 ldbb tfff qfff p26262a
+Wespendief:b654 udcb h8795a3 w543 i333 lec3 T11 D864 Yfb2
+Monniksgier:b3a2c22 u3a2c22 h9c9690 w36281f i4f6273 l9fb0bb p1d1613 q211915 A11
+Vale Gier:bc4a072 uc39a68 heceae4 wc9a06c id3c49a l7d858c p3a2a20 q3a2a20
 Slangenarend:b876 ufff h865 w765 i567 lccb Z432 Yfb2
-Bastaardarend:b321 u432 h321 w321 i333 lec3 Oeee
-Schreeuwarend:b754 u754 hb97 w643 i333 lec3 Jeee
+Bastaardarend:b2e211a u2e211a h2e211a w321 i333 lec3 Oeee
+Schreeuwarend:b754 u754 hb08a66 w8c6a4c i333 lec3 Jeee
 Dwergarend:b765 ufed hb97 w654 i333 lec3 Z432
 Steppearend:b643 u643 h643 w532 i333 lec3 Ued3
 Keizerarend:b321 u321 hdb8 w321 i567 lec3 nfea
 Spaanse Keizerarend:b321 u321 hdb8 w432 i567 lec3 oeee q321
-Steenarend:b532 u532 hc95 w532 i333 lec3 T12 nea5
+Steenarend:b4a3022 u452c1f hbd8a4a w4f3525 i333 lec3 T12 nea5
 Havikarend:b432 ufff h432 w333 i567 lec3 Z432
 Sperwer:b78a uedc h78a w679 i333 lec3 Dc86 Yfb2
 Havik:b778 uddd h667 w667 i333 lec3 D667 Yfb2
-Steppekiekendief:bccd ueee hddd wbbc i333 lec3 Yfb2
-Blauwe Kiekendief:babc ueee habc w9ab i333 lec3 Yfb2
-Grauwe Kiekendief:b9ab ueed h9ab w789 i333 lec3 Z432 Yfb2
+Steppekiekendief:bd9dfe3 uffffff hf2f4f5 wccd4da i333 lec3 Yfb2
+Blauwe Kiekendief:ba3b0bc uf7f8f8 h97a5b2 w9dabb8 i333 lec3 Yfb2 r97a5b2
+Grauwe Kiekendief:b9aa5b0 uf1efe8 h93a0ab w8b97a3 i333 lec3 Zb35a2c Yfb2
 Bruine Kiekendief:b743 u853 hdb7 w89a i333 lec3 Yfb2
 Rode Wouw:bb52 uc63 hccc w732 iec4 lec3 T14 Z432 Yfb2
 Zwarte Wouw:b543 u643 h998 w432 i333 lec3 Z432
-Zeearend:b864 u864 hca8 w753 iec3 lec3 qfff
+Zeearend:b8a6e50 u846a4e hcdb58e w735a40 iefc22e lec3 qfff Yf3cf4a
 Ruigpootbuizerd:b876 ufff heed w654 i333 lec3 r543 qeed Z432
-Buizerd:b643 ucba h643 w532 i333 lec3 Z432
+Buizerd:b643 uc4a888 h643 w532 i333 lec3 Z5c4028 rd9c4a4
 Arendbuizerd:bb64 uda7 hda8 w864 i333 lec3
 Hop:beb9 ueca heb9 w222 i443 l777 tda5 x19 y4 offf
 Scharrelaar:b4bc u5cc h4bc wb73 i222 l876 T14
@@ -1162,25 +1164,25 @@ Grauwe Klauwier:ba63 ufdd h9ab wa53 i222 l222 m111
 Turkestaanse Klauwier:ba98 ufed hb64 w987 i222 l222 m222
 Langstaartklauwier:bb74 ufed h9ab w333 i222 l222 m111 T14
 Bruine Klauwier:ba75 ufeb hb75 w864 i222 l222 m222
-Gaai:bc98 udba hc98 w655 i333 la86 q222 vfff
+Gaai:bc8917a ud9ae96 hcf9c88 w4a4446 i333 lb98a6c q222 vfff
 Ekster:b222 ufff h112 w146 i222 l222 offf T17 r112
 Notenkraker:b654 ua98 h543 w333 i222 l222 Oeee
 Daurische Kauw:b222 uddd h222 w222 i222 l222 nddd Yeee A9
 Kauw:b333 u444 h778 w222 i222 l222 c222 Yeee A9
-Roek:b224 u224 h224 w113 iccc l222 Fccc x17
+Roek:b1b1c30 u17182a h1a1b2e w15162a iccc l222 Fccc x17 q12132a
 Raaf:b111 u222 h111 w112 i111 l111 T13 x21
-Zwarte Kraai:b222 u222 h222 w111 i222 l222
+Zwarte Kraai:b1c1e1f u1a1b1c h1c1e1f w17191a i1a1a1a l222 x15
 Bonte Kraai:b999 u999 h222 w222 i222 l222
 Buidelmees:bb74 uecb hccc wa53 i666 l555 m222
 Pimpelmees:b8b6 ufe5 hfff w59d i222 l468 m124 Ifff
 Koolmees:b7a4 ufd4 h112 w57a i222 l567 L112 q57a Ifff
 Zwarte Mees:b778 uedc h222 w667 i222 l567 Wfff
 Kuifmees:ba86 uedc heee w975 i222 l567 t888 g222
-Glanskop:ba98 uedc hfff w987 i222 l567 c112 g222
-Matkop:ba98 uedc hfff w987 i222 l567 c432 g222 oddc
+Glanskop:ba08c78 ue8ddd0 hfff w987 i222 l567 c0b0c14 g222
+Matkop:baa967c ue6d6c4 hfff w987 i222 l567 c33291f g222 od9cdb0
 Baardman:bc85 uedc h9ab wb63 idb4 l222 T19 qb63 R111 Yeb2 v111 Eeee P333 x7
-Boomleeuwerik:ba75 ufed ha75 w864 i876 lca9 mfed T8 Z654 M432
-Veldleeuwerik:bb97 ufed hb97 w975 ia97 lca9 Z654 M432 Efff mfed t865
+Boomleeuwerik:ba75 ufed ha75 w864 i876 lca9 mfff4d8 T6 Z654 M432
+Veldleeuwerik:bb97 ufed hb97 w975 ia97 lca9 Z654 M432 Efff mefe2c4 t865 T11
 Kuifleeuwerik:bba8 ufed hba8 wa97 ia97 lca9 ta86 Z654 M432 T8 x11
 Strandleeuwerik:bb98 ufff hfe8 wa87 i555 l333 m222 r222 M432
 Kortteenleeuwerik:bca8 ufff hca8 wb97 icb9 lca9 M432
@@ -1198,8 +1200,8 @@ Waterrietzanger:bcb6 ufeb hdb7 w975 i876 ldaa mfe9 c432 M321 Qfe9 Z654
 Zwartkoprietzanger:ba85 ufed h864 w864 i555 l876 mfff c222 M432 nb63
 Veldrietzanger:bb97 ufeb hb97 wa86 i876 lb98 mfed c654
 Struikrietzanger:baa8 ufeb ha85 w974 i865 l876 mfed c654 S333
-Bosrietzanger:b996 uffd h996 w885 ia97 lda9 mddb
-Kleine Karekiet:ba85 ufeb ha85 w974 i865 l876 Jb75 Gdcb
+Bosrietzanger:b9f9862 uf8f3cc h9f9862 w8f8856 ia97 le8b090 mddb
+Kleine Karekiet:bb07c48 ufeb hb07c48 w974 i865 l6a6258 Jc4742e Gdcb A9
 Grote Karekiet:b974 ufeb ha85 w974 i865 l876 x16 mfec S432
 Siberische Sprinkhaanzanger:ba74 ueda h985 w764 i765 lda9 mfed Z654 M432 Xfff q321 Jb64
 Kleine Sprinkhaanzanger:b985 ueda h985 w543 i765 lda9 Z321 M432 A9 rdc8
@@ -1222,9 +1224,9 @@ Humes Bladkoning:b998 ufff h9a8 w785 i333 l333 mfed Iddb
 Pallas' Boszanger:b8a5 ufff h8a5 w785 i654 l876 m554 cfe6 Wff9 Qffa Jfe6 P333
 Raddes Boszanger:b886 uda8 h875 w764 i654 lda8 mfed x8
 Bruine Boszanger:b875 uda8 h875 w764 i654 l987 mfed
-Fitis:bab7 ueeb hab7 w996 ib97 lc97 mff9 x8
-Iberische Tjiftjaf:b9a6 ueeb h997 w886 i333 l654 mee7
-Tjiftjaf:b997 uddb h997 w886 i333 l222 meda
+Fitis:bb4b978 uf3f0b0 hab7 w996 ie0a070 lf0a878 mfff6a0 x8
+Iberische Tjiftjaf:b9a6 ueaeaa4 h997 w886 i5a4a3e l6a5a4a mf0ec9a
+Tjiftjaf:b948f6a udcd6bc h948f6a w886 i26221e l1c1a1a mc9c49c
 Kroonboszanger:b8b5 ufff h785 w894 ie96 l876 mffb Wffb Qffb
 Groene Fitis:b8a5 ueec hab7 w996 ib97 lc97 mffa Iffb
 Swinhoes Boszanger:b785 uffe h896 w785 ic96 ldaa mffd Wffd
@@ -1244,23 +1246,23 @@ Provençaalse Grasmus:b677 ua65 h677 w665 idb8 lda7 Yd22
 Kleine Zwartkop:b999 uddd h222 w888 i444 lb87 gfff Yd22
 Westelijke Baardgrasmus:b89a uc86 h89a w888 i666 lda8 rb54
 Balkanbaardgrasmus:b89a uedc h89a w888 i666 lda8 rb54
-Pestvogel:bca8 ucba hc97 w776 i222 l222 m111 tc97
+Pestvogel:bb58f78 uc2a08c hc48f6e w8a7f7a i222 l222 m111 tc08a66 p222222 q7d7672 va8522c g161616
 Vuurgoudhaan:b9a3 ueee hccb w563 i222 l865 m222 Wfff
 Goudhaan:b894 uddb ha97 w563 i222 l865 Wfff Gdcb
 Rotskruiper:b89a u555 h9ab wc34 i222 l222 y3 x15 q555
 Boomklever:b79b uda6 h79b w68a i666 l986 m111 gfff
-Taigaboomkruiper:b986 ufff h975 w864 i876 lb98 mfed y3 x11 M653
-Boomkruiper:b975 ufff h975 w864 i876 lb98 mfed y3 x13 vdb9 M653
+Taigaboomkruiper:ba87444 ufffffb ha87444 w864 i876 lb98 mffffff y3 x10 M653
+Boomkruiper:b8f7350 ue8dcc8 h8f7350 w864 i876 lb98 mddd0b8 y3 x15 vdb9 M653 gfff
 Winterkoning:b953 u875 h953 w842 i765 lb87 T8 mddc D642
 Spotlijster:b999 ueee h999 w666 i222 l222
-Spreeuw:b324 u334 h245 w433 iec3 lb65 Oeee
+Spreeuw:b2c2440 u2e2a44 h1f3f48 w3a3030 iec3 lc4685a Oeee U7f8ea0
 Roze Spreeuw:bfba ufba h222 w222 ieaa leaa t222 r222
 Waterspreeuw:b432 u643 h543 w321 i222 l445 rfff
 Goudlijster:bb94 ufeb hc95 w974 i876 lda9 redb V543
 Grijswangdwerglijster:b887 ufff h887 w975 i876 lda9 redb V543
 Siberische Lijster:b456 u9aa h456 w345 i222 leb5 mfff
-Grote Lijster:b998 ufff h998 w887 iba8 lb97 V543
-Zanglijster:b975 uffe h975 w864 ib97 lc98 redb V543
+Grote Lijster:ba9a290 ufbf7ea ha9a290 wa09888 iba8 lb97 V2a221a T7 Efff Wf2eee4
+Zanglijster:b94714c uffe h94714c w864 ib97 lc98 rf2d9a0 V4a3422
 Koperwiek:b864 ueee h864 w753 icb5 lc98 mffd V543
 Merel:b222 u222 h222 w111 if90 l543 Gfb2
 Kramsvogel:b953 ueee h89a w842 ieb4 l543 rda5 V543
@@ -1274,13 +1276,13 @@ Roetvliegenvanger:b776 ueee h776 w665 i222 l222 r998
 Grauwe Vliegenvanger:ba98 ufff ha98 w876 i222 l222
 Roodborst:b986 ueee h986 w875 i443 l965 re73
 Perzische Roodborst:b789 uda6 h789 w678 i222 l222 mfff rd84 k222
-Noordse Nachtegaal:b875 uddc h875 w764 i876 lb98
-Nachtegaal:bb75 uddc hb75 wa53 i876 lb98 qb53
+Noordse Nachtegaal:b7e6c58 ud8d2c4 h875 w766048 i876 lb98 Zc2b39c
+Nachtegaal:bb07048 uddc hb75 wa53 i876 lb98 qc0582a
 Blauwborst:b875 ueed h875 w764 i222 l655 r26c mfff
 Roodkeelnachtegaal:b986 uddc h986 w875 i222 lb99 gd33 mfff
 Kleine Vliegenvanger:ba98 ufff h999 w987 i333 l222 re84
-Balkanvliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf nfff
-Withalsvliegenvanger:b222 ufff h222 w333 i222 l222 rfff nfff offf Ffff Jfff
+Balkanvliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf
+Withalsvliegenvanger:b222 ufff h222 w333 i222 l222 rfff Jfff
 Bonte Vliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf Ffff A10
 Blauwstaart:b46a ufff h46a w457 i222 l222 rea5 gfff
 Zwarte Roodstaart:b555 u777 h222 w444 i222 l222 r222 qc52
@@ -1290,7 +1292,7 @@ Blauwe Rotslijster:b357 u468 h357 w345 i222 l222
 Paapje:b975 uda6 h754 w864 i222 l222 mfff rda6 A9
 Aziatische Roodborsttapuit:b432 ufed h111 w321 i222 l222 rea5 nfff Jfca T9
 Roodborsttapuit:b432 ueca h111 w321 i222 l222 rd73 nfff Jfff offf
-Woestijntapuit:bda7 ufed hda7 w222 i222 l222 g222 m222 qfff X222
+Woestijntapuit:bda7 ufed hda7 w222 i222 l222 g222 m222 q17171a X222
 Westelijke Blonde Tapuit:bda6 ufff hdb7 w222 i222 l222 m222 qfff X222
 Bonte Tapuit:b222 ufed hddd w222 i222 l222 r222 g222 qfff X222
 Oostelijke Blonde Tapuit:beee ufff heee w222 i222 l222 m222 qfff X222
@@ -1312,11 +1314,11 @@ Mongoolse Pieper:bb96 ueca hb96 w864 ib97 ldb9 rdb8 Z654 M432 x8 T8 A9
 Duinpieper:bcb8 ufed hcb8 wa86 ib97 ldb9 mfed Efff
 Grote Pieper:bb96 ufed hb96 w864 ib97 ldb9 redb Z654 M432 Efff mfed x13
 Petsjorapieper:b985 ufed h985 w543 ib97 lda9 redb Z654 M432
-Boompieper:ba85 ufff ha85 w864 iba9 ld98 rfd8 Z654 M432 Efff mffe Ue98
+Boompieper:ba85 ufff ha85 w864 iba9 ld98 rf4cf92 Z8a7458 M432 Efff mffe Ue98 x9
 Siberische Boompieper:b895 ufff h895 w774 iba8 lda9 rfdb mfed Z654 M432
 Roodkeelpieper:b975 ufed hc86 w754 ib97 lda9 rc86 Z654 M432
 Siberische Waterpieper:b776 uddb h776 w665 i555 lb87 Z543 Wfed mfed
-Graspieper:b885 ueed h885 w664 ib97 lda9 redb Z432 M432 Efff
+Graspieper:b80835a uf0ecd8 h80835a w664 ib97 lda9 Z3e362c M432 Efff x8
 Oeverpieper:b766 uddb h766 w655 i333 l432 Z654
 Waterpieper:b887 ufdd h89a w765 i444 l333 rfcb Z654 Efff mfff Wddd
 Keep:b333 ufff h222 w432 iea4 l876 re84 Jfff Wfff A10
@@ -1332,8 +1334,8 @@ Frater:ba75 uedc hc96 w764 idc6 l333 M432
 Kneu:ba64 uedc h999 w853 i666 l765 Z654 Efff
 Barmsijs:ba87 ufff ha87 w765 idb5 l333 rd78 cc23 g222 Z654 M432
 Witbandkruisbek:bc44 uc54 hb43 w222 i555 l654 x11 Wfff
-Grote Kruisbek:bb43 uc54 hb43 w543 i555 l654 x13
-Kruisbek:bb43 uc54 hb43 w543 i555 l654 x11
+Grote Kruisbek:bb43 uc54 hb43 w543 i555 l654 x14
+Kruisbek:bb43 uc54 hb43 w543 i555 l654 x12
 Putter:ba86 ueee hfff w222 iecb lc98 q222 rdb9 Jfff
 Europese Kanarie:bab5 ufff hdd4 w774 i887 lb98 rdd4 Z654 M432
 Sijs:bab4 ueea hbb4 w454 iba8 l765 c222 Z654 Wffb
@@ -1423,7 +1425,7 @@ Spaanse Mus|k fff 24 -12 -30 4 -80 -20 -74 -66 -10 -74 22 -50;K fff 1.2 84 34 50
 Witte Kwikstaart|k 1a1a1a 76 -66 20 -76 -30 -96 -60 -170 140 -170 120 -80
 Roodborsttapuit|k fff -40 -66 -74 -46 -120 -60 -100 -130 -56 -130
 Aziatische Roodborsttapuit|k fff -36 -60 -74 -40 -130 -40 -110 -130 -50 -130
-Fazant|k d22 92 26 40 46 -30 22 -34 -32 20 -66 70 -44;K fff 2 60 -130 -10 -134 -80 -120
+Fazant|k d22 92 26 40 46 -30 22 -34 -32 20 -66 70 -44;K fff 2 60 -130 -10 -134 -80 -120;K 1a5a44 1.6 -30 80 -90 104 -120 100
 Halsbandparkiet|K 222 1.5 76 -46 40 -84 -20 -98 -72 -80
 Grote Alexanderparkiet|K 222 1.7 76 -46 40 -84 -20 -98 -72 -80
 Smient|k f7dc9c 96 24 78 66 30 104 -36 100 0 70 50 46 62 22;v fff 30 40 0 56 -30 46 -20 24 20 20
@@ -1470,7 +1472,7 @@ Sperwer|k c97a4e 30 -14 -20 -10 -50 -40 -30 -76 20 -70 44 -44
 Geoorde Fuut|k f0a828 6 24 -40 44 -100 24 -128 -20 -110 -60 -60 -46 -10 -14
 Kuifduiker|k eda432 48 40 0 64 -60 86 -122 70 -126 30 -70 20 -20 4 20 -4
 Roodhalsfuut|K fff 1.1 60 0 0 2 -60 -2 -98 -40;k dcdcd8 56 -6 0 -4 -60 -10 -92 -50 -50 -96 20 -96 60 -60
-Boomleeuwerik|K fed 1.5 90 34 30 48 -50 36 -100 10
+Boomleeuwerik|K fed 1.5 90 34 30 48 -50 36 -100 10;K fff4d8 2 90 38 30 54 -50 42 -112 8 -140 -20
 Veldleeuwerik|K 543 .8 20 -10 -40 -20
 Visarend|k fff 90 60 40 70 30 96 70 84
 Boomvalk|K fff .9 80 40 30 48 -20 40
@@ -1480,7 +1482,7 @@ Purperreiger|N 222 1 94 40 66 34 38 -6 8 -30;K 222 1.5 90 -20 20 -40 -60 -30;N f
 Blauwe Reiger|N 333 1 84 -60 76 -62;N 333 1 66 -62 56 -62;N 333 1 46 -62 36 -60;N 333 1 26 -60 16 -50;v 334 50 20 34 44 20 40 34 10
 Pijlstaart|N 5a3c2a 3.4 98 60 74 70 50 80 30 90;N fff 2.2 92 -40 60 -50 30 -50 4 -40
 Roodkeelduiker|N a8322c 4.6 90 -40 60 -50 30 -50 4 -40;N eee .6 90 80 50 90 10 100
-Parelduiker|N 16162a 5 86 -50 56 -55 26 -50;N fff .8 84 30 50 30 14 30;N fff .8 84 60 50 60 14 60;L fff .8 60 30 90 -30;L fff .8 52 30 78 -40
+Parelduiker|N 16162a 5 86 -50 56 -55 26 -50;N fff .8 84 30 50 30 14 30;N fff .8 84 60 50 60 14 60;L fff .8 60 30 90 -30;L fff .8 52 30 78 -40;l fff -40 -28 -80 -20 -96 -50 -60 -70
 Pacifische Parelduiker|N 1a2a2a 5 86 -50 56 -55 26 -50;N fff .8 84 30 50 30 14 30;N fff .8 84 60 50 60 14 60
 IJsduiker|N fff .7 60 90 60 40;N fff .7 54 92 54 36;N fff .7 48 94 48 30;N fff .7 42 96 42 30
 Geelsnavelduiker|N fff .7 60 90 60 40;N fff .7 54 92 54 36;N fff .7 48 94 48 30;N fff .7 42 96 42 30
@@ -1549,7 +1551,21 @@ Casarca|V 2a7a5a 2 -40 -14 -76 -4
 Beflijster|V aaa 1.2 20 0 -60 10;V aaa 1.2 20 -12 -60 0
 Patrijs|l 7a3a22 20 -30 60 -46 40 -86 0 -76
 Kwak|K fff 1.2 90 40 60 46
-Hop|V fff 2 40 40 30 -20;V fff 2 10 50 -4 -28;V fff 2 -24 46 -36 -18;V fff 2 -56 36 -64 -10`.split('\n')){const[a,b]=r.split('|');KENM[a]=b}
+Hop|V fff 2 40 40 30 -20;V fff 2 10 50 -4 -28;V fff 2 -24 46 -36 -18;V fff 2 -56 36 -64 -10
+Korhoen|K d81e24 2.6 66 46 34 62 -4 50
+Glanskop|K 5f6c98 1 60 74 20 90 -30 82;K 5f6c98 .7 30 62 -10 68 -50 52
+Matkop|k 33291f -60 40 -110 20 -150 -50 -118 -66 -84 -30;k 2b241e 98 -24 50 -34 -4 -74 -10 -130 50 -170 120 -130
+Tjiftjaf|K f2efd2 .6 16 32 32 39 48 32;K f2efd2 .6 16 -4 32 -11 48 -4
+Fitis|K fff6a0 1.8 92 36 40 50 -30 44 -90 14
+Noordse Stern|K fff 1.9 92 -4 20 -6 -60 -30
+Visdief|V 6e7c8a 1.6 -50 6 -96 2
+Regenwulp|K e8d8b8 1.5 90 34 30 48 -60 34
+Steppearend|K f0c020 1.7 100 -30 60 -36 8 -40
+Keizerarend|V fff 2.4 34 62 14 62
+Oeverloper|l fff 62 40 84 20 96 -10 70 -30 54 0
+Zwarte Kraai|K 3c4244 .6 90 30 60 40
+Withalsvliegenvanger|k fff -20 -70 -70 -34 -130 -10 -170 -60 -130 -130 -60 -150;v fff 20 16 -10 22 -60 12 -40 -16 10 -20;k fff 94 20 84 60 54 78 46 50 70 24
+Balkanvliegenvanger|k fff -20 -74 -66 -50 -104 -46 -100 -110 -50 -140;v fff 34 4 24 30 16 28 24 -4`.split('\n')){const[a,b]=r.split('|');KENM[a]=b}
 // Houding per soort of geslacht: lichaamshoek, dikte, halslengte, halshoek, kop, snavellengte, snavelhoogte, staart, staarthoek, pootlengte, plaats poten, omgeving, halsbocht
 const HOUD={};for(const r of `Phylloscopus|-25 13.5 8 36 10.5 .75 3.8 .95 2 13 0 t
 Fluiter|-25 13.5 8 36 10.5 .75 3.8 .8 2 12 0 t
@@ -1783,7 +1799,25 @@ Jynx|-32 13.5 9 38 10 .65 4 1.1 0 8 0 t
 Picus|-66 13.5 9 50 10 .95 5 1 8 6 0 m
 Dryocopus|-66 13 12 50 9.5 1.1 5.5 1.15 8 7 0 m
 Dendrocopos,Dendrocoptes|-68 14 7 52 11 .8 5 1 8 6 0 m
-Dryobates|-68 14.5 6 54 11.5 .65 4.5 1 8 6 0 m`.split('\n')){const[k,v]=r.split('|'),w=v.split(' ').map(x=>isNaN(x)?x:+x);for(const n of k.split(','))HOUD[n]=w}
+Dryobates|-68 14.5 6 54 11.5 .65 4.5 1 8 6 0 m
+Tjiftjaf|-27 14.2 7 34 11 .68 3.6 .95 2 12 0 t
+Fitis|-23 13 9 38 10.2 .8 3.7 .98 2 13 0 t
+Taigarietgans|-8 15.5 23 64 8 .95 7.4 .9 -4 16 0 g 1
+Toendrarietgans|-8 16.5 17 60 8.4 .95 8.6 .9 -4 14 0 g 1
+Kleine Rietgans|-8 16.5 16 60 8 .95 7.6 .9 -4 14 0 g 1
+Kleine Zwaan|0 17.5 32 78 7.2 1 6 .9 -14 0 0 w 2
+Wilde Zwaan|0 17 42 80 6.8 1 6.4 .9 -14 0 0 w 2
+Pontische Meeuw|-14 13.8 16 46 9.2 .95 4.3 .8 0 22 0 s
+Geelpootmeeuw|-10 15 13 40 10.3 .95 6.2 .8 0 18 0 s
+Wespendief|-58 15 13 58 8.4 .8 8 1.35 2 8 0 t
+Grote Lijster|-44 16 12 48 10.8 .95 5.3 1.1 4 18 0 g
+Zanglijster|-34 15.5 9 42 11.4 .9 5 .92 4 17 0 b
+Grote Kruisbek|-26 18 6 32 15 1.05 13 .66 0 8 0 n
+Kruisbek|-27 16.2 7 34 12.8 .95 8.6 .74 0 8 0 n
+Zwarte Kraai|-22 16 10 40 11 1 8.6 .85 2 15 0 g
+Roek|-26 16.5 11 44 11.4 1 8 .85 2 15 0 a
+Noordse Stern|-4 11.2 9 34 9.2 1 3.6 1.3 0 3.5 0 s
+Visdief|-7 11 12 38 9 1.1 3.6 1.1 0 9 0 s`.split('\n')){const[k,v]=r.split('|'),w=v.split(' ').map(x=>isNaN(x)?x:+x);for(const n of k.split(','))HOUD[n]=w}
 // Tekent een vogel op basis van vorm (FORM) en kleuren (ART): silhouet, veren, koptekening en snavel
 function draw(sp){
  const pal={};for(const t of (COL[sp.f]+' '+(ART[sp.n]||'')).split(' '))if(t)pal[t[0]]=/[xyTA]/.test(t[0])?+t.slice(1):'#'+t.slice(1);
@@ -1797,7 +1831,7 @@ function draw(sp){
  const zacht=(P,c)=>{const z=P.reduce((a,p)=>[a[0]+p[0]/P.length,a[1]+p[1]/P.length],[0,0]);return pad(sp0(P.map(p=>mid(z,p,1.06)),1),c,.45)+pad(sp0(P,1),c)},rond=(p,rx,ry,c,a)=>el(p,rx*1.07,ry*1.07,c,a,.45)+el(p,rx,ry,c,a);
  const defs=`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#012" stop-opacity=".26"/></linearGradient>`,clip=(id,d)=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`,knip=(id,s)=>`<g clip-path="url(#${id})">${s}</g>`;
  const SVG=(s,d='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs>${defs}${d}</defs><path d="M-200-200h520v490h-520Z" fill="#b4def3"/>${s}</svg>`;
- const oogje=(p,R,donker)=>(ring?el(p,R*1.5,R*1.5,ring):'')+el(p,R*1.35,R*1.35,iris?'#111':donker?'#bbb':'#fff',0,iris?1:donker?.55:.75)+el(p,R,R,iris||'#1a1008')+(iris?el(p,R*.55,R*.55,'#111'):'')+el([p[0]+R*.3,p[1]-R*.35],R*.28,R*.28,'#fff');
+ const oogje=(p,R,donker)=>(ring?el(p,R*1.5,R*1.5,ring):'')+el(p,R*1.35,R*1.35,iris?'#111':donker?'#bbb':'#fff',0,iris?1:donker?.55:.75)+el(p,R,R,iris||'#1a1008')+(iris?el(p,R*.55,R*.55,'#111'):'')+el([p[0]+R*.3,p[1]-R*.35],R*.28,R*.28,'#fff')+el([p[0]-R*.35,p[1]+R*.4],R*.16,R*.16,'#fff',0,.5)+lijn(`M${xy([p[0]-R*1.3,p[1]-R*.35])}Q${xy([p[0],p[1]-R*1.75])} ${xy([p[0]+R*1.3,p[1]-R*.3])}`,'#000',R*.22,.4);
  const tak=(y0=80)=>{const y=F(y0);return lijn(`M-90 ${F(y+5)}Q20 ${y+4} 60 ${y+2}T210 ${y-4}`,'#6f5239',5.4)+lijn(`M-90 ${y+4}Q20 ${y+3} 60 ${y+1}T210 ${y-5}`,'#9a7654',2.6)+lijn(`M22 ${y+4}l9-.6M44 ${y+4.300}l6-.5M88 ${y+1}l9-.9`,'#4f3826',.7,.7)+pad(`M100 ${y-.8}q3-9 12-8q-1 8-12 8`,'#7fa650')+lijn(`M100 ${y-.8}q5-5 10-6.500`,'#5d8038',.6)};
 
  // Leefomgeving achter de vogel. y = hoogte van de voeten, x = midden van de voeten, K = schaal
@@ -1821,6 +1855,38 @@ function draw(sp){
   if(p==='z')return lijn('M-2 66H122','#4f8fae',.8,.6);
   if(p==='o'||p==='x')return(p==='x'?pad(`M-2 ${F(Math.min(y+2.5,83.5))}H122V92H-2Z`,'#5fa5bf'):'')+pad(`M${F(x-34)} 92Q${F(x-30)} ${F(y+1)} ${F(x-14)} ${F(y+.8)}L${F(x+13)} ${F(y)}Q${F(x+28)} ${F(y+1)} ${F(x+34)} 92Z`,'#8d9196')+lijn(`M${F(x-20)} ${F(y+2)}L${F(x+12)} ${F(y+1.200)}`,'#b9bdc0',1.200,.8)+(p==='x'?lijn('M2 87q5-2 10 0t10 0M92 88q5-2 10 0t10 0','#dff2f8',.9,.9):'');
   return vlak(p==='s'?'#dcc79c':'#86a757')+(p==='s'?[[12,88],[31,87.300],[88,88],[104,87],[69,88.600]].map(([X,Y])=>el([X,Y],1.100,.6,'#b59f74')).join(''):[6,15,27,90,101,112].map((X,i)=>lijn(`M${X} 87q-.6-${4+i%3} -2.200-${6+i%2*2}M${X+1} 87q.3-${4+i%2} .8-${7+i%3}M${X+2} 87q.8-3 2.600-5`,i%2?'#6f9145':'#98b866',.9)).join(''))+schaduw(x,K)};
+ // Lammergier: eigen tekening, met masker, baard, rode oogring, ruige broek en wigstaart
+ if(N==='Lammergier'){
+  const veer=(P,c,bb,o)=>P.map(([x,y,dx,dy])=>lijn(`M${F(x)} ${F(y)}q${F(dx*.5-dy*.1)} ${F(dy*.5+dx*.1)} ${F(dx)} ${F(dy)}`,c,bb,o)).join('');
+  const romp='M71 15C66 18 62 24 57 29C49 35 43 44 41 54C40 62 44 68 52 69C61 70 70 66 76 58C81 51 84 43 83.5 36C83 32 82 30 81.500 28C78 24 75 18 71 15Z';
+  let s=pad('M30 92C32 84 39 76 49 74.500C60 73 72 73.500 82 74.500C93 76 99 84 103 92Z','#a89f92')+pad('M49 74.500C60 73 72 73.500 82 74.500C76 77.500 58 78 49 74.500Z','#cdc5b8')+lijn('M88 80l5 6M44 81l-4 7M66 82l6 2 3 5','#857c70',.8,.8);
+  // wigstaart
+  s+=pad('M45 55C37 61 27 68 22 74C18 79 15 84 13 89C19 88 26 85 31 81C39 75 47 68 52 62Z','#35373c')+lijn('M47 58C37 67 24 78 14 88M44 58C35 65 27 71 21 78M50 62C42 70 33 77 24 84','#7d7f86',.55,.9)+lijn('M22 74C18 79 15 84 13 89C19 88 26 85 31 81','#1d1e22',.5,.7);
+  // broek en poten
+  const been=(x,k,l2)=>pad(`M${x-7} 59C${x-7} 66 ${x-4.500} 69 ${x-4} 73.500l1.600-1.300 1 2 1.500-1.700 1.300 1.900 1.300-2 1.500 1.300C${x+5} 69 ${x+8} 64 ${x+8} 57Z`,k)+veer([[x-3.500,64,1,6],[x-1,65,.8,6.500],[x+1.500,64,.6,6.500],[x+4,62,-.6,7]],l2,.6,.8)+[[6.500,1.300],[4.500,2.400],[-3,1.500]].map(([a,b])=>lijn(`M${x+.5} 74l${a} ${b}`,'#5f6a75',1.900)+lijn(`M${x+.5+a} ${74+b}q1 .1 1.200 1.100`,'#25272a',.9)).join('');
+  s+=been(58,'#b9783f','#8f5626')+been(67,'#d9985a','#f0c594');
+  // romp en hals
+  let v=pad('M0 0h120v90H0Z','#dd9a5b')+[[19,24,.35],[16,20,.4],[13,15.500,.5]].map(([a,b,o])=>el([73,27],a,b,'#f6d2a6',0,o)).join('')+el([72,20],12,11,'#fbf1e0',0,.9);
+  v+=veer([[80,46,-2,6],[76,50,-2.5,6],[72,55,-3,5.500],[78,40,-1.500,6],[82,38,-.8,6],[74,43,-2,6],[70,48,-2.5,6],[66,58,-3,5],[61,62,-3,3.500],[68,40,-1.500,5]],'#b8692c',.7,.55)+veer([[78,44,-2,6],[74,48,-2.5,6],[80,38,-1,6],[72,41,-1.500,5.500],[69,52,-3,5.500],[64,60,-3,4],[83,34,-.4,5]],'#fbe3c4',.7,.7);
+  v+='<path d="M0 10h120v62H0Z" fill="url(#g)"/>';s+=knip('s',v)+lijn(romp,'#7a5638',.5,.55);
+  // vleugel: leigrijs met lichte schachtjes
+  const vl='M64 30C56 30 48 37 42 46C35 56 29 66 25 78C32 76 39 71 46 66C55 60 63 51 66.500 42C67.500 37 67 32 64 30Z';
+  let z=pad('M0 0h120v90H0Z','#3d4047')+pad('M46 40C38 52 30 66 25 79L40 72C46 64 51 58 53 54C50 50 47 45 46 40Z','#2a2c31')+lijn('M49 50C42 59 34 68 27 76M52 54C46 62 38 69 31 74M56 56C50 62 44 67 37 71M46 46C40 55 33 65 27 75','#80838b',.55,.9);
+  for(let j=0;j<5;j++)for(let i=0;i<5;i++){const x=63-i*3.600-j*.6,y=33+j*4+i*2.800;z+=lijn(`M${F(x)} ${F(y)}l-1.500 2.100`,'#d9dbe0',.65,.85)}
+  z+=pad('M64 30C56 30 48 37 42 46L48 48C52 42 58 36 66 36Z','#55585f',.45);
+  s+=pad(vl,'#1b1c20',.25).replace('<path','<path transform="translate(1 1.3)"')+`<clipPath id="w"><path d="${vl}"/></clipPath>`+knip('w',z)+lijn(vl,'#17181b',.5,.8);
+  // spitse halsveren over de schouder
+  s+=[[59,28,-5,5],[62,28,-4,7],[65,29,-3,8],[68,30,-2,8.500],[71,31,-1,8.500],[61,25,-5,4],[74,32,0,8]].map(([x,y,a,b],i)=>pad(`M${x-1.600} ${y-2}Q${F(x+a*.4-1.800)} ${F(y+b*.5)} ${x+a} ${y+b}Q${F(x+a*.4+2)} ${F(y+b*.6)} ${x+2} ${y-1}Z`,i%2?'#f6d9b4':'#eebf8a')).join('')+veer([[60,27,-3,4],[64,28,-2.5,6],[68,29,-1.500,6.500],[72,30,-.6,6.500]],'#c98548',.5,.8);
+  // kop
+  s+=pad('M62 25C64 17 69 11.500 76 11C82 10.800 86.500 14 89 18.500L88.500 27C85 30 80 31.500 76 31.500C70 33 64 31 62 25Z','#fbf3e4')+zacht([[72,26],[78,24.500],[86,25.500],[85,29],[79,31],[73,30]],'#d5d5d2')+veer([[74,27,3,1.200],[77,26.500,3,1],[76,29,3.500,.6],[80,28.500,3,0]],'#8d8f92',.4,.8)+veer([[70,14,-4,4],[67,18,-3,5],[72,18,-4,5],[74,13,-4,2]],'#e5c9a2',.5,.9);
+  s+=[[75,30,-.5,6],[78,30.500,0,6],[81,29.500,.4,5.500],[72,29.500,-1,6.500]].map(([x,y,a,b],i)=>pad(`M${x-1.700} ${y-1.500}Q${F(x+a-1.500)} ${F(y+b*.5)} ${x+a} ${y+b}Q${F(x+a+1.500)} ${F(y+b*.5)} ${x+1.700} ${y-1.500}Z`,i%2?'#fbeedb':'#f7dfc0')).join('');
+  // snavel
+  s+=pad('M88 18.800C92.500 17.300 97 19.500 98.600 23.500C99.500 26.500 99 29.500 97.400 32.300C97 29.800 95.800 28.200 94 27.800C92 27.600 90 27.800 88 27.600Z','#9aa0a6')+pad('M89.500 19.300C93 18.600 96.300 20.600 97.700 24C95 21.800 92 21 89.500 21.300Z','#d7dbde')+pad('M98.800 26.500C99 28.800 98.400 30.600 97.400 32.300C97 30.300 96.300 29 95 28.200Z','#5d5346')+lijn('M88 26.100Q92.500 26.800 95.800 26.200','#5c6166',.6);
+  // masker, oorstreep en baard
+  s+=pad('M70.800 14.200C72 15.200 73.500 15.500 75 15.100C79.500 13.700 85 14.900 90.300 19.500C91 22 90.800 25 90.200 27.300C91 31 90.600 35.500 89 39.500C88.600 37.500 88.200 36.600 87.700 36C87.600 37.400 87.200 38.400 86.500 39.200C86.300 36.500 85.700 34 84.300 31.200C84.300 29 84.800 27.400 85.300 26C82.500 25.500 80 24.500 78 23.500L74.300 21.600C74.200 19 72.800 16.600 70.800 14.200Z','#17171a')+pad('M73.500 24.300C70.500 24 67.500 25.200 65 28.400C67 27.600 68 27.600 69 27.900C70.500 26.600 72 25.800 73.500 25.600Z','#2a2a2e')+lijn('M87 27q.8 5 .2 9M88.600 27q1 5 .1 10M85.800 27.500q.5 4 .8 7M80 17.500q5 .5 8.500 4','#55565c',.4,.9);
+  // oog: rode ring, lichte iris
+  s+=el([77.800,19.800],3.100,2.900,'#d7331f')+el([77.800,19.800],2.100,2.100,'#f2e3c8')+el([77.900,19.800],1.050,1.050,'#111')+el([78.300,19.300],.35,.35,'#fff');
+  return SVG(s,clip('s',romp))}
  if(f==='o'){
   const kop='M60 7C73 6 83 14 83 26C83 31 81 35 79 38C86 48 86 66 76 77C70 83 50 83 44 77C34 66 34 48 41 38C39 35 37 31 37 26C37 14 47 6 60 7Z';
   const vl=s=>{const X=x=>60+s*x;return`M${X(19)} 37C${X(28)} 42 ${X(30)} 60 ${X(21)} 80C${X(16)} 74 ${X(12)} 52 ${X(19)} 37Z`};let s='';
@@ -1828,21 +1894,25 @@ function draw(sp){
   if(t)s+=pad('M42 17C40 10 40 4 43 0C48 4 52 8 54 12ZM78 17C80 10 80 4 77 0C72 4 68 8 66 12Z',t)+lijn('M44 4q2 5 6 8M76 4q-2 5-6 8',lt(t,.3),.8);
   let v=pad('M30 0h60v90h-60Z',b)+zacht([[60,37],[73,44],[74,62],[67,79],[53,79],[46,62],[47,44]],u)+el([60,24],26,21,h);
   const st=lum(b)>.9?'#999':dk(b,.45);if(N!=='Kerkuil')for(let y=0;y<5;y++)for(let x=-2;x<3;x++){const X=60+x*5+(y%2)*2.5,Y=43+y*7.500;v+=lijn(`M${F(X)} ${Y}v4.500`,st,1.1,.75)+(y%2?lijn(`M${F(X-1.5)} ${Y+2}h3`,st,.7,.7):'')}else for(let y=0;y<14;y++)v+=el([51+(y*7)%18,44+y*2.300],.55,.55,'#765',0,.7);
+  if(N==='Oehoe'||N==='Ransuil'){v+=el([60,40],9,3.600,N==='Oehoe'?'#fbf5e6':'#f2dfb8');for(let i=0;i<9;i++)v+=pad(`M${48+i*3-.9} ${44+i%3*2.500}q.9-1 1.800 0l-.3 ${6+i%2*2}q-.6 1.500-1.200 0Z`,'#3a2414',.85)}
+  if(/Oehoe|Ransuil|Bosuil|Velduil|Dwergooruil|Ruigpootuil|Steenuil/.test(N))for(let j=0;j<7;j++)v+=lijn(`M44 ${52+j*4}q2 1 4 0t4 0 4 0 4 0 4 0 4 0 4 0 4 0`,dk(b,.35),.35,.35);
+  for(let j=0;j<5;j++)for(let i=0;i<8;i++){const x=41+i*5.400+(j%2)*2.700,y=9+j*4;if(x>46&&x<74&&j>1)continue;v+=lijn(`M${F(x)} ${y}l.3 2.200`,i%2?'#fff':dk(h,.5),.7,i%2?.45:.5)}
   v+='<path d="M30 0h60v90h-60Z" fill="url(#g)"/>';s+=knip('s',v);
-  for(const z of[-1,1]){const X=x=>60+z*x;s+=pad(vl(z),w)+[0,1,2,3].map(y=>lijn(`M${X(18+y*.5)} ${46+y*7}q${z*3} 3 ${z*(6-y)} 0`,lt(w,.45),1.1,.75)).join('')+lijn(`M${X(18)} 60Q${X(22)} 70 ${X(20)} 79M${X(22)} 58Q${X(25)} 66 ${X(22)} 76`,dk(w,.4),.8,.7)}
+  for(const z of[-1,1]){const X=x=>60+z*x;s+=pad(vl(z),w)+[0,1,2,3].map(y=>lijn(`M${X(18+y*.5)} ${46+y*7}q${z*3} 3 ${z*(6-y)} 0`,lt(w,.45),1.1,.75)+lijn(`M${X(18.5+y*.4)} ${49.500+y*7}q${z*2.5} 2.500 ${z*(5.500-y)} 0`,dk(w,.4),.8,.6)+el([X(23-y*.4),45+y*7],.8,.6,'#fff',0,.55)).join('')+lijn(`M${X(18)} 60Q${X(22)} 70 ${X(20)} 79M${X(22)} 58Q${X(25)} 66 ${X(22)} 76`,dk(w,.4),.8,.7)}
   const schijf=lt(h,N==='Kerkuil'?1:.42);s+=pad(N==='Kerkuil'?'M60 15C50 7 40 15 42 26C44 36 54 42 60 45C66 42 76 36 78 26C80 15 70 7 60 15Z':'M60 15C52 9 41 14 41 25C41 35 52 40 60 36C68 40 79 35 79 25C79 14 68 9 60 15Z',schijf)+lijn(N==='Kerkuil'?'M60 15C50 7 40 15 42 26C44 36 54 42 60 45C66 42 76 36 78 26C80 15 70 7 60 15Z':'M60 15C52 9 41 14 41 25C41 35 52 40 60 36C68 40 79 35 79 25C79 14 68 9 60 15Z',N==='Kerkuil'?'#b98a4e':dk(h,lum(h)>.9?.2:.45),1.1,.9);
   if(N==='Ransuil'||N==='Steenuil'||N==='Dwerguil'||N==='Ruigpootuil'||N==='Oehoe')s+=lijn(N==='Ransuil'?'M50 15Q58 22 59 33M70 15Q62 22 61 33':N==='Ruigpootuil'?'M42 17Q50 9 58 19M78 17Q70 9 62 19':'M44 20Q52 16 59 24M76 20Q68 16 61 24',N==='Oehoe'?'#543':'#fffbe8',N==='Ransuil'?3.200:2.200,.95);
+  if(N==='Kerkuil')s+=pad('M57 20Q60 17 63 20Q63 26 60 30Q57 26 57 20Z','#e9c9a0',.55);
   if(N==='Velduil')s+=el([51,25],8,8,'#3a2a1c',0,.75)+el([69,25],8,8,'#3a2a1c',0,.75);
   if(N==='Sperweruil')s+=lijn('M41 17Q36 27 43 37M79 17Q84 27 77 37','#222',3);
-  for(const x of[51,69])s+=[0,1,2,3,4,5,6,7].map(a=>{const A=a*.785;return lijn(`M${F(x+6*Math.cos(A))} ${F(25+6*Math.sin(A))}l${F(2.4*Math.cos(A))} ${F(2.4*Math.sin(A))}`,dk(schijf,.25),.5,.6)}).join('')+el([x,25],5.300,5.300,'#1a1008')+el([x,25],4.600,4.600,oog==='#111'?'#211510':oog)+el([x,25],2.700,2.700,'#0a0705')+el([x+1.300,23.400],1,1,'#fff');
+  for(const x of[51,69])s+=[0,1,2,3,4,5,6,7].map(a=>{const A=a*.785;return lijn(`M${F(x+6*Math.cos(A))} ${F(25+6*Math.sin(A))}l${F(2.4*Math.cos(A))} ${F(2.4*Math.sin(A))}`,dk(schijf,.25),.5,.6)}).join('')+[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(a=>{const A=a*.3927+.2;return lijn(`M${F(x+7*Math.cos(A))} ${F(25+7*Math.sin(A))}l${F(3*Math.cos(A))} ${F(3*Math.sin(A))}`,a%2?'#fff':dk(schijf,.35),.35,.45)}).join('')+el([x,25],5.300,5.300,'#1a1008')+el([x,25],4.600,4.600,oog==='#111'?'#211510':oog)+el([x,25],2.700,2.700,'#0a0705')+el([x+1.300,23.400],1,1,'#fff');
   const UA=(pal.A||10)/10;const up=plek0||'t';return SVG(omg(up,'tn'.includes(up)?87:84.5,60,1)+`<g transform="translate(${F(60-60*UA*(N==='Ransuil'?.86:1))} ${F(83-83*UA)}) scale(${F(UA*100)/100*(N==='Ransuil'?.86:1)} ${UA})">`+s+pad('M57.500 27Q60 25 62.500 27Q62 33 60 35.500Q58 33 57.500 27Z',i)+lijn('M60 28v5',lt(i,.5),.7,.7)+[53,67].map(x=>[-2.5,0,2.5].map(a=>lijn(`M${x+a*.5} 80Q${x+a} 82 ${x+a} 85`,lum(l)>.5?l:lt(l,.4),2)+lijn(`M${x+a} 85v1.500`,'#222',.9)).join('')).join('')+'</g>',clip('s',kop))}
 
  if(f==='v'){
   const lf='M95 43C92 37 84 36 77 39C66 41 52 44 40 49C52 56 68 58 78 54C86 52 92 48 95 43Z',T=pal.T||(/^(Boeren|Rood|Amoer)/.test(N)?20:10),sl=26*Math.min(T,13)/10+(T>13?(T-13)*1.700:0),dp=T<7?0:T>13?.62:.45,e1=[46-sl,47-sl*.14],e2=[47-sl*.9,51+sl*.34],im=mid(mid(e1,e2),[44,50],dp),vork=`M44 46Q${xy(mid([44,46],e1))} ${xy(e1)}Q${xy(mid(e1,im,.6))} ${xy(im)}Q${xy(mid(e2,im,.6))} ${xy(e2)}Q${xy(mid(e2,[48,53],.6))} 48 53Z`;
-  const v1='M58 45C48 30 32 14 8 7C18 16 30 34 40 49C46 50 54 49 58 45Z',v2='M73 44C72 28 62 12 40 1C47 11 50 30 50 48C58 50 68 49 73 44Z',vr=(x0,y0,P)=>P.map(([a,b])=>lijn(`M${x0} ${y0}Q${(x0+a)/2+2} ${(y0+b)/2} ${a} ${b}`,lt(w,.25),.55,.7)).join('');
+  const v1='M58 45C48 30 32 14 8 7C18 16 30 34 40 49C46 50 54 49 58 45Z',v2='M73 44C72 28 62 12 40 1C47 11 50 30 50 48C58 50 68 49 73 44Z',vr=(x0,y0,P)=>P.map(([a,b])=>lijn(`M${x0} ${y0}Q${(x0+a)/2+2} ${(y0+b)/2} ${a} ${b}`,lt(w,.25),.55,.7)).join(''),dv=(x0,y0,P)=>P.map(([a,b])=>lijn(`M${F(x0+(a-x0)*.3)} ${F(y0+(b-y0)*.3+1)}L${a+.6} ${b+1.2}`,'#000',1,.22)).join('');
   let s=pad(v1,dk(w,.12))+vr(52,46,[[20,15],[25,22],[30,30],[35,38]])+pad(vork,w)+(N[0]==='P'&&T===9?lijn(`M${xy(im)}L${xy([im[0]-9,im[1]+.5])}`,w,.8):'')+(rand?[[e1,.55],[e2,.55]].map(([e,t])=>el(mid(e,im,.72),1,.7,rand)).join(''):'')+lijn(`M42 49L${xy(mid(e1,[42,49],.2))}M42 51L${xy(mid(e2,[42,51],.2))}`,lt(w,.3),.6,.6);
   let z=pad('M0 0h120v90H0Z',b)+zacht([[38,52],[55,50],[70,51],[82,48],[84,60],[60,62],[40,58]],u)+rond([87,42],9,8,h)+(c?pad('M76 41Q86 42 98 40V30H76Z',c):'')+(stuit?el([46,47],N.startsWith('Huis')?8:N.startsWith('Siber')?5:6.500,N.startsWith('Siber')?3.200:4.300,stuit):'')+(vent?el([47,54],6,4,vent):'')+(M?el([62,44],9,3,M):'')+(Z?[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>lijn(`M${52+i%6*4.300+(i>5?2:0)} ${i>5?56:52.500}l3-.3`,Z,.7,.8)).join(''):'')+(D?[0,1,2,3,4,5].map(i=>lijn(`M${52+i*4.500} 51q1 3-.5 7`,D,.7,.7)).join(''):'')+(r?rond([79,50],4,5,r):'')+(g?rond([88,48],5,3.2,g):'')+'<path d="M0 30h120v32H0Z" fill="url(#g)"/>';
-  s+=knip('s',z)+lijn(lf,dk(b,.4),.5,.5)+pad(v2,w)+vr(68,45,[[44,7],[47,15],[49,24],[50,33],[51,41]])+lijn('M70 42C68 28 60 14 46 5',lt(w,.35),.8,.5);
+  s+=knip('s',z)+lijn(lf,dk(b,.4),.5,.5)+pad(v2,w)+dv(68,45,[[44,7],[47,15],[49,24],[50,33],[51,41]])+vr(68,45,[[44,7],[47,15],[49,24],[50,33],[51,41]])+[[66,36],[62,30],[60,38],[56,32],[65,42],[57,41]].map(([x,y])=>lijn(`M${x} ${y}q-2.500-.4-3.400 1.800`,lt(w,.3),.45,.6)).join('')+lijn('M70 42C68 28 60 14 46 5',lt(w,.35),.8,.5);
   return SVG('<g transform="translate(0 10)">'+s+pad('M94 41.500L101 43.500L94 45Z',i)+oogje([89,41],1.500,lum(h)<.5)+'</g>',clip('s',lf))}
 
  // Houding en bouw: eerst per soort, anders per geslacht, anders het gemiddelde van de groep
@@ -1861,7 +1931,10 @@ function draw(sp){
  const ta1=(180-ta)*Math.PI/180,st=[Math.cos(ta1),Math.sin(ta1)],sN=[-st[1],st[0]],sb=B(-.8,.08),th=(f==='w'?3.2:f==='e'?4:5.5)*(tl0>24?1.05:1)*(tl>34&&f!=='c'?.85:1),sp1=(d,z)=>[sb[0]+st[0]*d+sN[0]*z,sb[1]+st[1]*d+sN[1]*z],Lt=tl+rx*.02,diep=f==='e'||N==='Rode Wouw'||/^Vorkstaart(plevier|meeuw)|^Vaal Storm|^Oosterse Vork|^Steppevork/.test(N),kerf=vink||/Zwarte Wouw|Kwikstaart/.test(N),wig=pal.T>14||N==='Raaf'||/^Kleine Jager/.test(N);
  const staart=!tl?'':diep?`M${xy(sp1(0,-th*.9))}L${xy(sp1(Lt,-th*1.7))}L${xy(sp1(Lt*.55,0))}L${xy(sp1(Lt,th*1.7))}L${xy(sp1(0,th*.9))}Z`:`M${xy(sp1(0,-th))}Q${xy(sp1(Lt*.6,-th*.85))} ${xy(sp1(Lt*(wig?.72:.97),-th*(wig?.7:1)))}Q${xy(sp1(Lt*(kerf?1.02:1.05),-th*.5))} ${xy(sp1(Lt*(kerf?.9:wig?1.05:1.02),0))}Q${xy(sp1(Lt*(kerf?1.02:1.05),th*.5))} ${xy(sp1(Lt*(wig?.72:.97),th*(wig?.7:1)))}Q${xy(sp1(Lt*.6,th*.85))} ${xy(sp1(0,th))}Z`;
  let s='';
- if(tl){s+=pad(staart,q)+(rand?lijn(`M${xy(sp1(Lt*.3,th*.8))}L${xy(sp1(Lt*.95,th*(wig?.5:.85)))}`,rand,1.7):'')+[-.45,0,.45].map(z=>lijn(`M${xy(sp1(2,th*z))}L${xy(sp1(Lt*(diep?.5:.93),th*z*1.1))}`,lum(q)<.25?lt(q,.35):dk(q,.45),.55,.6)).join('');if(f==='b'||/koekoek|^Koekoek|Fazant/.test(N))s+=(diep?[.25,.4,.52]:[.35,.55,.75,.92]).map(d=>lijn(`M${xy(sp1(Lt*d,-th*.85))}L${xy(sp1(Lt*d,th*.85))}`,dk(q,.5),.9,lum(q)>.85?.12:.45)).join('');if(band1)s+=knip('t',lijn(`M${xy(sp1(Lt*.93,-th*2))}L${xy(sp1(Lt*.93,th*2))}`,band1,N.startsWith('Sib')?1.500:N==='Houtduif'?11:4.500));s+=lijn(staart,dk(q,.45),.45,.5)}
+ if(tl){s+=pad(staart,q)+(rand?lijn(`M${xy(sp1(Lt*.3,th*.8))}L${xy(sp1(Lt*.95,th*(wig?.5:.85)))}`,rand,1.7):'')+[-.45,0,.45].map(z=>lijn(`M${xy(sp1(2,th*z))}L${xy(sp1(Lt*(diep?.5:.93),th*z*1.1))}`,lum(q)<.25?lt(q,.35):dk(q,.45),.55,.6)).join('');s+=knip('t',[-.72,-.22,.3].map((z,i)=>pad(`M${xy(sp1(0,th*z))}L${xy(sp1(Lt*1.1,th*z*1.6))}L${xy(sp1(Lt*1.1,th*(z+.24)*1.6))}L${xy(sp1(0,th*(z+.24)))}Z`,i%2?'#fff':'#000',.13)).join('')+(diep?'':lijn(`M${xy(sp1(Lt*.99,-th))}L${xy(sp1(Lt*.99,th))}`,'#fff',.7,.35)));if(f==='b'||/koekoek|^Koekoek|Fazant/.test(N))s+=knip('t',(N==='Fazant'?[.1,.2,.3,.4,.5,.6,.7,.8,.9]:N==='Wespendief'?[.28,.44,.88,.91,.94,.97]:N==='Buizerd'?[.16,.28,.4,.52,.64,.76,.88]:diep?[.25,.4,.52]:[.35,.55,.75,.92]).map(d=>lijn(`M${xy(sp1(Lt*d,-th*.85))}L${xy(sp1(Lt*d,th*.85))}`,dk(q,.5),.9,lum(q)>.85?.12:.45)).join(''));if(band1)s+=knip('t',lijn(`M${xy(sp1(Lt*.93,-th*2))}L${xy(sp1(Lt*.93,th*2))}`,band1,N.startsWith('Sib')?1.500:N==='Houtduif'?11:4.500));s+=lijn(staart,dk(q,.45),.45,.5)}
+ if(N==='Wilde Eend')s+=lijn(`M${xy(sp1(Lt*.25,-th*.9))}q-5-4-3.500-7.500q2.500-3 4.500.2M${xy(sp1(Lt*.05,-th*.9))}q-4-4-2.500-7q2-2.500 3.800.2`,'#15181a',1.500);
+ if(N==='Korhoen')s+=[[-.7,-5.500,.84],[-1,-8.500,.66],[.7,5.500,.84],[1,8.500,.66]].map(([z,d,e])=>lijn(`M${xy(sp1(Lt*.15,th*z*.7))}C${xy(sp1(Lt*.75,th*z))} ${xy(sp1(Lt*(e+.26),th*z+d*.3))} ${xy(sp1(Lt*e,th*z+d))}`,'#14161f',2.500)+lijn(`M${xy(sp1(Lt*.2,th*z*.7))}C${xy(sp1(Lt*.75,th*z))} ${xy(sp1(Lt*(e+.24),th*z+d*.3))} ${xy(sp1(Lt*e,th*z+d*.9))}`,'#4a5068',.4,.8)).join('')+zacht([sp1(Lt*.02,-th*1.3),sp1(Lt*.5,-th*1.25),sp1(Lt*.72,-th*.2),sp1(Lt*.5,th*.7),sp1(0,th*.6)],'#f7f7f4')+[-.8,-.3,.2].map(z=>lijn(`M${xy(sp1(Lt*.08,th*z))}L${xy(sp1(Lt*.55,th*z))}`,'#c9ccd0',.6)).join('');
+ if(N==='Pestvogel')s+=knip('t',lijn(`M${xy(sp1(Lt*.74,-th*2))}L${xy(sp1(Lt*.74,th*2))}`,'#222',5)+lijn(`M${xy(sp1(Lt*.96,-th*2))}L${xy(sp1(Lt*.96,th*2))}`,'#fbd233',3.800));
  // Poten
  const web='gmdzqey'.includes(f),teen=zit?0:f==='a'?8:f==='h'?7:Math.max(3.6,Math.min(6,been*.16+2.6)),dik=LEG[f]||f==='w'?1.5:f==='h'?1.7:f==='b'?2.7:'gyzf'.includes(f)?2.5:'sxtjp'.includes(f)?1.6:2;
  const stx=B(lp,-.68)[0]+4.5;
@@ -1871,7 +1944,8 @@ function draw(sp){
   if(been>5)for(let q=1;q<4;q++){const p=mid(hak,[x,y],q*.24);o+=lijn(`M${xy([p[0]-dik*.4,p[1]])}h${F(dik*.8)}`,dk(l,.4),.35,.6)}
   if(zit)o+=[-1.8,.2,2.2].map(e=>lijn(`M${F(x)} ${F(y)}q${F(e+.5)} .1 ${F(e+.6)} ${f==='b'?4:3}`,kl,f==='b'?1.9:1.25)+lijn(`M${F(x+e+.6)} ${F(y+(f==='b'?4:3))}l-.3 1.1`,'#222',.7)).join('')+lijn(`M${F(x)} ${F(y)}q-2.4 0-2.8 2.400`,kl,1.200);
   else if(web)o+=pad(`M${F(x-.8)} ${F(y-.6)}Q${F(x+4)} ${F(y)} ${F(x+teen+3)} ${F(y+1.900)}L${F(x+teen)} ${F(y+2.200)}L${F(x+teen*.5)} ${F(y+2)}L${F(x-1)} ${F(y+2.200)}Z`,kl)+lijn(`M${F(x)} ${F(y)}L${F(x+teen+2.5)} ${F(y+1.800)}M${F(x)} ${F(y)}L${F(x+teen*.6)} ${F(y+2)}`,dk(l,.3),.45,.7);
-  else o+=lijn(`M${F(x)} ${F(y)}l${F(teen)} .9M${F(x)} ${F(y)}l${F(teen*.8)} 2.300M${F(x)} ${F(y)}l${F(teen*.25)} 2.400M${F(x)} ${F(y)}l${F(-teen*(f==='p'||f==='l'?.25:.55))} 1.300`,kl,Math.min(1.5,dik*.75));
+  else o+=lijn(`M${F(x)} ${F(y)}l${F(teen)} .9M${F(x)} ${F(y)}l${F(teen*.8)} 2.300M${F(x)} ${F(y)}l${F(teen*.25)} 2.400M${F(x)} ${F(y)}l${F(-teen*(f==='p'||f==='l'?.25:.55))} 1.300`,kl,Math.min(1.5,dik*.75))+[[teen,.9],[teen*.8,2.3],[teen*.25,2.4]].map(([a,b])=>lijn(`M${F(x+a)} ${F(y+b)}l${F(Math.min(1.1,.3+teen*.12))} .35`,'#222',.6)).join('');
+  if(f==='b'){const kb=dk(vent||u,lum(vent||u)>.9?.16:.3),RP=/^(Steenarend|Keizerarend|Spaanse Keizer|Steppearend|Bastaard|Schreeuw|Dwergarend|Havikarend|Ruigpootbuizerd)/.test(N);if(RP)o+=lijn(`M${xy(mid(heup,hak,.5))}L${xy(hak)}L${F(x)} ${F(y-1.2)}`,mix(N==='Ruigpootbuizerd'?'#e9dcc2':vent||u,'#d8b98a',N==='Ruigpootbuizerd'?0:.35),dik+2.2);o+=[-.16,.02,.2].map(d=>lijn(`M${xy([heup[0]+ry*d,heup[1]+.5])}L${xy([mid(heup,hak,.8)[0]+ry*d*.5,mid(heup,hak,.8)[1]-.5])}`,kb,.45,.6)).join('')}
   return o};
  const stam=boom?Math.max(B(0,-1)[0]+7,hx+hr*.86+bl-1):0;
  if(!sw&&!boom&&!schuin)s+=poot(0)+poot(1);
@@ -1879,10 +1953,11 @@ function draw(sp){
  if(schuin)s+=[0,1].map(z=>{const p=B(.28-z*.5,-.75),q=B(.36-z*.5,-1-been/ry);return lijn(`M${xy(p)}L${xy(q)}`,l,1.900)+[-.2,-.06,.12].map(e=>lijn(`M${xy(q)}L${xy(B(.36-z*.5+e,-1.13-been/ry))}`,l,1.200)).join('')}).join('');
  // Kuif achter de kop
  if(t){if(N==='Hop')s+=[0,1,2,3,4].map(z=>{const A=(200-z*27)*Math.PI/180,p=[hx+Math.cos(A)*hr*2.35,hy-Math.sin(A)*hr*2.2];return lijn(`M${xy(H(-.2,.5))}L${xy(p)}`,t,3)+lijn(`M${xy(mid(H(0,.4),p,.9))}L${xy(p)}`,'#222',3)}).join('');
-  else if('hp'.includes(f)||/Aasgier|Pelikaan|pelikaan/.test(N))s+=lijn(`M${xy(H(-.3,.7))}Q${xy(H(-1.3,.8))} ${xy(H(f==='p'?-2.3:-2.6,f==='p'?1.8:-.1))}`,t,1.5)+lijn(`M${xy(H(-.5,.5))}Q${xy(H(-1.3,.5))} ${xy(H(f==='p'?-2:-2.3,f==='p'?1.2:-.6))}`,t,1.1);
+  else if(N==='Aasgier')s+='';
+  else if('hp'.includes(f)||/Pelikaan|pelikaan/.test(N))s+=lijn(`M${xy(H(-.3,.7))}Q${xy(H(-1.3,.8))} ${xy(H(f==='p'?-2.3:-2.6,f==='p'?1.8:-.1))}`,t,1.5)+lijn(`M${xy(H(-.5,.5))}Q${xy(H(-1.3,.5))} ${xy(H(f==='p'?-2:-2.3,f==='p'?1.2:-.6))}`,t,1.1);
   else if(/^(Kuifeend|Duikeend|Bronskop|Roze Spr|Mandarijn)/.test(N))s+=pad(`M${xy(H(.1,.9))}Q${xy(H(-1,1.25))} ${xy(H(-1.5,.3))}Q${xy(H(-1.75,-.3))} ${xy(H(-1.5,-1))}Q${xy(H(-1.05,-.7))} ${xy(H(-.7,-.7))}Z`,t)+lijn(`M${xy(H(-.5,.7))}Q${xy(H(-1.3,.5))} ${xy(H(-1.5,-.6))}`,lum(t)<.3?lt(t,.3):dk(t,.3),.5,.7);
   else if(/Zaagbek|Stern$|Bandijs/.test(N))s+=[[.1,1.25,-1.45,1.15],[-.1,.9,-1.75,.7],[-.3,.6,-1.8,.2],[-.5,.3,-1.65,-.2]].map(([a,b,c,d])=>pad(`M${xy(H(a+.25,b*.72))}L${xy(H(c*(f==='e'?.8:1),d))}L${xy(H(a-.45,b*.72-.45))}Z`,t)).join('');
-  else if(/leeuwerik|Nonnetje|Kuifaal|Fuut|Korhoen|Kleine Topper|^Kuifkoek/.test(N)){const q=/^(Kuifl|Fuut)/.test(N)?1:.62;s+=pad(`M${xy(H(.35,.85))}Q${xy(H(.1,1+.45*q))} ${xy(H(-.5*q-.15,1+.75*q))}L${xy(H(-.42,1.05))}L${xy(H(-.6-.6*q,1+.5*q))}Q${xy(H(-.75,.8))} ${xy(H(-.8,.45))}Z`,t)}
+  else if(/leeuwerik|Nonnetje|Kuifaal|Fuut|Kleine Topper|^Kuifkoek/.test(N)){const q=/^(Kuifl|Fuut)/.test(N)?1:.62;s+=pad(`M${xy(H(.35,.85))}Q${xy(H(.1,1+.45*q))} ${xy(H(-.5*q-.15,1+.75*q))}L${xy(H(-.42,1.05))}L${xy(H(-.6-.6*q,1+.5*q))}Q${xy(H(-.75,.8))} ${xy(H(-.8,.45))}Z`,t)}
   else if(N==='Kuifmees')s+=pad(`M${xy(H(.45,.8))}Q${xy(H(-.1,1.35))} ${xy(H(-.75,2.05))}Q${xy(H(-.8,1.2))} ${xy(H(-.85,.3))}Z`,t)+lijn(`M${xy(H(.1,1))}L${xy(H(-.5,1.55))}M${xy(H(-.25,.9))}L${xy(H(-.66,1.4))}`,'#eee',.7);
   else if(N==='Pestvogel')s+=pad(`M${xy(H(.5,.75))}Q${xy(H(-.4,1.3))} ${xy(H(-1.7,1.45))}Q${xy(H(-1.1,.9))} ${xy(H(-.9,.1))}Z`,t);
   else s+=pad(`M${xy(H(.35,.85))}Q${xy(H(-.5,1.5))} ${xy(H(-1.9,1.35))}Q${xy(H(-1.2,.7))} ${xy(H(-.95,-.2))}Z`,t)+lijn(`M${xy(H(-.2,.9))}Q${xy(H(-.8,1.15))} ${xy(H(-1.6,1.25))}M${xy(H(-.5,.6))}L${xy(H(-1.3,.85))}`,lum(t)<.3?lt(t,.35):dk(t,.35),.5,.7)}
@@ -1895,7 +1970,7 @@ function draw(sp){
  // Strepen, vlekken en banden op borst en buik
  let tx='';const zig=(i,j)=>Math.sin(i*12.9+j*78.2)*.5;
  if(D)for(let x=-.75;x<1.15;x+=.17)tx+=lijn(`M${xy(B(x,.1))}Q${xy(B(x+.1,-.5))} ${xy(B(x-.02,-1.1))}`,D,.95,.75);
- if(Z||V)for(let j=0;j<5;j++)for(let i=0;i<8;i++){const p=-.55+i*.21+zig(i,j)*.08+(j%2)*.1,q=.12-j*.2-Math.max(0,.3-p)*.28;if(q<-1||p>1.08)continue;tx+=V?el(B(p,q),.95,1.15,V,a+90,.9):el(B(p,q),1.75,.5,Z,a+38,.85)}
+ if(Z||V)for(let j=0;j<5;j++)for(let i=0;i<8;i++){const p=-.55+i*.21+zig(i,j)*.08+(j%2)*.1,q=.12-j*.2-Math.max(0,.3-p)*.28;if(q<-1||p>1.08)continue;tx+=V&&N==='Zanglijster'?pad(`M${xy(B(p+.05,q))}L${xy(B(p-.05,q+.09))}L${xy(B(p-.02,q))}L${xy(B(p-.05,q-.09))}Z`,V,.95):V?el(B(p,q),N==='Grote Lijster'?1.35:.95,N==='Grote Lijster'?1.35:1.15,V,a+90,.9):el(B(p,q),1.75,.5,Z,a+38,.85)}
  v+=tx;
  const kc=jk||('gu'.includes(f)?r||h:h);
  if(lang)v+=lijn(sp0([C(.3),C(.5),C(.7),C(.86),[hx,hy]]),kc,nw*1.55,.5)+lijn(sp0([C(.38),C(.55),C(.72),C(.88),[hx,hy]]),kc,nw*1.4);
@@ -1907,6 +1982,8 @@ function draw(sp){
  if(M)for(let j=0;j<3;j++)for(let i=0;i<7;i++)v+=el(B(-.5+i*.2+(j%2)*.1,.9-j*.2),1.9,.6,M,a+4,.75);
  if(stip)for(let j=0;j<7;j++)for(let i=0;i<10;i++)v+=el(B(-.9+i*.21+(j%2)*.1,.8-j*.27),.62,.62,stip,0,.9);
  if(n)v+=lijn(`M${xy(H(-1.25,-.5))}Q${xy(H(-.2,-1.15))} ${xy(H(.95,-1.05))}`,n,lang?2.4:3);
+ for(let j=0;j<8;j++)for(let i=0;i<11;i++){const p=-.9+i*.19+(j%2)*.095+zig(i,j)*.05,q=.92-j*.26,sch=.12;if(Math.hypot(B(p,q)[0]-hx,B(p,q)[1]-hy)<hr*1.15)continue;v+=lijn(`M${xy(B(p,q+sch))}Q${xy(B(p-.055,q+sch*.55))} ${xy(B(p-.06,q))}T${xy(B(p,q-sch))}`,j%2?'#000':'#fff',.35,j%2?.1:.2)}
+ if(f==='d'&&/^(Wintertaling|Tafeleend|Grote Tafel|Amerikaanse Tafel|Topper|Kleine Topper|Krakeend|Smient|Zomertaling|Pijlstaart|Wilde Eend|Bronskop|Siberische Taling|Mandarijn|Krooneend|Middelste Zaag)/.test(N))for(let j=0;j<9;j++)v+=lijn(`M${xy(B(-.62,-.06-j*.085))}q2 1.200 4 0t4 0 4 0 4 0 4 0 4 0 4 0`,'#333',.3,.42);
  v+='<rect x="-60" y="0" width="260" height="90" fill="url(#g)"/>';
  // Koptekening
  if(N==='Putter')v+=pad(sp0([H(.5,1.2),H(.3,.8),H(-.2,.66),H(-.46,.2),H(-.42,-.3),H(-.6,-.86),H(-1.3,-.95),H(-1.6,-.1),H(-.9,1.1)],1),'#1c1a1a')+pad(sp0([H(.62,.98),H(.2,.84),H(-.04,.5),H(.02,.05),H(.02,-.4),H(.28,-.82),H(.8,-.85),H(1.3,-.1),H(1.15,.7)],1),'#c8141e')+pad(`M${xy(H(1.05,.2))}Q${xy(H(.6,.42))} ${xy(H(.12,.3))}Q${xy(H(.02,.08))} ${xy(H(.2,-.08))}Q${xy(H(.7,-.2))} ${xy(H(1.05,-.18))}Z`,'#1c1a1a');
@@ -1924,27 +2001,49 @@ function draw(sp){
  if(valk&&!snor)v+=pad(`M${xy(H(.75,-.05))}Q${xy(H(.25,-.1))} ${xy(H(.2,-.95))}Q${xy(H(.62,-.6))} ${xy(H(.8,-.3))}Z`,dk(h,lum(h)>.8?.25:.55),.9);
  if(m){const li=lum(m)>.62;v+=li?pad(`M${xy(H(.95,.22))}Q${xy(H(.3,.62))} ${xy(H(-.95,.2))}Q${xy(H(-.2,.3))} ${xy(H(.95,.05))}Z`,m)+lijn(`M${xy(H(.9,.02))}L${xy(H(-.8,-.02))}`,dk(h,.4),.9,.6):pad(`M${xy(H(1,.14))}Q${xy(H(.3,.42))} ${xy(H(-1,.02))}Q${xy(H(-.9,-.22))} ${xy(H(-.4,-.24))}Q${xy(H(.4,-.2))} ${xy(H(1,-.06))}Z`,m)}
  v+=ken('l',B)+ken('n',(t,d)=>nv(t,d*nb))+ken('k',H);
+ v+=[[.5,.72],[.25,.84],[0,.86],[-.25,.78],[-.5,.62],[-.7,.38],[.3,.52],[.02,.56],[-.28,.46],[-.52,.24],[-.1,-.5],[-.38,-.42],[.12,-.6],[-.6,-.12],[.35,-.66],[-.15,-.78],[-.48,-.72]].map(([x,y],i)=>lijn(`M${xy(H(x,y))}L${xy(H(x-.17,y+(y>.3?.0:-.07)))}`,i%2?'#fff':'#000',hr*.035,i%2?.34:.26)).join('');
+ v+=lijn(`M${xy(H(-.02,-.1))}Q${xy(H(-.62,-.06))} ${xy(H(-.56,-.48))}Q${xy(H(-.3,-.72))} ${xy(H(.12,-.5))}`,'#000',hr*.04,.1)+el(H(.66,.03),hr*.16,hr*.1,'#000',0,.13);
  s+=knip('s',v)+lijn(lijf,dk(lum(b)>.85?'#99a':b,.45),.5,.55);
+ // Halskraag van gieren: losse spitse veren
+ if(/^(Vale Gier|Monniksgier|Aasgier)/.test(N)){const kr=N==='Vale Gier'?['#f4ead6','#d9c6a4']:N==='Aasgier'?['#f6e2b4','#e8c888']:['#4a3a30','#2f241e'];s+=(N==='Aasgier'?[1.5,1.2,.9,.6,.3,0,-.4,-.8]:[-1,-.7,-.4,-.1,.2,.5,.8]).map((z,i)=>{const p=nv(N==='Aasgier'?.45:.16,nb*z*(N==='Aasgier'?.75:1.45)),q=nv(-.12,nb*z*1.9);return pad(`M${xy([p[0]-2,p[1]-1])}Q${xy([mid(p,q)[0]-2.6,mid(p,q)[1]+1])} ${xy([q[0]-.5,q[1]+2.5])}Q${xy([mid(p,q)[0]+2.6,mid(p,q)[1]+1])} ${xy([p[0]+2,p[1]-.5])}Z`,kr[i%2])}).join('')}
+ if(N==='Kemphaan')s+=[[-1.5,.05],[-1.2,.0],[-.9,-.06],[-.55,-.1],[-.2,-.12],[.15,-.1],[.5,-.04],[.8,.04],[1.05,.14],[-1.250,.3],[-.8,.22],[-.35,.2],[.1,.2],[.5,.26]].map(([z,t],i)=>{const p=nv(.62+(i>8?.08:0),nb*z*.55),q=nv(t,nb*z*1.95);return pad(`M${xy([p[0]-1.300,p[1]])}Q${xy([mid(p,q)[0]-2.4,mid(p,q)[1]])} ${xy([q[0]-1.3,q[1]+1])}Q${xy([q[0],q[1]+3])} ${xy([q[0]+1.3,q[1]+1])}Q${xy([mid(p,q)[0]+2.4,mid(p,q)[1]])} ${xy([p[0]+1.300,p[1]])}Z`,['#8a4a22','#a35a2a','#f1e6d2','#7a3d1b'][i%4])+lijn(`M${xy(p)}L${xy([q[0],q[1]+1])}`,'#3a1d0e',.35,.5)}).join('')+[0,1,2].map(i=>lijn(`M${xy(H(-.2-i*.2,.7-i*.25))}q-3-${1.5-i} -4.500 ${1+i*1.5}`,i===1?'#f1e6d2':'#7a3d1b',1.500)).join('');
  // Vleugel
- const vt=valk?-1.5:f==='m'||f==='e'?-1.45:/^(Accipiter|Astur|Nannus|Regulus|Cettia|Aegithalos)/.test(sp.s||'')?-1.02:/^(Apus|Oriolus|Calidris|Bombycilla|Sturnus|Merops|Caprimulgus)/.test(sp.s||'')?-1.32:f==='d'||f==='z'?-1.02:'aqu'.includes(f)?-.95:-1.18,vP=[B(.55,.3),B(.3,.62),B(-.2,.7),B(-.72,.5),B(vt,.1),B(-.78,-.1),B(-.25,-.34),B(.28,-.24)],vl=sp0(vP,1),wl=lum(w),kant=wl<.22?lt(w,.38):wl>.85?'#9aa':dk(w,.42),li=wl<.22?lt(w,.22):lt(w,.28);
+ const vt=N==='Fitis'?-1.36:N==='Tjiftjaf'||N==='Iberische Tjiftjaf'?-1.06:valk?-1.5:f==='m'||f==='e'?-1.45:/^(Accipiter|Astur|Nannus|Regulus|Cettia|Aegithalos)/.test(sp.s||'')?-1.02:/^(Apus|Oriolus|Calidris|Bombycilla|Sturnus|Merops|Caprimulgus)/.test(sp.s||'')?-1.32:f==='d'||f==='z'?-1.02:'aqu'.includes(f)?-.95:-1.18,vP=[B(.55,.3),B(.3,.62),B(-.2,.7),B(-.72,.5),B(vt,.1),B(-.78,-.1),B(-.25,-.34),B(.28,-.24)],vl=sp0(vP,1),wl=lum(w),kant=wl<.22?lt(w,.38):wl>.85?'#9aa':dk(w,.42),li=wl<.22?lt(w,.1):lt(w,.28);
  let z=pad('M-60-40h260v180H-60Z',w);
  z+=pad(sp0([B(-.75,.25),B(-.9,.45),B(vt-.2,.3),B(vt-.2,-.1),B(-.8,-.35),B(-.55,-.12)],1),pt||pal.P||dk(w,wl>.85?.06:.32),pt?1:.85);
- z+=[0,1,2,3,4,5].map(i=>lijn(`M${xy(B(-.06-i*.03,-.3+i*.15))}Q${xy(B(-.5,-.24+i*.12))} ${xy(B(vt+.06,.02+i*.03))}`,pt?'#667':kant,.6,.8)).join('');
- z+=pad(sp0([B(.75,1),B(-.3,1),B(-.2,.4),B(-.02,.05),B(.08,-.5),B(.75,-.5)],1),li,.5);
- if(M)for(let j=0;j<3;j++)for(let i=0;i<5;i++)z+=el(B(-.28+i*.16+(j%2)*.08,.45-j*.22),2,.85,M,a+5,.75);
- else z+=[0,1,2].map(j=>[0,1,2,3].map(i=>{const x=.42-j*.19,y=.44-i*.19-j*.02;return lijn(`M${xy(B(x,y+.085))}C${xy(B(x-.15,y+.085))} ${xy(B(x-.15,y-.085))} ${xy(B(x,y-.085))}`,kant,.45,.5)}).join('')).join('');
+ // Veer van (p,q) naar achteren: lengte L, halve breedte W, helling h
+ const rw=wl>.85?'#b9c2cb':wl<.22?lt(w,.34):dk(w,.36),zoom=M?mix(lt(w,.5),'#f3e3c0',.45):wl<.22?lt(w,.3):wl>.85?'#fff':lt(w,.3),pen=(p,q,L,W,h,c,rd,kern,d=.4)=>{const o=(x,y)=>xy(B(p-L*x,q+h*x+W*y));return`<path d="M${o(0,.8)}C${o(.35,1.15)} ${o(.85,1.1)} ${o(1,.1)}C${o(.9,-.95)} ${o(.4,-1.1)} ${o(0,-.8)}Z" fill="${c}" stroke="${rd}" stroke-width="${d}"/>`+(kern?lijn(`M${o(.1,0)}L${o(.82,.03)}`,kern,M?W*ry*1.05:.3,M?.85:.55):'')},slag=pt||pal.P||dk(w,wl>.85?.05:.34),sr=lum(slag)<.3?lt(slag,.33):dk(slag,.3);
+ z+=[5,4,3,2,1,0].map(i=>pen(-.3+i*.03,.1-i*.055,-vt-.34-i*.1,.05,-.04+i*.02,i%2?slag:lt(slag,.05),sr,sr,.35)).join('');
+ const lc=t=>lt(w,wl>.85?0:wl<.22?t*.4:t);
+ const arm=/^(Aasgier|Vale Gier)/.test(N)?slag:pt&&wl>.3?dk(w,.06):dk(w,wl>.85?.03:.16);
+ z+=[6,5,4,3,2,1,0].map(i=>pen(.02-i*.015,-.28+i*.065,.62+i*.035,.05,.1-i*.006,i%2?arm:lt(arm,.05),rw,rw,.35)).join('');
+ z+=[0,1,2].map(i=>pen(.06-i*.03,.17+i*.12,.66-i*.07,.085,-.03-i*.045,lc(.05+i*.03),M?zoom:rw,M||rw,M?.75:.45)).join('');
+ z+=[0,1,2,3,4,5,6].map(i=>pen(.2+i*.012,-.3+i*.13,.3,.08,.04-i*.012,i%2?w:lc(.06),M?zoom:rw,M||'',M?.6:.4)).join('');
+ z+=[0,1,2,3,4,5].map(i=>pen(.34+i*.012,-.25+i*.15,.21,.085,.02-i*.01,lc(i%2?.1:.15),M?zoom:rw,M||'',M?.55:.38)).join('');
+ z+=[0,1].map(k=>[0,1,2,3,4].map(i=>pen(.45+k*.085,-.2+i*.17+k*.05,.14,.085,.01,lc(.13+k*.05),M?zoom:rw,'',M?.45:.32)).join('')).join('');
+ if(!/Ekster|Putter|Houtduif/.test(N))z+=[0,1,2,3].map(i=>pen(.34-i*.17,.62-i*.02,.3,.1,-.03-i*.02,mix(w,b,.45),M?zoom:rw,M||'',M?.55:.35)).join('');
  if(band)z+=lijn(`M${xy(B(-.22,.62))}Q${xy(B(-.16,.1))} ${xy(B(.06,-.34))}`,band,1.9)+lijn(`M${xy(B(.08,.66))}Q${xy(B(.14,.15))} ${xy(B(.3,-.24))}`,band,1.5);
  if(eenband)z+=lijn(`M${xy(B(-.2,.6))}Q${xy(B(-.13,.1))} ${xy(B(.08,-.32))}`,eenband,N==='Houtduif'?3.2:1.7);
  if(/^Petsjora|^Kleine Strandl/.test(N))z+=lijn(`M${xy(B(.4,.5))}Q${xy(B(0,.52))} ${xy(B(-.5,.38))}`,'#fff4dc',1.3);
- if(pt&&/^(Zilver|Storm|Grote Mantel|Geelpoot|Pontische|Meeuw \(|Kleine Mantel|Ringsnavel)/.test(N))z+=[0,1,2].map(i=>el(B(vt+.13+i*.13,.06-i*.02),.75,.75,'#fff')).join('');
+ if(pt&&/^(Zilver|Storm|Grote Mantel|Geelpoot|Pontische|Meeuw \(|Kleine Mantel|Ringsnavel)/.test(N))z+=(N==='Geelpootmeeuw'?[0]:[0,1,2]).map(i=>el(B(vt+.13+i*.13,.06-i*.02),.75,.75,'#fff')).join('');
  if(N==='Putter')z+=pad(sp0([B(.02,.34),B(-.2,.3),B(-.34,.1),B(-.95,-.02),B(-.9,-.12),B(-.3,-.2),B(0,-.24),B(.06,0)],1),'#f6cb12')+lijn(`M${xy(B(-.34,.12))}L${xy(B(-.95,.02))}`,'#1c1a1a',1.1);
+ if(vlek&&f==='d'&&!/Zaagbek|Grote Zee|Casarca|Krakeend/.test(N))z+=pad(sp0([B(.12,.2),B(-.3,.21),B(-.78,.13),B(-.5,-.19),B(.03,-.19)],1),'#f4f4f0');
  if(vlek)z+=f==='c'&&N==='Ekster'?rond(B(.24,.3),rx*.3,ry*.26,vlek,a+12):pad(sp0([B(.05,.16),B(-.3,.16),B(-.72,.1),B(-.45,-.14),B(-.02,-.14)],1),vlek)+[-.1,-.28,-.46].map(x=>lijn(`M${xy(B(x,.15))}L${xy(B(x+.03,-.14))}`,dk(vlek,.45),.5,.5)).join('');
  if(boom&&!/Groene|Grijskop|Zwarte|Draai/.test(N))for(let j=0;j<4;j++)z+=lijn(`M${xy(B(-.35-j*.2,.42-j*.05))}L${xy(B(-.3-j*.2,-.3+j*.05))}`,'#eee',1.3);
  if(stip)for(let j=0;j<4;j++)for(let i=0;i<7;i++)z+=el(B(-.5+i*.16+(j%2)*.08,.5-j*.22),.6,.6,stip,0,.9);
  z+=ken('v',B);
+ if(N==='Pestvogel')z+=[[-.02,-.08],[-.2,-.06]].map(([x,y])=>lijn(`M${xy(B(x,y+.22))}L${xy(B(x+.06,y-.2))}`,'#fff',1.700)).join('')+lijn(`M${xy(B(-.42,-.1))}L${xy(B(-1.02,.02))}`,'#fbd233',1.300)+lijn(`M${xy(B(-.45,-.19))}L${xy(B(-.98,-.07))}`,'#fff',.8)+[0,1,2].map(i=>lijn(`M${xy(B(-.22-i*.04,.16+i*.1))}l-2.200 .9`,'#e02b20',1.300)).join('');
+ if(N==='Grauwe Kiekendief')z+=lijn(`M${xy(B(.1,-.16))}Q${xy(B(-.2,-.06))} ${xy(B(-.66,.02))}`,'#1b1d22',2.200);
+ if(/^(Blauwe|Steppe)kiek|^Blauwe Kiek|^Grauwe Kiek/.test(N))z+=pad(`M${xy(B(-.62,.24))}L${xy(B(vt-.1,.16))}L${xy(B(vt-.1,-.05))}L${xy(B(N[0]==='S'?-.86:-.7,N[0]==='S'?.02:-.08))}Z`,'#17181b');
+ if(N==='Korhoen')z+=lijn(`M${xy(B(.1,-.24))}L${xy(B(-.55,-.12))}`,'#fff',1.800);
+ if(N==='Boomleeuwerik')z+=lijn(`M${xy(B(.34,-.12))}L${xy(B(.24,-.3))}`,'#fff8e6',2)+lijn(`M${xy(B(.24,-.08))}L${xy(B(.1,-.32))}`,'#1f1610',2.400)+lijn(`M${xy(B(.13,-.06))}L${xy(B(-.02,-.3))}`,'#fff8e6',1.500);
+ if(N==='Gaai')z+=[.34,.26,.18,.1].map(x=>lijn(`M${xy(B(x+.03,.02))}L${xy(B(x-.06,-.3))}`,'#12233f',.55)).join('');
+ if(N==='Zeearend'||N==='Steenarend')z+=[0,1,2,3,4,5,6,7].map(i=>lijn(`M${xy(B(.34-(i%4)*.13,.34-Math.floor(i/4)*.26))}l-2 1.300`,'#e6cf9f',.8,.55)).join('');
  z+='<rect x="-60" y="10" width="260" height="70" fill="url(#g)" opacity=".7"/>';
  if(flank)s+=knip('s',lijn(`M${xy(B(.72,.3))}Q${xy(B(.35,-.3))} ${xy(B(-.3,-.46))}T${xy(B(-.95,-.25))}`,flank,2.300));
  s+=`<g transform="translate(.5 1.300)">${pad(vl,'#000',.16)}</g>`+knip('v',z)+lijn(vl,kant,.5,.75)+(N==='Houtduif'?lijn(`M${xy(B(.1,-.33))}Q${xy(B(-.35,-.36))} ${xy(B(-.85,-.09))}`,'#fff',1.300):'');
+ if(N==='Roek')s+=[-.14,-.04,.06,.16,.26].map((x,i)=>{const p=B(x,-.86);return pad(`M${xy([p[0]-1.600,p[1]-3])}Q${xy([p[0]-1.5,p[1]+4])} ${xy([p[0]-.6,p[1]+7-(i%2)*1.5])}Q${xy([p[0]+1.5,p[1]+3])} ${xy([p[0]+1.700,p[1]-3])}Z`,i%2?'#23243f':'#191a30')}).join('');
+ if(N==='Raaf')s+=[0,1,2,3,4,5].map(i=>{const p=H(.55-i*.2,-.84-i*.05);return pad(`M${xy([p[0]-1.500,p[1]-2])}Q${xy([p[0]-1.4,p[1]+2])} ${xy([p[0]-1.6,p[1]+4.800])}Q${xy([p[0]+1.4,p[1]+2])} ${xy([p[0]+1.600,p[1]-2])}Z`,i%2?'#2a2a30':'#16161a')}).join('');
  // Snavel
  const be=hx+hr*.86,by=hy+(f==='b'?0:.5),cv=pal.y||(/wulp$|^Zwarte Ibis$|^Wulp/i.test(N)?9:N==='Kluut'?-8:0),ondr=dk(i,lum(i)<.2?0:.28);let bk;
  const g9=f==='b'||f==='x'&&/parkiet/.test(N),G=(x,y)=>`${F(be+x*bk0)} ${F(by+y*bk0)}`;
@@ -1958,14 +2057,18 @@ function draw(sp){
  if(/elikaan/.test(N))s+=pad(`M${F(be-3)} ${F(by+1)}Q${F(be+bl*.35)} ${F(by+13)} ${F(be+bl*.97)} ${F(by+1.5)}Z`,g||'#fb6');
  if(/^(Kolgans|Dwerggans)/.test(N))s+=el(H(.82,.1),hr*.28,hr*(N==='Dwerggans'?.75:.55),'#fff');
  s+=pad(bk,i);if(N==='Papegaaiduiker')s+=pad(`M${F(be-1.5)} ${F(by-bh*.5)}L${F(be+2.2)} ${F(by-bh*.46)}V${F(by+bh*.44)}L${F(be-1.5)} ${F(by+bh*.5)}Z`,'#567')+lijn(`M${F(be+3)} ${F(by-bh*.42)}V${F(by+bh*.4)}`,'#fd8',1);const sl=cv?`M${F(be)} ${F(by+.2)}Q${F(be+bl*.6)} ${F(by)} ${F(be+bl*.95)} ${F(by+cv)}`:g9?`M${G(-1,1.800)}Q${G(2.500,2.400)} ${G(5,1.200)}`:flam?'M0 0':f==='d'?`M${F(be-1)} ${F(by+1.500)}Q${F(be+bl*.5)} ${F(by+3.200)} ${F(be+bl)} ${F(by+2.800)}`:`M${F(be-1)} ${F(by+.5)}L${F(be+bl*.92)} ${F(by+1)}`;
+ if(!g9&&!flam&&!cv)s+=knip('b',`<rect x="${F(be-4)}" y="${F(by+(f==='d'?2.300:.7))}" width="60" height="14" fill="#000" opacity=".15"/>`);
+ if(!flam)s+=knip('b',lijn(g9?`M${G(1,-3)}Q${G(5,-2.800)} ${G(6.300,.8)}`:cv?`M${F(be+1)} ${F(by-bh*.24)}Q${F(be+bl*.55)} ${F(by-bh*.12-Math.sign(cv)*.5)} ${F(be+bl*.82)} ${F(by+cv*.66)}`:`M${F(be+.3)} ${F(by-bh*.28)}Q${F(be+bl*.45)} ${F(by-bh*(vink?.3:.14))} ${F(be+bl*.72)} ${F(by+.3)}`,'#fff',g9?.9*bk0:Math.min(.8,bh*.13),.4));
  s+=lijn(sl,lum(i)<.25?lt(i,.35):ondr,.55,.9);
- if(f==='b'&&!/gier/i.test(N))s+=pad(`M${G(-1.300,-3.900)}Q${G(2,-4.400)} ${G(2.400,-3.300)}Q${G(2.300,0)} ${G(1.600,1.800)}Q${G(0,2.400)} ${G(-1.300,2)}Z`,'#eb3');
+ if(N==='Aasgier')s+=pad(`M${G(4.800,-2.600)}Q${G(7.400,-.8)} ${G(7.800,2)}Q${G(7.600,4.500)} ${G(6.200,6.600)}Q${G(5.800,4)} ${G(4.600,3)}Z`,'#2a2a2c');if(/^(Vale Gier|Monniksgier)/.test(N))s+=pad(`M${G(-1.500,-4)}Q${G(2,-4.600)} ${G(2.400,-3.300)}L${G(1.800,2.900)}L${G(-1.500,3.300)}Z`,N==='Vale Gier'?'#56616c':'#9a86a8')+el([be+1*bk0,by-1*bk0],.8*bk0,.45*bk0,'#222');
+ if(f==='b'&&!/gier/i.test(N))s+=pad(`M${G(-1.300,-3.900)}Q${G(2,-4.400)} ${G(2.400,-3.300)}Q${G(2.300,0)} ${G(1.600,1.800)}Q${G(0,2.400)} ${G(-1.300,2)}Z`,i==='#eb3'||N==='Visarend'?'#8fa6b5':'#eb3')+el([be+1*bk0,by-1.100*bk0],.55*bk0,.42*bk0,'#4a3a10');
  if(f==='s'&&/^Lanius/.test(sp.s||''))s+=pad(`M${F(be+bl*.8)} ${F(by-bh*.2)}Q${F(be+bl+1)} ${F(by)} ${F(be+bl+.3)} ${F(by+2.800)}L${F(be+bl*.72)} ${F(by+1)}Z`,i);if(flam)s+=pad(N[1]==='h'?`M${F(be+4.5)} ${F(by-2.8)}Q${F(be+9.500)} ${F(by-1.500)} ${F(be+11)} ${F(by+4)}L${F(be+9)} ${F(by+14)}Q${F(be+5)} ${F(by+11)} ${F(be+3.500)} ${F(by+5)}Z`:`M${F(be+8.5)} ${F(by+.5)}L${F(be+11)} ${F(by+4)}L${F(be+9)} ${F(by+14)}Q${F(be+6)} ${F(by+12)} ${F(be+4.700)} ${F(by+8.500)}Z`,'#222');
  if(N==='Eider'||N==='Brileider')s=s.slice(0,s.lastIndexOf('<path d="'+bk))+pad(`M${xy(H(.1,.98))}Q${xy(H(.75,.75))} ${F(be+(N==='Eider'?5:7.500))} ${F(by-1.800)}L${F(be-1)} ${F(by+2)}L${xy(H(.3,.2))}Z`,N==='Eider'?c:h)+s.slice(s.lastIndexOf('<path d="'+bk));
  if(N==='Brileider')s+=pad(`M${xy(H(.1,.98))}Q${xy(H(.75,.75))} ${F(be+6.500)} ${F(by-1.400)}Q${F(be+2)} ${F(by+1)} ${F(be-2)} ${F(by+1.500)}Z`,h)+el(H(.3,.14),hr*.47,hr*.44,'#222')+el(H(.3,.14),hr*.4,hr*.37,'#fff');
  if(N==='Koningseider')s+=el([be+.6,by-3.6],5,4.9,'#222',-30)+el([be+.9,by-3.4],4.300,4.200,'#f9a13a',-30)+pad(`M${F(be-1)} ${F(by-1.500)}h6l-1 2.500h-5Z`,i);
  if(N==='Brilzee-eend')s+=el([be+2.500,by+.8],2.600,2.700,'#fff')+el([be+1.600,by+.6],1.400,1.500,'#222');
  if(N==='Grote Zee-eend')s+=pad(`M${F(be-1.5)} ${F(by-3.400)}Q${F(be+2)} ${F(by-5.500)} ${F(be+4.500)} ${F(by-1)}Q${F(be+1)} ${F(by+1)} ${F(be-1.5)} ${F(by+2.800)}Z`,'#222');
+ if(N==='Wilde Zwaan'||N==='Kleine Zwaan')s+=knip('b',pad(N==='Wilde Zwaan'?`M${F(be-4)} ${F(by-9)}H${F(be+bl*.3)}L${F(be+bl*.74)} ${F(by+1.700)}L${F(be+bl*.3)} ${F(by+1.900)}L${F(be-4)} ${F(by+9)}Z`:`M${F(be-4)} ${F(by-9)}H${F(be+bl*.16)}Q${F(be+bl*.5)} ${F(by-1)} ${F(be+bl*.2)} ${F(by+1.300)}L${F(be-4)} ${F(by+2)}Z`,'#fbd023'));
  if(basis)s+=`<g clip-path="url(#b)">${pad(`M${F(be-3)} ${F(by-12)}h${F(3+bl*(/^(Toendra|Taiga- of)/.test(N)?.36:N==='Ringsnaveleend'?.1:N==='Kleine Zwaan'?.6:.42))}v24h-${F(bl)}Z`,basis)}</g>`;
  if(N==='Ringsnavelmeeuw')s+=lijn(`M${F(be+bl*.68)} ${F(by-bh*.15)}l.2 ${F(bh*.5)}`,'#222',1.700);else if(punt)s+=f==='m'&&N!=='Audouins Meeuw'?el([be+bl*.7,by+bh*.28],1.1,.9,punt):`<g clip-path="url(#b)">${pad(`M${F(be+bl*(f==='d'||N==='Knobbelzwaan'?.84:.62))} ${F(by-15)}h40v30h-40Z`,punt)}</g>`;
  if(!cv&&f!=='b'&&bl>7)s+=el(/eider$|^Eider/.test(N)&&N!=='Stellers Eider'?[be+5.5,by+1]:[be+2.2,by-bh*.14],.7,.35,dk(i,.5));
@@ -1991,7 +2094,7 @@ function draw(sp){
  else achter=omg(pl,zit0?dy+86*K:gy,fx0,K);
  if(sw)erop=pad('M-90 70q7.500-4 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0V190H-90Z',pl==='z'?'#2f7697':'#4f9fc0')+lijn('M8 77q6-2.500 12 0t12 0M50 80q6-2.500 12 0t12 0M84 76q5-2 10 0t10 0M26 85q6-2 12 0M92 85q6-2 12 0','#bfe3f0',.9,.8)+el([X+4,72],rx*.75,1.6,'#fff',0,.25);
  if(pl==='v')erop=pad(`M-90 ${F(grond-2.500)}Q0 ${F(grond-3.500)} 60 ${F(grond-2.500)}T210 ${F(grond-2.500)}V190H-90Z`,'#7db9d0',.82)+[0,1].map(z=>{const q=B(lp,-.68)[0]+(z?3:-3);return lijn(`M${F(q-4)} ${F(grond-2)}q4 1.500 8 0`,'#fff',.8,.8)}).join('')+lijn(`M8 ${F(grond+2)}q5-1.500 10 0M80 ${F(grond+3)}q5-1.500 10 0`,'#dff2f8',.9,.8);
- return SVG(achter+`<g transform="translate(${F(dx)} ${F(dy)}) scale(${Math.round(K*1000)/1000})">${voor}${s}${erop}</g>`,clip('s',lijf)+clip('v',vl)+(basis||punt?clip('b',bk):'')+(band1?clip('t',staart):''))
+ return SVG(achter+`<g transform="translate(${F(dx)} ${F(dy)}) scale(${Math.round(K*1000)/1000})">${voor}${s}${erop}</g>`,clip('s',lijf)+clip('v',vl)+clip('b',bk)+(staart?clip('t',staart):''))
 }
 const svgCache={};
 // Als afbeelding, zodat een donkere modus van de browser of een extensie de kleuren niet kan omdraaien
@@ -2603,6 +2706,153 @@ Zwartkopzanger|Blackpoll Warbler
 Geelstuitzanger|Myrtle Warbler|Mirtezanger
 Indigogors|Indigo Bunting
 Witkeelkwikstaart|White-throated Wagtail`.split('\n')){const[n,...v]=r.split('|');NAMEN[n]=v}
+// Gelijkende soorten: A|B|kenmerk A|kenmerk B
+const LIJKT={};for(const r of `Glanskop|Matkop|glanzende pet, klein befje, geen licht vleugelvlak|doffe pet, groter befje, licht vleugelvlak, dikke nek
+Fitis|Tjiftjaf|lichte poten, gele wenkbrauw, lange vleugelpunt|zwarte poten, zwakke wenkbrauw, korte vleugelpunt, roept zijn eigen naam
+Tjiftjaf|Iberische Tjiftjaf|bruiner, vage wenkbrauw|groener, gelere wenkbrauw, vooral andere zang
+Boomkruiper|Taigaboomkruiper|vuilwitte flanken, zwakke wenkbrauw, meestal langere snavel|helderwitte buik, duidelijke witte wenkbrauw, warmer bruin
+Kleine Karekiet|Bosrietzanger|warmbruin, roestige stuit, in riet, ritmische krassende zang|olijfbruin, lichte poten, in ruigte, zang vol imitaties
+Kleine Karekiet|Grote Karekiet|klein, fijne snavel|veel groter, zware snavel, zeer luide zang
+Bosrietzanger|Struikrietzanger|lange vleugelpunt, lichte poten|korte vleugelpunt, donkerder poten, grijzer bruin
+Rietzanger|Waterrietzanger|effen gestreepte kruin, warme stuit|gele kruinstreep in het midden, lichte banen op de rug
+Rietzanger|Zwartkoprietzanger|bruine gestreepte kruin|zwartbruine kruin, brede spierwitte wenkbrauw
+Sprinkhaanzanger|Snor|gestreepte rug, hoge ratel|effen bruine rug, lagere zoemende ratel, in riet
+Sprinkhaanzanger|Krekelzanger|gestreepte rug, effen borst|effen donkere rug, gevlekte borst
+Kleine Zwaan|Wilde Zwaan|klein, korte hals, weinig geel met stompe rand|groot, lange hals, veel geel dat in een punt uitloopt
+Knobbelzwaan|Wilde Zwaan|oranje snavel met zwarte knobbel, gebogen hals|geel met zwarte snavel, rechte hals
+Zilvermeeuw|Geelpootmeeuw|lichtgrijze rug, roze poten|iets donkerder rug, gele poten, rode oogring
+Zilvermeeuw|Pontische Meeuw|stevige snavel, licht oog|lange slanke snavel, klein donker oog, lange bleke poten
+Zilvermeeuw|Stormmeeuw|groot, rode vlek op de snavel, licht oog|kleiner, donker oog, fijne snavel zonder rode vlek
+Stormmeeuw|Ringsnavelmeeuw|donker oog, geen duidelijke snavelband|licht oog, zwarte band om de snavel
+Kleine Mantelmeeuw|Grote Mantelmeeuw|gele poten, leigrijze rug|roze poten, veel groter, zwarte rug, zware snavel
+Grote Burgemeester|Kleine Burgemeester|fors, zware snavel, korte vleugelpunt|kleiner, fijnere snavel, vleugels steken voorbij de staart
+Kokmeeuw|Zwartkopmeeuw|bruine kop, zwarte vleugelpunten|zwarte kop, dikke rode snavel, witte vleugelpunten
+Kokmeeuw|Dwergmeeuw|bruine kop, rode snavel|veel kleiner, zwarte kop tot in de nek, fijne donkere snavel
+Visdief|Noordse Stern|oranjerode snavel met zwarte punt, langere poten|bloedrode snavel zonder zwart, heel korte poten, langere staart
+Grote Stern|Lachstern|slanke zwarte snavel met gele punt, kuifje|dikke zwarte snavel, geen kuif
+Zwarte Stern|Witvleugelstern|grijze vleugels|witte voorvleugel, zwarte ondervleugeldekveren
+Blauwe Kiekendief|Grauwe Kiekendief|effen grijs, witte stuit, brede vleugels|zwarte streep op de vleugel, roestbruine strepen op de flank, slank
+Blauwe Kiekendief|Steppekiekendief|grijze borst, scherp begrensd|heel bleek, smalle zwarte wig in de vleugelpunt
+Buizerd|Wespendief|brede kop, korte staart met veel smalle banden|kleine duifachtige kop, lange staart met een paar brede banden
+Buizerd|Ruigpootbuizerd|kale gele loop, staart met smalle banden|bevederde loop, witte staart met donkere eindband, lichte kop
+Rode Wouw|Zwarte Wouw|roestrood, diep gevorkte staart, grijze kop|donkerbruin, ondiepe vork in de staart
+Sperwer|Havik|klein, dunne poten, staart recht afgesneden|veel groter, forse borst, brede witte wenkbrauw, ronde staart
+Torenvalk|Kleine Torenvalk|gevlekte rug, baardstreep|effen rug, blauwgrijs vleugelvlak, geen baardstreep
+Boomvalk|Slechtvalk|klein, gestreepte borst, rode broek|groot en breed, fijn gebandeerde borst, brede baardstreep
+Boomvalk|Smelleken|lange vleugels, zwarte baardstreep, rode broek|klein, vage baardstreep, korte vleugels
+Bastaardarend|Schreeuwarend|zeer donker, dekveren niet lichter dan de slagpennen|lichtere kop en dekveren, donkere slagpennen
+Steenarend|Keizerarend|goudbruine nek|bleke kruin en nek, witte schoudervlekken
+Ransuil|Velduil|oranje ogen, lange oorpluimen|gele ogen met zwarte rand, oorpluimen nauwelijks te zien
+Ransuil|Oehoe|slank, kleiner, smalle kop|reusachtig, witte keelvlek, brede kop
+Boompieper|Graspieper|beige borst met witte buik, fijne flankstrepen, stevige snavel, zit in bomen|overal even zwaar gestreept, dunne snavel, zit op de grond
+Graspieper|Roodkeelpieper|olijfbruin, effen stuit|rosse keel, zwaar gestreepte rug en stuit
+Waterpieper|Oeverpieper|roze borst in voorjaar, grijze kop, witte wenkbrauw|donker olijfgrijs, vaag gestreept, langs stenige kust
+Veldleeuwerik|Boomleeuwerik|langere staart met witte zijden, kuifje|korte staart, wenkbrauwen lopen door tot in de nek, zwart-wit merkje op de vleugel
+Veldleeuwerik|Kuifleeuwerik|kort kuifje, witte staartzijden|lange spitse kuif, langere snavel, beige staartzijden
+Zanglijster|Grote Lijster|warmbruin, pijlvormige vlekken|groter en grijzer, ronde zwarte vlekken, witte staarthoeken
+Zanglijster|Koperwiek|geen wenkbrauw, gevlekte borst|lichte wenkbrauw, roestrode flank
+Merel|Beflijster|effen zwart, oranje snavel|witte halve maan op de borst, lichte vleugelranden
+Merel|Spreeuw|lange staart, geen stippen|korte staart, glans en stippen, loopt
+Roek|Zwarte Kraai|kale grijswitte snavelbasis, ruige broek, paarse glans|snavel tot de basis bevederd, strakke broek
+Zwarte Kraai|Raaf|recht afgesneden staart|veel groter, wigvormige staart, zware snavel, keelbaard
+Zwarte Kraai|Kauw|effen zwart, donker oog|kleiner, grijze nek, licht oog
+Kruisbek|Grote Kruisbek|slankere snavel, kleinere kop|zeer dikke snavel, stierennek
+Goudhaan|Vuurgoudhaan|effen gezicht, groot donker oog|witte wenkbrauw en zwarte oogstreep
+Huismus|Ringmus|grijze kruin, man met grote zwarte bef|bruine kruin, zwarte vlek op de witte wang
+Rietgors|Huismus|witte halsband, man met zwarte kop|grijze kruin, dikke snavel, geen witte halsband
+Geelgors|Cirlgors|gele kop, roestbruine stuit|zwarte keel en oogstreep, olijfgrijze stuit
+Groenling|Sijs|fors, dikke roze snavel, geel vleugelrandje|klein, zwarte kruin, gele vleugelstrepen
+Sijs|Europese Kanarie|zwarte kruin, spitse snavel|geel voorhoofd, stompe korte snavel
+Kneu|Frater|grijze kop, grijze snavel, man met rode borst|warmbruin gezicht, gele snavel
+Kneu|Barmsijs|kastanjebruine rug, geen zwarte kin|zwart kinvlekje, gele snavel, gestreepte flanken
+Vink|Keep|grijsblauwe kruin, roze borst|oranje borst en schouder, witte stuit
+Grasmus|Braamsluiper|roestbruine vleugels, lichte poten|grijsbruine vleugels, donkere wang, donkere poten
+Zwartkop|Glanskop|grijs lijf, alleen de kruin is zwart, geen befje|bruin lijf, witte wang, zwart befje
+Tuinfluiter|Zwartkop|effen grijsbruin zonder tekening|zwarte pet bij de man, bruine pet bij het vrouwtje
+Nachtegaal|Noordse Nachtegaal|warmbruin, roodbruine staart, effen borst|grijzer bruin, vaag gevlekte borst
+Roodborsttapuit|Paapje|zwarte kop zonder wenkbrauw, witte halsvlek|brede lichte wenkbrauw, witte staartbasis
+Gekraagde Roodstaart|Zwarte Roodstaart|oranje borst, wit voorhoofd|zwartgrijze borst, licht vleugelvlak
+Bonte Vliegenvanger|Withalsvliegenvanger|geen halsband, kleine witte voorhoofdsvlek|volledige witte halsband, grote voorhoofdsvlek
+Withalsvliegenvanger|Balkanvliegenvanger|volledige witte halsband|halve halsband, extra wit streepje op de vleugel
+Spotvogel|Orpheusspotvogel|licht vleugelvlak, lange vleugels, grijsblauwe poten|effen vleugel, korte vleugels, bruinere poten
+Grote Bonte Specht|Middelste Bonte Specht|zwarte baardstreep tot de snavel, rode vlek achter op de kop|hele kruin rood, baardstreep bereikt de snavel niet, roze buik
+Grote Bonte Specht|Kleine Bonte Specht|merelgroot, witte schoudervlek, rood onder de staart|musgroot, witte banden op de rug, geen rood onder de staart
+Groene Specht|Grijskopspecht|rode kruin, zwart masker, licht oog|grijze kop, rood alleen op het voorhoofd, smalle baardstreep
+Houtduif|Holenduif|witte halsvlek, witte vleugelstreep, groot|geen wit, donker oog, kleiner
+Holenduif|Stadsduif|grijze stuit, korte vleugelstreepjes, donker oog|vaak witte stuit, twee lange vleugelstrepen, rood oog
+Turkse Tortel|Zomertortel|effen beige, zwarte halve halsband|geschubde roestbruine rug, zwart-wit gestreepte halsvlek
+Zomertortel|Oosterse Tortel|slank, rozige borst|groter en donkerder, grovere schubben
+Boerenzwaluw|Huiszwaluw|lange staartpunten, rode keel|witte stuit, korte vork, witte keel
+Boerenzwaluw|Roodstuitzwaluw|blauwe stuit, rode keel|roestkleurige stuit en nek, lichte keel
+Oeverzwaluw|Huiszwaluw|bruin, bruine borstband|blauwzwart, witte stuit
+Gierzwaluw|Vale Gierzwaluw|zwartbruin, klein keelvlekje|lichter bruin, grotere bleke keel
+Gierzwaluw|Siberische Gierzwaluw|donkere stuit|witte stuit, diep gevorkte staart
+Goudplevier|Zilverplevier|goudgele rug, fijne snavel|zilvergrijze rug, zware snavel, zwarte okselvlek in vlucht
+Goudplevier|Amerikaanse Goudplevier|witte flankstreep in zomerkleed|slanker, lange vleugelpunt, flanken zwart in zomerkleed
+Bontbekplevier|Kleine Plevier|oranje snavelbasis en poten|gele oogring, donkere snavel, bleke poten
+Bontbekplevier|Strandplevier|volledige zwarte borstband|onderbroken borstband, zwarte poten
+Wulp|Regenwulp|effen kop, zeer lange snavel|gestreepte kruin, kortere snavel
+Grutto|Rosse Grutto|rechte snavel, lange poten, zwart-witte staart|licht opgewipte snavel, kortere poten, gebandeerde staart
+Watersnip|Bokje|lange snavel, vliegt zigzaggend op|klein, korte snavel, twee gele rugstrepen, vliegt pas op het laatst op
+Watersnip|Houtsnip|strepen in de lengte over de kop, moeras|fors, dwarsbanden op de kop, in bos
+Watersnip|Poelsnip|witte buik, effen vleugel|gebandeerde buik, witte vleugelstippen, gedrongen
+Tureluur|Zwarte Ruiter|korte snavel, bruin|lange dunne snavel, zwart in zomerkleed
+Groenpootruiter|Poelruiter|stevige opgewipte snavel|naalddunne rechte snavel, kleiner, zeer lange poten
+Groenpootruiter|Grote Geelpootruiter|groene poten, witte wig op de rug|helgele poten, alleen witte stuit
+Witgat|Bosruiter|zeer donkere rug, witte stuit, zwarte ondervleugel|bruine gespikkelde rug, duidelijke wenkbrauw, gelige poten
+Witgat|Oeverloper|donker, korte staart, witte stuit|witte wig voor de vleugel, wipt voortdurend met de staart
+Bonte Strandloper|Krombekstrandloper|zwarte buikvlek in zomerkleed, donkere stuit|langere gebogen snavel, witte stuit, steenrood in zomerkleed
+Bonte Strandloper|Drieteenstrandloper|bruine rug, iets gebogen snavel|bleek, rechte snavel, rent langs de golven
+Bonte Strandloper|Kleine Strandloper|groter, langere snavel|veel kleiner, korte rechte snavel, lichte V op de rug
+Kleine Strandloper|Temmincks Strandloper|zwarte poten, warme rug|gelige poten, effen grijsbruin, grijze borst
+Kleine Strandloper|Taigastrandloper|zwarte poten|gelige poten, langere hals en tenen
+Gestreepte Strandloper|Siberische Strandloper|borststrepen houden scherp op|roestkleurige kruin, borst loopt vloeiend over in de buik
+Kluut|Steltkluut|opgewipte snavel, blauwgrijze poten|rechte snavel, zeer lange roze poten
+Toendrarietgans|Taigarietgans|korte dikke snavel met smalle oranje band|lange snavel met veel oranje, lange hals
+Toendrarietgans|Kleine Rietgans|oranje poten en snavelband|roze poten en snavelband, blauwgrijze rug
+Grauwe Gans|Kolgans|oranje snavel zonder wit, effen buik|wit voorhoofd, zwarte buikbanden
+Kolgans|Dwerggans|roze snavel, geen oogring|klein, gele oogring, wit loopt tot boven op de kop
+Brandgans|Grote Canadese Gans|wit gezicht, grijze rug|alleen witte wangvlek, bruin lijf, groter
+Grote Canadese Gans|Kleine Canadese Gans|groot, lange hals en snavel|niet groter dan een Brandgans, kort snaveltje
+Wilde Eend|Slobeend|gele snavel, witte halsring|brede lepelsnavel, witte borst, roestbruine flank
+Wintertaling|Zomertaling|groene oogstreep op roodbruine kop|brede witte wenkbrauw
+Smient|Amerikaanse Smient|roodbruine kop, gele kruin|groene oogstreep, witte kruin, grijze wangen
+Kuifeend|Topper|zwarte rug, kuifje|grijze rug, groene kopglans, geen kuif
+Topper|Kleine Topper|ronde kop, brede zwarte snavelnagel|piekje achter op de kop, smalle snavelnagel
+Kuifeend|Ringsnaveleend|hangend kuifje|hoge achterkruin, witte ring om de snavel
+Tafeleend|Krooneend|kastanjebruine kop, grijze rug|oranje kop, koraalrode snavel
+Tafeleend|Amerikaanse Tafeleend|rood oog, aflopend voorhoofd|geel oog, ronde kop, blauwgrijze snavel met zwarte punt
+Grote Zaagbek|Middelste Zaagbek|gladde kop, witte borst|warrige kuif, bruine borst, dunne snavel
+Zwarte Zee-eend|Grote Zee-eend|geheel zwart|wit vleugelvlak, wit vlekje bij het oog
+Zwarte Zee-eend|Amerikaanse Zee-eend|geel streepje op de snavel|dikke gele knobbel op de snavel
+Eider|Koningseider|lange wigvormige snavel, witte rug|oranje schild op de snavel, blauwgrijze kruin, zwarte rug
+Brilduiker|Topper|witte vlek bij de snavel, spitse kruin|geen witte vlek, ronde kop
+Fuut|Roodhalsfuut|lange witte hals, roze snavel|roestrode hals, snavel met gele basis
+Geoorde Fuut|Kuifduiker|opgewipte snavel, zwarte hals, gele waaier achter het oog|rechte snavel met lichte punt, rode hals, gele kopstreep
+Roodkeelduiker|Parelduiker|opgewipte snavel, rode keel, effen rug|rechte snavel, zwarte keel, witte vlek bij de flank
+Parelduiker|IJsduiker|slank, grijze kop|fors, zware snavel, zwarte kop, geheel geblokte rug
+IJsduiker|Geelsnavelduiker|zwarte snavel|ivoorgele, opgewipte snavel
+Waterhoen|Meerkoet|rode snavel, witte flankstreep|witte snavel en bles, geheel zwart
+Waterral|Porseleinhoen|lange rode snavel|korte snavel, witte stippen
+Porseleinhoen|Kleinst Waterhoen|gele snavel met rode basis, gestippelde borst|heel klein, groene snavel, effen blauwgrijze borst
+Klein Waterhoen|Kleinst Waterhoen|rode snavelbasis, groene poten|snavel geheel groen, vleeskleurige poten, witte krabbels op de vleugel
+Grote Zilverreiger|Kleine Zilverreiger|heel groot, gele snavel, donkere tenen|klein, zwarte snavel, gele tenen
+Kleine Zilverreiger|Koereiger|zwarte snavel, slank|korte gele snavel, gedrongen, vaak bij vee
+Blauwe Reiger|Purperreiger|grijs, witte hals|slanker, roestbruine gestreepte hals
+Ooievaar|Zwarte Ooievaar|wit met zwarte slagpennen|zwart met witte buik
+Roerdomp|Woudaap|groot, overal gestreept bruin|heel klein, lichte vleugelvlek, zwarte rug bij de man
+Aalscholver|Kuifaalscholver|dikke snavel, witte kin|slanker, steil voorhoofd, kuifje, geheel groenzwart
+Zeekoet|Alk|spitse dunne snavel, chocoladebruin|hoge stompe snavel met wit streepje, zwart
+Kleine Jager|Middelste Jager|slank, rechte staartpunten|zwaarder, lepelvormig gedraaide staartpunten
+Kleine Jager|Kleinste Jager|matige staartpunten, donkere pet tot de snavel|zeer lange staartpunten, koudgrijze rug
+Gele Kwikstaart|Grote Gele Kwikstaart|groene rug, zwarte poten, in weiland|grijze rug, zeer lange staart, lichte poten, bij stromend water
+Gele Kwikstaart|Citroenkwikstaart|groene rug, grijze kruin|helemaal gele kop, grijze rug, twee witte vleugelstrepen
+Klapekster|Kleine Klapekster|smal masker, licht voorhoofd, lange staart|zwart masker loopt over het voorhoofd, roze borst
+Grauwe Klauwier|Roodkopklauwier|grijze kruin, roodbruine rug|roodbruine kruin, witte schoudervlek
+Halsbandparkiet|Grote Alexanderparkiet|klein, geen rood op de vleugel|groter, zware snavel, rode schoudervlek
+Flamingo|Chileense Flamingo|bleekroze, geheel roze poten, zwart alleen op de snavelpunt|grijze poten met roze knieën, meer zwart op de snavel
+Flamingo|Caribische Flamingo|bleekroze|felroze tot oranje over het hele lijf
+Flamingo|Kleine Flamingo|groot, roze snavel met zwarte punt|klein, bijna geheel donkerrode snavel`.split('\n')){const[a,b,x,y]=r.split('|');(LIJKT[a]??=[]).push([b,x,y]);(LIJKT[b]??=[]).push([a,y,x])}
 for(const s of SP){const[en='',al='']=NAMEN[s.n]||[];s.en=en;s.al=al?al.split(';'):[];s.zn=[...s.al.map(n=>({n})),{n:en,e:1},{n:s.s,e:2}].filter(x=>x.n).map(x=>({...x,w:norm(x.n).split(' '),j:norm(x.n).replace(/ /g,''),st:norm(x.n).split(' ').map(stem).join('')}));s.k=norm(s.n);s.al1=s.al.find(a=>!norm(a).startsWith(s.k))||'';s.j=s.k.replace(/ /g,'');s.ws=s.k.split(' ');s.st=s.ws.map(stem).join('');s.sk=norm(s.s)}
 const NUM={een:1,twee:2,drie:3,vier:4,vijf:5,zes:6,zeven:7,acht:8,negen:9,tien:10,elf:11,twaalf:12,vijftien:15,twintig:20,dertig:30,veertig:40,vijftig:50,honderd:100};
 function getal(w){if(/^\d{1,5}$/.test(w))return+w;if(NUM[w])return NUM[w];const E='een twee drie vier vijf zes zeven acht negen'.split(' '),T={twintig:20,dertig:30,veertig:40,vijftig:50,zestig:60,zeventig:70,tachtig:80,negentig:90};
@@ -2833,12 +3083,15 @@ const ACTX='rustend;jagend;pleisterend;opvliegend;alarmerend;overvliegend noord;
 const METS=['gezien','gehoord','gezien en gehoord'],LS=['adult','adult zomerkleed','adult winterkleed','juveniel','eerste winter','eerste kalenderjaar','tweede kalenderjaar','onvolwassen','pullus','zomerkleed','winterkleed'];
 const chips=(k,a,lab=x=>x)=>`<div class="chips">${a.map(x=>`<button class="chip" data-k="${k}" data-v="${esc(x)}" aria-pressed="${String(F[k])===String(x)}">${esc(lab(x))}</button>`).join('')}</div>`;
 const opt=(a,v,leeg)=>(leeg!=null?`<option value="">${leeg}</option>`:'')+a.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
-function open(o,nw){F=JSON.parse(JSON.stringify(o));isNieuw=nw;meer=!nw;kaart();$('dBird').showModal()}
+let van=[];
+function open(o,nw){van=[];F=JSON.parse(JSON.stringify(o));isNieuw=nw;meer=!nw;kaart();$('dBird').showModal()}
+// Gelijkende soorten, met waar je op let. Andere exoten blijven ook zichtbaar als het tabblad uit staat.
+function lijkt(s){const L=LIJKT[s.n];if(!L)return'';return`<details class="lijk" style="min-width:0" ${set.lijk===0?'':'open'}><summary>Lijkt op ${esc(L.map(x=>x[0]).join(', ').replace(/, ([^,]*)$/,' en $1'))}</summary><div>${L.map(([n,,a])=>`<button class="lr" data-soort="${esc(n)}">${set.pic==='uit'||!BN[n]?'':pic(BN[n])}<span><b>${esc(n)}</b><br>${esc(a[0].toUpperCase()+a.slice(1))}.</span></button>`).join('')}</div></details>`}
 function kaart(){const s=BY[F.s]||{n:F.n,s:F.s,f:'s'},vast=F.e,w=set.pic==='foto'&&!fotos[F.s]&&wiki[F.s];
- $('dBird').innerHTML=`<div class="dh">${pic(s)}<div><h2 id="bNaam">${esc(F.n)}</h2><p class="note"><i>${esc(F.s)}</i></p>${s.al?.length?`<p class="note">Ook: ${esc(s.al.join(', '))}</p>`:''}${s.en?`<p class="note">Engels: ${esc(s.en)}</p>`:''}</div><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
+ $('dBird').innerHTML=`${van.length?`<button class="terugn" data-vorige>‹ Terug naar ${esc(van.at(-1))}</button>`:''}<div class="dh">${pic(s)}<div><h2 id="bNaam">${esc(F.n)}</h2><p class="note"><i>${esc(F.s)}</i></p>${s.al?.length?`<p class="note">Ook: ${esc(s.al.join(', '))}</p>`:''}${s.en?`<p class="note">Engels: ${esc(s.en)}</p>`:''}</div><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
  <div class="db">${vast?`<p class="note">Deze staat al in een importbestand. Zet hem terug om te wijzigen.</p>`:''}<fieldset ${vast?'disabled':''} style="border:0;margin:0;padding:0;display:grid;gap:16px">
  <div><div class="cnt"><button data-n="-1" aria-label="Eén minder">−</button><input id="fC" inputmode="numeric" aria-label="Aantal" value="${F.c}"><button data-n="1" aria-label="Eén meer">+</button></div>
- <div class="chips" style="margin-top:10px">${[2,5,10,20,50,100].map(x=>`<button class="chip" data-k="c" data-v="${x}" aria-pressed="${F.c===x}">${x}</button>`).join('')}</div></div>
+ <div class="chips" style="margin-top:10px">${[2,5,10,20,50,100].map(x=>`<button class="chip" data-k="c" data-v="${x}" aria-pressed="${F.c===x}">${x}</button>`).join('')}</div></div>${lijkt(s)}
  <div><p class="h">Wat deed hij?</p>${chips('act',F.act&&!ACTS.includes(F.act)?[...ACTS,F.act]:ACTS,x=>x==='baltsend / zingend'?'zingend':x)}</div>
  <div><p class="h">Hoe opgemerkt?</p>${chips('met',METS)}</div>
  <div class="lrow"><label>Plek<select id="fP"><option value="">${F.p?esc(F.p.n==='GPS'?'GPS-locatie, ± '+F.p.a+' m':F.p.n):F.wg?'GPS zoekt je plek…':'Nog geen plek'}</option>${plekken().map(p=>`<option value="${esc(p.id)}">${esc(p.n)}</option>`).join('')}</select></label><button class="loc" data-loc="kaart" aria-label="Gebruik mijn huidige locatie">${LOC}</button></div>
@@ -2850,17 +3103,20 @@ function kaart(){const s=BY[F.s]||{n:F.n,s:F.s,f:'s'},vast=F.e,w=set.pic==='foto
  <div><label class="check"><input type="checkbox" id="fQ"${F.q?' checked':''}>Ik twijfel over de soort</label><label class="check"><input type="checkbox" id="fS"${F.cm==='schatting'?' checked':''}>Aantal is geschat</label><label class="check"><input type="checkbox" id="fO"${F.ob?' checked':''}>Plek afschermen op waarneming.nl</label></div>
  </div></details></fieldset>
  ${set.pic!=='uit'?`<p class="note"><button data-foto style="text-decoration:underline;min-height:44px">${fotos[F.s]?'Andere eigen foto':'Eigen foto als plaatje'}</button>${fotos[F.s]?' <button data-fotoweg style="text-decoration:underline;min-height:44px;margin-left:12px">Verwijder foto</button>':''}${w?` <a style="margin-left:12px" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(w.f||''))}">Foto: maker en licentie</a>`:''}</p>`:''}</div>
- <div class="foot">${vast?'<button class="btn" data-terug>Zet terug bij nieuw</button>':`<button class="btn" data-ok>${isNieuw?'Voeg toe':'Bewaar'}</button>`}${isNieuw?'':'<button class="btn alt" data-weg>Verwijder</button>'}</div>`;haalFotos()}
+ <div class="foot">${vast?'<button class="btn" data-terug>Zet terug bij nieuw</button>':`<button class="btn" data-ok>${van.length?isNieuw?`Voeg ${esc(F.n)} toe`:`Bewaar als ${esc(F.n)}`:isNieuw?'Voeg toe':'Bewaar'}</button>`}${isNieuw?'':'<button class="btn alt" data-weg>Verwijder</button>'}</div>`;haalFotos()}
 function lees(){const c=parseInt($('fC').value,10);F.c=c>0?Math.min(c,999999):1;F.note=$('fN').value.trim();F.d=$('fD').value||F.d;F.t=$('fT').value;F.q=$('fQ').checked?1:0;F.cm=$('fS').checked?'schatting':'exact aantal';F.ob=$('fO').checked?1:0;F.ls=$('fLs').value;if($('fAct').value)F.act=$('fAct').value;const p=items[$('fP').value];if(p){F.p={n:p.n,lat:p.lat,lng:p.lng,a:p.a};delete F.wg}meer=$('fM').open}
 $('dBird').onclick=e=>{if(e.target===$('dBird'))return $('dBird').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset;if('x'in a)return $('dBird').close();
  lees();if(a.n)F.c=Math.max(1,F.c+ +a.n);
  if(a.k){F[a.k]=a.k==='c'?+a.v:a.v;if(a.k==='act'&&GEH.includes(a.v)&&F.met==='gezien')F.met='gehoord';if(a.k==='act'&&!GEH.includes(a.v)&&F.met==='gehoord')F.met='gezien'}
  if(a.n||a.k){const y=$('dBird').scrollTop;if(a.k==='act')$('fAct').value='';kaart();$('dBird').scrollTop=y;const q=a.n?`[data-n="${a.n}"]`:`[data-k="${a.k}"][data-v="${CSS.escape(a.v)}"]`;$('dBird').querySelector(q)?.focus();return}
+ // Naar een gelijkende soort en terug: aantal, gedrag en plek blijven staan
+ if('soort'in a||'vorige'in a){const n='vorige'in a?van.pop():a.soort;if('soort'in a){if(van.at(-1)===n)van.pop();else van.push(F.n)}F.n=n;F.s=BN[n].s;kaart();$('dBird').scrollTop=0;$('dBird').querySelector('[data-vorige]')?.focus({preventScroll:true});return}
  if('ok'in a){$('dBird').close();if(isNieuw)$('q').value='';put(F);isNieuw?meld(F):toast('Bewaard')}
  if('weg'in a){const o=items[F.id];$('dBird').close();del(o);toast(o.n+' verwijderd',()=>put({...o}))}
  if('terug'in a){F.e=0;put(F);kaart()}
  if('foto'in a)$('foto').click();
  if('fotoweg'in a){delete fotos[F.s];store.set('fotos',fotos);kaart();render()}};
+$('dBird').addEventListener('toggle',e=>{if(e.target.matches?.('.lijk')&&(set.lijk===0)===e.target.open){set.lijk=e.target.open?1:0;saveSet()}},true);
 $('dBird').addEventListener('change',e=>{if(e.target.id==='fAct'){lees();const y=$('dBird').scrollTop;kaart();$('dBird').scrollTop=y}});
 $('foto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!F)return;try{const b=await createImageBitmap(f),c=document.createElement('canvas');c.width=320;c.height=240;const k=Math.max(320/b.width,240/b.height);c.getContext('2d').drawImage(b,(320-b.width*k)/2,(240-b.height*k)/2,b.width*k,b.height*k);fotos[F.s]=c.toDataURL('image/jpeg',.75);if(!store.set('fotos',fotos)){delete fotos[F.s];toast('Geen ruimte meer voor foto’s op dit apparaat')}else{set.pic='foto';saveSet()}kaart();render()}catch{toast('Deze foto kan niet worden gelezen')}};
 
