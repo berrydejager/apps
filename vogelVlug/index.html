@@ -62,6 +62,7 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 .tel button{height:44px;display:grid;place-items:center}.tel button i{width:34px;height:34px;border-radius:50%;background:var(--card);color:var(--ink);font:800 22px/33px system-ui;text-align:center;box-shadow:0 0 0 1.5px var(--line)}
 .tel b{min-width:26px;text-align:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .pic{display:block;background:var(--sky);width:100%;aspect-ratio:4/3;overflow:hidden}
+input[type=search]::-webkit-search-cancel-button{display:none}
 .pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 .tile .nm{flex:1;width:100%;min-height:54px;display:grid;place-items:center;background:var(--card);border-top:1.5px solid var(--line);padding:6px 5px 7px;font-weight:700;font-size:14.500px;line-height:1.18;text-align:center;overflow-wrap:break-word;hyphens:auto}
 .tile .nm small{display:block;font-weight:500;color:var(--soft);font-size:13px}.tile .nm small.v{color:light-dark(#075a80,#8fd0ee);font-weight:700}
@@ -242,28 +243,20 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem('vogelinvoer.'+
 const inClaude=!!window.claude||window.self!==window.top;
 
 // ---------- Soorten (naam | wetenschappelijk | zeldzaamheid 1-4 | 1 = ingeburgerde exoot). Bron: waarneming.nl
-const RAW=`Eend, Gans of Zwaan onbekend|Anatidae indet.|1
-Eend onbekend|Anatinae indet.|1
-Witkopeend|Oxyura leucocephala|4
-Zwaan onbekend|Cygnus spec.|0
+const RAW=`Witkopeend|Oxyura leucocephala|4
 Knobbelzwaan|Cygnus olor|1
-Wilde of Kleine Zwaan|Cygnus cygnus / columbianus|2
 Kleine Zwaan|Cygnus columbianus|2
 Wilde Zwaan|Cygnus cygnus|2
-Gans (Branta) onbekend|Branta spec.|0
 Rotgans|Branta bernicla|2
 Roodhalsgans|Branta ruficollis|3
-Canadese Gans onbekend|Branta canadensis / hutchinsii|1|1
 Grote Canadese Gans|Branta canadensis|1|1
 Brandgans|Branta leucopsis|1
 Kleine Canadese Gans|Branta hutchinsii|1
-Gans (Anser) onbekend|Anser spec.|0
 Ross' Gans|Anser rossii|4
 Sneeuwgans|Anser caerulescens|3
 Grauwe Gans|Anser anser|1
 Dwerggans|Anser erythropus|3
 Kolgans|Anser albifrons|1
-Taiga- of Toendrarietgans|Anser fabalis / serrirostris|2
 Toendrarietgans|Anser serrirostris|2
 Kleine Rietgans|Anser brachyrhynchus|2
 Taigarietgans|Anser fabalis|4
@@ -284,11 +277,9 @@ Grote Zee-eend|Melanitta fusca|2
 Buffelkopeend|Bucephala albeola|4
 Brilduiker|Bucephala clangula|2
 Nonnetje|Mergellus albellus|2
-Zaagbek onbekend|Mergus spec.|0
 Middelste Zaagbek|Mergus serrator|2
 Grote Zaagbek|Mergus merganser|2
 Krooneend|Netta rufina|2
-Duikeend (Aythya) onbekend|Aythya spec.|1
 Witoogeend|Aythya nyroca|3
 Tafeleend|Aythya ferina|1
 Grote Tafeleend|Aythya valisineria|4
@@ -348,13 +339,11 @@ Griel|Burhinus oedicnemus|4
 Kluut|Recurvirostra avosetta|1
 Steltkluut|Himantopus himantopus|2
 Scholekster|Haematopus ostralegus|1
-Zilver- of Goudplevier onbekend|Pluvialis spec.|2
 Zilverplevier|Pluvialis squatarola|2
 Goudplevier|Pluvialis apricaria|1
 Amerikaanse Goudplevier|Pluvialis dominica|4
 Aziatische Goudplevier|Pluvialis fulva|4
 Morinelplevier|Eudromias morinellus|3
-Plevier (Charadrius) onbekend|Charadrius spec.|0
 Killdeerplevier|Charadrius vociferus|4
 Bontbekplevier|Charadrius hiaticula|1
 Kleine Plevier|Thinornis dubius|1
@@ -368,25 +357,20 @@ Steppeplevier|Anarhynchus veredus|4
 Woestijnplevier|Anarhynchus leschenaultii|4
 Strandplevier|Anarhynchus alexandrinus|2
 Bartrams Ruiter|Bartramia longicauda|4
-Wulp onbekend|Numenius spec.|1
 Kleine Regenwulp|Numenius minutus|4
 Regenwulp|Numenius phaeopus|2
 Dunbekwulp|Numenius tenuirostris|4
 Wulp|Numenius arquata|1
-Grutto onbekend|Limosa spec.|1
 Rosse Grutto|Limosa lapponica|2
 Grutto|Limosa limosa|1
-Grijze Snip onbekend|Limnodromus spec.|4
 Grote Grijze Snip|Limnodromus scolopaceus|4
 Bokje|Lymnocryptes minimus|2
 Houtsnip|Scolopax rusticola|2
-Snip (Gallinago) onbekend|Gallinago spec.|1
 Poelsnip|Gallinago media|4
 Watersnip|Gallinago gallinago|1
 Terekruiter|Xenus cinereus|4
 Oeverloper|Actitis hypoleucos|1
 Amerikaanse Oeverloper|Actitis macularius|4
-Franjepoot onbekend|Phalaropus spec.|3
 Grote Franjepoot|Phalaropus tricolor|4
 Rosse Franjepoot|Phalaropus fulicarius|3
 Grauwe Franjepoot|Phalaropus lobatus|3
@@ -401,7 +385,6 @@ Zwarte Ruiter|Tringa erythropus|2
 Groenpootruiter|Tringa nebularia|2
 Grote Geelpootruiter|Tringa melanoleuca|4
 Steenloper|Arenaria interpres|1
-Strandloper onbekend|Calidris spec.|1
 Kanoet|Calidris canutus|2
 Grote Kanoet|Calidris tenuirostris|4
 Kemphaan|Calidris pugnax|1
@@ -423,7 +406,6 @@ Alaskastrandloper|Calidris mauri|4
 Kleine Strandloper|Calidris minuta|2
 Bonapartes Strandloper|Calidris fuscicollis|4
 Renvogel|Cursorius cursor|4
-Vorkstaartplevier onbekend|Glareola spec.|4
 Oosterse Vorkstaartplevier|Glareola maldivarum|4
 Steppevorkstaartplevier|Glareola nordmanni|4
 Vorkstaartplevier|Glareola pratincola|4
@@ -447,7 +429,6 @@ Witvleugelstern|Chlidonias leucopterus|3
 Zwarte Stern|Chlidonias niger|2
 Grote Stern|Thalasseus sandvicensis|2
 Sierlijke Stern|Thalasseus elegans|4
-Stern (Sterna) onbekend|Sterna spec.|1
 Forsters Stern|Sterna forsteri|4
 Noordse Stern|Sterna paradisaea|2
 Visdief|Sterna hirundo|1
@@ -465,7 +446,6 @@ Franklins Meeuw|Leucophaeus pipixcan|4
 Reuzenzwartkopmeeuw|Ichthyaetus ichthyaetus|4
 Audouins Meeuw|Ichthyaetus audouinii|4
 Zwartkopmeeuw|Ichthyaetus melanocephalus|2
-Meeuw (Larus) onbekend|Larus spec.|1
 Ringsnavelmeeuw|Larus delawarensis|4
 Stormmeeuw|Larus canus|1
 Pontische Meeuw|Larus cachinnans|2
@@ -475,7 +455,6 @@ Grote Mantelmeeuw|Larus marinus|1
 Grote Burgemeester|Larus hyperboreus|3
 Kleine Mantelmeeuw|Larus fuscus|1
 Kleine Burgemeester|Larus glaucoides|3
-Duiker onbekend|Gavia spec.|2
 Roodkeelduiker|Gavia stellata|2
 IJsduiker|Gavia immer|3
 Geelsnavelduiker|Gavia adamsii|4
@@ -489,7 +468,6 @@ Noordse Stormvogel|Fulmarus glacialis|3
 Kuhls Pijlstormvogel|Calonectris borealis|4
 Grauwe Pijlstormvogel|Ardenna grisea|2
 Grote Pijlstormvogel|Ardenna gravis|4
-Pijlstormvogel onbekend|Puffinus spec.|2
 Noordse Pijlstormvogel|Puffinus puffinus|3
 Mediterrane Pijlstormvogel|Puffinus yelkouan|4
 Vale Pijlstormvogel|Puffinus yelkouan mauretanicus|4
@@ -517,7 +495,6 @@ Blauwe Reiger|Ardea cinerea|1
 Nachtzwaluw|Caprimulgus europaeus|2
 Stekelstaartgierzwaluw|Hirundapus caudacutus|4
 Alpengierzwaluw|Tachymarptis melba|4
-Gierzwaluw (Apus) onbekend|Apus spec.|1
 Siberische Gierzwaluw|Apus pacificus|4
 Pijlstaartgierzwaluw|Apus caffer|4
 Horusgierzwaluw|Apus horus|4
@@ -546,16 +523,13 @@ Slangenarend|Circaetus gallicus|3
 Bastaardarend|Clanga clanga|4
 Schreeuwarend|Clanga pomarina|4
 Dwergarend|Hieraaetus pennatus|4
-Arend (Aquila) onbekend|Aquila spec.|0
 Steppearend|Aquila nipalensis|4
 Keizerarend|Aquila heliaca|4
 Spaanse Keizerarend|Aquila adalberti|4
 Steenarend|Aquila chrysaetos|4
 Havikarend|Aquila fasciata|4
-Havik of Sperwer (Accipiter) onbekend|Accipiter spec.|1
 Sperwer|Accipiter nisus|1
 Havik|Astur gentilis|1
-Kiekendief onbekend|Circus spec.|0
 Steppekiekendief|Circus macrourus|3
 Blauwe Kiekendief|Circus cyaneus|2
 Grauwe Kiekendief|Circus pygargus|3
@@ -579,7 +553,6 @@ Zwarte Specht|Dryocopus martius|2
 Middelste Bonte Specht|Dendrocoptes medius|2
 Grote Bonte Specht|Dendrocopos major|1
 Kleine Bonte Specht|Dryobates minor|2
-Valk onbekend|Falco spec.|1
 Kleine Torenvalk|Falco naumanni|4
 Torenvalk|Falco tinnunculus|1
 Roodpootvalk|Falco vespertinus|3
@@ -608,7 +581,6 @@ Ekster|Pica pica|1
 Notenkraker|Nucifraga caryocatactes|4
 Daurische Kauw|Coloeus dauuricus|4
 Kauw|Coloeus monedula|1
-Kraai onbekend|Corvus spec.|1
 Roek|Corvus frugilegus|1
 Raaf|Corvus corax|2
 Zwarte Kraai|Corvus corone|1
@@ -618,7 +590,6 @@ Pimpelmees|Cyanistes caeruleus|1
 Koolmees|Parus major|1
 Zwarte Mees|Periparus ater|1
 Kuifmees|Lophophanes cristatus|1
-Matkop of Glanskop onbekend|Poecile spec.|0
 Glanskop|Poecile palustris|1
 Matkop|Poecile montanus|2
 Baardman|Panurus biarmicus|2
@@ -630,14 +601,12 @@ Kortteenleeuwerik|Calandrella brachydactyla|4
 Bergkalanderleeuwerik|Melanocorypha bimaculata|4
 Kalanderleeuwerik|Melanocorypha calandra|4
 Graszanger|Cisticola juncidis|3
-Spotvogel onbekend|Hippolais spec.|2
 Spotvogel|Hippolais icterina|2
 Orpheusspotvogel|Hippolais polyglotta|3
 Grote Vale Spotvogel|Hippolais languida|4
 Kleine Spotvogel|Iduna caligata|4
 Sykes' Spotvogel|Iduna rama|4
 Oostelijke Vale Spotvogel|Iduna pallida|4
-Rietzanger of karekiet onbekend|Acrocephalus spec.|1
 Rietzanger|Acrocephalus schoenobaenus|1
 Waterrietzanger|Acrocephalus paludicola|3
 Zwartkoprietzanger|Acrocephalus melanopogon|4
@@ -659,7 +628,6 @@ Roodstuitzwaluw|Cecropis rufula|4
 Amoerroodstuitzwaluw|Cecropis daurica|4
 Staartmees|Aegithalos caudatus|1
 Cetti's Zanger|Cettia cetti|2
-Boszanger onbekend|Phylloscopus spec.|1
 Fluiter|Phylloscopus sibilatrix|2
 Bergfluiter|Phylloscopus bonelli|4
 Balkanbergfluiter|Phylloscopus orientalis|4
@@ -729,7 +697,6 @@ Balkanvliegenvanger|Ficedula semitorquata|4
 Withalsvliegenvanger|Ficedula albicollis|4
 Bonte Vliegenvanger|Ficedula hypoleuca|2
 Blauwstaart|Tarsiger cyanurus|4
-Roodstaart onbekend|Phoenicurus spec.|2
 Zwarte Roodstaart|Phoenicurus ochruros|1
 Gekraagde Roodstaart|Phoenicurus phoenicurus|1
 Rode Rotslijster|Monticola saxatilis|4
@@ -737,7 +704,6 @@ Blauwe Rotslijster|Monticola solitarius|4
 Paapje|Saxicola rubetra|2
 Aziatische Roodborsttapuit|Saxicola maurus|4
 Roodborsttapuit|Saxicola rubicola|1
-Tapuit onbekend|Oenanthe spec.|2
 Woestijntapuit|Oenanthe deserti|4
 Westelijke Blonde Tapuit|Oenanthe hispanica|4
 Bonte Tapuit|Oenanthe pleschanka|4
@@ -751,13 +717,11 @@ Bergheggenmus|Prunella montanella|4
 Ringmus|Passer montanus|1
 Spaanse Mus|Passer hispaniolensis|4
 Huismus|Passer domesticus|1
-Kwikstaart onbekend|Motacilla spec.|1
 Grote Gele Kwikstaart|Motacilla cinerea|1
 Gele Kwikstaart|Motacilla flava|1
 Citroenkwikstaart|Motacilla citreola|4
 Oostelijke Gele Kwikstaart|Motacilla tschutschensis|4
 Witte Kwikstaart|Motacilla alba|1
-Pieper onbekend|Anthus spec.|0
 Mongoolse Pieper|Anthus godlewskii|4
 Duinpieper|Anthus campestris|3
 Grote Pieper|Anthus richardi|3
@@ -781,7 +745,6 @@ Groenling|Chloris chloris|1
 Frater|Linaria flavirostris|2
 Kneu|Linaria cannabina|1
 Barmsijs|Acanthis flammea|2
-Kruisbek onbekend|Loxia spec.|2
 Witbandkruisbek|Loxia leucoptera|4
 Grote Kruisbek|Loxia pytyopsittacus|4
 Kruisbek|Loxia curvirostra|2
@@ -817,54 +780,7 @@ Tennesseezanger|Leiothlypis peregrina|4
 Zwartkopzanger|Setophaga striata|4
 Geelstuitzanger|Setophaga coronata|4
 Indigogors|Passerina cyanea|4
-Amerikaanse of Aziatische Goudplevier|Pluvialis dominica / fulva|4
-Gon-gon, Freira of Donsstormvogel|Pterodroma feae / madeira / mollis|4
-Alk of Zeekoet|Alca torda / Uria aalge|2
-Jager onbekend|Stercorariidae indet.|2
-Visdief of Noordse Stern|Sterna hirundo/paradisaea|1
-Daurische of Turkestaanse Klauwier|Lanius isabellinus / phoenicuroides|4
-Gans (Anser/Branta) onbekend|Anser / Branta spec.|1
-Vogel onbekend|Aves indet.|0
-Steltloper onbekend|Scolopacidae indet.|1
-Stormvogeltje onbekend|Hydrobatidae indet.|3
-Lijster onbekend|Turdidae indet.|1
-Pontische of Geelpootmeeuw|Larus cachinnans / michahellis|2
-Grote Valk onbekend of hybride|Falco rusticolus / cherrug / biarmicus / Falco x|3
-Uil onbekend|Strigidae indet.|2
-Witkeelkwikstaart|Motacilla flava iberiae / cinereocapilla|4
-Bergfluiter of Balkanbergfluiter|Phylloscopus bonelli / orientalis|4
-Meeuw of Stern onbekend|Laridae indet.|1
-Aalscholver onbekend|Phalacrocoracidae indet.|1
-Fuut onbekend|Podicipedidae indet.|0
-Reiger onbekend|Ardeidae indet.|1
-Bosrietzanger of Kleine Karekiet|Acrocephalus palustris / scirpaceus|1
-Oever- of Waterpieper|Anthus petrosus / spinoletta|2
-Tjiftjaf of Fitis|Phylloscopus collybita / trochilus|1
-Wouw, Havik of Arend onbekend|Accipitridae indet.|0
-Duif onbekend|Columbidae indet.|0
-Alkachtige onbekend|Alcidae indet.|0
-Specht onbekend|Picidae indet.|0
-Mees onbekend|Paridae indet.|0
-Kraaiachtige onbekend|Corvidae indet.|0
-Leeuwerik onbekend|Alaudidae indet.|0
-Zwaluw onbekend|Hirundinidae indet.|0
-Goudhaan onbekend|Regulidae indet.|1
-Gors onbekend|Emberizidae indet.|0
-Vink onbekend|Fringillidae indet.|1
-Mus onbekend|Passeridae indet.|0
-Vliegenvanger onbekend|Muscicapidae indet.|1
-Boomkruiper onbekend|Certhiidae indet.|1
-Blauwe of Rode Rotslijster|Monticola solitarius / saxatilis|4
-Aziatische of Stejnegers Roodborsttapuit|Saxicola maurus / stejnegeri|4
-Grauwe of Steppekiekendief|Circus pygargus / macrourus|3
-Westelijke, Moltoni's of Balkanbaardgrasmus|Curruca iberiae / subalpina / cantillans|4
-Zangvogel onbekend|Passeriformes indet.|0
-Oostelijke of Westelijke Blonde Tapuit|Oenanthe melanoleuca / hispanica|4
-Siberische, Vale of Humes Braamsluiper spec.|Curruca curruca blythi / halimodendri / althaea|4
-Noordse of Swinhoes Boszanger|Phylloscopus borealis / plumbeitarsus|4
-Kuhls of Scopoli's Pijlstormvogel|Calonectris borealis / diomedea|4
-Bastaard- of Schreeuwarend|Clanga clanga / pomarina|4
-Zwartkopgors of Bruinkopgors|Melophus melanocephala / bruniceps|4`;
+Witkeelkwikstaart|Motacilla flava iberiae / cinereocapilla|4`;
 // Vorm per geslacht (genus), voor tekening en groep
 const SHAPES={
 d:'Anatinae Oxyura Cairina Aix Clangula Polysticta Somateria Histrionicus Melanitta Bucephala Mergellus Mergus Marmaronetta Netta Aythya Sibirionetta Spatula Mareca Anas',
@@ -890,7 +806,7 @@ const CATS=[['alle','Alle',''],['veel','Vaak',''],['zeld','Zeldzaam','Zeldzame s
 ].sort((a,b)=>a[1].localeCompare(b[1],'nl'))];
 const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'riet',a:'riet',h:'riet',y:'riet',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'duif',k:'specht',j:'riet',f:'hoen'};
 const CATG={Clamator:'koek',Coccyzus:'koek',Cuculus:'koek',Upupa:'los',Coracias:'los',Merops:'los',Caprimulgus:'zang'};
-const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATG[s.split(' ')[0]]||CATOF[f],vaag:/onbekend| of /.test(n)}});
+const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATG[s.split(' ')[0]]||CATOF[f],vaag:false}});
 const BY={},BN={};for(const s of SP){BY[s.s]??=s;BN[s.n]=s}
 const COMMON='Merel;Koolmees;Pimpelmees;Roodborst;Huismus;Vink;Houtduif;Turkse Tortel;Ekster;Kauw;Zwarte Kraai;Gaai;Spreeuw;Heggenmus;Winterkoning;Groenling;Putter;Staartmees;Grote Bonte Specht;Wilde Eend;Meerkoet;Waterhoen;Fuut;Aalscholver;Blauwe Reiger;Grote Zilverreiger;Knobbelzwaan;Grauwe Gans;Kolgans;Brandgans;Kokmeeuw;Zilvermeeuw;Buizerd;Torenvalk;Sperwer;Kievit'.split(';').map(n=>BN[n]).filter(Boolean);
 
@@ -902,61 +818,51 @@ for(const s of SP)s.l=LN[s.n]||LG[s.s.split(' ')[0]]||'';
 
 // ---------- Eigen getekende plaatjes. b lijf u buik h kop w vleugel i snavel l poot c pet m oogstreep r borst k wang n halsring t kuif g bef
 const COL={d:'ba98 ucba h765 w876 icb8',g:'b987 udcb h876 w765 if96 lf96',z:'bfff ufff hfff weee if80',f:'ba74 uc96 h964 w853 i998 l998',u:'b765 udcc h654 w654 i888',a:'b444 u555 h333 w333 icb6 l7a6',x:'ba99 ucbb ha99 w887 i555 lc66',h:'b999 uddd hccc w888 ida4 l776',y:'b333 u444 h333 w222 icb8 l333',p:'ba97 ufff ha97 w986 i333 l665',l:'ba87 ueee ha87 w876 i443 l665',m:'bfff ufff hfff wabc ieb3 ldb5',q:'b222 ufff h222 w111 i333 l555',e:'bfff ufff hfff wbcd id42 ld42 c111',v:'b333 ueee h333 w222 i222',o:'ba86 udca hb97 w875 icc9 lcb9',b:'b754 ueca h754 w643 i333 lec3',j:'b18b ue73 h17a w069 i222 le52',k:'b222 ueee heee w222 i444 l555',c:'b222 u222 h222 w111 i222 l222',t:'b9a7 uedb h998 w788 i333 l567',w:'baaa ufff hccc w777 i222 l222',s:'ba86 uedc ha86 w875 i765 la76'};
-const ART={};for(const r of `Eend, Gans of Zwaan onbekend:ba98 uccb ha98 w876 if96 le99
-Eend onbekend:b999 uaaa ha98 w776 i333
-Witkopeend:ba64 ub75 hfff w963 i59c c222
-Zwaan onbekend:bfff ufff hfff weee if72 m111
-Knobbelzwaan:bfff ufff hfff weee if72 m111
-Wilde of Kleine Zwaan:bfff ufff hfff weee ifd2
-Kleine Zwaan:bfff ufff hfff weee i332
-Wilde Zwaan:bfff ufff hfff weee ifd2
-Gans (Branta) onbekend:b99a ueee hffe w667 i222 l222 c111 r111
+const ART={};for(const r of `Witkopeend:ba64 ub75 hfff w963 i59c c222
+Knobbelzwaan:bfff ufff hfff weee if72
+Kleine Zwaan:bfff ufff hfff weee i222 Ufd2 A9 x12
+Wilde Zwaan:bfff ufff hfff weee ifd2 S222 x19
 Rotgans:b444 u666 h111 w333 i111 l222 r111 nfff
 Roodhalsgans:b222 u222 ha43 w222 i111 l222 ra43 kfff nfff
-Canadese Gans onbekend:b976 udcb h111 w764 i111 l222 kfff
 Grote Canadese Gans:b976 udcb h111 w764 i111 l222 kfff
 Brandgans:b99a ueee hffe w667 i222 l222 c111 r111
-Kleine Canadese Gans:b865 udcb h111 w764 i111 l222 kfff x8
-Gans (Anser) onbekend:ba98 uccb ha98 w876 if96 le99
-Ross' Gans:bfff ufff hfff weee ie89 le78 x8 qfff p222
+Kleine Canadese Gans:b865 udcb h111 w764 i111 l222 kfff x8 A8
+Ross' Gans:bfff ufff hfff weee ie89 le78 x8 qfff p222 A8 U99a
 Sneeuwgans:bfff ufff hfff weee ie89 le78 qfff p222
 Grauwe Gans:ba98 uccb ha98 w876 if96 le99
-Dwerggans:b875 ua98 h654 w654 ie89 lf82 kfff
-Kolgans:b987 uba9 h876 w765 ie98 lf82 kfff
-Taiga- of Toendrarietgans:b876 ucba h543 w654 i432 lf83
-Toendrarietgans:b876 ucba h543 w654 i432 lf83
-Kleine Rietgans:ba99 ucb9 h643 w99a id78 le89
-Taigarietgans:b876 ucba h543 w654 if83 lf83
+Dwerggans:b875 ua98 h654 w654 ie89 lf82 D432 Gfd3 A8
+Kolgans:b987 uba9 h876 w765 ie98 lf82 D432
+Toendrarietgans:b876 ucba h543 w654 if83 lf83 U222 S222
+Kleine Rietgans:ba99 ucb9 h643 w99a id78 le89 S222
+Taigarietgans:b876 ucba h543 w654 if83 lf83 S222 x17
 Mandarijneend:b842 ueca hfed we83 id34 cd62 r536 tc52
 Nijlgans:bc97 udcb hdca w853 id88 le88 m732
 Bergeend:bfff ufff h142 w222 id22 lda9 rc73 j142 qfff oda7
 Casarca:bd73 ud84 heca wd73 i222 l222 n222
-IJseend:b432 ufff hfff w321 id78 r321 k654
+IJseend:b432 ufff hfff w321 id78 r321 k654 T22 q222
 Stellers Eider:bda7 uc85 hfff w222 i567 n222 t253
 Brileider:bfff u333 h8a7 wfff ie94 r333 kfff
 Koningseider:b222 u222 h9be w222 ie52 rfdb
 Eider:bfff u222 hfff wfff i9a7 c111 rfdc
 Harlekijneend:b457 ua54 h346 w345 i789 kfff nfff
-Zwarte Zee-eend:b222 u222 h222 w222 ieb3
+Zwarte Zee-eend:b222 u222 h222 w222 i222
 Amerikaanse Zee-eend:b222 u222 h222 w222 ifa2
 Brilzee-eend:b222 u222 h222 w222 ie73 nfff cfff
 Grote Zee-eend:b222 u222 h222 w333 ie93 mfff offf q222
 Buffelkopeend:bfff ufff h234 w222 i89a cfff
-Brilduiker:bfff ufff h132 w222 i222 rfff kfff
+Brilduiker:bfff ufff h132 w222 i222 rfff kfff Yfb2
 Nonnetje:bfff ueee hfff w222 i567 m111 tfff
-Zaagbek onbekend:bfed ufed h143 w222 ic33
 Middelste Zaagbek:baaa ufff h143 w222 id43 ra64 t143 nfff
 Grote Zaagbek:bfed ufed h143 w222 ic33
-Krooneend:ba87 ufff hd63 w875 id33 r222
-Duikeend (Aythya) onbekend:b112 ufff h213 w111 i79b t213
-Witoogeend:b732 ua64 h732 w532 i678
-Tafeleend:baab uccc ha42 wbbb i567 r222
-Grote Tafeleend:baab uccc h622 wbbb i222 r222
-Ringsnaveleend:b9ab ufff h213 w222 i9bd r222
-Amerikaanse Tafeleend:baab uccc ha42 wbbb i9bd r222
-Kuifeend:b112 ufff h213 w111 i79b t213
-Kleine Topper:baab ufff h213 w999 i79c r222
-Topper:baab ufff h132 w999 i79c r222
+Krooneend:ba87 ufff hd63 w875 id33 r222 Ye22
+Witoogeend:b732 ua64 h732 w532 i678 Yeee
+Tafeleend:baab uccc ha42 wbbb i9bd r222 Ye22 U333 S222
+Grote Tafeleend:baab uccc h622 wddd i222 r222 x25 Ye22 A10
+Ringsnaveleend:b9ab ufff h213 w222 i9bd r222 Yfc2 S222 Ufff
+Amerikaanse Tafeleend:baab uccc ha42 waaa i8bd r222 Yfc2 S222
+Kuifeend:b112 ufff h213 w111 i79b t213 Yfb2
+Kleine Topper:baab ufff h213 w999 i79c r222 Yfb2 A9 t213 M777
+Topper:baaa ufff h132 wbbb i79c r222 Yfb2
 Siberische Taling:ba98 udba hdb6 w875 i222 k264 c222 rc98
 Zomertaling:baaa ueee h743 w89a i222 mfff r865
 Blauwvleugeltaling:bb85 uca7 h568 w8bd i222 kfff
@@ -966,190 +872,177 @@ Krakeend:b999 uaaa ha98 w776 i333
 Smient:baab uccc ha42 w999 i89b cfd9 rcab
 Amerikaanse Smient:bb98 ucaa hccb w987 i89b cfff m264
 Wilde Eend:bbbb ucbb h174 w987 idc3 nfff r643
-Pijlstaart:baab ufff h643 w999 i68a rfff
+Pijlstaart:baab ufff h643 w999 i68a rfff T19 q333
 Wintertaling:baaa uddc ha42 w999 i333 m175
 Korhoen:b224 u224 h224 w223 i222 cc33
 Patrijs:ba98 uccb hc74 w975 i9a9 l998
-Fazant:bb63 ua42 h153 wa74 ied9 l887 kc22 nfff
-Kwartel:bb96 uec9 ha85 w974 i887 mfed
+Fazant:bb63 ua42 h153 wa74 ied9 l887 kc22 nfff T45 q974
+Kwartel:bb96 uec9 ha85 w974 i887 mfed V543 M432 Z654
 Flamingo:bfbc ufcd hfcd wf9a if9a lf8a x11 y7
 Dodaars:b654 ua87 h732 w543 i222
 Dikbekfuut:b876 ucba h876 w765 iccb x8
-Kuifduiker:b643 u953 h222 w432 i333 keb4 r943
+Kuifduiker:b643 u953 h222 w432 i333 keb4 r943 Ye22
 Roodhalsfuut:b654 uddd h444 w543 icb5 c222 kddd ra43
-Fuut:b875 ufff hfff w653 ic88 c222 t222 kc63
-Geoorde Fuut:b222 ua43 h111 w222 i222 kfb3
-Grote Trap:bc84 ufff hbbc wa63 i888 rb63 x8
+Fuut:b875 ufff hfff w653 ic88 c222 t222 kc63 Ye22
+Geoorde Fuut:b222 ua43 h111 w222 i222 kfb3 Ye22
+Grote Trap:bc84 ufff hbbc wa63 i888 rb63 x8 M432
 Oostelijke Kraagtrap:bdb8 ufff hdcb wca7 i666 n222
-Kleine Trap:bcb8 ufff h89a wba7 i666 r222 nfff
-Kuifkoekoek:b987 ufed hfec w876 i444 t999 c999 l777
-Geelsnavelkoekoek:b986 ufff h986 w875 iec4
-Koekoek:b89a uddd h89a w667 ica4 lec3
+Kleine Trap:bcb8 ufff h89a wba7 i666 r222 nfff M432
+Kuifkoekoek:b987 ufed hfec w876 i444 t999 c999 l777 T14
+Geelsnavelkoekoek:b986 ufff h986 w875 iec4 T14
+Koekoek:b89a uddd h89a w667 ica4 lec3 T14 D567 Yfb2
 Steppehoen:bdb8 ucba hea5 wca7 i888
-Oosterse Tortel:ba87 uca9 hbbc wc74 i444 lb55
-Zomertortel:bcaa uedd hbbc wc74 i444 lb55
-Turkse Tortel:bcba uddc hdcc wba9 i444 lb55 n222
-Houtduif:b9ab uc9a h9ab w89a ie95 lc55 nfff rc9a q456
-Stadsduif:b89a u9ab h567 w89a i444 lc55 n4a7
-Holenduif:b89b u9ab h89b w78a ie95 lc55 n5a8
+Oosterse Tortel:ba87 uca9 hbbc w853 i444 lb55 Ye72 M222
+Zomertortel:bcaa uedd hbbc wc74 i444 lb55 T14 Ye72 Efff M222
+Turkse Tortel:bcba uddc hdcc wba9 i444 lb55 n222 Ye72 Efff
+Houtduif:b9ab uc9a h9ab w89a ie95 lc55 nfff rc9a q456 Yfe8 Ifff
+Stadsduif:b89a u9ab h567 w89a i444 lc55 n4a7 Ye72 W222 Jfff
+Holenduif:b89b u9ab h89b w78a i9a9 lc55 n5a8 I222 Y222
 Canadese Kraanvogel:baaa ubbb hccc wa98 i555 cc33
 Jufferkraanvogel:b9ab uaaa h222 w89a icb8 tfff r222
 Kraanvogel:b99a uaaa h222 w889 iaa8 l222 cc22
-Waterral:b865 u78a h78a w753 ic43 lb87
-Kwartelkoning:bca6 uca8 haa9 wb63 ic99 lc99
-Porseleinhoen:b765 u789 h765 w643 ieb4 l8a5
-Waterhoen:b334 u445 h223 w432 id22 lab3
-Meerkoet:b333 u333 h111 w222 ifff l798
-Afrikaans Purperhoen:b35a u46b h47b w375 id33 ldc4
-Purperkoet:b35a u46b h47b w375 id33 ldc4
-Klein Waterhoen:b864 u79b h79b w753 i9b4 l7a5
-Kleinst Waterhoen:b864 u79b h79b w753 i9b4 l998
-Griel:bca8 ufed hdb9 wa86 iec4 ldc5 mfff
+Waterral:b865 u78a h78a w753 ic43 lb87 M432 Deee x15 vfff
+Kwartelkoning:bca6 uca8 haa9 wb63 ic99 lc99 M432 D654
+Porseleinhoen:b765 u789 h765 w643 ieb4 l8a5 M432 Deee Offf Ud42 vec9
+Waterhoen:b334 u445 h223 w432 id22 lab3 Ye22 Sec2
+Meerkoet:b333 u333 h111 w222 ifff l798 Ye22
+Afrikaans Purperhoen:b35a u46b h47b w375 id33 ldc4 vfff
+Purperkoet:b247 u46b h47b w258 id33 ldc4 vfff
+Klein Waterhoen:b864 u79b h79b w753 i9b4 l7a5 M432 Deee Ud33 A9
+Kleinst Waterhoen:b864 u79b h79b w753 i9b4 lc98 M432 Dfff Offf A8
+Griel:bca8 ufed hdb9 wa86 iec4 ldc5 mfff M432 Z654 Yfb2
 Kluut:bfff ufff hfff w222 i111 l79b c111 qfff
 Steltkluut:bfff ufff hfff w222 i222 le57 x22 qfff
-Scholekster:b111 ufff h111 w111 if62 le88
-Zilver- of Goudplevier onbekend:bb93 u222 h222 wa83 i222 l555 cb93
-Zilverplevier:bccc u222 hddd waaa i222 l444 r222 k222
-Goudplevier:bb93 u222 h222 wa83 i222 l555 cb93
-Amerikaanse Goudplevier:bb93 u222 h222 wa84 i222 l555 cb93 nfff
-Aziatische Goudplevier:bb93 u222 h222 wa83 i222 l555 cb93
+Scholekster:b111 ufff h111 w111 if62 le88 Ye22
+Zilverplevier:bccc u222 hddd waaa i222 l444 r222 k222 O555
+Goudplevier:bb93 u222 h222 wa83 i222 l555 cb93 Ofd6 Hfff
+Amerikaanse Goudplevier:bb93 u222 h222 w987 i222 l444 cb93 nfff Ofd6
+Aziatische Goudplevier:bb93 u222 h222 wc93 i222 l333 cb93 Ofd6 Hfe9 x12 A9
 Morinelplevier:b987 uc63 ha98 w876 i222 lcb5 c432 nfff
-Plevier (Charadrius) onbekend:ba87 ufff hfff w976 if92 lf92 r111 m111
 Killdeerplevier:ba75 ufff ha75 w964 i222 ldb9 n222 r222 m222
-Bontbekplevier:ba87 ufff hfff w976 if92 lf92 r111 m111
-Kleine Plevier:ba87 ufff hfff w976 i222 lc98 r111 m111
-Kievit:b163 ufff hfff w153 i222 la55 c111 r111 t111
+Bontbekplevier:ba87 ufff hfff w976 if92 lf92 r111 m111 S222 Ffff
+Kleine Plevier:ba87 ufff hfff w976 i222 lc98 r111 m111 Gfd3 A9 Ffff
+Kievit:b163 ufff hfff w153 i222 la55 c111 r111 t111 Efff S222
 Grijskopkievit:bba8 ufff haab wa97 iec4 ldc4 n444
 Indische Kievit:bb98 ufff h222 wa87 id44 ldc4 r222 kfff
 Steppekievit:bba8 u543 hcba wa97 i222 l222 c222 m222
 Witstaartkievit:bca9 uecb hdcb wb98 i222 ldc4
-Kaspische Plevier:ba86 ufff hedc w975 i222 l886 rc74
+Kaspische Plevier:ba86 ufff hedc w975 i222 l886 rc74 mfff c975
 Steppeplevier:ba86 ufff hfff w975 i222 l886 rc74
-Woestijnplevier:ba87 ufff hcba w976 i222 lba7 rd74 m222
+Woestijnplevier:ba87 ufff hcba w976 i222 lba7 rd84 m111
 Strandplevier:bcb9 ufff hdb9 wba8 i222 l333 m222
-Bartrams Ruiter:bba7 ueed hcb8 w986 icb5 lcb5 x10
-Wulp onbekend:bb97 uedc hb97 wa86 i433 l788
-Kleine Regenwulp:bcb8 uedc hb97 wa86 i433 l788 c543 x13
-Regenwulp:ba86 uedc hb97 wa86 i433 l788 c543 x20
-Dunbekwulp:bba9 uedc hb97 wa86 i433 l788
-Wulp:bb97 uedc hb97 wa86 i433 l788
-Grutto onbekend:bb74 ueee hc63 w875 ie95 l444 rc63
-Rosse Grutto:bb74 uc63 hc63 w875 i444 l333 rc63
-Grutto:bb74 ueee hc63 w875 ie95 l444 rc63
-Grijze Snip onbekend:ba75 uc84 hb85 w864 i554 l996
-Grote Grijze Snip:ba75 uc84 hb85 w864 i554 l996
-Bokje:b964 uffe hb85 w543 ia86 l8a7 m432 x15
-Houtsnip:b964 uca8 hb86 w853 ib97 lb99 c432
-Snip (Gallinago) onbekend:b964 uffe hb85 w853 ia86 l8a7 m432
-Poelsnip:b964 udca hb85 w853 ia86 l8a7 m432 x20
-Watersnip:b964 uffe hb85 w853 ia86 l8a7 m432
+Bartrams Ruiter:bba7 ueed hcb8 w986 icb5 lcb5 x10 M432 Z654
+Kleine Regenwulp:bcb8 uedc hb97 wa86 i433 l788 c543 x13 M432 Z654
+Regenwulp:ba86 uedc hb97 wa86 i433 l788 c543 x20 M432 Z654
+Dunbekwulp:bba9 ufff hb97 wa86 i433 l788 M432 V443 x18
+Wulp:bb97 uedc hb97 wa86 i433 l788 M432 Z654 x27
+Rosse Grutto:bb74 uc63 hc63 w875 i444 l333 rc63 M432 y-2 T10 x27
+Grutto:bb74 ueee hc63 w875 ie95 l444 rc63 M432 D653 S222 X222 Jfff x27
+Grote Grijze Snip:ba75 uc84 hb85 w864 i554 l996 M432
+Bokje:b964 uffe hb85 w543 ia86 l8a7 m432 x15 M432 Z654 A8
+Houtsnip:b964 uca8 hb86 w853 ib97 lb99 c432 M432 D653
+Poelsnip:b964 udca hb85 w853 ia86 l8a7 m432 x20 M432 D653 Qfda Wfff Xfff
+Watersnip:b964 uffe hb85 w853 ia86 l8a7 m432 M432 Z654 Qfda
 Terekruiter:baa9 ufff hbba w998 ieb5 le93 y-6
-Oeverloper:b986 ufff h986 w875 i776 l997 x12
-Amerikaanse Oeverloper:b986 ufff h986 w875 id85 l997 x12
-Franjepoot onbekend:b567 ufff h456 w665 i222 l333 gfff rc53 x12
-Grote Franjepoot:b89a ufff hbbb w999 i222 l222 ra53 m432 x18
-Rosse Franjepoot:bb74 uc53 h432 w864 iec4 l876 kfff x10
+Oeverloper:b986 ufff h986 w875 i776 l997 x12 mfff T12
+Amerikaanse Oeverloper:b986 ufff h986 w875 id85 ld97 x12 V432 T8
+Grote Franjepoot:b89a ufff hbbb w999 i222 l222 ra53 m432 x18 Wfff
+Rosse Franjepoot:bb74 uc53 h432 w864 iec4 l876 kfff x10 M432
 Grauwe Franjepoot:b567 ufff h456 w665 i222 l333 gfff rc53 x12
-Witgat:b554 ufff h887 w443 i555 l675 x14
-Amerikaanse Bosruiter:b554 ufff h887 w443 i555 l675 x14
+Witgat:b554 ufff h887 w443 i555 l675 x14 Oeee Jfff Xfff q222
+Amerikaanse Bosruiter:b554 ufff h887 w443 i555 l675 x14 Oeee Gfff Z776 q443
 Siberische Grijze Ruiter:b999 ufff h999 w888 i666 lcb4 x14
 Poelruiter:bba9 ufff hddc wa98 i222 l885 x17
-Bosruiter:b875 ufff ha97 w764 i555 lbb6 x13
-Tureluur:b986 ueed h986 w875 id42 le42
-Kleine Geelpootruiter:b875 ufff ha97 w764 i555 lec3 x13
-Zwarte Ruiter:b222 u333 h222 w444 ib33 l722
-Groenpootruiter:baa9 ufff hccc w998 i789 l8a7 y-3 x20
-Grote Geelpootruiter:baa9 ufff hccc w998 i789 lec3 y-3 x20
+Bosruiter:b875 ufff ha97 w875 i555 lbb6 x13 Z654 Oeee Jfff mfff
+Tureluur:b986 ueed h986 w875 id42 le42 M432 Z654 Jfff
+Kleine Geelpootruiter:b887 ufff ha97 w776 i555 lfc2 x13 Z654 Offf A10 Gfff
+Zwarte Ruiter:b222 u333 h222 w444 ib33 l722 Oeee Jfff
+Groenpootruiter:baa9 ufff hccc w998 i789 l8a7 y-3 x20 Jfff
+Grote Geelpootruiter:baa9 ufff hccc w998 i789 lec3 y-3 x20 Z654 Oeee
 Steenloper:bb63 ufff hfff wa42 i111 lf72 r111
-Strandloper onbekend:bb74 u222 hdcb wa64 i222 l222 x14 y3
-Kanoet:b998 uc64 hc64 w887 i222 l565 x11
-Grote Kanoet:ba98 ufff hbba w887 i333 l575 r544 x14
-Kemphaan:bb86 ueee hc97 w975 id84 le84 x12
-Siberische Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11 cb63
-Breedbekstrandloper:b765 ufff h876 w654 i222 l444 mfff x13 y4
+Kanoet:b998 uc64 hc64 w887 i222 l565 x11 M432
+Grote Kanoet:ba98 ufff hbba w887 i333 l575 r544 x14 M432 V543
+Kemphaan:bb86 ueee hc97 w975 id84 le84 x12 M432
+Siberische Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11 cb52 M432 mfff V654
+Breedbekstrandloper:b765 ufff h876 w654 i222 l444 mfff x13 y4 M432 D653
 Krombekstrandloper:bb64 ub43 hb43 w987 i222 l222 x17 y5
-Steltstrandloper:b987 ueee hcba w876 i333 l886 kb53 x16 y4
-Roodkeelstrandloper:bb85 ufff hda7 w975 i222 l222 x8 rc64
-Temmincks Strandloper:b998 ufff h998 w887 i333 lbb6 x8
-Taigastrandloper:bb85 ufff hda7 w975 i222 lcb5 x8
-Blonde Ruiter:bdb8 udb9 hdb9 wb96 i222 ldb4 x8
+Steltstrandloper:b987 ueee hcba w876 i333 l886 kb53 x16 y4 M432
+Roodkeelstrandloper:bb85 ufff hda7 w975 i222 l222 x8 rc64 M432
+Temmincks Strandloper:b998 ufff h998 w887 i333 lbb6 x8 A9
+Taigastrandloper:bb85 ufff hda7 w975 i222 lcb5 x8 M222 mfed A9
+Blonde Ruiter:bdb8 udb9 hdb9 wb96 i222 ldb4 x8 M432
 Drieteenstrandloper:bddd ufff hfff wbbb i222 l222 x10
-Bonte Strandloper:bb74 u222 hdcb wa64 i222 l222 x14 y3
+Bonte Strandloper:bb74 u222 hdcb wa64 i222 l222 x14 y3 M432
 Paarse Strandloper:b667 ueee h667 w556 iea4 lea4 x13
-Bairds Strandloper:bba8 ufff hcb9 w987 i222 l222 x10
-Gestreepte Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11
+Bairds Strandloper:bba8 ufff hcb9 w987 i222 l222 x10 M432 P222 rcb9
+Gestreepte Strandloper:ba86 ufff hb97 w975 i775 lcb5 ra86 x11 M432 Z432 Ubb6
 Grijze Strandloper:ba99 ufff hba9 w998 i222 l222 x8
-Alaskastrandloper:ba99 ufff hba9 w998 i222 l222 x12 cb64
-Kleine Strandloper:bb85 ufff hda7 w975 i222 l222 x8
-Bonapartes Strandloper:ba99 ufff hba9 w998 i222 l222 x11
+Alaskastrandloper:ba99 ufff hba9 w998 i222 l222 x12 cb64 M432
+Kleine Strandloper:bb85 ufff hda7 w975 i222 l222 x8 M432 A9
+Bonapartes Strandloper:ba99 ufff hba9 w998 i222 l222 x11 M432 P222 Jfff Z765
 Renvogel:bdb8 udca hdb8 wca7 i222 lccb mfff c9ab y3 x10
-Vorkstaartplevier onbekend:ba97 ufed ha97 w875 ic33 l333 gec9 x7
-Oosterse Vorkstaartplevier:ba97 uda7 ha97 w875 ic33 l333 gec9 x7
-Steppevorkstaartplevier:ba97 ufed ha97 w654 ic33 l333 gec9 x7
-Vorkstaartplevier:ba97 ufed ha97 w875 ic33 l333 gec9 x7
-Kleine Jager:b543 uddd hdb7 w543 i333 l333 c432
-Kleinste Jager:b887 uddd hdc8 w776 i333 l333 c222
-Middelste Jager:b432 uddd hdb7 w543 id98 l333 c432
-Grote Jager:b754 u864 h754 w643 i333 l333
+Oosterse Vorkstaartplevier:ba97 uda7 ha97 w875 ic33 l333 gec9 x7 n222 T9 Jfff
+Steppevorkstaartplevier:b875 ufed ha97 w654 ic33 l333 gec9 x7 n222 T12 Jfff q222
+Vorkstaartplevier:ba97 ufed ha97 w875 ic33 l333 gec9 x7 n222 T15 Jfff
+Kleine Jager:b543 uddd hdb7 w543 i333 l333 c432 r776 T13 A9
+Kleinste Jager:b887 uddd hdc8 w776 i333 l333 c222 T26 A9
+Middelste Jager:b432 uddd hdb7 w543 id98 l333 c432 T17 S222 r654
+Grote Jager:b754 u864 h754 w643 i333 l333 Jb97
 Papegaaiduiker:b111 ufff heee w111 ie52 lf72 c111
 Zwarte Zeekoet:b222 u222 h222 w222 i222 ld33 offf
 Alk:b111 ufff h111 w111 i111 l222
 Kleine Alk:b222 ufff h222 w222 i222 l444 x6
-Kortbekzeekoet:b222 ufff h222 w222 i222 l222 x10
+Kortbekzeekoet:b222 ufff h222 w222 i222 l222 x10 T8
 Zeekoet:b432 ufff h432 w321 i222 l222
-Bonte Stern:b333 ufff hfff w333 i222 l222 c222
-Brilstern:b333 ufff hfff w776 i222 l222 c222
-Dwergstern:bfff ufff hfff wbcd iec3 lea3 c222 x12
+Bonte Stern:b333 ufff hfff w333 i222 l222 c222 Ffff
+Brilstern:b333 ufff hfff w776 i222 l222 c222 mfff
+Dwergstern:bfff ufff hfff wbcd iec3 lea3 c222 x12 A8 Ffff S222
 Reuzenstern:bfff ufff hfff wbcd id32 l222 c222 x20
 Lachstern:bfff ufff hfff wbcd i222 l222 c222 x10
 Witwangstern:b999 u666 hfff wabc ia33 lb33 c222
 Witvleugelstern:b222 u222 h222 wddd i222 lc33
 Zwarte Stern:b333 u333 h111 w888 i111 l433
-Grote Stern:bfff ufff hfff wcde i222 l222 c111
-Sierlijke Stern:bfff ufff hfff wcde if83 l222 c111
-Stern (Sterna) onbekend:bfff ueee hfff wbcd id42 ld32 c111
-Forsters Stern:bfff ueee hfff wbcd if72 ld32 c111
-Noordse Stern:bfff ubcd hfff wbcd ic22 ld32 c111 x12
-Visdief:bfff ueee hfff wbcd id42 ld32 c111
-Dougalls Stern:bfff ufee hfff wbcd i222 ld32 c111
-Dwergmeeuw:bfff ufff h222 wbcd i522 lc33 x9 qfff
+Grote Stern:bfff ufff hfff wcde i222 l222 c111 Sec2 t111 x18
+Sierlijke Stern:bfff ufff hfff wcde if92 l222 c111 t111 x18 y2
+Forsters Stern:bfff ufff hfff wdde if72 ld32 c111 T14 S222
+Noordse Stern:bfff ubcd hfff wbcd ib11 ld32 c111 x12 T14
+Visdief:bfff ueee hfff wbcd id42 ld32 c111 S222
+Dougalls Stern:bfff ufdd hfff wcde i222 ld32 c111 T18 Uc33
+Dwergmeeuw:bfff ufff h222 wbcd i522 lc33 x9 qfff A8
 Ross' Meeuw:bfed ufdd hfee wbcd i222 lc33 n222 x7 qfff
 Drieteenmeeuw:bfff ufff hfff wabc idc4 l222 x11 qfff p111
 Vorkstaartmeeuw:bfff ufff h456 w889 i222 l222 x10 qfff p111
 Ivoormeeuw:bfff ufff hfff wfff i9b9 l222 x10 qfff
 Dunbekmeeuw:bfee ufdd hfff wbcd i622 l822 x17 qfff p111
-Kleine Kokmeeuw:bfff ufff h333 wbcd i222 lb22 qfff p111
-Kokmeeuw:bfff ufff h532 wbcd ib22 lb22 qfff p111
-Lachmeeuw:bfff ufff h222 w667 ia22 l722 qfff p111
-Franklins Meeuw:bfff ufff h222 w778 ia22 l722 x10 qfff p111
+Kleine Kokmeeuw:bfff ufff h333 wbcd i222 lb22 qfff p111 A9
+Kokmeeuw:bfff ufff h532 wbcd ib22 lb22 qfff p111 Gfff
+Lachmeeuw:bfff ufff h222 w667 ia22 l722 qfff p111 Gfff
+Franklins Meeuw:bfff ufff h222 w778 ia22 l722 x10 qfff p111 Gfff
 Reuzenzwartkopmeeuw:bfff ufff h222 w99a iec3 lcc5 x17 qfff p111
-Audouins Meeuw:bfff ufff hfff wabc ib22 l676 qfff p111
-Zwartkopmeeuw:bfff ufff h111 wcde ic11 lc22 qfff
-Meeuw (Larus) onbekend:bfff ufff hfff wabc iec2 leaa qfff p111
-Ringsnavelmeeuw:bfff ufff hfff w9ab iec3 lbb6 x13 qfff p111
-Stormmeeuw:bfff ufff hfff w9ab icc5 lbb6 qfff p111
-Pontische Meeuw:bfff ufff hfff wabc iec2 ldba x17 qfff p111
-Zilvermeeuw:bfff ufff hfff wabc iec2 leaa qfff p111
-Geelpootmeeuw:bfff ufff hfff w9ab iec2 lec3 qfff p111
-Grote Mantelmeeuw:bfff ufff hfff w223 iec2 leaa qfff p111
-Grote Burgemeester:bfff ufff hfff wdee iec4 leaa x16 qfff
-Kleine Mantelmeeuw:bfff ufff hfff w556 iec2 led3 qfff p111
-Kleine Burgemeester:bfff ufff hfff wdee iec4 leaa x11 qfff
-Duiker onbekend:b665 ufff h89a w554 i444 ra33
+Audouins Meeuw:bfff ufff hfff wabc ib22 l676 qfff p111 S222
+Zwartkopmeeuw:bfff ufff h111 wcde ic11 lc22 qfff Gfff
+Ringsnavelmeeuw:bfff ufff hfff w9ab iec3 lbb6 x13 qfff p111 Yfb2 S222
+Stormmeeuw:bfff ufff hfff w9ab icc5 lbb6 qfff p111 A9 x9
+Pontische Meeuw:bfff ufff hfff wabc iec2 ldba x17 qfff p111 Sd22
+Zilvermeeuw:bfff ufff hfff wabc iec2 leaa qfff p111 Yfb2 Sd22
+Geelpootmeeuw:bfff ufff hfff w9ab iec2 lec3 qfff p111 Yfb2 Sd22 Gd33
+Grote Mantelmeeuw:bfff ufff hfff w223 iec2 leaa qfff p111 Yfb2 Sd22
+Grote Burgemeester:bfff ufff hfff wdee iec4 leaa x16 qfff Yfb2 Sd22
+Kleine Mantelmeeuw:bfff ufff hfff w556 iec2 led3 qfff p111 Yfb2 Sd22 Gd33 A9
+Kleine Burgemeester:bfff ufff hfff wdee iec4 leaa x11 qfff Yfb2 Sd22 A9
 Roodkeelduiker:b665 ufff h89a w554 i444 ra33
-IJsduiker:b222 ufff h132 w333 i222 nfff x20
-Geelsnavelduiker:b222 ufff h132 w333 iec8 nfff x20
-Pacifische Parelduiker:b333 ufff habc w222 i222 r222
-Parelduiker:b333 ufff h9ab w222 i222 r222
-Wilsons Stormvogeltje:b322 u322 h322 w433 i222 l222 x6
+IJsduiker:b222 ufff h132 w333 i222 nfff x20 Offf
+Geelsnavelduiker:b222 ufff h132 w333 iffc nfff x20 Offf y-3
+Pacifische Parelduiker:b333 ufff habb w222 i222 r222 Offf n334
+Parelduiker:b333 ufff h889 w222 i222 r112 Offf vfff nccc
+Wilsons Stormvogeltje:b322 u322 h322 w433 i222 l333 x6 Jfff I987
 Bont Stormvogeltje:b766 ufff hfff w655 i222 l222 m555 x7
-Stormvogeltje:b322 u322 h322 w433 i222 l222 x6
-Vaal Stormvogeltje:b322 u322 h322 w654 i222 l222 x6
+Stormvogeltje:b322 u322 h322 w433 i222 l222 x6 Jfff A8
+Vaal Stormvogeltje:b322 u322 h322 w654 i222 l222 x6 Jeee Ia98 T13
 Noordse Stormvogel:bfff ufff hfff w99a icc8 lccb x10
 Kuhls Pijlstormvogel:b987 ufff h998 w765 iec5 lcaa x15
 Grauwe Pijlstormvogel:b543 u654 h543 w432 i333 l666
 Grote Pijlstormvogel:b765 ufff h987 w654 i222 lcaa c432 nfff
-Pijlstormvogel onbekend:b222 ufff h222 w222 i333 lcaa
 Noordse Pijlstormvogel:b222 ufff h222 w222 i333 lcaa
 Mediterrane Pijlstormvogel:b543 ufff h543 w432 i333 lcaa
 Vale Pijlstormvogel:b543 ucba h543 w432 i333 lcaa
@@ -1158,218 +1051,208 @@ Ooievaar:bfff ufff hfff w222 id32 ld32 qfff
 Jan-van-gent:bfff ufff hfe9 wfff i9ab l333 qfff p222
 Bruine Gent:b643 ufff h643 w543 icc9 lcc5
 Dwergaalscholver:b222 u333 h643 w333 i444 l222 x10
-Kuifaalscholver:b132 u132 h132 w243 i443 l222 t132
-Aalscholver:b223 u223 h222 w332 icb8 l222 gffd
+Kuifaalscholver:b132 u132 h132 w243 i443 l222 t132 Y2a7
+Aalscholver:b223 u223 h222 w332 icb8 l222 gffd Y2a7
 Zwarte Ibis:b523 u523 h523 w354 i654 l543
 Lepelaar:bfff ufff hfff weee i222 l222 tfea rfd8
 Roze Pelikaan:bfee ufff hfff wfee ie93 leaa gfc5 x30
 Kroeskoppelikaan:beee ufff heee wddd ie83 l777 tddd x30
-Roerdomp:bc95 udc9 hb84 w964 iba6 l9a6 c432
-Woudaap:bda7 uec9 hda7 wec9 ieb5 l9a5 c222
-Kleine Zilverreiger:bfff ufff hfff weee i222 l222 tfff
-Kwak:b345 uddd hddd w999 i222 ldb5 c234 x16
+Roerdomp:bc95 udc9 hb84 w964 iba6 l9a6 c432 Z654 Yfb2
+Woudaap:bda7 uec9 hda7 wec9 ieb5 l9a5 c222 Yfb2
+Kleine Zilverreiger:bfff ufff hfff weee i222 l222 tfff Yfb2
+Kwak:b345 uddd hddd w999 i222 ldb5 c234 x16 Ye22
 Groene Reiger:b456 uddd h733 w354 i333 lea4 c233 x18
 Ralreiger:bdb7 ufff hdb8 wca7 i79b l9a6 tca8 x18
-Grote Zilverreiger:bfff ufff hfff weee ifb2 l333
+Grote Zilverreiger:bfff ufff hfff weee ifb2 l333 Yfb2
 Koereiger:bfff ufff hfeb wfff ida4 l776 rfda
-Purperreiger:b767 u643 hb63 w656 idb5 l975
-Blauwe Reiger:b9ab uddd hfff w78a ieb4 l987 m112 t112
-Nachtzwaluw:b876 u987 h765 w654 i333 l765 x3
-Stekelstaartgierzwaluw:b654 u332 h443 w221 i222 gfff
-Alpengierzwaluw:b765 ufff h443 w654 i222
-Gierzwaluw (Apus) onbekend:b332 u332 h443 w221 i222
-Siberische Gierzwaluw:b332 u332 h443 w221 i222 gddd
-Pijlstaartgierzwaluw:b112 u332 h443 w221 i222 gfff
-Horusgierzwaluw:b332 u332 h443 w221 i222 gfff
-Huisgierzwaluw:b111 u332 h443 w221 i222 gfff
-Gierzwaluw:b332 u332 h443 w221 i222
-Vale Gierzwaluw:b765 u876 h443 w654 i222
+Purperreiger:b767 u643 hb63 w656 idb5 l975 Yfb2
+Blauwe Reiger:b9ab uddd hfff w78a ieb4 l987 m112 t112 Yfb2
+Nachtzwaluw:b876 u987 h765 w654 i333 l765 x3 M222 D543
+Stekelstaartgierzwaluw:b654 u332 h443 w221 i222 gfff T4 vfff M987
+Alpengierzwaluw:b765 ufff h443 w654 i222 T11 r765 gfff
+Siberische Gierzwaluw:b332 u332 h443 w221 i222 gccc T16 Jfff D998
+Pijlstaartgierzwaluw:b112 u332 h443 w221 i222 gfff T9 vfff
+Horusgierzwaluw:b332 u332 h443 w221 i222 gfff T11 Jfff
+Huisgierzwaluw:b111 u332 h443 w221 i222 gfff T5 Jfff A9
+Gierzwaluw:b332 u332 h443 w221 i222 gccb
+Vale Gierzwaluw:b876 u876 h443 w765 i222 gccb
 Kerkuil:bda6 ufff hfff wca6 e111
 Ruigpootuil:b765 uddc hccb w654
-Steenuil:b876 uddc h987 w765
+Steenuil:b876 uddc h987 w765 A9
 Sperweruil:b665 ueee hddd w554 ccba
-Dwerguil:b876 ueed ha98 w765
-Dwergooruil:b987 uba9 ha98 w876 t876
+Dwerguil:b876 ueed ha98 w765 A8
+Dwergooruil:b987 uba9 ha98 w876 t876 A8
 Velduil:bca7 uedb hdb8 wb85
 Ransuil:bb74 uda6 hc95 w964 t643 ef72
 Sneeuwuil:bfff ufff hfff weee i333
 Oehoe:ba74 uca6 hb85 w853 t432 ef72
 Bosuil:b964 ucb9 ha86 w853 e111
-Visarend:b643 ufff hfff w532 i222 l9ab m432
-Grijze Wouw:babc ufff hfff w89a i222 lec3 m222
+Visarend:b643 ufff hfff w532 i222 l9ab m432 Yfb2
+Grijze Wouw:babc ufff hfff w89a i222 lec3 m222 Ye22
 Lammergier:b333 ud95 hec9 w333 i666 l999 m222
 Aasgier:bfff ufff hec6 w333 iea4 ldbb tfff qfff
-Wespendief:b654 udcb h89a w543 i333 lec3
+Wespendief:b654 udcb h89a w543 i333 lec3 T8 D864 Yfb2
 Monniksgier:b321 u321 h987 w321 i79a l9ab
 Vale Gier:bb97 uca8 heee w543 icb9 l888 nfff
-Slangenarend:b876 ufff h865 w765 i567 lccb
-Bastaardarend:b321 u432 h321 w321 i333 lec3
-Schreeuwarend:b754 u754 h865 w643 i333 lec3
-Dwergarend:b765 ufed hb97 w654 i333 lec3
-Arend (Aquila) onbekend:b532 u532 hc95 w532 i333 lec3
-Steppearend:b643 u643 h643 w532 i333 lec3
-Keizerarend:b321 u321 hdb8 w321 i567 lec3
+Slangenarend:b876 ufff h865 w765 i567 lccb Z432 Yfb2
+Bastaardarend:b321 u432 h321 w321 i333 lec3 Oeee
+Schreeuwarend:b754 u754 hb97 w643 i333 lec3 Jeee
+Dwergarend:b765 ufed hb97 w654 i333 lec3 Z432
+Steppearend:b643 u643 h643 w532 i333 lec3 Ued3
+Keizerarend:b321 u321 hdb8 w321 i567 lec3 nfea
 Spaanse Keizerarend:b321 u321 hdb8 w432 i567 lec3 oeee q321
-Steenarend:b532 u532 hc95 w532 i333 lec3
-Havikarend:b432 ufff h432 w333 i567 lec3
-Havik of Sperwer (Accipiter) onbekend:b78a uda8 h78a w679 i333 lec3
-Sperwer:b78a uda8 h78a w679 i333 lec3
-Havik:b778 uddd h667 w667 i333 lec3
-Kiekendief onbekend:babc ueee habc w9ab i333 lec3
-Steppekiekendief:bccd ueee hddd wbbc i333 lec3
-Blauwe Kiekendief:babc ueee habc w9ab i333 lec3
-Grauwe Kiekendief:b9ab ueed h9ab w789 i333 lec3
-Bruine Kiekendief:b743 u853 hdb7 w89a i333 lec3
-Rode Wouw:bb52 uc63 hccc w732 iec4 lec3
-Zwarte Wouw:b543 u643 h998 w432 i333 lec3
+Steenarend:b532 u532 hc95 w532 i333 lec3 T12 nea5
+Havikarend:b432 ufff h432 w333 i567 lec3 Z432
+Sperwer:b78a uedc h78a w679 i333 lec3 Dc86 Yfb2
+Havik:b778 uddd h667 w667 i333 lec3 D667 Yfb2
+Steppekiekendief:bccd ueee hddd wbbc i333 lec3 Yfb2
+Blauwe Kiekendief:babc ueee habc w9ab i333 lec3 Yfb2
+Grauwe Kiekendief:b9ab ueed h9ab w789 i333 lec3 Z432 Yfb2
+Bruine Kiekendief:b743 u853 hdb7 w89a i333 lec3 Yfb2
+Rode Wouw:bb52 uc63 hccc w732 iec4 lec3 T14 Z432 Yfb2
+Zwarte Wouw:b543 u643 h998 w432 i333 lec3 Z432
 Zeearend:b864 u864 hca8 w753 iec3 lec3 qfff
-Ruigpootbuizerd:b876 ufff heed w654 i333 lec3 r543 qeed
-Buizerd:b643 ucba h643 w532 i333 lec3
+Ruigpootbuizerd:b876 ufff heed w654 i333 lec3 r543 qeed Z432
+Buizerd:b643 ucba h643 w532 i333 lec3 Z432
 Arendbuizerd:bb64 uda7 hda8 w864 i333 lec3
 Hop:beb9 ueca heb9 w222 i443 l777 tda5 x19 y4 offf
-Scharrelaar:b4bc u5cc h4bc wb73 i222 l876
-Bijeneter:bc85 u3ab hc74 w963 i222 l543 gfd3 m111 x13 y4 q396 oda4
-Groene Bijeneter:b5b5 u6c6 hc95 w5a4 i222 l777 m222 g4ac y4 x14
-IJsvogel:b19c uf73 h17a w068 i222 le42 kf84
+Scharrelaar:b4bc u5cc h4bc wb73 i222 l876 T14
+Bijeneter:bc85 u3ab hc74 w963 i222 l543 gfd3 m111 x13 y4 q396 oda4 T14
+Groene Bijeneter:b5b5 u6c6 hc95 w5a4 i222 l777 m222 g4ac y4 x14 T14
+IJsvogel:b19c uf73 h17a w068 i222 le42 kf84 nfff
 Bandijsvogel:b579 ufff h579 w468 i333 l555 t579 r579 nfff x22
-Draaihals:ba98 udca ha98 w876 i776 l876
-Grijskopspecht:b7a3 ucda h9aa w583 i555 l787 cd33 m111
-Groene Specht:b7a3 ucda h7a3 w583 i555 l787 cd22 m111
+Draaihals:ba98 udca ha98 w876 i776 l876 Z654
+Grijskopspecht:b7a3 ucda h9aa w583 i555 l787 Fd33 Yc33 Jde5
+Groene Specht:b7a3 ucda h7a3 w583 i555 l787 cd22 m111 Yeee Jde5
 Zwarte Specht:b111 u222 h111 w111 iddb l555 cd11
 Middelste Bonte Specht:b222 ufdc heee w222 i444 l555 cd33 md22 vd66 offf
 Grote Bonte Specht:b222 ufed heee w222 i444 l555 c111 sd22 vd22 offf
 Kleine Bonte Specht:b222 ueee heee w333 i444 l555 cc22
-Valk onbekend:bc74 uec9 h89a wb53 i456 lec3
-Kleine Torenvalk:bc85 uec9 h89a wc74 i456 lec3
-Torenvalk:bc74 uec9 h89a wb53 i456 lec3
+Kleine Torenvalk:bc85 uebb h89a wc74 i456 lec3 T14 o89a
+Torenvalk:bc74 uec9 h89a wb53 i456 lec3 T14 Z432 M432
 Roodpootvalk:b567 u678 h567 w456 ie83 le73 m222
-Smelleken:b679 uda7 h789 w568 i456 lec3
-Eleonora's Valk:b333 ub75 h333 w333 i567 lec3 gfff
-Boomvalk:b456 ueda h234 w345 i456 lec3 kfff vb52
-Slechtvalk:b567 ueee h234 w456 i456 lec3 kfff
-Giervalk:bddd ufff hfff wccc i789 lec3
-Sakervalk:ba75 ufff heee w864 i567 lcc8
-Grote Alexanderparkiet:b6b4 u8c5 h7b4 w6b4 ic23 l888 n222 oa33 q5a4
-Halsbandparkiet:b6b4 u8c5 h7b4 w5a3 ic23 l888 n222
-Roodoogvireo:b996 ufff h996 w885 i555 l567 c789 mfff
+Smelleken:b679 uda7 h789 w568 i456 lec3 Z432
+Eleonora's Valk:b333 ub75 h333 w333 i567 lec3 gfff Z432
+Boomvalk:b456 ueda h234 w345 i456 lec3 kfff vb52 Z432 R222
+Slechtvalk:b567 ueee h234 w456 i456 lec3 kfff D456 R222
+Giervalk:bddd ufff hfff wccc i789 lec3 V667
+Sakervalk:ba75 ufff heee w864 i567 lcc8 Z432
+Grote Alexanderparkiet:b6b4 u8c5 h7b4 w6b4 ic23 l888 nd78 oa33 q5a4 T15 x9
+Halsbandparkiet:b6b4 u8c5 h7b4 w5a3 ic23 l888 nd78 T15 A9
+Roodoogvireo:b996 ufff h996 w885 i555 l567 c789 mfff Ye33 F789
 Wielewaal:bfd1 ufe2 hfd1 w111 ib45 l567 m111
-Klapekster:baab ufff haab w222 i222 l222 m111
-Noordelijke Klapekster:baab ufff haab w222 i222 l222 m111
+Klapekster:baab ufff haab w222 i222 l222 m111 Efff offf
+Noordelijke Klapekster:bbbc ufff hbbc w222 i222 l222 m444 Efff offf Daaa A10
 Maskerklauwier:b222 ufda h222 w222 i222 l222 cfff
-Kleine Klapekster:baab ufdc haab w222 i222 l222 c111 m111
+Kleine Klapekster:baab ufdc haab w222 i222 l222 c111 m111 Efff offf F111 A9
 Roodkopklauwier:b222 ufff hb53 w222 i222 l222 m111
 Daurische Klauwier:bba8 ufed hca8 wa97 i222 l222 mfff
 Grauwe Klauwier:ba63 ufdd h9ab wa53 i222 l222 m111
 Turkestaanse Klauwier:ba98 ufed hb64 w987 i222 l222 m222
-Langstaartklauwier:bb74 ufed h9ab w333 i222 l222 m111
+Langstaartklauwier:bb74 ufed h9ab w333 i222 l222 m111 T14
 Bruine Klauwier:ba75 ufeb hb75 w864 i222 l222 m222
 Gaai:bc98 udba hc98 w655 i333 la86 g222 q222 o39d vfff
-Ekster:b222 ufff h112 w146 i222 l222 offf
-Notenkraker:b654 ua98 h543 w333 i222 l222
-Daurische Kauw:b222 uddd h222 w222 i222 l222 nddd
-Kauw:b333 u444 h778 w222 i222 l222 c222
-Kraai onbekend:b222 u222 h222 w111 i222 l222
-Roek:b224 u224 h224 w113 iccc l222
-Raaf:b111 u222 h111 w112 i111 l111
+Ekster:b222 ufff h112 w146 i222 l222 offf T14
+Notenkraker:b654 ua98 h543 w333 i222 l222 Oeee
+Daurische Kauw:b222 uddd h222 w222 i222 l222 nddd Yeee A9
+Kauw:b333 u444 h778 w222 i222 l222 c222 Yeee A9
+Roek:b224 u224 h224 w113 iccc l222 Fccc x17
+Raaf:b111 u222 h111 w112 i111 l111 T13 x21
 Zwarte Kraai:b222 u222 h222 w111 i222 l222
 Bonte Kraai:b999 u999 h222 w222 i222 l222
 Buidelmees:bb74 uecb hccc wa53 i666 l555 m222
-Pimpelmees:b8b6 ufe5 hfff w49c i222 l468 c38c m124
-Koolmees:b7a4 ufd4 h112 w68a i222 l567 kfff
-Zwarte Mees:b778 uedc h222 w667 i222 l567 kfff
+Pimpelmees:b8b6 ufe5 hfff w49c i222 l468 c38c m124 Wfff
+Koolmees:b7a4 ufd4 h112 w68a i222 l567 kfff Wfff L112
+Zwarte Mees:b778 uedc h222 w667 i222 l567 kfff Wfff
 Kuifmees:ba86 uedc heee w975 i222 l567 t333 g222
-Matkop of Glanskop onbekend:ba98 uedc hfff w987 i222 l567 c222 g222
-Glanskop:ba98 uedc hfff w987 i222 l567 c113 g222
-Matkop:ba98 uedc hfff w987 i222 l567 c222 g222
-Baardman:bc85 uedc h9ab wb63 idb4 l222 g222
-Boomleeuwerik:ba75 ufed ha75 w864 i876 lca9 mfed
-Veldleeuwerik:bb97 ufed hb97 w975 ia97 lca9 ta86
-Kuifleeuwerik:bba8 ufed hba8 wa97 ia97 lca9 ta86
-Strandleeuwerik:bb98 ufff hfe8 wa87 i555 l333 m222 r222
-Kortteenleeuwerik:bca8 ufff hca8 wb97 icb9 lca9
-Bergkalanderleeuwerik:bc97 ufff hb97 w875 icb8 lca9 n222 x12
-Kalanderleeuwerik:bb97 ufff hb97 w875 icb8 lca9 n222 x12
-Graszanger:bca6 ufed hc96 w864 i987 ldaa
-Spotvogel onbekend:b995 ufe7 h995 w885 ie96 l789
-Spotvogel:b995 ufe7 h995 w885 ie96 l789
-Orpheusspotvogel:b995 ufe7 h995 wa96 ie96 l789
-Grote Vale Spotvogel:baa9 ufff haa9 w998 id96 l789
-Kleine Spotvogel:bba8 ufed hba8 wa97 ib98 lb99
-Sykes' Spotvogel:bba9 ufed hba8 wa97 ib98 lb99
-Oostelijke Vale Spotvogel:ba98 ufff haa9 w998 id96 l789
-Rietzanger of karekiet onbekend:ba85 ufeb ha85 w974 i865 l876
-Rietzanger:ba85 ufed h864 w864 i555 l876 mfed c432
-Waterrietzanger:bcb6 ufeb hdb7 w975 i876 ldaa mfe9 c432
-Zwartkoprietzanger:ba85 ufed h864 w864 i555 l876 mfff c222
+Glanskop:ba98 uedc hfff w987 i222 l567 c112 g222
+Matkop:ba98 uedc hfff w987 i222 l567 c432 g222 oddc
+Baardman:bc85 uedc h9ab wb63 idb4 l222 T19 qb63 R111 Yeb2 v111 Eeee P333 x7
+Boomleeuwerik:ba75 ufed ha75 w864 i876 lca9 mfed T8 Z654 M432
+Veldleeuwerik:bb97 ufed hb97 w975 ia97 lca9 Z654 M432 Efff mfed t865
+Kuifleeuwerik:bba8 ufed hba8 wa97 ia97 lca9 ta86 Z654 M432 T8 x11
+Strandleeuwerik:bb98 ufff hfe8 wa87 i555 l333 m222 r222 M432
+Kortteenleeuwerik:bca8 ufff hca8 wb97 icb9 lca9 M432
+Bergkalanderleeuwerik:bc97 ufff hb97 w875 icb8 lca9 n222 x12 M432 mfed Xfff
+Kalanderleeuwerik:bb97 ufff hb97 w875 icb8 lca9 n222 x12 M432 Efff Gfed
+Graszanger:bca6 ufed hc96 w864 i987 ldaa M432 T7 A8 mfed Xfff
+Spotvogel:b995 ufe7 h995 w885 ie96 l789 offb P543
+Orpheusspotvogel:b995 ufe7 h995 wa96 ie96 l789 A9
+Grote Vale Spotvogel:baa9 ufff haa9 w998 id96 l789 x13 occb A10
+Kleine Spotvogel:bba8 ufed hba8 wa97 ib98 lb99 mfed S555 A9
+Sykes' Spotvogel:bcb9 ufed hba8 wba8 ib98 lb99 x12 mfed Efff
+Oostelijke Vale Spotvogel:ba98 ufff haa9 w998 id96 l789 S543 mddc A9
+Rietzanger:ba85 ufed h864 w864 i555 l876 mffe c543 M432 Qcb8
+Waterrietzanger:bcb6 ufeb hdb7 w975 i876 ldaa mfe9 c432 M321 Qfe9 Z654
+Zwartkoprietzanger:ba85 ufed h864 w864 i555 l876 mfff c222 M432 nb63
 Veldrietzanger:bb97 ufeb hb97 wa86 i876 lb98 mfed c654
-Struikrietzanger:baa8 ufeb ha85 w974 i865 l876
-Bosrietzanger:b996 uffd h996 w885 i876 lca9
-Kleine Karekiet:ba85 ufeb ha85 w974 i865 l876
-Grote Karekiet:b974 ufeb ha85 w974 i865 l876 x14
-Siberische Sprinkhaanzanger:ba74 ueda h985 w764 i765 lda9 mfed
-Kleine Sprinkhaanzanger:b985 ueda h985 w543 i765 lda9
-Krekelzanger:b776 uccb h776 w665 i555 lcaa
-Snor:b853 ueca h853 w742 i654 lb87
-Sprinkhaanzanger:b985 ueda h985 w764 i765 lda9
+Struikrietzanger:baa8 ufeb ha85 w974 i865 l876 mfed c654 S333
+Bosrietzanger:b996 uffd h996 w885 ia97 lda9 mddb
+Kleine Karekiet:ba85 ufeb ha85 w974 i865 l876 Jb75 Gdcb
+Grote Karekiet:b974 ufeb ha85 w974 i865 l876 x16 mfec S432
+Siberische Sprinkhaanzanger:ba74 ueda h985 w764 i765 lda9 mfed Z654 M432 Xfff q321 Jb64
+Kleine Sprinkhaanzanger:b985 ueda h985 w543 i765 lda9 Z321 M432 A9 rdc8
+Krekelzanger:b776 uccb h776 w665 i555 lcaa Z543
+Snor:b853 ueca h853 w742 i654 lb87 gffe
+Sprinkhaanzanger:b985 ueda h985 w764 i765 lda9 M432 mddb A10
 Oeverzwaluw:b876 ufff h876 w765 i222 r765
 Rotszwaluw:b987 ucba h987 w876 i222
-Boerenzwaluw:b136 ufed h136 w125 i222 ga32
-Huiszwaluw:b136 ufff h136 w222 i222
-Roodstuitzwaluw:b136 ufda hc85 w125 i222 c136
-Amoerroodstuitzwaluw:b136 ufec hc85 w125 i222 c136
-Staartmees:bd9a ufee hfff w333 i222 l333 m222
-Cetti's Zanger:b853 uccb h853 w742 i654 la87 maaa
-Boszanger onbekend:b997 uddb h997 w886 i333 l222
-Fluiter:b9b5 ufff had5 w995 i876 lca8 gfe5
-Bergfluiter:bbba ufff hccb wab5 i876 l876
-Balkanbergfluiter:bbbb ufff hccb wab5 i876 l876
-Bladkoning:b8a5 ufff h8a5 w785 i654 l876 mffb
-Humes Bladkoning:baa8 ufff h8a5 w785 i654 l876 mfed
-Pallas' Boszanger:b8a5 ufff h8a5 w785 i654 l876 m554 cfe6
+Boerenzwaluw:b136 ufed h136 w125 i222 ga32 r136 Efff T18
+Huiszwaluw:b136 ufff h136 w222 i222 Jfff T11
+Roodstuitzwaluw:b136 ufda hc85 w125 i222 c136 Jd86
+Amoerroodstuitzwaluw:b136 ufec hb64 w125 i222 c136 Je97 Z654
+Staartmees:bd9a ufee hfff w333 i222 l333 m222 T22 Eeee
+Cetti's Zanger:b853 ubba h853 w742 i654 la87 mcba Jc63
+Fluiter:b9b5 ufff h9c6 w995 i876 lca8 gfe5
+Bergfluiter:bbba ufff hccb wab5 i876 l876 Jbd4
+Balkanbergfluiter:babb ufff habb wab5 i876 l876 Ieee P555
+Bladkoning:b8a5 ufff h8a5 w785 i654 lc98 mffb Wffb P333
+Humes Bladkoning:b998 ufff h9a8 w785 i333 l333 mfed Iddb
+Pallas' Boszanger:b8a5 ufff h8a5 w785 i654 l876 m554 cfe6 Wff9 Qffa Jfe6 P333
 Raddes Boszanger:b886 uda8 h875 w764 i654 lda8 mfed x8
 Bruine Boszanger:b875 uda8 h875 w764 i654 l987 mfed
-Fitis:bab7 ueeb hab7 w996 ib97 lc97
-Iberische Tjiftjaf:b9a6 uddb h997 w886 i333 l222
-Tjiftjaf:b997 uddb h997 w886 i333 l222
-Kroonboszanger:b8b5 ufff h785 w894 ie96 l876 mffb
-Groene Fitis:b8a5 ueeb hab7 w996 ib97 lc97
-Swinhoes Boszanger:b896 uffe h896 w785 ic96 ldaa mffd
-Grauwe Fitis:b9a8 ufff h9a8 w897 i876 l876 mffd
-Noordse Boszanger:b896 uffe h896 w785 ic96 ldaa mffd
-Tuinfluiter:ba97 ueda ha97 w986 i666 l778
+Fitis:bab7 ueeb hab7 w996 ib97 lc97 mff9 x8
+Iberische Tjiftjaf:b9a6 ueeb h997 w886 i333 l654 mee7
+Tjiftjaf:b997 uddb h997 w886 i333 l222 meda
+Kroonboszanger:b8b5 ufff h785 w894 ie96 l876 mffb Wffb Qffb
+Groene Fitis:b8a5 ueec hab7 w996 ib97 lc97 mffa Iffb
+Swinhoes Boszanger:b785 uffe h896 w785 ic96 ldaa mffd Wffd
+Grauwe Fitis:b9a8 ufff h9a8 w897 i876 l876 mffd Wffb
+Noordse Boszanger:b896 uffe h896 w785 ic96 ldaa mffd Iffd x12
+Tuinfluiter:ba97 ueda ha98 w986 i666 l778 Gddc
 Zwartkop:b999 ubbb haaa w887 i444 l567 c111
 Sperwergrasmus:b89a uddd h89a w999 i555 l998
-Braamsluiper:ba98 ufff h999 w987 i333 l555 k777
+Braamsluiper:ba98 ufff h999 w987 i333 l555 k777 Efff
 Westelijke Orpheusgrasmus:b99a ufff h444 w888 i333 l555
-Woestijngrasmus:bcb9 ufff hccb wb96 ieb5 leb6
-Afrikaanse Woestijngrasmus:bdb8 ufff hccb wb96 ieb5 leb6
-Grasmus:ba86 ufed h999 wb74 ic98 lda8 gfff
-Brilgrasmus:ba98 ufdc h789 wb74 ic98 lda7 gfff
+Woestijngrasmus:bcb9 ufff hccb wb96 ieb5 leb6 qb53 P543
+Afrikaanse Woestijngrasmus:bba8 ufff hdc9 wda7 ieb5 leb6 qc96
+Grasmus:ba86 ufed h999 wb74 ic98 lda8 gfff Efff Gfed
+Brilgrasmus:ba98 ufdc h789 wb74 ic98 lda7 gfff Gfff F333
 Sardijnse Grasmus:b777 u999 h777 w665 id96 lda7
 Provençaalse Grasmus:b677 ua65 h677 w665 idb8 lda7
 Kleine Zwartkop:b999 uddd h222 w888 i444 lb87 gfff
 Westelijke Baardgrasmus:b89a uc86 h89a w888 i666 lda8 rc75
 Balkanbaardgrasmus:b89a uedc h89a w888 i666 lda8 rb54
 Pestvogel:bca8 ucba hc97 w776 i222 l222 m111 tc97
-Vuurgoudhaan:b8a3 ueee hfff w563 i222 l865 cf80 m222
-Goudhaan:b894 uddb ha96 w563 i222 l865 cfc0
+Vuurgoudhaan:b8a3 ueee hfff w563 i222 l865 cf80 m222 Wfff
+Goudhaan:b894 uddb ha96 w563 i222 l865 cfc0 Wfff
 Rotskruiper:b89a u555 h9ab wc34 i222 l222 y3 x15 q555
 Boomklever:b79b uda6 h79b w68a i666 l986 m111 gfff
-Taigaboomkruiper:b986 ufff h975 w864 i876 lb98 mfed y3 x11
-Boomkruiper:b975 ufff h975 w864 i876 lb98 mfed y3 x13
-Winterkoning:b953 uc97 h953 w842 i765 lb87
+Taigaboomkruiper:b986 ufff h975 w864 i876 lb98 mfed y3 x11 M653
+Boomkruiper:b975 ufff h975 w864 i876 lb98 mfed y3 x13 vdb9 M653
+Winterkoning:b953 u875 h953 w842 i765 lb87 T8 mddc D642
 Spotlijster:b999 ueee h999 w666 i222 l222
-Spreeuw:b324 u334 h245 w433 iec3 lb65
+Spreeuw:b324 u334 h245 w433 iec3 lb65 Oeee
 Roze Spreeuw:bfba ufba h222 w222 ieaa leaa t222 r222
 Waterspreeuw:b432 u643 h543 w321 i222 l445 rfff
-Goudlijster:bb94 ufeb hc95 w974 i876 lda9 redb
-Grijswangdwerglijster:b887 ufff h887 w975 i876 lda9 redb
+Goudlijster:bb94 ufeb hc95 w974 i876 lda9 redb V543
+Grijswangdwerglijster:b887 ufff h887 w975 i876 lda9 redb V543
 Siberische Lijster:b456 u9aa h456 w345 i222 leb5 mfff
-Grote Lijster:b998 ufff h998 w887 iba8 lb97
-Zanglijster:b975 uffe h975 w864 ib97 lc98 redb
-Koperwiek:b864 ueee h864 w753 icb5 lc98 mffd rc63
+Grote Lijster:b998 ufff h998 w887 iba8 lb97 V543
+Zanglijster:b975 uffe h975 w864 ib97 lc98 redb V543
+Koperwiek:b864 ueee h864 w753 icb5 lc98 mffd rc63 V543
 Merel:b222 u222 h222 w111 if90 l543
-Kramsvogel:b953 ueee h89a w842 ieb4 l543 rda5
+Kramsvogel:b953 ueee h89a w842 ieb4 l543 rda5 V543
 Beflijster:b333 u444 h333 w555 idb5 l654 rfff
 Zwartkeellijster:b999 ufff h888 w888 idb5 l876 r222
 Bruine Lijster:b654 ufff h543 wa63 idb5 l876 r333 mfff
@@ -1385,184 +1268,241 @@ Nachtegaal:bb75 uddc hb75 wa53 i876 lb98 qb53
 Blauwborst:b875 ueed h875 w764 i222 l655 r26c
 Roodkeelnachtegaal:b986 uddc h986 w875 i222 lb99 gd33 mfff
 Kleine Vliegenvanger:ba98 ufff h999 w987 i333 l222 re84
-Balkanvliegenvanger:b222 ufff h222 w333 i222 l222 rfff nfff offf
-Withalsvliegenvanger:b222 ufff h222 w333 i222 l222 rfff nfff c222 offf
-Bonte Vliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf
+Balkanvliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf nfff
+Withalsvliegenvanger:b222 ufff h222 w333 i222 l222 rfff nfff offf Ffff Jfff
+Bonte Vliegenvanger:b222 ufff h222 w333 i222 l222 rfff offf Ffff A10
 Blauwstaart:b46a ufff h46a w457 i222 l222 rea5 gfff
-Roodstaart onbekend:b89a ue84 h222 w875 i222 l222 re62 qc52
 Zwarte Roodstaart:b555 u777 h222 w444 i222 l222 r222 qc52
 Gekraagde Roodstaart:b89a ue84 h222 w875 i222 l222 re62 qc52
 Rode Rotslijster:b456 ue84 h57a w543 i222 l543 qd73
 Blauwe Rotslijster:b357 u468 h357 w345 i222 l222
-Paapje:b975 uda6 h754 w864 i222 l222 mfff rda6
-Aziatische Roodborsttapuit:b432 ufed h111 w321 i222 l222 rea5 nfff
-Roodborsttapuit:b432 ueca h111 w321 i222 l222 rd73 nfff
-Tapuit onbekend:b9ab uedc h9ab w222 i222 l222 m111
+Paapje:b975 uda6 h754 w864 i222 l222 mfff rda6 A9
+Aziatische Roodborsttapuit:b432 ufed h111 w321 i222 l222 rea5 nfff Jfca T9
+Roodborsttapuit:b432 ueca h111 w321 i222 l222 rd73 nfff Jfff offf
 Woestijntapuit:bda7 ufed hda7 w222 i222 l222 g222 m222
 Westelijke Blonde Tapuit:bda6 ufff hdb7 w222 i222 l222 m222
 Bonte Tapuit:b222 ufed hddd w222 i222 l222 r222 g222
 Oostelijke Blonde Tapuit:beee ufff heee w222 i222 l222 m222
-Seebohms Tapuit:b9ab uedc h9ab w222 i222 l222 m111 g222
-Tapuit:b9ab uedc h9ab w222 i222 l222 m111
+Seebohms Tapuit:b9ab uedc h9ab w222 i222 l222 m111 g222 r222
+Tapuit:b9ab uedc h9ab w222 i222 l222 m111 rfda
 Izabeltapuit:bcb9 uedc hcb9 w987 i222 l222 m111
 Alpenheggenmus:b999 uba8 h999 w864 iec5 lc87 rb75
-Heggenmus:b864 ua98 h889 w642 i333 lb76
-Bergheggenmus:b964 uea5 h333 w853 i333 lb87 mea5 gea5
-Ringmus:ba75 uccc hfff w953 i222 la76 c842 g222
-Spaanse Mus:ba75 ufff h864 w953 i333 la76 c732 g222 r222 kfff
-Huismus:ba75 uccc h864 w953 i333 la76 c888 g222
-Kwikstaart onbekend:b999 ufff hfff w666 i222 l222 c111 r111
-Grote Gele Kwikstaart:b89a ufe3 h89a w444 i222 la87
-Gele Kwikstaart:b9a5 ufe2 h78a w675 i222 l222
-Citroenkwikstaart:b89a ufe4 hfe3 w777 i222 l222 n222
-Oostelijke Gele Kwikstaart:b8a5 ufe2 h78a w675 i222 l222
-Witte Kwikstaart:b999 ufff hfff w666 i222 l222 c111 r111
-Pieper onbekend:b985 ufed h985 w764 ib97 lda9 redb
-Mongoolse Pieper:bb96 ufed hb96 w864 ib97 ldb9 redb
-Duinpieper:bcb8 ufed hcb8 wa86 ib97 ldb9 mfed
-Grote Pieper:bb96 ufed hb96 w864 ib97 ldb9 redb
-Petsjorapieper:b985 ufed h985 w543 ib97 lda9 redb
-Boompieper:ba85 ufed ha85 w864 iba9 lda9 rfda
-Siberische Boompieper:b895 ufff h895 w774 iba8 lda9 rfdb mfed
-Roodkeelpieper:b975 ufed hc86 w754 ib97 lda9 rc86
-Siberische Waterpieper:b776 uddb h776 w665 i555 lb87
-Graspieper:b985 ufed h985 w764 ib97 lda9 redb
-Oeverpieper:b776 uddb h776 w665 i555 l654
-Waterpieper:b887 ufdd h89a w765 i444 l333 rfcb
-Keep:b333 ufff h222 w432 iea4 l876 re94
-Afrikaanse Vink:bb75 ue98 hb76 w333 i9ab l876 c79b rdba
-Vink:bb75 ue98 hb76 w333 i9ab l876 c79b re98
-Appelvink:bb85 udb9 hc84 w334 i789 lc99 naab g222 x12
+Heggenmus:b864 ua98 h889 w642 i333 lb76 Z654 M432
+Bergheggenmus:b964 uea5 h333 w853 i333 lb87 mea5 gea5 M432
+Ringmus:ba75 uccc hfff w953 i222 la76 c842 g222 M432 Wfff
+Spaanse Mus:ba75 ufff h864 w953 i333 la76 c732 g222 r222 kfff M432
+Huismus:ba75 uccc h864 w953 i333 la76 c888 g222 M432 Wfff
+Grote Gele Kwikstaart:b89a ufe3 h89a w444 i222 la87 Efff
+Gele Kwikstaart:b9a5 ufe2 h78a w675 i222 l222 Efff mfff
+Citroenkwikstaart:b89a ufe4 hfe3 w777 i222 l222 n222 Wfff Efff
+Oostelijke Gele Kwikstaart:b8a5 ufe2 h457 w675 i222 l222 Efff mfff gfff
+Witte Kwikstaart:b999 ufff hfff w666 i222 l222 c111 r111 Wfff Efff
+Mongoolse Pieper:bb96 ueca hb96 w864 ib97 ldb9 rdb8 Z654 M432 x8 T8 A9
+Duinpieper:bcb8 ufed hcb8 wa86 ib97 ldb9 mfed Efff
+Grote Pieper:bb96 ufed hb96 w864 ib97 ldb9 redb Z654 M432 Efff mfed x13
+Petsjorapieper:b985 ufed h985 w543 ib97 lda9 redb Z654 M432
+Boompieper:ba85 ufff ha85 w864 iba9 ld98 rfd8 Z654 M432 Efff mffe Ue98
+Siberische Boompieper:b895 ufff h895 w774 iba8 lda9 rfdb mfed Z654 M432
+Roodkeelpieper:b975 ufed hc86 w754 ib97 lda9 rc86 Z654 M432
+Siberische Waterpieper:b776 uddb h776 w665 i555 lb87 Z543 Wfed mfed
+Graspieper:b885 ueed h885 w664 ib97 lda9 redb Z432 M432 Efff
+Oeverpieper:b766 uddb h766 w655 i333 l432 Z654
+Waterpieper:b887 ufdd h89a w765 i444 l333 rfcb Z654 Efff mfff Wddd
+Keep:b333 ufff h222 w432 iea4 l876 re94 M432 Wfff
+Afrikaanse Vink:b897 ufcb h79b w333 i9ab l876 c79b rfcb Wfff Efff Gfff
+Vink:bb75 ue98 hb76 w333 i9ab l876 c79b re98 Wfff Efff
+Appelvink:bb85 udb9 hc84 w334 i789 lc99 naab g222 x12 Wfff
 Roodmus:b975 uedd hc34 w864 i876 l865 rc45
-Haakbek:bc45 uaaa hc45 w444 i333 l444 rc45
-Goudvink:b89a ue65 h111 w334 i111 l543 re65
+Haakbek:bc45 uaaa hc45 w444 i333 l444 rc45 Wfff
+Goudvink:b89a ue65 h111 w334 i111 l543 re65 Wfff
 Woestijnvink:bca9 ufdc hbba wb98 if85 lea8
 Groenling:b8a4 uac5 h8a4 w894 iecb lc98 oed3 q784
-Frater:ba75 uedc hc96 w764 idc6 l333
-Kneu:ba64 uedc h999 w853 i666 l765 rd55 cb33
-Barmsijs:ba87 ufff ha87 w765 idb5 l333 rd78 cc23 g222
-Kruisbek onbekend:bb43 uc54 hb43 w543 i555 l654 x11
-Witbandkruisbek:bc44 uc54 hb43 w222 i555 l654 x11
+Frater:ba75 uedc hc96 w764 idc6 l333 M432
+Kneu:ba64 uedc h999 w853 i666 l765 rd55 cb33 Z654 Efff
+Barmsijs:ba87 ufff ha87 w765 idb5 l333 rd78 cc23 g222 Z654 M432
+Witbandkruisbek:bc44 uc54 hb43 w222 i555 l654 x11 Wfff
 Grote Kruisbek:bb43 uc54 hb43 w543 i555 l654 x13
 Kruisbek:bb43 uc54 hb43 w543 i555 l654 x11
 Putter:bc96 ueee hfff w222 iedc lb98 mc12 c222 ofd2 q222
-Europese Kanarie:bab5 ufff hdd4 w774 i887 lb98 rdd4
-Sijs:bab4 ueea hbb4 w454 iba8 l765 c222
+Europese Kanarie:bab5 ufff hdd4 w774 i887 lb98 rdd4 Z654 M432
+Sijs:bab4 ueea hbb4 w454 iba8 l765 c222 Z654 Wffb
 Sneeuwgors:bfff ufff hfff w222 i222 l222
-IJsgors:ba75 ufff h222 w864 idb5 l432 nb53 r222
-Rietgors:b853 ueee h111 w742 i333 l655 nfff
-Geelbrauwgors:ba86 ufff h333 w864 i876 lc98 mfd4
+IJsgors:ba75 ufff h222 w864 idb5 l432 nb53 r222 M432
+Rietgors:b853 ueee h111 w742 i333 l655 nfff Z654 M432 Efff
+Geelbrauwgors:ba86 ufff h333 w864 i876 lc98 mfd4 M432
 Rosse Gors:bb53 ufff h222 wa53 i876 lc98 mfff rb53
 Wilgengors:b853 ufe5 h222 w742 iba8 lc98 cb53 r853
-Dwerggors:ba86 ufff hb64 w864 i555 lc98 c432
-Bosgors:ba74 ufed hb53 w864 iba8 lc98 mfff
-Maskergors:b886 ufe8 h677 w764 iba8 lc98 m222
+Dwerggors:ba86 ufff hb64 w864 i555 lc98 c432 Z654 M432
+Bosgors:ba74 ufed hb53 w864 iba8 lc98 mfff Z654 M432
+Maskergors:b886 ufe8 h677 w764 iba8 lc98 m222 Z654 M432
 Zwartkopgors:bb63 ufd3 h222 wa64 i89a lc98
 Bruinkopgors:b995 ufd3 hb53 w875 i89a lc98
-Grauwe Gors:ba97 ufed ha97 w986 idc8 lda9 x10
+Grauwe Gors:ba97 ufed ha97 w986 idc8 lda9 x10 Z654 M432
 Grijze Gors:bb64 uc85 haab wa64 i89a lc98 m222
 Steenortolaan:ba87 ucb9 hba9 w876 id98 lc98
-Ortolaan:ba75 uda7 h895 w864 id98 lc98 gfe8
-Bruinkeelortolaan:ba75 uc85 h89a w864 id75 lc98 gc85
-Cirlgors:ba64 ufe6 hdd5 w864 i89a lc98 m222 g222
-Witkopgors:bb64 ufff hfff wa64 i89a lc98 mb53 gb53
-Geelgors:bb84 ufe5 hfe3 w853 i89a lc98
+Ortolaan:ba75 uda7 h895 w864 id98 lc98 gfe8 M432 Efff
+Bruinkeelortolaan:ba75 uc85 h89a w864 id75 lc98 gc85 M432
+Cirlgors:ba64 ufe6 hdd5 w864 i89a lc98 m222 g222 Z654 M432
+Witkopgors:bb64 ufff hfff wa64 i89a lc98 mb53 gb53 Z654 M432
+Geelgors:bb84 ufe5 hfe3 w853 i89a lc98 Z654 M432 Efff
 Grijze Junco:b556 ufff h445 w445 iecb l876
-Witkeelgors:ba75 uccc h999 w864 i678 lc98 cfff gfff m222
-Zanggors:b975 ufff ha87 w864 i888 lc98 r864
+Witkeelgors:ba75 uccc h999 w864 i678 lc98 cfff gfff m222 M432
+Zanggors:b975 ufff ha87 w864 i888 lc98 r864 Z654 M432
 Bobolink:b222 u222 h222 wddd i222 l876 ced9
-Baltimoretroepiaal:bf83 uf83 h222 w222 i789 l567 r222
-Noordse Waterlijster:b654 uffd h654 w543 i333 l876 mfed
+Baltimoretroepiaal:bf83 uf83 h222 w222 i789 l567 r222 Wfff
+Noordse Waterlijster:b654 uffd h654 w543 i333 l876 mfed V543
 Tennesseezanger:b8a5 ufff h99a w785 i333 l444 mfff
-Zwartkopzanger:b888 ufff hfff w444 i333 lda5 c222
-Geelstuitzanger:b678 ufff h678 w555 i222 l222 cfd3 r333
+Zwartkopzanger:b888 ufff hfff w444 i333 lda5 c222 Wfff
+Geelstuitzanger:b678 ufff h678 w555 i222 l222 cfd3 r333 Wfff
 Indigogors:b36b u47c h35a w346 i89a l333
-Amerikaanse of Aziatische Goudplevier:bb93 u222 h222 wa83 i222 l555 cb93
-Gon-gon, Freira of Donsstormvogel:b777 ufff h888 w555 i222 lcaa x8
-Alk of Zeekoet:b111 ufff h111 w111 i111 l222
-Jager onbekend:b543 uddd hdb7 w543 i333 l333 c432
-Visdief of Noordse Stern:bfff ueee hfff wbcd id42 ld32 c111
-Daurische of Turkestaanse Klauwier:bba8 ufed hca8 wa97 i222 l222 mfff
-Gans (Anser/Branta) onbekend:ba98 uccb ha98 w876 if96 le99
-Vogel onbekend:ba75 uccc h864 w953 i333 la76 c888 g222
-Steltloper onbekend:b986 ueed h986 w875 id42 le42
-Stormvogeltje onbekend:b322 u322 h322 w433 i222 l222 x6
-Lijster onbekend:b975 uffe h975 w864 ib97 lc98 redb
-Pontische of Geelpootmeeuw:bfff ufff hfff w9ab iec2 lec3 qfff p111
-Grote Valk onbekend of hybride:ba75 ufff heee w864 i567 lcc8
-Uil onbekend:b964 ucb9 ha86 w853 e111
-Witkeelkwikstaart:b9a5 ufe2 h678 w675 i222 l222 gfff
-Bergfluiter of Balkanbergfluiter:bbba ufff hccb wab5 i876 l876
-Meeuw of Stern onbekend:bfff ufff h532 wbcd ib22 lb22 qfff p111
-Aalscholver onbekend:b223 u223 h222 w332 icb8 l222 gffd
-Fuut onbekend:b875 ufff hfff w653 ic88 c222 t222 kc63
-Reiger onbekend:b9ab uddd hfff w78a ieb4 l987 m112 t112
-Bosrietzanger of Kleine Karekiet:ba85 ufeb ha85 w974 i865 l876
-Oever- of Waterpieper:b776 uddb h776 w665 i555 l654
-Tjiftjaf of Fitis:bab7 ueeb hab7 w996 ib97 lc97
-Wouw, Havik of Arend onbekend:b643 ucba h643 w532 i333 lec3
-Duif onbekend:b9ab uc9a h9ab w89a ie95 lc55 nfff rc9a
-Alkachtige onbekend:b111 ufff h111 w111 i111 l222
-Specht onbekend:b222 ufed heee w222 i444 l555 c111 sd22 vd22 offf
-Mees onbekend:b7a4 ufd4 h112 w68a i222 l567 kfff
-Kraaiachtige onbekend:b222 u222 h222 w111 i222 l222
-Leeuwerik onbekend:bb97 ufed hb97 w975 ia97 lca9 ta86
-Zwaluw onbekend:b136 ufed h136 w125 i222 ga32
-Goudhaan onbekend:b894 uddb ha96 w563 i222 l865 cfc0
-Gors onbekend:bb84 ufe5 hfe3 w853 i89a lc98
-Vink onbekend:bb75 ue98 hb76 w333 i9ab l876 c79b re98
-Mus onbekend:ba75 uccc h864 w953 i333 la76 c888 g222
-Vliegenvanger onbekend:ba98 ufff ha98 w876 i222 l222
-Boomkruiper onbekend:b975 ufff h975 w864 i876 lb98 mfed y3 x13
-Blauwe of Rode Rotslijster:b357 u468 h357 w345 i222 l222
-Aziatische of Stejnegers Roodborsttapuit:b432 ufed h111 w321 i222 l222 rea5 nfff
-Grauwe of Steppekiekendief:b9ab ueed h9ab w789 i333 lec3
-Westelijke, Moltoni's of Balkanbaardgrasmus:b89a uc86 h89a w888 i666 lda8 rc75
-Zangvogel onbekend:ba75 uccc h864 w953 i333 la76 c888 g222
-Oostelijke of Westelijke Blonde Tapuit:bda6 ufff hdb7 w222 i222 l222 m222
-Siberische, Vale of Humes Braamsluiper spec.:bba8 ufff h999 w987 i333 l555 k777
-Noordse of Swinhoes Boszanger:b896 uffe h896 w785 ic96 ldaa mffd
-Kuhls of Scopoli's Pijlstormvogel:b987 ufff h998 w765 iec5 lcaa x15
-Bastaard- of Schreeuwarend:b321 u432 h321 w321 i333 lec3
-Zwartkopgors of Bruinkopgors:bb63 ufd3 h222 wa64 i89a lc98`.split("\n")){const i=r.lastIndexOf(":");ART[r.slice(0,i)]=r.slice(i+1)}
+Witkeelkwikstaart:b9a5 ufe2 h678 w675 i222 l222 gfff`.split("\n")){const i=r.lastIndexOf(":");ART[r.slice(0,i)]=r.slice(i+1)}
 // [lijf x,y,rx,ry,draai, kop x,y,r, nekdikte, snavellengte, snavelhoogte, staartlengte, staarthoek, zwemt]
 const FORM={s:[52,48,27,16,-20,78,31,12,18,10,6,30,22],t:[54,48,22,17,-22,74,32,13,20,7,6,26,24],c:[50,48,30,17,-16,81,28,12,18,16,9,32,18],w:[54,48,23,12,-12,77,35,9,13,9,4,42,12],x:[50,48,30,17,-14,81,27,9,15,8,5,32,16],d:[50,60,33,15,0,82,38,11,14,16,7,10,-22,1],g:[48,48,31,17,-6,86,18,9,12,13,8,14,-8],z:[48,58,36,18,0,88,16,8,10,14,7,12,-24,1],u:[50,62,28,14,0,79,34,9,9,15,5,5,-20,1],a:[50,56,28,17,-3,79,37,10,15,10,7,8,-25],h:[46,40,25,13,-18,82,15,7,8,23,5,12,20],y:[54,48,25,14,-32,82,16,8,10,16,5,18,40],p:[52,46,23,14,-10,77,30,10,13,10,4,13,6],l:[48,44,24,13,-12,76,26,8,9,26,4,13,10],m:[48,50,33,14,-6,81,35,11,16,14,6,18,4],e:[46,52,32,10,-4,77,44,9,11,16,5,32,2],b:[54,46,26,17,-62,67,19,12,16,9,9,34,68],k:[54,48,25,13,-62,68,20,10,14,15,5,26,62],j:[50,50,20,16,-28,69,33,14,20,25,6,9,30],q:[56,50,28,16,-72,68,19,11,16,13,8,7,40],f:[50,50,30,19,-6,81,27,8,13,8,6,18,6]};
 const LEG={h:1,l:1};
+// Tekent een vogel op basis van vorm (FORM) en kleuren (ART): silhouet, veren, koptekening en snavel
 function draw(sp){
- const pal={};for(const t of (COL[sp.f]+' '+(ART[sp.n]||'')).split(' '))if(t)pal[t[0]]=/[xy]/.test(t[0])?+t.slice(1):'#'+t.slice(1);
- const {b,u,h,w,i,l,c,m,r,k,n,t,g,p:pt,q:q0,j:jk,e:oog='#fb2',v:vent,s:nek,o:vlek}=pal,q=q0||w,f=sp.f,E=(x,y,rx,ry,c,a=0)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" transform="rotate(${a} ${x} ${y})"/>`,W=s=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90">${s}</svg>`,L=(x1,y1,x2,y2,c,d)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${d}" stroke-linecap="round"/>`;
- if(f==='o')return W(L(18,82,102,82,'#8a6a4c',5)+(t?`<path d="M44 16L42 2L54 10ZM76 16L78 2L66 10Z" fill="${t}"/>`:'')+E(60,54,21,27,b)+E(60,58,13,20,u)+E(41,55,7,21,w,8)+E(79,55,7,21,w,-8)+E(60,25,20,17,h)+E(52,25,9,9,'#fff8')+E(68,25,9,9,'#fff8')+E(52,25,5,5,oog)+E(68,25,5,5,oog)+E(52,25,3,3,'#111')+E(68,25,3,3,'#111')+`<path d="M57 29h6l-3 7z" fill="${i}"/>`+E(54,81,4,3,l)+E(66,81,4,3,l));
- if(f==='v')return W(`<path d="M58 44Q40 14 12 8Q34 28 44 48Z" fill="${w}"/><path d="M40 46L8 50L26 53L10 62L44 54Z" fill="${w}"/>`+E(60,49,25,9,b,-8)+E(64,53,20,6,u,-8)+`<path d="M70 46Q66 14 42 2Q50 26 52 48Z" fill="${w}"/>`+(r?E(78,49,5,5,r):'')+E(84,43,9,8,h)+(g?E(87,48,5,3,g):'')+`<path d="M92 41l8 2-8 2z" fill="${i}"/>`+E(87,41,1.800,1.800,'#111'));
- const[X,Y,rx,ry,a,hx,hy,hr,nw,bl0,bh,tl,ta,sw]=FORM[f],bl=pal.x||bl0,rad=a*Math.PI/180,bx=X-rx*.8*Math.cos(rad),by=Y-rx*.8*Math.sin(rad),T=(180-ta)*Math.PI/180,tx=bx+tl*Math.cos(T),ty=by+tl*Math.sin(T),fx=X+rx*.62*Math.cos(rad),fy=Y+rx*.62*Math.sin(rad);
+ const pal={};for(const t of (COL[sp.f]+' '+(ART[sp.n]||'')).split(' '))if(t)pal[t[0]]=/[xyTA]/.test(t[0])?+t.slice(1):'#'+t.slice(1);
+ const{b,u,h,w,i,l,c,m,r,k,n,t,g,p:pt,q:q0,j:jk,e:oog='#fb2',v:vent,s:nek,o:vlek,Z,V,D,M,W:band,R:snor,Y:iris,L:buikstreep,S:punt,E:rand,O:stip,G:ring,J:stuit,F:bles,X:band1,Q:kruin,U:basis,H:flank,I:eenband}=pal,q=q0||w,f=sp.f,N=sp.n;
+ const F=v=>Math.round(v*10)/10,xy=p=>F(p[0])+' '+F(p[1]),mid=(a,b,t=.5)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+ const rgb=x=>x.length<6?[...x.slice(1)].map(d=>parseInt(d,16)*17):[1,3,5].map(i=>parseInt(x.substr(i,2),16)),lum=x=>{const[a,b,c]=rgb(x);return(a*.3+b*.59+c*.11)/255},mix=(x,y,t)=>{const a=rgb(x),b=rgb(y);return'#'+a.map((v,i)=>Math.round(v+(b[i]-v)*t).toString(16).padStart(2,'0')).join('')},dk=(x,t)=>mix(x,'#000',t),lt=(x,t)=>mix(x,'#fff',t);
+ // Vloeiende lijn door punten
+ const sp0=(P,dicht)=>{const n=P.length,g=i=>dicht?P[(i+n)%n]:P[Math.max(0,Math.min(n-1,i))];let s='M'+xy(P[0]);for(let i=0;i<(dicht?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);s+=`C${xy([b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6])} ${xy([c[0]-(d[0]-b[0])/6,c[1]-(d[1]-b[1])/6])} ${xy(c)}`}return s+(dicht?'Z':'')};
+ const pad=(d,c,o)=>`<path d="${d}" fill="${c}"${o?` opacity="${o}"`:''}/>`,lijn=(d,c,b,o)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linecap="round" stroke-linejoin="round"${o?` opacity="${o}"`:''}/>`;
+ const el=(p,rx,ry,c,a=0,o)=>`<ellipse cx="${F(p[0])}" cy="${F(p[1])}" rx="${F(rx)}" ry="${F(ry)}" fill="${c}"${a?` transform="rotate(${F(a)} ${xy(p)})"`:''}${o?` opacity="${o}"`:''}/>`;
+ const zacht=(P,c)=>{const z=P.reduce((a,p)=>[a[0]+p[0]/P.length,a[1]+p[1]/P.length],[0,0]);return pad(sp0(P.map(p=>mid(z,p,1.06)),1),c,.45)+pad(sp0(P,1),c)},rond=(p,rx,ry,c,a)=>el(p,rx*1.07,ry*1.07,c,a,.45)+el(p,rx,ry,c,a);
+ const defs=`<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#012" stop-opacity=".26"/></linearGradient>`,clip=(id,d)=>`<clipPath id="${id}"><path d="${d}"/></clipPath>`,knip=(id,s)=>`<g clip-path="url(#${id})">${s}</g>`;
+ const SVG=(s,d='')=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90"><defs>${defs}${d}</defs>${s}</svg>`;
+ const oogje=(p,R,donker)=>(ring?el(p,R*1.68,R*1.68,ring):'')+el(p,R*1.35,R*1.35,iris?'#111':donker?'#bbb':'#fff',0,iris?1:donker?.55:.75)+el(p,R,R,iris||'#1a1008')+(iris?el(p,R*.55,R*.55,'#111'):'')+el([p[0]+R*.3,p[1]-R*.35],R*.28,R*.28,'#fff');
+ const tak=(y0=80)=>{const y=F(y0);return lijn(`M-90 ${F(y+5)}Q20 ${y+4} 60 ${y+2}T210 ${y-4}`,'#6f5239',5.4)+lijn(`M-90 ${y+4}Q20 ${y+3} 60 ${y+1}T210 ${y-5}`,'#9a7654',2.6)+lijn(`M22 ${y+4}l9-.6M44 ${y+4.300}l6-.5M88 ${y+1}l9-.9`,'#4f3826',.7,.7)+pad(`M100 ${y-.8}q3-9 12-8q-1 8-12 8`,'#7fa650')+lijn(`M100 ${y-.8}q5-5 10-6.500`,'#5d8038',.6)};
+
+ if(f==='o'){
+  const kop='M60 7C73 6 83 14 83 26C83 31 81 35 79 38C86 48 86 66 76 77C70 83 50 83 44 77C34 66 34 48 41 38C39 35 37 31 37 26C37 14 47 6 60 7Z';
+  const vl=s=>{const X=x=>60+s*x;return`M${X(19)} 37C${X(28)} 42 ${X(30)} 60 ${X(21)} 80C${X(16)} 74 ${X(12)} 52 ${X(19)} 37Z`};let s=tak(81);
+  s+=pad('M50 76L48 89h24l-2-13Z',dk(w,.1))+lijn('M54 80v8M60 80v9M66 80v8',dk(w,.4),.7);
+  if(t)s+=pad('M42 17C40 10 40 4 43 0C48 4 52 8 54 12ZM78 17C80 10 80 4 77 0C72 4 68 8 66 12Z',t)+lijn('M44 4q2 5 6 8M76 4q-2 5-6 8',lt(t,.3),.8);
+  let v=pad('M30 0h60v90h-60Z',b)+zacht([[60,37],[73,44],[74,62],[67,79],[53,79],[46,62],[47,44]],u)+el([60,24],26,21,h);
+  const st=lum(b)>.9?'#999':dk(b,.45);if(N!=='Kerkuil')for(let y=0;y<5;y++)for(let x=-2;x<3;x++){const X=60+x*5+(y%2)*2.5,Y=43+y*7.500;v+=lijn(`M${F(X)} ${Y}v4.500`,st,1.1,.75)+(y%2?lijn(`M${F(X-1.5)} ${Y+2}h3`,st,.7,.7):'')}else for(let y=0;y<14;y++)v+=el([51+(y*7)%18,44+y*2.300],.55,.55,'#765',0,.7);
+  v+='<path d="M30 0h60v90h-60Z" fill="url(#g)"/>';s+=knip('s',v);
+  for(const z of[-1,1]){const X=x=>60+z*x;s+=pad(vl(z),w)+[0,1,2,3].map(y=>lijn(`M${X(18+y*.5)} ${46+y*7}q${z*3} 3 ${z*(6-y)} 0`,lt(w,.45),1.1,.75)).join('')+lijn(`M${X(18)} 60Q${X(22)} 70 ${X(20)} 79M${X(22)} 58Q${X(25)} 66 ${X(22)} 76`,dk(w,.4),.8,.7)}
+  const schijf=lt(h,N==='Kerkuil'?1:.42);s+=pad(N==='Kerkuil'?'M60 15C50 7 40 15 42 26C44 36 54 42 60 45C66 42 76 36 78 26C80 15 70 7 60 15Z':'M60 15C52 9 41 14 41 25C41 35 52 40 60 36C68 40 79 35 79 25C79 14 68 9 60 15Z',schijf)+lijn(N==='Kerkuil'?'M60 15C50 7 40 15 42 26C44 36 54 42 60 45C66 42 76 36 78 26C80 15 70 7 60 15Z':'M60 15C52 9 41 14 41 25C41 35 52 40 60 36C68 40 79 35 79 25C79 14 68 9 60 15Z',N==='Kerkuil'?'#b98a4e':dk(h,lum(h)>.9?.2:.45),1.1,.9);
+  if(N==='Ransuil'||N==='Steenuil'||N==='Dwerguil'||N==='Ruigpootuil'||N==='Oehoe')s+=lijn(N==='Ransuil'?'M50 15Q58 22 59 33M70 15Q62 22 61 33':N==='Ruigpootuil'?'M42 17Q50 9 58 19M78 17Q70 9 62 19':'M44 20Q52 16 59 24M76 20Q68 16 61 24',N==='Oehoe'?'#543':'#fffbe8',N==='Ransuil'?3.200:2.200,.95);
+  if(N==='Velduil')s+=el([51,25],8,8,'#3a2a1c',0,.75)+el([69,25],8,8,'#3a2a1c',0,.75);
+  if(N==='Sperweruil')s+=lijn('M41 17Q36 27 43 37M79 17Q84 27 77 37','#222',3);
+  for(const x of[51,69])s+=[0,1,2,3,4,5,6,7].map(a=>{const A=a*.785;return lijn(`M${F(x+6*Math.cos(A))} ${F(25+6*Math.sin(A))}l${F(2.4*Math.cos(A))} ${F(2.4*Math.sin(A))}`,dk(schijf,.25),.5,.6)}).join('')+el([x,25],5.300,5.300,'#1a1008')+el([x,25],4.600,4.600,oog==='#111'?'#211510':oog)+el([x,25],2.700,2.700,'#0a0705')+el([x+1.300,23.400],1,1,'#fff');
+  const UA=(pal.A||10)/10;s=s.replace(tak(81),'');return SVG(tak(81)+`<g transform="translate(${F(60-60*UA*(N==='Ransuil'?.86:1))} ${F(83-83*UA)}) scale(${F(UA*100)/100*(N==='Ransuil'?.86:1)} ${UA})">`+s+pad('M57.500 27Q60 25 62.500 27Q62 33 60 35.500Q58 33 57.500 27Z',i)+lijn('M60 28v5',lt(i,.5),.7,.7)+[53,67].map(x=>[-2.5,0,2.5].map(a=>lijn(`M${x+a*.5} 80Q${x+a} 82 ${x+a} 85`,lum(l)>.5?l:lt(l,.4),2)+lijn(`M${x+a} 85v1.500`,'#222',.9)).join('')).join('')+'</g>',clip('s',kop))}
+
+ if(f==='v'){
+  const lf='M95 43C92 37 84 36 77 39C66 41 52 44 40 49C52 56 68 58 78 54C86 52 92 48 95 43Z',T=pal.T||(/^(Boeren|Rood|Amoer)/.test(N)?20:10),sl=26*Math.min(T,13)/10+(T>13?(T-13)*1.700:0),dp=T<7?0:T>13?.62:.45,e1=[46-sl,47-sl*.14],e2=[47-sl*.9,51+sl*.34],im=mid(mid(e1,e2),[44,50],dp),vork=`M44 46Q${xy(mid([44,46],e1))} ${xy(e1)}Q${xy(mid(e1,im,.6))} ${xy(im)}Q${xy(mid(e2,im,.6))} ${xy(e2)}Q${xy(mid(e2,[48,53],.6))} 48 53Z`;
+  const v1='M58 45C48 30 32 14 8 7C18 16 30 34 40 49C46 50 54 49 58 45Z',v2='M73 44C72 28 62 12 40 1C47 11 50 30 50 48C58 50 68 49 73 44Z',vr=(x0,y0,P)=>P.map(([a,b])=>lijn(`M${x0} ${y0}Q${(x0+a)/2+2} ${(y0+b)/2} ${a} ${b}`,lt(w,.25),.55,.7)).join('');
+  let s=pad(v1,dk(w,.12))+vr(52,46,[[20,15],[25,22],[30,30],[35,38]])+pad(vork,w)+(N[0]==='P'&&T===9?lijn(`M${xy(im)}L${xy([im[0]-9,im[1]+.5])}`,w,.8):'')+(rand?[[e1,.55],[e2,.55]].map(([e,t])=>el(mid(e,im,.72),1,.7,rand)).join(''):'')+lijn(`M42 49L${xy(mid(e1,[42,49],.2))}M42 51L${xy(mid(e2,[42,51],.2))}`,lt(w,.3),.6,.6);
+  let z=pad('M0 0h120v90H0Z',b)+zacht([[38,52],[55,50],[70,51],[82,48],[84,60],[60,62],[40,58]],u)+rond([87,42],9,8,h)+(c?pad('M76 41Q86 42 98 40V30H76Z',c):'')+(stuit?el([46,47],N.startsWith('Huis')?8:N.startsWith('Siber')?5:6.500,N.startsWith('Siber')?3.200:4.300,stuit):'')+(vent?el([47,54],6,4,vent):'')+(M?el([62,44],9,3,M):'')+(Z?[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>lijn(`M${52+i%6*4.300+(i>5?2:0)} ${i>5?56:52.500}l3-.3`,Z,.7,.8)).join(''):'')+(D?[0,1,2,3,4,5].map(i=>lijn(`M${52+i*4.500} 51q1 3-.5 7`,D,.7,.7)).join(''):'')+(r?rond([79,50],4,5,r):'')+(g?rond([88,48],5,3.2,g):'')+'<path d="M0 30h120v32H0Z" fill="url(#g)"/>';
+  s+=knip('s',z)+lijn(lf,dk(b,.4),.5,.5)+pad(v2,w)+vr(68,45,[[44,7],[47,15],[49,24],[50,33],[51,41]])+lijn('M70 42C68 28 60 14 46 5',lt(w,.35),.8,.5);
+  return SVG('<g transform="translate(0 10)">'+s+pad('M94 41.500L101 43.500L94 45Z',i)+oogje([89,41],1.500,lum(h)<.5)+'</g>',clip('s',lf))}
+
+ const[X,Y,rx,ry,a,hx,hy,hr,nw,bl0,bh0,tl0,ta,sw]=FORM[f],rad=a*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad),tl=tl0*(pal.T||10)/10;
+ const B=(p,q)=>[X+p*rx*cs+q*ry*sn,Y+p*rx*sn-q*ry*cs],H=(p,q)=>[hx+p*hr,hy-q*hr];
+ const boom=f==='k',zit='stcxbj'.includes(f),lang='gzhuyd'.includes(f),vink=/vink$|gors|mus$|^Kneu|sijs$|Sijs|Kanarie|Groenling|Frater|Keep|Putter|Haakbek|Bobolink|Vink onb|Mus onb|Gors onb|Junco/.test(N)&&!/Grasmus|grasmus|Heggenmus|heggenmus/.test(N),valk=/alk$|^Valk|Smelleken|^Grote Valk/.test(N)&&N!=='Kleine Torenvalk'&&N!=='Roodpootvalk'&&f==='b',bl=(pal.x||bl0)*(vink?.9:1),bh=bh0*(N==='Papegaaiduiker'?2.5:/^Grote Kruisbek|^Appelvink/.test(N)?2.1:N==='Raaf'||N==='Alk'?1.45:/^(Dunbekwulp|Pontische Meeuw|Poelruiter|Dunbekmeeuw|Siberische Grijze)/.test(N)?.75:vink?1.55:1);
+ // Silhouet
+ const nekA=B(.66,.1),ctl=[f==='z'?hx-9:hx-3,(nekA[1]+hy)/2+(f==='z'?2:6)],C=t=>{const s=1-t;return[s*s*nekA[0]+2*s*t*ctl[0]+t*t*hx,s*s*nekA[1]+2*s*t*ctl[1]+t*t*hy]},nv=(t,d)=>{const p=C(t-.05),q=C(t+.05),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,c=C(t);return[c[0]+(q[1]-p[1])/L*d,c[1]-(q[0]-p[0])/L*d]};
+ const nb=nw/2,rug=lang?[nv(.38,nb*1.25),nv(.66,nb)]:[mid(B(.6,.95),H(-.98,-.3),.62)].slice(1),borst=lang?[nv(.66,-nb),nv(.38,-nb*1.3)]:[mid(H(.3,-1.05),B(.98,-.12),.55)];
+ if(lang)for(const P of[rug,borst])for(const p of P)if(!isFinite(p[0]))p[0]=hx;
+ const buiten=P=>P.filter(p=>lang||Math.hypot(p[0]-hx,p[1]-hy)>hr*1.02),kopP=[...(lang?[H(-.97,-.15)]:[]),H(-.7,.68),H(.02,1),H(.66,.7),H(.97,.1),H(.84,-.46),H(.36,-.9)],lijf=sp0([B(-1.04,.2),B(-.62,.78),B(-.05,1.02),...(lang?[B(.4,.97)]:buiten([B(.3,.98)])),...rug,...kopP,...buiten([...borst,B(.97,-.3)]),B(.62,-.84),B(.02,-1.04),B(-.58,-.82),B(-1,-.28)],1);
+ // Staart
+ const ta1=(180-ta)*Math.PI/180,st=[Math.cos(ta1),Math.sin(ta1)],sN=[-st[1],st[0]],sb=B(-.8,.08),th=(f==='w'?3.2:f==='e'?4:5.5)*(tl0>24?1.05:1)*(tl>34&&f!=='c'?.85:1),sp1=(d,z)=>[sb[0]+st[0]*d+sN[0]*z,sb[1]+st[1]*d+sN[1]*z],Lt=tl+rx*.02,diep=f==='e'||N==='Rode Wouw'||/^Vorkstaart(plevier|meeuw)|^Vaal Storm|^Oosterse Vork|^Steppevork/.test(N),kerf=vink||/Zwarte Wouw|Kwikstaart/.test(N),wig=pal.T>14||N==='Raaf'||/^Kleine Jager/.test(N);
+ const staart=!tl?'':diep?`M${xy(sp1(0,-th*.9))}L${xy(sp1(Lt,-th*1.7))}L${xy(sp1(Lt*.55,0))}L${xy(sp1(Lt,th*1.7))}L${xy(sp1(0,th*.9))}Z`:`M${xy(sp1(0,-th))}Q${xy(sp1(Lt*.6,-th*.85))} ${xy(sp1(Lt*(wig?.72:.97),-th*(wig?.7:1)))}Q${xy(sp1(Lt*(kerf?1.02:1.05),-th*.5))} ${xy(sp1(Lt*(kerf?.9:wig?1.05:1.02),0))}Q${xy(sp1(Lt*(kerf?1.02:1.05),th*.5))} ${xy(sp1(Lt*(wig?.72:.97),th*(wig?.7:1)))}Q${xy(sp1(Lt*.6,th*.85))} ${xy(sp1(0,th))}Z`;
  let s='';
- const tree=f==='k',perch='stcxbj'.includes(f);
- if(tree)s+=L(88,2,82,90,'#8a6a4c',13);
- if(perch)s+=L(14,82,108,79,'#8a6a4c',5);
- if(!sw){const ly=perch?79:86,l0=Y+ry*.5;if(tree)s+=L(66,46,80,44,l,3)+L(62,60,78,60,l,3);else s+=L(X+1,l0,X+2,ly,l,LEG[f]?2.400:3)+L(X+10,l0,X+12,ly,l,LEG[f]?2.400:3)+(perch?'':L(X+2,ly,X+8,ly,l,2.400)+L(X+12,ly,X+18,ly,l,2.400))}
- const th=f==='w'?3:f==='e'?4:6,nx=-Math.sin(T)*th,ny=Math.cos(T)*th;
- if(tl)s+=f==='e'||sp.n==='Rode Wouw'?`<path d="M${bx+nx} ${by+ny}L${tx} ${ty-7}L${(bx+tx)/2} ${(by+ty)/2}L${tx} ${ty+6}L${bx-nx} ${by-ny}Z" fill="${q}"/>`:`<path d="M${bx+nx} ${by+ny}L${tx+nx*.7} ${ty+ny*.7}L${tx-nx*.7} ${ty-ny*.7}L${bx-nx} ${by-ny}Z" fill="${q}"/>`;
- if(t)s+=`<path d="M${hx-hr*.2} ${hy-hr*.8}L${hx-hr*2} ${hy-hr*1.300}L${hx-hr*.8} ${hy+hr*.1}Z" fill="${t}"/>`;
- const longneck='gzhuy'.includes(f);
- s+=longneck?`<path d="M${fx} ${fy}Q${hx-2} ${(fy+hy)/2+6} ${hx-1} ${hy}" fill="none" stroke="${jk||(f==='z'||f==='h'?h:r||h)}" stroke-width="${nw}" stroke-linecap="round"/>`:L(fx,fy,hx-2,hy+2,h,nw);
- s+=E(X,Y,rx,ry,b,a)+E(X+rx*.1+Math.sin(-rad)*ry*.3,Y+ry*.34,rx*.8,ry*.62,u,a);
- if(r)s+=E(fx+1,fy+2,ry*.72,ry*.78,r);
- if(n)s+=`<path d="M${hx-hr*1.050} ${hy+hr*.55}L${hx+hr*.5} ${hy+hr*1.150}" stroke="${n}" stroke-width="3.500" stroke-linecap="round"/>`;
- if(vent)s+=E(bx+rx*.12,by+ry*.5,rx*.24,ry*.34,vent,a);
- s+=E(X-rx*.16,Y-ry*.14,rx*.74,ry*.5,w,a+5);
- if(vlek)s+=E(X+rx*.06,Y-ry*.02,rx*.36,ry*.2,vlek,a+5);
- if(pt)s+=E(X-rx*.16-rx*.62*Math.cos(rad),Y-ry*.14-rx*.62*Math.sin(rad),rx*.3,ry*.24,pt,a+5);
- const up=f==='p'&&0;
- const be=hx+hr*.8,curve=pal.y||(/wulp$|^Zwarte Ibis$/i.test(sp.n)?9:sp.n==='Kluut'?-8:0);
- s+=f==='b'?`<path d="M${be-2} ${hy-4}Q${be+9} ${hy-3} ${be+6} ${hy+7}Q${be+3} ${hy+3} ${be-2} ${hy+4}Z" fill="${i}"/>`:f==='d'||sp.n==='Lepelaar'?`<path d="M${be-3} ${hy-2}L${be+bl-3} ${hy+2}q5 2 1 5L${be-3} ${hy+bh-1}Z" fill="${i}"/>`:curve?`<path d="M${be-2} ${hy}Q${be+bl*.6} ${hy} ${be+bl} ${hy+curve}" fill="none" stroke="${i}" stroke-width="3" stroke-linecap="round"/>`:`<path d="M${be-3} ${hy-bh/2}L${be+bl} ${hy+1.500}L${be-3} ${hy+bh/2+1}Z" fill="${i}"/>`;
- s+=E(hx,hy,hr,hr*.94,h);
- if(c)s+=`<path d="M${hx-hr} ${hy-1}A${hr} ${hr*.94} 0 0 1 ${hx+hr*.96} ${hy-hr*.25}Z" fill="${c}"/>`;
- if(nek)s+=E(hx-hr*.72,hy+hr*.1,hr*.34,hr*.5,nek);
- if(k)s+=E(hx-hr*.1,hy+hr*.35,hr*.5,hr*.42,k);
- if(g)s+=E(hx+hr*.5,hy+hr*.75,hr*.5,hr*.4,g);
- if(m)s+=L(hx-hr*.7,hy+1,hx+hr*.8,hy-1,m,hr*.3);
- s+=E(hx+hr*.3,hy-hr*.12,2.300,2.300,'#fff')+E(hx+hr*.3,hy-hr*.12,1.700,1.700,'#111');
- if(sw)s+=`<path d="M0 70q15-5 30 0t30 0 30 0 30 0V90H0Z" fill="#4f9fc0"/>`;
- return W(s);
+ if(tl){s+=pad(staart,q)+(rand?lijn(`M${xy(sp1(Lt*.3,th*.8))}L${xy(sp1(Lt*.95,th*(wig?.5:.85)))}`,rand,1.7):'')+[-.45,0,.45].map(z=>lijn(`M${xy(sp1(2,th*z))}L${xy(sp1(Lt*(diep?.5:.93),th*z*1.1))}`,lum(q)<.25?lt(q,.35):dk(q,.45),.55,.6)).join('');if(f==='b'||/koekoek|^Koekoek/.test(N))s+=[.35,.55,.75,.92].map(d=>lijn(`M${xy(sp1(Lt*d,-th*.85))}L${xy(sp1(Lt*d,th*.85))}`,dk(q,.5),.9,lum(q)>.85?.12:.45)).join('');if(band1)s+=lijn(`M${xy(sp1(Lt*.9,-th*.55))}L${xy(sp1(Lt*.9,th*.55))}`,band1,N.startsWith('Sib')?1.500:3.200);s+=lijn(staart,dk(q,.45),.45,.5)}
+ // Poten
+ const web='gmdzqe'.includes(f),poot=(z)=>{if(boom)return'';const p=B(-.02+z*.24,-.78),y=zit?78.5:85.5,x=p[0]+(zit?1:1.5),kn=mid(p,[x,y],.42),d=LEG[f]?1.7:2.1,kc=dk(l,.18);kn[0]-=LEG[f]?1.6:.8;let o=el(mid(p,kn,.15),ry*.24,ry*.34,lum(u)>.9?'#eee':u,-12)+lijn(`M${xy(p)}L${xy(kn)}L${F(x)} ${y}`,z?l:kc,d)+lijn(`M${xy(kn)}l.1 .1`,kc,d+.9);if(zit)o+=[-2,.4,2.8].map(e=>lijn(`M${F(x)} ${y}q${e*.8} .2 ${e} 3`,z?l:kc,1.7)).join('')+(f==='b'?[-2,.4,2.8].map(e=>lijn(`M${F(x+e)} ${y+3}v1.200`,'#222',1)).join(''):'');else o+=web?pad(`M${F(x-1)} ${y-.5}L${F(x+7)} ${y+1.800}L${F(x-1.5)} ${y+2}Z`,z?l:kc):lijn(`M${F(x)} ${y}l6 1.300M${F(x)} ${y}l4.500 2.400M${F(x)} ${y}l-2.800 1.500`,z?l:kc,1.3);return o};
+ if(!sw&&!boom)s+=poot(0)+poot(1);
+ if(boom)s+=[0,1].map(z=>{const p=B(.1-z*.5,-.75);return lijn(`M${xy(p)}L${79} ${F(p[1]+1)}`,l,2)+[-2.5,0,2.5].map(e=>lijn(`M79 ${F(p[1]+1)}l3.500 ${e}`,l,1.2)).join('')}).join('');
+ // Kuif achter de kop
+ if(t){if(N==='Hop')s+=[0,1,2,3,4].map(z=>{const A=(200-z*27)*Math.PI/180,p=[hx+Math.cos(A)*hr*2.35,hy-Math.sin(A)*hr*2.2];return lijn(`M${xy(H(-.2,.5))}L${xy(p)}`,t,3)+lijn(`M${xy(mid(H(0,.4),p,.9))}L${xy(p)}`,'#222',3)}).join('');
+  else if('hp'.includes(f)||/Aasgier|Pelikaan|pelikaan/.test(N))s+=lijn(`M${xy(H(-.3,.7))}Q${xy(H(-1.3,.8))} ${xy(H(f==='p'?-2.3:-2.6,f==='p'?1.8:-.1))}`,t,1.5)+lijn(`M${xy(H(-.5,.5))}Q${xy(H(-1.3,.5))} ${xy(H(f==='p'?-2:-2.3,f==='p'?1.2:-.6))}`,t,1.1);
+  else s+=pad(`M${xy(H(.35,.85))}Q${xy(H(-.5,1.5))} ${xy(H(-1.9,1.35))}Q${xy(H(-1.2,.7))} ${xy(H(-.95,-.2))}Z`,t)+lijn(`M${xy(H(-.2,.9))}Q${xy(H(-.8,1.15))} ${xy(H(-1.6,1.25))}M${xy(H(-.5,.6))}L${xy(H(-1.3,.85))}`,lum(t)<.3?lt(t,.35):dk(t,.35),.5,.7)}
+ // Lijf
+ const ondP=[B(-1.15,-.05),B(-.5,-.3),B(.2,-.22),B(.72,.2),B(1.25,.6),B(1.5,-.6),B(.8,-1.5),B(-1,-1.3)],rug0=zacht(ondP,u);
+ let v=pad('M-60-40h260v180H-60Z',b)+rug0;
+ if(stuit)v+=rond(B(-.84,.5),rx*.26,ry*.42,stuit,a);
+ if(vent)v+=rond(B(-.82,-.42),rx*.3,ry*.42,vent,a);
+ if(r)v+=rond(B(.8,-.12),ry*.72,ry*.82,r,a);
+ // Strepen, vlekken en banden op borst en buik
+ let tx='';const zig=(i,j)=>Math.sin(i*12.9+j*78.2)*.5;
+ if(D)for(let x=-.75;x<1.15;x+=.17)tx+=lijn(`M${xy(B(x,.1))}Q${xy(B(x+.1,-.5))} ${xy(B(x-.02,-1.1))}`,D,.95,.75);
+ if(Z||V)for(let j=0;j<5;j++)for(let i=0;i<8;i++){const p=-.55+i*.21+zig(i,j)*.08+(j%2)*.1,q=.12-j*.2-Math.max(0,.3-p)*.28;if(q<-1||p>1.08)continue;tx+=V?el(B(p,q),.95,1.15,V,a+90,.9):el(B(p,q),1.75,.5,Z,a+38,.85)}
+ v+=tx;
+ const kc=jk||(f==='z'||f==='h'||f==='d'||f==='y'?h:r||h);
+ if(lang)v+=lijn(`M${xy(C(.3))}Q${xy(mid(C(.55),ctl,.15))} ${xy(H(0,0))}`,kc,nw*1.5,.5)+lijn(`M${xy(C(.38))}Q${xy(mid(C(.6),ctl,.15))} ${xy(H(0,0))}`,kc,nw*1.35);
+ v+=rond(H(-.05,-.02),hr*1.1,hr*1.08,h);
+ if(!lang&&h!==b)v+=rond(mid(H(-.5,-.6),B(.62,.75),.3),hr*.66,hr*.6,h);
+ if(buikstreep)v+=lijn(`M${xy(H(.35,-.8))}Q${xy(B(1,-.5))} ${xy(B(.5,-.85))}T${xy(B(-.3,-.9))}`,buikstreep,3.4);
+ if(M)for(let j=0;j<3;j++)for(let i=0;i<7;i++)v+=el(B(-.5+i*.2+(j%2)*.1,.9-j*.2),1.9,.6,M,a+4,.75);
+ if(stip)for(let j=0;j<7;j++)for(let i=0;i<10;i++)v+=el(B(-.9+i*.21+(j%2)*.1,.8-j*.27),.62,.62,stip,0,.9);
+ if(n)v+=lijn(`M${xy(H(-1.25,-.5))}Q${xy(H(-.2,-1.15))} ${xy(H(.95,-1.05))}`,n,lang?2.4:3);
+ v+='<rect x="-60" y="0" width="260" height="90" fill="url(#g)"/>';
+ // Koptekening
+ if(nek)v+=rond(H(-.78,.12),hr*.34,hr*.42,nek);
+ if(c)v+=pad(sp0([H(-1.1,-.3),H(-.75,-.02),H(.1,.24),H(.75,.26),H(1.4,.1),H(1.3,1.5),H(-.9,1.5),H(-1.25,.5)],1),c);
+ if(bles)v+=rond(H(.72,.48),hr*.34,hr*.3,bles,40);
+ if(kruin)v+=lijn(`M${xy(H(.55,.72))}Q${xy(H(-.1,1))} ${xy(H(-.95,.45))}`,kruin,1.900);
+ if(k)v+=rond(H(-.2,-.38),hr*.46,hr*.36,k,-8);
+ if(g)v+=rond(H(.55,-.82),hr*.46,hr*.42,g,-25);
+ if(snor)v+=pad(f==='b'?`M${xy(H(.95,.1))}Q${xy(H(.3,.1))} ${xy(H(.1,-.4))}L${xy(H(.15,-1.05))}Q${xy(H(.6,-.6))} ${xy(H(.85,-.25))}Z`:`M${xy(H(1,.14))}Q${xy(H(.2,.3))} ${xy(H(.0,-.3))}Q${xy(H(-.22,-1))} ${xy(H(-.1,-1.75))}Q${xy(H(.45,-1.2))} ${xy(H(.7,-.55))}Q${xy(H(.85,-.3))} ${xy(H(1,-.2))}Z`,snor);
+ if(/Bonte Specht$|^Specht onb/.test(N))v+=lijn(`M${xy(H(.85,-.4))}Q${xy(H(.1,-.75))} ${xy(H(-.95,-.45))}`,'#222',1.7);
+ if(valk&&!snor)v+=pad(`M${xy(H(.75,-.05))}Q${xy(H(.25,-.1))} ${xy(H(.2,-.95))}Q${xy(H(.62,-.6))} ${xy(H(.8,-.3))}Z`,dk(h,lum(h)>.8?.25:.55),.9);
+ if(m){const li=lum(m)>.62;v+=li?pad(`M${xy(H(.95,.22))}Q${xy(H(.3,.62))} ${xy(H(-.95,.2))}Q${xy(H(-.2,.3))} ${xy(H(.95,.05))}Z`,m)+lijn(`M${xy(H(.9,.02))}L${xy(H(-.8,-.02))}`,dk(h,.4),.9,.6):pad(`M${xy(H(1,.14))}Q${xy(H(.3,.42))} ${xy(H(-1,.02))}Q${xy(H(-.9,-.22))} ${xy(H(-.4,-.24))}Q${xy(H(.4,-.2))} ${xy(H(1,-.06))}Z`,m)}
+ s+=knip('s',v)+lijn(lijf,dk(lum(b)>.85?'#99a':b,.45),.5,.55);
+ // Vleugel
+ const vt=f==='m'||f==='e'?-1.42:f==='d'||f==='z'?-1.02:f==='a'?-.95:f==='q'?-.95:-1.22,vP=[B(.55,.3),B(.3,.62),B(-.2,.7),B(-.72,.5),B(vt,.1),B(-.78,-.1),B(-.25,-.34),B(.28,-.24)],vl=sp0(vP,1),wl=lum(w),kant=wl<.22?lt(w,.38):wl>.85?'#9aa':dk(w,.42),li=wl<.22?lt(w,.22):lt(w,.28);
+ let z=pad('M-60-40h260v180H-60Z',w);
+ z+=pad(sp0([B(-.75,.25),B(-.9,.45),B(vt-.2,.3),B(vt-.2,-.1),B(-.8,-.35),B(-.55,-.12)],1),pt||pal.P||dk(w,wl>.85?.06:.32),pt?1:.85);
+ z+=[0,1,2,3,4,5].map(i=>lijn(`M${xy(B(-.06-i*.03,-.3+i*.15))}Q${xy(B(-.5,-.24+i*.12))} ${xy(B(vt+.06,.02+i*.03))}`,pt?'#667':kant,.6,.8)).join('');
+ z+=pad(sp0([B(.75,1),B(-.3,1),B(-.2,.4),B(-.02,.05),B(.08,-.5),B(.75,-.5)],1),li,.5);
+ if(M)for(let j=0;j<3;j++)for(let i=0;i<5;i++)z+=el(B(-.28+i*.16+(j%2)*.08,.45-j*.22),2,.85,M,a+5,.75);
+ else z+=[0,1,2].map(j=>[0,1,2,3].map(i=>{const x=.42-j*.19,y=.44-i*.19-j*.02;return lijn(`M${xy(B(x,y+.09))}Q${xy(B(x-.2,y))} ${xy(B(x,y-.09))}`,kant,.5,.6)}).join('')).join('');
+ if(band)z+=lijn(`M${xy(B(-.22,.62))}Q${xy(B(-.16,.1))} ${xy(B(.06,-.34))}`,band,1.9)+lijn(`M${xy(B(.08,.66))}Q${xy(B(.14,.15))} ${xy(B(.3,-.24))}`,band,1.5);
+ if(eenband)z+=lijn(`M${xy(B(-.2,.6))}Q${xy(B(-.13,.1))} ${xy(B(.08,-.32))}`,eenband,N==='Houtduif'?3.2:1.7);
+ if(/^Petsjora|^Kleine Strandl/.test(N))z+=lijn(`M${xy(B(.4,.5))}Q${xy(B(0,.52))} ${xy(B(-.5,.38))}`,'#fff4dc',1.3);
+ if(pt&&/^(Zilver|Storm|Grote Mantel|Geelpoot|Pontische|Meeuw \(|Kleine Mantel|Ringsnavel)/.test(N))z+=[0,1,2].map(i=>el(B(vt+.13+i*.13,.06-i*.02),.75,.75,'#fff')).join('');
+ if(vlek)z+=f==='c'&&N==='Ekster'?rond(B(.24,.3),rx*.3,ry*.26,vlek,a+12):pad(sp0([B(.05,.16),B(-.3,.16),B(-.72,.1),B(-.45,-.14),B(-.02,-.14)],1),vlek)+[-.1,-.28,-.46].map(x=>lijn(`M${xy(B(x,.15))}L${xy(B(x+.03,-.14))}`,dk(vlek,.45),.5,.5)).join('');
+ if(boom&&!/Groene|Grijskop|Zwarte|Draai/.test(N))for(let j=0;j<4;j++)z+=lijn(`M${xy(B(-.35-j*.2,.42-j*.05))}L${xy(B(-.3-j*.2,-.3+j*.05))}`,'#eee',1.3);
+ if(stip)for(let j=0;j<4;j++)for(let i=0;i<7;i++)z+=el(B(-.5+i*.16+(j%2)*.08,.5-j*.22),.6,.6,stip,0,.9);
+ z+='<rect x="-60" y="10" width="260" height="70" fill="url(#g)" opacity=".7"/>';
+ if(flank)s+=knip('s',lijn(`M${xy(B(.72,.3))}Q${xy(B(.35,-.3))} ${xy(B(-.3,-.46))}T${xy(B(-.95,-.25))}`,flank,2.300));
+ s+=`<g transform="translate(.5 1.300)">${pad(vl,'#000',.16)}</g>`+knip('v',z)+lijn(vl,kant,.5,.75);
+ // Snavel
+ const be=hx+hr*.86,by=hy+(f==='b'?0:.5),cv=pal.y||(/wulp$|^Zwarte Ibis$|^Wulp/i.test(N)?9:N==='Kluut'?-8:0),ondr=dk(i,lum(i)<.2?0:.28);let bk;
+ if(f==='b')bk=`M${F(be-1)} ${F(by-4)}Q${F(be+7)} ${F(by-4.5)} ${F(be+8)} ${F(by+1)}Q${F(be+8)} ${F(by+4)} ${F(be+6.300)} ${F(by+6.500)}Q${F(be+5.5)} ${F(by+2.800)} ${F(be-1)} ${F(by+3.300)}Z`;
+ else if(f==='d'||N==='Lepelaar'){const L=bl,z=N==='Lepelaar';bk=z?`M${F(be-1)} ${F(by-1.500)}L${F(be+L-4)} ${F(by+1.500)}Q${F(be+L+2)} ${F(by+1)} ${F(be+L+2)} ${F(by+4)}Q${F(be+L)} ${F(by+6.500)} ${F(be+L-5)} ${F(by+4.500)}L${F(be-1)} ${F(by+1.500)}Z`:/Zaagbek|zaagbek|Nonnetje/.test(N)?`M${F(be-1)} ${F(by-2)}Q${F(be+L*.5)} ${F(by-.5)} ${F(be+L)} ${F(by+1)}q1 1.500-.5 2.500L${F(be-1)} ${F(by+2.300)}Z`:`M${F(be-1.5)} ${F(by-3)}Q${F(be+L*.4)} ${F(by+.5)} ${F(be+L*.8)} ${F(by+1)}Q${F(be+L+1.5)} ${F(by+1.500)} ${F(be+L)} ${F(by+4)}Q${F(be+L*.5)} ${F(by+5)} ${F(be-1.5)} ${F(by+3)}Z`}
+ else if(cv)bk=`M${F(be-1)} ${F(by-bh*.42)}Q${F(be+bl*.6)} ${F(by-bh*.2-Math.sign(cv)*.6)} ${F(be+bl)} ${F(by+cv)}Q${F(be+bl*.55)} ${F(by+bh*.25)} ${F(be-1)} ${F(by+bh*.45)}Z`;
+ else bk=`M${F(be-1.5)} ${F(by-bh*.5)}Q${F(be+bl*(vink?.6:.55))} ${F(by-bh*(vink?.45:.28))} ${F(be+bl)} ${F(by+1)}Q${F(be+bl*.5)} ${F(by+bh*(vink?.55:.42))} ${F(be-1.5)} ${F(by+bh*.5)}Z`;
+ if(/elikaan/.test(N))s+=pad(`M${F(be-3)} ${F(by+1)}Q${F(be+bl*.35)} ${F(by+13)} ${F(be+bl*.97)} ${F(by+1.5)}Z`,g||'#fb6');
+ if(/^(Kolgans|Dwerggans)/.test(N))s+=el(H(.82,.1),hr*.28,hr*(N==='Dwerggans'?.75:.55),'#fff');
+ s+=pad(bk,i);if(N==='Papegaaiduiker')s+=pad(`M${F(be-1.5)} ${F(by-bh*.5)}L${F(be+2.2)} ${F(by-bh*.46)}V${F(by+bh*.44)}L${F(be-1.5)} ${F(by+bh*.5)}Z`,'#567')+lijn(`M${F(be+3)} ${F(by-bh*.42)}V${F(by+bh*.4)}`,'#fd8',1);const sl=cv?`M${F(be)} ${F(by+.2)}Q${F(be+bl*.6)} ${F(by)} ${F(be+bl*.95)} ${F(by+cv)}`:f==='b'?`M${F(be-1)} ${F(by+1.800)}q3 .6 5-.4`:f==='d'?`M${F(be-1)} ${F(by+1.500)}Q${F(be+bl*.5)} ${F(by+3.200)} ${F(be+bl)} ${F(by+2.800)}`:`M${F(be-1)} ${F(by+.5)}L${F(be+bl*.92)} ${F(by+1)}`;
+ s+=lijn(sl,lum(i)<.25?lt(i,.35):ondr,.55,.9);
+ if(f==='b'&&!/gier/i.test(N))s+=pad(`M${F(be-1)} ${F(by-3.800)}q3-.6 3.500 .5q-.2 3-.8 5q-1.500 .6-2.700 .4Z`,'#eb3');
+ if(basis)s+=`<g clip-path="url(#b)">${pad(`M${F(be-3)} ${F(by-12)}h${F(3+bl*(/^(Toendra|Taiga- of)/.test(N)?.36:N==='Ringsnaveleend'?.1:N==='Kleine Zwaan'?.6:.42))}v24h-${F(bl)}Z`,basis)}</g>`;
+ if(N==='Ringsnavelmeeuw')s+=lijn(`M${F(be+bl*.68)} ${F(by-bh*.15)}l.2 ${F(bh*.5)}`,'#222',1.700);else if(punt)s+=f==='m'&&N!=='Audouins Meeuw'?el([be+bl*.7,by+bh*.28],1.1,.9,punt):pad(`M${F(be+bl*.62)} ${F(by-bh*.22)}L${F(be+bl)} ${F(by+1)}L${F(be+bl*.62)} ${F(by+bh*.36)}Z`,punt);
+ if(!cv&&f!=='b'&&bl>7)s+=el([be+2.2,by-bh*.14],.7,.35,dk(i,.5));
+ if(N==='Knobbelzwaan'||N==='Zwaan onbekend')s+=el([be+.3,by-3],2.1,1.9,'#222');if(N==='Meerkoet')s+=el(H(.82,.42),2.5,3.4,'#fff',-25);if(N==='Waterhoen')s+=el(H(.82,.42),2.2,3,'#d22',-25)+lijn(`M${xy(B(-.55,-.3))}L${xy(B(.35,-.42))}`,'#fff',1.2);
+ if(/^(Knobbelz|Zwaan onb)/.test(N))s+=pad(`M${xy(H(1.02,.32))}L${xy(H(.38,.16))}L${xy(H(1,-.28))}Z`,'#222');
+ s+=oogje(H(.32,.14),f==='b'?2:hr>10?1.9:1.6,lum(c&&lum(c)<.3&&f!=='p'?c:h)<.45||m&&lum(m)<.3);
+ if(N==='Zwarte Zee-eend')s+=el([be+1,by-3],2,1.700,'#222')+pad(`M${F(be+2)} ${F(by-1.5)}Q${F(be+6)} ${F(by+.2)} ${F(be+9)} ${F(by+.6)}L${F(be+8)} ${F(by+2)}L${F(be+2)} ${F(by+1)}Z`,'#fb2');
+ if(N==='Amerikaanse Zee-eend')s+=el([be+2.5,by-2.5],3.800,2.800,'#fa2')+pad(`M${F(be+bl*.55)} ${F(by+.4)}L${F(be+bl+.6)} ${F(by+1.5)}V${F(by+4)}L${F(be+bl*.5)} ${F(by+4.4)}Z`,'#222');
+ if(/^(Zomer|Oosterse T)/.test(N))s+=[0,1,2].map(i=>lijn(`M${xy(H(-.75+i*.28,-1.02-i*.1))}l1.500 3`,'#222',1)+lijn(`M${xy(H(-.61+i*.28,-1.06-i*.1))}l1.500 3`,'#fff',.8)).join('');
+ if(N==='Grijskopspecht')s+=lijn(`M${xy(H(.9,-.1))}L${xy(H(.45,.12))}M${xy(H(.85,-.35))}L${xy(H(.2,-.7))}`,'#222',1);if(N==='Groene Specht')s+=lijn(`M${xy(H(.6,-.5))}L${xy(H(.15,-.72))}`,'#c22',1.300);
+ if(N==='Glanskop')s+=el([be+1,by-1],.8,.6,'#fff');
+ if(N==='Alk')s+=lijn(`M${F(be+bl*.5)} ${F(by-bh*.3)}l.6 ${F(bh*.65)}M${F(be)} ${F(by-.8)}L${xy(H(.5,.4))}`,'#fff',.8);if(N==='Kortbekzeekoet')s+=lijn(`M${F(be-1)} ${F(by+.4)}h6`,'#fff',.9);
+ if(/^(Kruisbek|Witband|Grote Kruis)/.test(N))s+=pad(`M${F(be+bl*.45)} ${F(by+.5)}Q${F(be+bl*.8)} ${F(by+1)} ${F(be+bl*.95)} ${F(by-2.6)}Q${F(be+bl*.95)} ${F(by+2)} ${F(be+bl*.5)} ${F(by+bh*.4)}Z`,ondr);
+ if(N==='Siberische Boompieper')s+=el(H(-.62,.3),1.300,1,'#ffd')+el(H(-.66,-.02),1.200,1,'#432');
+ if(N==='Kleine Zilverreiger')s+=lijn(`M${F(B(.22,0)[0]+1.5)} 85.500l6 1.300M${F(B(-.02,0)[0]+1.5)} 85.500l6 1.300`,'#ec2',2);
+ // Passend maken in het vak
+ const xs=[sb[0]+st[0]*Lt-2,B(vt,.1)[0]-1,H(t?-2.6:-1,0)[0]],x0=Math.min(...xs),x1=be+Math.max(bl,f==='b'?8:0)+2,y0=hy-hr*(t?1.9:1.15)-2,K=Math.min(112/(x1-x0),82/(86-y0),1.22)*(pal.A||10)/10,dx=60-(x0+x1)/2*K,dy=86-86*K;
+ let voor='',na='',tk='';
+ if(boom)voor=`<path d="M82-90H98L92 180H77Z" fill="#7d5f42"/>`+lijn('M86-60L82 150M92-60L87 150','#5c4430',1,.7)+lijn('M84 20l3 9M90 50l-2 10M83 64l2 8','#a5835f',1);
+ else if(zit)tk=tak(dy+80*K);else if(!sw)voor=`<ellipse cx="${F(X+4)}" cy="87.500" rx="${F(rx*.8)}" ry="1.800" fill="#234" opacity=".18"/>`;
+ if(sw)na=pad('M-90 70q7.500-4 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0V190H-90Z','#4f9fc0')+lijn('M8 77q6-2.500 12 0t12 0M50 80q6-2.500 12 0t12 0M84 76q5-2 10 0t10 0M26 85q6-2 12 0M92 85q6-2 12 0','#bfe3f0',.9,.8)+el([X+4,72],rx*.75,1.6,'#fff',0,.25);
+ return SVG(tk+`<g transform="translate(${F(dx)} ${F(dy)}) scale(${Math.round(K*1000)/1000})">${voor}${s}${na}</g>`,clip('s',lijf)+clip('v',vl)+(basis?clip('b',bk):''))
 }
 const svgCache={};
 // Als afbeelding, zodat een donkere modus van de browser of een extensie de kleuren niet kan omdraaien
@@ -1658,7 +1598,7 @@ function parse(t){const r={c:1},rest=[];let note='';t=t.replace(/\(([^)]*)\)/,(_
  if(GEH.includes(r.act))r.met??='gehoord';
  r.zoek=rest.join(' ');return r}
 let freq={},vast={};const telF=()=>{freq={};for(const o of obs())freq[o.s]=(freq[o.s]||0)+1};const orden=()=>{telF();vast={...freq}};
-function zoek(z,exo=set.exo){if(!z)return[];const ws=z.split(' '),j=ws.join(''),st=ws.map(stem).join(''),out=[];
+function zoek(z,exo=set.exo){if(!z)return[];if(/^(rots|post)duif/.test(z))z='stadsduif';const ws=z.split(' '),j=ws.join(''),st=ws.map(stem).join(''),out=[];
  for(const s of SP){if(s.e&&!exo)continue;let p=0;
   if(s.j===j)p=100;else if(s.st===st)p=95;else if(s.j.startsWith(j))p=80;else if(st.length>2&&s.st.startsWith(st))p=75;
   else{let i=0;for(const x of s.ws)if(i<ws.length&&(x.startsWith(ws[i])||(ws[i].length>3&&stem(x).startsWith(stem(ws[i])))))i++;
@@ -1692,7 +1632,7 @@ const ZZ={3:'zeldzaam',4:'zeer zeldzaam'};
 function grid(){const t=$('q').value,p=parse(t);if(cat==='exoot'&&!set.exo)cat='veel';$('cats').querySelector('[data-c=exoot]').hidden=!set.exo;$('qx').hidden=!t;
  const telD=set.tijd?.d||vandaag(),tel={};for(const o of obs())if(o.d===telD)tel[o.s]=(tel[o.s]||0)+o.c;
  let L;if(p.zoek)L=zoek(p.zoek);else if(cat==='veel'&&land)L=SP.filter(s=>s.z<3&&s.l.includes(land)&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.vaag-b.vaag||a.z-b.z||s1(a)-s1(b)||a.i-b.i);
- else if(cat==='veel'){const eigen=SP.filter(s=>vast[s.s]).sort((a,b)=>vast[b.s]-vast[a.s]);L=[...new Set([...eigen.slice(0,18),...COMMON])]}
+ else if(cat==='veel'){const eigen=SP.filter(s=>vast[s.s]&&s.z<3).sort((a,b)=>vast[b.s]-vast[a.s]);L=[...new Set([...eigen.slice(0,18),...COMMON])]}
  else if(cat==='zeld')L=ALF.filter(s=>s.z>2&&!s.vaag&&(set.exo||!s.e)).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z);
  else if(cat==='alle')L=ALF.filter(s=>(set.exo||!s.e)&&(!letter||L1(s)===letter));
  else L=SP.filter(s=>cat==='exoot'?s.e:s.cat===cat&&!s.e).sort((a,b)=>(vast[b.s]||0)-(vast[a.s]||0)||a.z-b.z||a.vaag-b.vaag||a.i-b.i);
@@ -1724,11 +1664,12 @@ let toastT;function toast(t,undo,lab='Ongedaan'){$('toast').lastChild.textConten
 
 // ---------- Inspreken: haalt meerdere vogels uit gewone zinnen
 const EXACT={},kort=w=>stem(w.replace(/tjes?$/,'')),kort2=w=>stem(w.replace(/jes?$/,''));
-for(const x of SP)EXACT[x.st]??=x;for(const x of SP){if(/^\S+ (\(.*\) )?onbekend$/.test(x.n)){const k=x.ws[0],e=EXACT[stem(k)];if(!e||(e.vaag&&x.n.includes('/')))EXACT[stem(k)]=x}}
-for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','vlaamse gaai':'Gaai',gaaien:'Gaai',kou:'Kauw',kouw:'Kauw',kouwen:'Kauw',kauwen:'Kauw',fink:'Vink',finken:'Vink','tsjif tsjaf':'Tjiftjaf','chif chaf':'Tjiftjaf','tjif tjaf':'Tjiftjaf',sijsje:'Sijs','canadese gans':'Grote Canadese Gans',kerkuiltje:'Kerkuil',goudhaantje:'Goudhaan',vuurgoudhaantje:'Vuurgoudhaan',spreuw:'Spreeuw',spreuwen:'Spreeuw',meeuwtje:'Kokmeeuw',dodaarzen:'Dodaars',baardmannetje:'Baardman',baardmannetjes:'Baardman',baardmees:'Baardman',baardmezen:'Baardman'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
-const GOK={};for(const[a,b]of Object.entries({zilverreiger:'Grote Zilverreiger',tortel:'Turkse Tortel',karekiet:'Kleine Karekiet',gors:'Rietgors',plevier:'Kleine Plevier',stern:'Visdief',lijster:'Zanglijster',kiekendief:'Bruine Kiekendief',klapekster:'Klapekster',wouw:'Rode Wouw',kwikstaart:'Witte Kwikstaart',pieper:'Graspieper',leeuwerik:'Veldleeuwerik',roodstaart:'Zwarte Roodstaart',olijf:'Houtduif'}))if(BN[b]&&!EXACT[stem(a)])GOK[stem(a)]=BN[b];
+for(const x of SP)EXACT[x.st]??=x;
+for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',rotsduif:'Stadsduif',postduif:'Stadsduif',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','vlaamse gaai':'Gaai',gaaien:'Gaai',kou:'Kauw',kouw:'Kauw',kouwen:'Kauw',kauwen:'Kauw',fink:'Vink',finken:'Vink','tsjif tsjaf':'Tjiftjaf','chif chaf':'Tjiftjaf','tjif tjaf':'Tjiftjaf',sijsje:'Sijs','canadese gans':'Grote Canadese Gans',kerkuiltje:'Kerkuil',goudhaantje:'Goudhaan',vuurgoudhaantje:'Vuurgoudhaan',spreuw:'Spreeuw',spreuwen:'Spreeuw',meeuwtje:'Kokmeeuw',dodaarzen:'Dodaars',baardmannetje:'Baardman',baardmannetjes:'Baardman',baardmees:'Baardman',baardmezen:'Baardman'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
+// Alleen een groepsnaam gezegd: vraag of de meest algemene soort bedoeld is
+const GOK={};for(const[a,b]of Object.entries({duif:'Houtduif',eend:'Wilde Eend',gans:'Grauwe Gans',zwaan:'Knobbelzwaan',meeuw:'Kokmeeuw',specht:'Grote Bonte Specht',mees:'Koolmees',uil:'Bosuil',valk:'Torenvalk',kraai:'Zwarte Kraai',zwaluw:'Boerenzwaluw',snip:'Watersnip',ruiter:'Tureluur',strandloper:'Bonte Strandloper',rietgans:'Toendrarietgans',zaagbek:'Grote Zaagbek',duiker:'Roodkeelduiker',boszanger:'Tjiftjaf',vliegenvanger:'Grauwe Vliegenvanger',jager:'Kleine Jager',klauwier:'Grauwe Klauwier',arend:'Zeearend',alkachtige:'Zeekoet',stormvogel:'Noordse Stormvogel',pijlstormvogel:'Noordse Pijlstormvogel',franjepoot:'Grauwe Franjepoot',zilverreiger:'Grote Zilverreiger',tortel:'Turkse Tortel',karekiet:'Kleine Karekiet',gors:'Rietgors',plevier:'Kleine Plevier',stern:'Visdief',lijster:'Zanglijster',kiekendief:'Bruine Kiekendief',klapekster:'Klapekster',wouw:'Rode Wouw',kwikstaart:'Witte Kwikstaart',pieper:'Graspieper',leeuwerik:'Veldleeuwerik',roodstaart:'Zwarte Roodstaart',olijf:'Houtduif'}))if(BN[b]&&!EXACT[stem(a)])GOK[stem(a)]=BN[b];
 // Woorden die de spraakherkenning verkeerd verstaat en die de gebruiker zelf aan een vogel koppelde
-let leer=store.get('leer',{});const geleerd=k=>leer[k]&&BN[leer[k].n];
+let leer=store.get('leer',{});for(const k in leer)if(!BN[leer[k].n])delete leer[k];const geleerd=k=>leer[k]&&BN[leer[k].n];
 const KOMMA=SP.filter(x=>x.n.includes(',')).map(x=>x.n.toLowerCase());
 const STOP=new Set('en de het een ik zag hoorde heb daar hier nog ook met van op in er is was zijn waren ca circa ongeveer naar dan die dat deze stuk stuks of te maar toen weer net man mannetje mannetjes vrouw vrouwtje vrouwtjes juv juveniel juveniele ad adult adulte misschien onzeker gezien gehoord boven langs wat paar'.split(' '));
 const isSt=w=>STOP.has(w)||!!getal(w)||w in ACTW;
@@ -1743,6 +1684,7 @@ function ontleed(tekst){const uit=[],rest=[];let c=null;const SX=/^(man|vrouw)(n
  tekst=tekst.replace(/gezien en gehoord/g,'gezien_en_gehoord').replace(/(\d)\.(\d{3})\b/g,'$1$2').replace(/(\d+)\s*[x×](?=\s|$)/g,'$1 ');
  for(const deel of tekst.split(/[.,;:!\n]+|\ben\b/)){const w=norm(deel.replace(/\?/g,' onzeker ').replace(/gezien_en_gehoord/g,'gezienengehoord')).split(' ').filter(Boolean);if(!w.length)continue;
   const V=[];for(let i=0;i<w.length;){const v=vogelBij(w,i);if(v){V.push({i,...v});i+=v.n}else i++}
+  V.forEach((v,j)=>{if(w[v.i-1]==='of'){v.f=1;if(j)V[j-1].f=1}});
   if(c?.x&&(V.length||w.every(a=>getal(a)||/^(ca|circa|ongeveer)$/.test(a))))sluit();
   for(let i=0;i<w.length;){const v=V.find(v=>v.i===i);
    if(v){if(c?.x)sluit();c??={w:[]};c.x=v.x;c.f=v.f;i+=v.n;continue}
