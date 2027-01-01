@@ -802,10 +802,10 @@ t:'Remiz Cyanistes Parus Periparus Lophophanes Poecile Panurus Aegithalos Regulu
 const SH={};for(const k in SHAPES)for(const g of SHAPES[k].split(' '))SH[g]=k;
 // Eerst vier vaste tabs, daarna de groepen op alfabet: sleutel, naam, wat erin zit
 const CATS=[['alle','Alle',''],['veel','Vaak',''],['zeld','Zeldzaam','Zeldzame soorten en dwaalgasten'],['exoot','Exoten','Ingeburgerd, zoals Nijlgans en Fazant'],...[
-['duif','Duiven','Duiven en tortels'],['hoen','Hoenders','Patrijs, kwartel, korhoen en trappen'],['koek','Koekoeken',''],['specht','Spechten','Ook de draaihals'],['eend','Eenden','Eenden, ganzen en zwanen'],['meeuw','Meeuwen','Meeuwen, sterns, alken en andere zeevogels'],['roof','Roofvogels','Ook uilen'],['stelt','Steltlopers','Plevieren, strandlopers, ruiters en wulpen'],['riet','Waterkant','Reigers, futen, rallen en ijsvogel'],['zang','Zangers','Zangvogels, kraaien en (nacht)zwaluwen']
+['duif','Duiven','Duiven en tortels'],['hoen','Hoenders','Patrijs, kwartel, korhoen en trappen'],['koek','Koekoeken',''],['specht','Spechten','Ook de draaihals'],['eend','Watervogels','Eenden, ganzen, zwanen, futen, koeten en aalscholvers'],['meeuw','Meeuwen','Meeuwen, sterns, alken en andere zeevogels'],['roof','Roofvogels','Ook uilen'],['stelt','Steltlopers','Plevieren, strandlopers, ruiters en wulpen'],['riet','Waterkant','Reigers, ooievaars, rallen en ijsvogel'],['zang','Zangers','Zangvogels, kraaien en (nacht)zwaluwen']
 ].sort((a,b)=>a[1].localeCompare(b[1],'nl'))];
-const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'riet',a:'riet',h:'riet',y:'riet',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'duif',k:'specht',j:'riet',f:'hoen'};
-const CATG={Clamator:'koek',Coccyzus:'koek',Cuculus:'koek',Upupa:'los',Coracias:'los',Merops:'los',Caprimulgus:'zang'};
+const CATOF={s:'zang',t:'zang',w:'zang',c:'zang',v:'zang',d:'eend',g:'eend',z:'eend',u:'eend',a:'riet',h:'riet',y:'eend',p:'stelt',l:'stelt',m:'meeuw',e:'meeuw',q:'meeuw',b:'roof',o:'roof',x:'duif',k:'specht',j:'riet',f:'hoen'};
+const CATG={Clamator:'koek',Coccyzus:'koek',Cuculus:'koek',Upupa:'los',Coracias:'los',Merops:'los',Caprimulgus:'zang',Fulica:'eend',Gallinula:'eend',Morus:'meeuw',Sula:'meeuw'};
 const SP=RAW.split('\n').map((r,i)=>{const[n,s,z,e]=r.split('|'),f=SH[s.split(' ')[0]]||'s';return{i,n,s,z:+z||1,e:!!e,f,cat:CATG[s.split(' ')[0]]||CATOF[f],vaag:false}});
 const BY={},BN={};for(const s of SP){BY[s.s]??=s;BN[s.n]=s}
 const COMMON='Merel;Koolmees;Pimpelmees;Roodborst;Huismus;Vink;Houtduif;Turkse Tortel;Ekster;Kauw;Zwarte Kraai;Gaai;Spreeuw;Heggenmus;Winterkoning;Groenling;Putter;Staartmees;Grote Bonte Specht;Wilde Eend;Meerkoet;Waterhoen;Fuut;Aalscholver;Blauwe Reiger;Grote Zilverreiger;Knobbelzwaan;Grauwe Gans;Kolgans;Brandgans;Kokmeeuw;Zilvermeeuw;Buizerd;Torenvalk;Sperwer;Kievit'.split(';').map(n=>BN[n]).filter(Boolean);
@@ -840,10 +840,10 @@ Nijlgans:bc97 udcb hdca w853 id88 le88 m732
 Bergeend:bfff ufff h142 w222 id22 lda9 rc73 j142 qfff oda7
 Casarca:bd73 ud84 heca wd73 i222 l222 n222
 IJseend:b432 ufff hfff w321 id78 r321 k654 T22 q222
-Stellers Eider:bda7 uc85 hfff w222 i567 n222 t253
-Brileider:bfff u333 h8a7 wfff ie94 r333 kfff
-Koningseider:b222 u222 h9be w222 ie52 rfdb
-Eider:bfff u222 hfff wfff i9a7 c111 rfdc
+Stellers Eider:bda7 uc85 hfff w222 i678 n222 t253
+Brileider:bfff u333 h8a7 wfff ie94 r333
+Koningseider:b222 u222 h9be w222 ie53 rfdb kcea
+Eider:bfff u222 hfff wfff ib95 c111 rfdc sae9
 Harlekijneend:b457 ua54 h346 w345 i789 kfff nfff
 Zwarte Zee-eend:b222 u222 h222 w222 i222
 Amerikaanse Zee-eend:b222 u222 h222 w222 ifa2
@@ -1359,6 +1359,240 @@ Witkeelkwikstaart:b9a5 ufe2 h678 w675 i222 l222 gfff`.split("\n")){const i=r.las
 // [lijf x,y,rx,ry,draai, kop x,y,r, nekdikte, snavellengte, snavelhoogte, staartlengte, staarthoek, zwemt]
 const FORM={s:[52,48,27,16,-20,78,31,12,18,10,6,30,22],t:[54,48,22,17,-22,74,32,13,20,7,6,26,24],c:[50,48,30,17,-16,81,28,12,18,16,9,32,18],w:[54,48,23,12,-12,77,35,9,13,9,4,42,12],x:[50,48,30,17,-14,81,27,9,15,8,5,32,16],d:[50,60,33,15,0,82,38,11,14,16,7,10,-22,1],g:[48,48,31,17,-6,86,18,9,12,13,8,14,-8],z:[48,58,36,18,0,88,16,8,10,14,7,12,-24,1],u:[50,62,28,14,0,79,34,9,9,15,5,5,-20,1],a:[50,56,28,17,-3,79,37,10,15,10,7,8,-25],h:[46,40,25,13,-18,82,15,7,8,23,5,12,20],y:[54,48,25,14,-32,82,16,8,10,16,5,18,40],p:[52,46,23,14,-10,77,30,10,13,10,4,13,6],l:[48,44,24,13,-12,76,26,8,9,26,4,13,10],m:[48,50,33,14,-6,81,35,11,16,14,6,18,4],e:[46,52,32,10,-4,77,44,9,11,16,5,32,2],b:[54,46,26,17,-62,67,19,12,16,9,9,34,68],k:[54,48,25,13,-62,68,20,10,14,15,5,26,62],j:[50,50,20,16,-28,69,33,14,20,25,6,9,30],q:[56,50,28,16,-72,68,19,11,16,13,8,7,40],f:[50,50,30,19,-6,81,27,8,13,8,6,18,6]};
 const LEG={h:1,l:1};
+// Houding per soort of geslacht: lichaamshoek, dikte, halslengte, halshoek, kop, snavellengte, snavelhoogte, staart, staarthoek, pootlengte, plaats poten, omgeving, halsbocht
+const HOUD={};for(const r of `Phylloscopus|-25 13.5 8 36 10.5 .75 3.8 .95 2 13 0 t
+Fluiter|-25 13.5 8 36 10.5 .75 3.8 .8 2 12 0 t
+Hippolais,Iduna|-30 13.5 10 34 10.5 1.05 4.8 1 2 12 0 t
+Acrocephalus|-38 13 10 34 10.2 1 4.3 1 2 13 0 r
+Locustella,Helopsaltes|-22 13.5 10 32 10 .95 4 1.15 4 12 0 r
+Cettia|-18 15 8 36 11 .8 4 1.15 -18 14 0 r
+Cisticola|-25 15 7 40 11.5 .85 4 1 2 14 0 r
+Sylvia|-24 15.5 8 38 11.5 .75 5 .95 0 12 0 t
+Curruca|-26 14.5 8 40 11.8 .75 4.5 1.05 -4 13 0 t
+Provençaalse Grasmus,Sardijnse Grasmus|-24 14.5 7 40 12 .75 4 1.4 -32 13 0 t
+Lanius|-46 14.5 9 52 12.5 .85 7 1.2 2 10 0 t
+Oriolus|-26 15 10 32 11.2 1.1 6 .95 2 9 0 t
+Vireo|-24 15 8 36 11.5 .9 5.5 .9 2 11 0 t
+Alauda,Galerida,Eremophila|-22 14.5 9 42 10.5 .8 5 .9 0 11 0 g
+Lullula|-22 15 8 42 11 .75 4.5 .9 0 11 0 g
+Calandrella|-20 15 8 40 11 .75 6 .9 0 10 0 g
+Melanocorypha|-24 17 8 40 12.5 .85 9.5 .7 0 11 0 g
+Bombycilla|-50 16.5 7 48 11.5 .6 5 .7 0 8 0 t
+Tichodroma|-52 14 9 38 9.5 1.15 3.2 .6 4 9 0 o
+Certhia|-72 12.5 7 52 9.5 .95 3 1 10 5 0 m
+Mimus|-32 14.5 9 40 11 .95 5 1.3 -6 17 0 t
+Sturnus,Pastor|-34 15.5 10 36 11 1.15 5 .65 0 15 0 g
+Cinclus|-28 18.5 6 42 12 .85 5 .5 -12 12 0 o
+Turdus,Zoothera,Geokichla|-36 15.5 10 44 11.3 .95 5.3 1 4 17 0 g
+Catharus|-36 16 8 46 11.8 .8 4.8 .95 2 18 0 g
+Cercotrichas|-30 15 9 42 11 .95 4.5 1.2 -42 18 0 g
+Muscicapa|-56 13.2 8 54 11.5 .75 5 1 0 7 0 t
+Ficedula|-46 14.5 7 50 11.8 .65 5 .9 2 9 0 t
+Erithacus|-38 18 5 52 12.8 .68 4.3 .85 0 17 0 t
+Luscinia,Irania,Calliope|-36 15.8 8 46 11.5 .8 4.5 .95 -6 19 0 t
+Blauwborst|-44 16 8 50 11.5 .8 4.3 .8 -4 20 0 r
+Tarsiger|-40 16 7 48 12 .68 4.2 .9 0 14 0 t
+Phoenicurus|-46 14.5 8 50 11.8 .72 4.3 1 0 14 0 t
+Monticola|-40 16 10 42 11.8 1.1 5.5 .75 0 13 0 o
+Saxicola|-56 17 6 58 12.5 .6 5 .6 0 13 0 t
+Oenanthe|-46 15 9 50 11.8 .85 4.8 .6 0 19 0 o
+Prunella|-14 15.5 8 34 11 .75 4.8 1 0 12 0 g
+Passer|-26 16.5 7 42 12.5 .85 8.5 .9 0 11 0 t
+Anthus|-20 13.5 10 42 10 .85 4.2 1.05 0 15 0 g
+Grote Pieper|-38 14 12 52 10 .85 5.5 1.1 4 22 0 g
+Boompieper,Siberische Boompieper|-26 14 9 40 10.5 .8 4.8 1.05 0 12 0 t
+Motacilla|-12 13.5 9 44 9.8 1 3.8 1 -6 17 0 g
+Grote Gele Kwikstaart|-12 13 9 44 9.5 1.05 3.8 1.25 -6 14 0 o
+Fringilla|-28 15 8 38 11.5 .85 8 1 0 11 0 t
+Coccothraustes|-32 17.5 6 38 14.5 .85 14.5 .6 0 9 0 t
+Carpodacus,Chloris|-30 17 6 38 12.5 .85 10.5 .85 0 10 0 t
+Bucanetes|-26 16.5 6 38 13 .65 10.5 .7 0 11 0 o
+Pinicola|-28 17 6 36 11.5 .6 9.5 1.05 0 9 0 t
+Pyrrhula|-42 18.5 5 46 12.5 .52 10.5 .9 2 9 0 t
+Linaria,Acanthis|-30 15 7 40 11 .62 7 .95 0 9 0 t
+Serinus|-28 16 6 38 12 .5 7 .85 0 9 0 t
+Spinus|-26 16 6 36 11.5 .7 6.5 .75 0 8 0 t
+Carduelis|-32 15.5 6 38 12 .95 7.5 .8 0 8 0 r
+Loxia|-26 17 7 34 13.5 .95 10 .7 0 8 0 t
+Plectrophenax,Calcarius|-16 15.5 8 36 11.5 .6 6.5 .95 0 9 0 g
+Schoeniclus,Melophus,Emberiza,Zonotrichia,Melospiza,Junco,Passerina|-32 15 8 42 11.3 .68 7 1.1 2 11 0 t
+Rietgors|-38 15 8 46 11.5 .6 7 1.1 2 11 0 r
+Grauwe Gors|-30 17.5 7 42 12.5 .72 9.5 .95 2 10 0 t
+Dolichonyx|-30 15.5 7 42 11.5 .7 8 .85 0 11 0 r
+Icterus|-28 15 9 36 11 1.05 5.5 1 0 10 0 t
+Parkesia|-8 15 8 32 10.5 .85 4.5 .8 -4 16 0 o
+Leiothlypis,Setophaga|-24 14.5 7 36 11.2 .75 4.2 .9 0 12 0 t
+Garrulus|-28 16.5 9 40 12.5 .78 8 .95 0 13 0 t
+Pica|-24 16 9 44 11.5 .85 8 1.05 -8 18 0 g
+Nucifraga|-32 15.5 10 38 11.8 1.1 7 .75 0 13 0 t
+Coloeus|-30 16.5 8 46 12.3 .68 7.5 .8 2 14 0 g
+Corvus|-24 16.5 10 40 11.5 1 9 .85 2 15 0 g
+Raaf|-26 16 12 42 11.8 .98 12 1 2 14 0 o
+Parus|-30 16.5 6 42 13 .95 6 1 0 10 0 t
+Cyanistes|-28 17.5 5 42 13.5 .72 5.5 .9 0 10 0 t
+Periparus|-26 17 5 40 14 .85 4.8 .8 0 10 0 t
+Lophophanes,Poecile|-28 17 5 42 13.3 .78 5 .95 0 10 0 t
+Remiz|-30 16.5 5 42 13 1.15 4.8 .95 0 9 0 r
+Panurus|-34 16.5 6 46 13 .95 5.5 1 4 11 0 r
+Aegithalos|-16 19 2 40 14.5 .55 5 1.3 0 8 0 t
+Regulus|-20 19 3 38 14.5 .75 3.5 .8 0 9 0 t
+Sitta|38 16 8 8 12.5 1.7 5.5 .55 0 7 0 h
+Nannus|-14 19 4 36 13 1.35 3.8 .7 -70 13 0 t
+Clamator|-18 14 11 30 9.5 1 4.5 1.05 0 11 0 t
+Cuculus,Coccyzus|-10 13.5 11 24 9.3 1.05 4.2 1.05 0 5 0 t
+Streptopelia|-24 16 10 40 8.3 .9 3.5 1.05 0 7 0 t
+Houtduif|-28 18 11 44 8 .9 4 .85 2 8 0 t
+Columba|-28 18 11 50 8.3 .9 4 .65 4 11 0 g
+Holenduif|-28 18 10 46 8.5 .85 4 .65 2 8 0 t
+Caprimulgus|-7 14 8 10 11 1.1 3 1 0 1 0 t
+Upupa|-26 13.5 11 40 8.5 1.4 3.6 .95 0 9 0 g
+Coracias|-42 15.5 8 44 12 1.35 7 .9 0 6 0 t
+Merops|-54 12.5 9 50 10 1.05 4.5 1.05 0 3.5 0 t
+Psittacula|-56 15 6 52 11 1 9 1.05 0 4 0 t
+Rallus|-10 14.5 12 34 8.5 1.25 4 1.2 -32 17 0 g
+Crex|-22 15 13 48 8.5 .8 5.5 1.1 0 19 0 g
+Porzana,Zapornia|-6 16 10 36 9.2 .75 5 1.2 -32 17 0 g
+Gallinula|-8 16 12 42 8.8 .75 5.5 1.3 -32 19 0 g
+Fulica|0 17 17 60 9.5 .8 6.5 .6 0 0 0 w
+Porphyrio|-18 17.5 14 52 9 1 10.5 1 -25 27 0 g
+Lyrurus|-12 18.5 13 52 8 .6 5.5 1.35 -8 12 0 g
+Perdix|-14 19.5 9 52 8.5 .65 5 .5 12 10 0 g
+Phasianus|-10 17 14 56 8 .75 5.5 1 -4 17 0 g
+Coturnix|-10 19 6 40 9 .6 4 .35 16 8 0 g
+Otis|-10 18 21 70 7.5 .75 5 1 -12 27 0 g
+Chlamydotis|-8 16 19 62 7.5 .8 4.5 1.2 0 24 0 g
+Tetrax|-10 16.5 17 64 7.5 .7 4.5 .9 0 22 0 g
+Syrrhaptes|-4 16 9 36 7.5 .55 4 1.9 0 5 0 g
+Phoenicopterus|-14 14 42 60 6.5 1 6.5 .5 6 56 0 s 8
+Antigone,Grus|-20 14.5 32 64 6.3 .6 4 1 14 43 0 g
+Jufferkraanvogel|-22 14 29 64 6.5 .45 3.5 1.1 18 42 0 g
+Ciconia|-24 14.5 23 58 7.5 1 5 .7 0 40 0 g 3
+Plegadis|-16 14 21 54 6.8 .9 3.6 .6 0 30 0 s 5
+Platalea|-22 14.5 22 56 7 1 5 .6 0 32 0 s 4
+Pelecanus|0 18 27 80 7.5 1.25 5 .5 -12 0 0 w 9
+Botaurus|-44 15.5 25 54 7.5 .75 4.5 .6 0 20 0 r 2
+Woudaap|-34 14.5 20 48 7.8 .85 4 .6 0 14 0 r 2
+Egretta|-26 13 27 58 6.3 .95 3.3 .6 0 37 0 s 8
+Nycticorax|-34 17 10 44 9.8 1.05 5 .6 0 19 0 t
+Butorides|-18 15 12 34 8.5 1.05 4.5 .6 0 14 0 t
+Ardeola|-28 15 14 46 8 .95 4.2 .6 0 18 0 s 2
+Ardea|-30 13.5 32 60 6.3 1 4.3 .6 0 38 0 s 9
+Grote Zilverreiger|-28 12.5 37 62 5.8 .9 3.8 .6 0 44 0 s 10
+Koereiger|-28 14.5 18 52 7.5 .62 4.5 .6 0 26 0 g 4
+Tachybaptus|0 17.5 11 64 9 .6 4 .3 0 0 0 w
+Podilymbus|0 16.5 13 68 9 1 6.5 .3 0 0 0 w
+Podiceps|0 14.5 17 76 8 .75 3.5 .3 0 0 0 w 1
+Fuut|0 13.5 27 80 7.2 1 3.8 .3 0 0 0 w 3
+Gavia|0 13 19 64 8.3 1.05 5.5 .3 0 0 0 w 3
+Roodkeelduiker|0 12.5 19 68 7.6 .95 4 .3 0 0 0 w 2
+Cygnus|0 17 38 78 7 1 6 .9 -14 0 0 w 3
+Knobbelzwaan|0 17.5 38 74 7 1 6.5 1.1 -24 0 0 w 11
+Branta|-8 16 18 64 8 .72 6.5 .9 -4 15 0 g 1
+Anser|-8 16 19 62 8.3 .95 8 .9 -4 15 0 g 1
+Grote Canadese Gans|-8 16 25 68 7.6 .9 7 .9 -4 16 0 g 2
+Alopochen|-10 15.5 18 64 8.5 .8 7 .9 0 19 0 g 1
+Tadorna|-8 15.5 15 60 9 .85 7 .9 0 15 0 g 1
+Anas,Mareca,Sibirionetta|0 14.5 19 62 9.8 .85 6.5 1 -16 0 0 w 1
+Pijlstaart|0 13 25 70 8.3 .95 6 1.2 -22 0 0 w 2
+Spatula|0 14.5 17.5 60 9.8 .95 6.5 1 -14 0 0 w 1
+Slobeend|0 14.5 17.5 56 10 1.4 9 1 -12 0 0 w 1
+Aythya,Netta|0 15.5 17 62 10.6 .8 6.5 .8 2 0 0 w
+Bucephala|0 15.5 16.5 62 11 .62 6 .9 0 0 0 w
+Aix|0 15 16.5 62 10.8 .6 5.5 1 -14 0 0 w
+Clangula|0 15 16.5 60 10.3 .58 6 1 -24 0 0 w
+Eider,Brileider|0 15.5 17 54 11 .78 9 .8 0 0 0 w
+Koningseider|0 15.5 16.5 56 11 .6 9 .8 0 0 0 w
+Polysticta,Histrionicus|0 15 16 62 10.4 .65 6 1.1 -22 0 0 w
+Melanitta|0 15 16.5 60 10.3 .95 8 1 -14 0 0 w
+Mergellus|0 14.5 16.5 62 10.3 .65 4 .9 0 0 0 w
+Mergus|0 13 20 58 9.3 1.15 4 .9 0 0 0 w 1
+Oxyura|0 16.5 16 56 11.8 1 9 1.9 -48 0 0 w
+Burhinus|-18 15 14 56 10.5 .9 5 1.5 2 28 0 g
+Haematopus|-14 16 11 44 10 2.2 4 .7 0 17 0 s
+Pluvialis,Eudromias|-30 16 10 50 11 .82 4.3 .8 2 21 0 g
+Charadrius,Thinornis,Anarhynchus|-18 16.5 7 42 11.5 .68 4.5 .9 0 15 0 s
+Killdeerplevier|-16 15 9 42 11 .85 4 1.9 0 17 0 g
+Vanellus|-20 16 11 50 10.3 .78 4 .9 0 21 0 g
+Arenaria|-8 16.5 9 36 10 .9 5.3 .8 0 10 0 o
+Cursorius|-36 15 13 58 9.3 .95 4 .7 2 29 0 s
+Glareola|-20 13.8 10 44 9.5 1.1 4.5 1.5 0 11 0 g
+Recurvirostra|-10 13.5 18 60 7.8 1.2 2.8 .7 0 37 0 s 2
+Himantopus|-14 12 19 64 7.3 1.05 2.4 .6 0 55 0 s 1
+Bartramia|-28 14 17 66 7 1 3.4 1.2 0 22 0 g 1
+Numenius|-16 15 17 54 7.3 1.2 3.8 .9 0 27 0 s 1
+Wulp|-16 15 18 54 7 1.45 3.8 .9 0 28 0 s 1
+Limosa|-18 14 19 52 7.3 1.4 3.6 .8 0 32 0 s 1
+Rosse Grutto|-16 14.5 17 50 7.3 1.3 3.5 .8 0 24 0 s 1
+Limnodromus|-12 15.5 12 40 8 1.35 3.8 .8 0 16 0 s
+Gallinago|-10 16 11 30 8.3 1.45 3.5 .9 0 9 0 g
+Lymnocryptes|-8 16.5 9 26 9 1 3.8 .9 0 8 0 g
+Scolopax|-10 18.5 10 34 10 1.25 4 .6 2 8 0 g
+Xenus|-10 14.5 11 36 8.3 1.25 3.2 .8 0 11 0 s
+Actitis|-4 14 10 30 9 1.1 3.3 1.6 0 11 0 s
+Phalaropus|-4 14.5 14 66 7.6 1.1 2 .8 0 0 0 w 1
+Tringa|-20 13.5 14 54 8 1.1 3 .9 0 26 0 s
+Zwarte Ruiter|-20 13 16 56 7.5 1.25 2.8 .8 0 30 0 s
+Groenpootruiter,Grote Geelpootruiter|-22 13.5 16 58 7.8 1.2 3.6 .8 0 32 0 s
+Kleine Geelpootruiter|-20 13 15 58 7.6 1.1 2.7 .8 0 32 0 s
+Bosruiter|-20 13.5 13 54 8.2 1.1 3 .9 0 25 0 s
+Witgat|-14 14.5 12 46 8.5 1.1 3.2 .8 0 18 0 s
+Calidris|-14 15 9 40 9 1.05 3.2 .85 0 14 0 s
+Kanoet,Grote Kanoet|-14 16 9 38 9 1.15 4 .8 0 12 0 s
+Kemphaan|-26 15 17 58 7.3 1.15 3.6 .8 4 24 0 s
+Krombekstrandloper|-18 14.5 12 46 8.5 1.15 2.9 .8 0 19 0 s
+Steltstrandloper|-20 14 13 50 8.2 1.15 3 .8 0 26 0 s
+Paarse Strandloper|-12 16.5 8 34 9 1.1 3.6 .85 0 9 0 o
+Blonde Ruiter|-32 14.5 13 58 8.3 1 3 .9 2 20 0 g
+Stercorarius|-8 14.5 11 42 9.5 .85 5.5 1 0 14 0 s
+Larus,Ichthyaetus,Pagophila|-10 14.5 13 40 10 .95 5.5 .8 0 18 0 s
+Chroicocephalus,Leucophaeus,Xema|-10 14 11 48 9.8 .85 4 .9 0 16 0 s
+Dunbekmeeuw|-12 14 13 40 9 1 3.5 .9 0 18 0 s
+Hydrocoloeus,Rhodostethia|-8 14 9 44 10.5 .8 3.3 .9 0 10 0 s
+Rissa|-12 14.5 10 48 10.5 .85 4.8 .9 0 9 0 o
+Oceanites,Hydrobates|-2 13.5 8 42 10 .95 4 1 0 0 0 w
+Pelagodroma|-2 13 9 46 9.5 1.1 3.5 1 0 0 0 w
+Fulmarus,Calonectris,Ardenna,Puffinus|-2 13 11 42 9.5 .85 5 .8 0 0 0 w
+Fratercula|-64 17 8 66 11.5 1 13 .6 0 7 -.8 o
+Cepphus|-52 15.5 11 60 9 1 4.2 .8 0 6 -.75 o
+Alca|-66 15.5 11 72 9.8 1 7 1.1 0 5 -.85 o
+Alle|-2 18 6 46 11.5 .9 5 .6 0 0 0 w
+Uria|-70 14.5 13 74 8.8 1.1 4.5 .7 0 5 -.85 o
+Onychoprion,Thalasseus,Sterna|-6 11 11 36 9.3 1.05 3.6 1.15 0 7 0 s
+Sternula|-8 11.5 9 36 10 1.15 3.4 .9 0 7 0 s
+Hydroprogne|-8 12 11 36 10.5 1.05 7 .75 0 9 0 s
+Gelochelidon|-10 12 11 42 9.8 .95 5 .8 0 12 0 s
+Chlidonias|-8 11.5 9 38 9.5 .8 3.3 .8 0 7 0 s
+Morus,Sula|-36 15 17 60 8.5 1.1 7 1 0 9 -.25 o 2
+Phalacrocorax|-50 14.5 22 66 7 1 5 1.05 0 7 -.55 o 5
+Gulosus|-50 14 22 70 6.5 .9 3.8 1 0 7 -.55 o 4
+Microcarbo|-48 14.5 15 66 7.5 .8 4.5 1.4 0 7 -.5 t 3
+Pandion|-62 15.5 9 66 10 1 9 1 2 8 0 t
+Elanus|-62 15.5 6 66 12 .8 9 .7 2 6 0 t
+Gypaetus|-46 15.5 13 50 9.5 1.15 9 1.5 2 9 0 o
+Neophron|-38 15 14 50 8.5 1.1 9 .9 2 13 0 g
+Pernis|-58 15.5 9 58 9.2 .8 9 1.25 2 8 0 t
+Aegypius|-48 18.5 13 50 9 1.1 9 .7 2 9 0 o
+Gyps|-46 18 20 54 7.5 1.05 9 .6 2 9 0 o 6
+Circaetus|-60 17 7 64 12 1 9 .95 2 11 0 t
+Clanga|-58 17 9 60 10 1.1 9 .8 2 11 0 t
+Aquila|-56 17.5 11 58 10 1.1 9 .95 2 11 0 o
+Hieraaetus|-60 16.5 8 62 10.5 1 9 1 2 9 0 t
+Accipiter|-66 14 7 66 10 .8 9 1.4 2 13 0 t
+Astur|-62 16.5 8 62 10.3 1 9 1.3 2 10 0 t
+Circus|-54 14 9 60 9.8 .85 9 1.35 2 15 0 t
+Milvus|-52 14.5 9 56 9.5 1 9 1.35 2 7 0 t
+Haliaeetus|-52 18 12 56 10.5 1.25 9 .6 2 9 0 t
+Buteo|-62 17.5 7 66 10.8 .95 9 .85 2 8 0 t
+Falco|-68 14.5 7 70 11 .8 9 1.1 2 6 0 t
+Torenvalk,Kleine Torenvalk|-70 14 7 72 10.8 .75 9 1.35 2 6 0 t
+Slechtvalk,Giervalk,Sakervalk|-66 17 7 68 11.5 .95 9 .85 2 7 0 o
+Alcedo|-48 15.5 4 42 14 1.25 5.5 .8 0 2 0 t
+Megaceryle|-54 15 7 52 14.5 1 7 1.3 2 3 0 t
+Jynx|-32 13.5 9 38 10 .65 4 1.1 0 8 0 t
+Picus|-66 13.5 9 50 10 .95 5 1 8 6 0 m
+Dryocopus|-66 13 12 50 9.5 1.1 5.5 1.15 8 7 0 m
+Dendrocopos,Dendrocoptes|-68 14 7 52 11 .8 5 1 8 6 0 m
+Dryobates|-68 14.5 6 54 11.5 .65 4.5 1 8 6 0 m`.split('\n')){const[k,v]=r.split('|'),w=v.split(' ').map(x=>isNaN(x)?x:+x);for(const n of k.split(','))HOUD[n]=w}
 // Tekent een vogel op basis van vorm (FORM) en kleuren (ART): silhouet, veren, koptekening en snavel
 function draw(sp){
  const pal={};for(const t of (COL[sp.f]+' '+(ART[sp.n]||'')).split(' '))if(t)pal[t[0]]=/[xyTA]/.test(t[0])?+t.slice(1):'#'+t.slice(1);
@@ -1399,23 +1633,34 @@ function draw(sp){
   s+=knip('s',z)+lijn(lf,dk(b,.4),.5,.5)+pad(v2,w)+vr(68,45,[[44,7],[47,15],[49,24],[50,33],[51,41]])+lijn('M70 42C68 28 60 14 46 5',lt(w,.35),.8,.5);
   return SVG('<g transform="translate(0 10)">'+s+pad('M94 41.500L101 43.500L94 45Z',i)+oogje([89,41],1.500,lum(h)<.5)+'</g>',clip('s',lf))}
 
- const[X,Y,rx,ry,a,hx,hy,hr,nw,bl0,bh0,tl0,ta,sw]=FORM[f],rad=a*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad),tl=tl0*(pal.T||10)/10;
+ // Houding en bouw: eerst per soort, anders per geslacht, anders het gemiddelde van de groep
+ const VF=FORM[f],bl0=VF[9],tl0=VF[11],P0=HOUD[N]||HOUD[(sp.s||'').split(' ')[0]]||[-28,15,8,38,11.5,.85,VF[10],1,0,12,0,'t',0],[a,ry,nl,na,hr,bk0,bh0,tk,rel,been,lp,plek,bocht=0]=P0,rx=27,rad=a*Math.PI/180,cs=Math.cos(rad),sn=Math.sin(rad),tl=tl0*tk*(pal.T||10)/10,sw=plek==='w',grond=plek==='t'||plek==='r'?79.5:86;
+ const X=52,Y=sw?70-ry*.62:plek==='m'?48:plek==='h'?44:grond-been-(ry*.8*cs+lp*rx*sn),ta=-a+rel,nw=hr*1.2;
  const B=(p,q)=>[X+p*rx*cs+q*ry*sn,Y+p*rx*sn-q*ry*cs],H=(p,q)=>[hx+p*hr,hy-q*hr];
- const boom=f==='k',zit='stcxbj'.includes(f),lang='gzhuyd'.includes(f),vink=/vink$|gors|mus$|^Kneu|sijs$|Sijs|Kanarie|Groenling|Frater|Keep|Putter|Haakbek|Bobolink|Vink onb|Mus onb|Gors onb|Junco/.test(N)&&!/Grasmus|grasmus|Heggenmus|heggenmus/.test(N),valk=/alk$|^Valk|Smelleken|^Grote Valk/.test(N)&&N!=='Kleine Torenvalk'&&N!=='Roodpootvalk'&&f==='b',bl=(pal.x||bl0)*(vink?.9:1),bh=bh0*(N==='Papegaaiduiker'?2.5:/^Grote Kruisbek|^Appelvink/.test(N)?2.1:N==='Raaf'||N==='Alk'?1.45:/^(Dunbekwulp|Pontische Meeuw|Poelruiter|Dunbekmeeuw|Siberische Grijze)/.test(N)?.75:vink?1.55:1);
+ const[bx0,by0]=B(.78,.3),hx=bx0+nl*Math.cos(na*Math.PI/180),hy=by0-nl*Math.sin(na*Math.PI/180),boom=plek==='m',schuin=plek==='h',zit='tr'.includes(plek),lang=nl>hr*1.25&&na>40,vink=/vink$|gors|mus$|^Kneu|sijs$|Sijs|Kanarie|Groenling|Frater|Keep|Putter|Haakbek|Bobolink|Vink onb|Mus onb|Gors onb|Junco/.test(N)&&!/Grasmus|grasmus|Heggenmus|heggenmus/.test(N),valk=/alk$|^Valk|Smelleken|^Grote Valk/.test(N)&&N!=='Kleine Torenvalk'&&N!=='Roodpootvalk'&&f==='b',bl=(pal.x||bl0)*bk0,bh=bh0*(N==='Grote Kruisbek'?1.25:/^(Dunbekwulp|Pontische Meeuw|Poelruiter|Siberische Grijze)/.test(N)?.75:1);
  // Silhouet
- const nekA=B(.66,.1),ctl=[f==='z'?hx-9:hx-3,(nekA[1]+hy)/2+(f==='z'?2:6)],C=t=>{const s=1-t;return[s*s*nekA[0]+2*s*t*ctl[0]+t*t*hx,s*s*nekA[1]+2*s*t*ctl[1]+t*t*hy]},nv=(t,d)=>{const p=C(t-.05),q=C(t+.05),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,c=C(t);return[c[0]+(q[1]-p[1])/L*d,c[1]-(q[0]-p[0])/L*d]};
- const nb=nw/2,rug=lang?[nv(.38,nb*1.25),nv(.66,nb)]:[mid(B(.6,.95),H(-.98,-.3),.62)].slice(1),borst=lang?[nv(.66,-nb),nv(.38,-nb*1.3)]:[mid(H(.3,-1.05),B(.98,-.12),.55)];
- if(lang)for(const P of[rug,borst])for(const p of P)if(!isFinite(p[0]))p[0]=hx;
- const buiten=P=>P.filter(p=>lang||Math.hypot(p[0]-hx,p[1]-hy)>hr*1.02),kopP=[...(lang?[H(-.97,-.15)]:[]),H(-.7,.68),H(.02,1),H(.66,.7),H(.97,.1),H(.84,-.46),H(.36,-.9)],lijf=sp0([B(-1.04,.2),B(-.62,.78),B(-.05,1.02),...(lang?[B(.4,.97)]:buiten([B(.3,.98)])),...rug,...kopP,...buiten([...borst,B(.97,-.3)]),B(.62,-.84),B(.02,-1.04),B(-.58,-.82),B(-1,-.28)],1);
+ const nekA=B(lang?.66:.72,.1),nd=[hx-nekA[0],hy-nekA[1]],c1=[nekA[0]+nd[0]*.45+bocht,nekA[1]+nd[1]*.25+bocht*.2],c2=[hx-nd[0]*.25-bocht*1.1-(lang?1:0),hy-nd[1]*.32],C=t=>{const s=1-t;return[0,1].map(i=>s*s*s*nekA[i]+3*s*s*t*c1[i]+3*s*t*t*c2[i]+t*t*t*[hx,hy][i])},nv=(t,d)=>{const p=C(t-.05),q=C(t+.05),L=Math.hypot(q[0]-p[0],q[1]-p[1])||1,c=C(t);return[c[0]+(q[1]-p[1])/L*d,c[1]-(q[0]-p[0])/L*d]};
+ const nb=nw/2,rug=lang?[nv(.2,nb*1.5),nv(.42,nb*1.1),nv(.7,nb*.95)]:[mid(B(.6,.95),H(-.98,-.3),.62)].slice(1),borst=lang?(nl<21?[nv(.5,-nb*1.12),nv(.28,-nb*1.3)]:[nv(.7,-nb*.95),nv(.42,-nb*1.2)]):[mid(H(.3,-1.05),B(.98,-.12),.55)];
+ 
+ const buiten=P=>P.filter(p=>lang||Math.hypot(p[0]-hx,p[1]-hy)>hr*1.02),kopP=[...(lang?[H(-.97,-.15)]:[]),H(-.7,.68),H(.02,1),H(.66,.7),H(.97,.1),H(.84,-.46),...(lang&&nl<21?[H(.5,-.86)]:[H(.36,-.9)])],lijf=sp0([B(-1.04,.2),B(-.62,.78),B(-.05,1.02),...(lang?[B(.3,.97)]:buiten([B(.3,.98)])),...rug,...kopP,...buiten([...borst,B(.97,-.3)]),B(.62,-.84),B(.02,-1.04),B(-.58,-.82),B(-1,-.28)],1);
  // Staart
  const ta1=(180-ta)*Math.PI/180,st=[Math.cos(ta1),Math.sin(ta1)],sN=[-st[1],st[0]],sb=B(-.8,.08),th=(f==='w'?3.2:f==='e'?4:5.5)*(tl0>24?1.05:1)*(tl>34&&f!=='c'?.85:1),sp1=(d,z)=>[sb[0]+st[0]*d+sN[0]*z,sb[1]+st[1]*d+sN[1]*z],Lt=tl+rx*.02,diep=f==='e'||N==='Rode Wouw'||/^Vorkstaart(plevier|meeuw)|^Vaal Storm|^Oosterse Vork|^Steppevork/.test(N),kerf=vink||/Zwarte Wouw|Kwikstaart/.test(N),wig=pal.T>14||N==='Raaf'||/^Kleine Jager/.test(N);
  const staart=!tl?'':diep?`M${xy(sp1(0,-th*.9))}L${xy(sp1(Lt,-th*1.7))}L${xy(sp1(Lt*.55,0))}L${xy(sp1(Lt,th*1.7))}L${xy(sp1(0,th*.9))}Z`:`M${xy(sp1(0,-th))}Q${xy(sp1(Lt*.6,-th*.85))} ${xy(sp1(Lt*(wig?.72:.97),-th*(wig?.7:1)))}Q${xy(sp1(Lt*(kerf?1.02:1.05),-th*.5))} ${xy(sp1(Lt*(kerf?.9:wig?1.05:1.02),0))}Q${xy(sp1(Lt*(kerf?1.02:1.05),th*.5))} ${xy(sp1(Lt*(wig?.72:.97),th*(wig?.7:1)))}Q${xy(sp1(Lt*.6,th*.85))} ${xy(sp1(0,th))}Z`;
  let s='';
  if(tl){s+=pad(staart,q)+(rand?lijn(`M${xy(sp1(Lt*.3,th*.8))}L${xy(sp1(Lt*.95,th*(wig?.5:.85)))}`,rand,1.7):'')+[-.45,0,.45].map(z=>lijn(`M${xy(sp1(2,th*z))}L${xy(sp1(Lt*(diep?.5:.93),th*z*1.1))}`,lum(q)<.25?lt(q,.35):dk(q,.45),.55,.6)).join('');if(f==='b'||/koekoek|^Koekoek/.test(N))s+=[.35,.55,.75,.92].map(d=>lijn(`M${xy(sp1(Lt*d,-th*.85))}L${xy(sp1(Lt*d,th*.85))}`,dk(q,.5),.9,lum(q)>.85?.12:.45)).join('');if(band1)s+=lijn(`M${xy(sp1(Lt*.9,-th*.55))}L${xy(sp1(Lt*.9,th*.55))}`,band1,N.startsWith('Sib')?1.500:3.200);s+=lijn(staart,dk(q,.45),.45,.5)}
  // Poten
- const web='gmdzqe'.includes(f),poot=(z)=>{if(boom)return'';const p=B(-.02+z*.24,-.78),y=zit?78.5:85.5,x=p[0]+(zit?1:1.5),kn=mid(p,[x,y],.42),d=LEG[f]?1.7:2.1,kc=dk(l,.18);kn[0]-=LEG[f]?1.6:.8;let o=el(mid(p,kn,.15),ry*.24,ry*.34,lum(u)>.9?'#eee':u,-12)+lijn(`M${xy(p)}L${xy(kn)}L${F(x)} ${y}`,z?l:kc,d)+lijn(`M${xy(kn)}l.1 .1`,kc,d+.9);if(zit)o+=[-2,.4,2.8].map(e=>lijn(`M${F(x)} ${y}q${e*.8} .2 ${e} 3`,z?l:kc,1.7)).join('')+(f==='b'?[-2,.4,2.8].map(e=>lijn(`M${F(x+e)} ${y+3}v1.200`,'#222',1)).join(''):'');else o+=web?pad(`M${F(x-1)} ${y-.5}L${F(x+7)} ${y+1.800}L${F(x-1.5)} ${y+2}Z`,z?l:kc):lijn(`M${F(x)} ${y}l6 1.300M${F(x)} ${y}l4.500 2.400M${F(x)} ${y}l-2.800 1.500`,z?l:kc,1.3);return o};
- if(!sw&&!boom)s+=poot(0)+poot(1);
- if(boom)s+=[0,1].map(z=>{const p=B(.1-z*.5,-.75);return lijn(`M${xy(p)}L${79} ${F(p[1]+1)}`,l,2)+[-2.5,0,2.5].map(e=>lijn(`M79 ${F(p[1]+1)}l3.500 ${e}`,l,1.2)).join('')}).join('');
+ const web='gmdzqey'.includes(f),teen=zit?0:f==='a'?8:f==='h'?7:Math.max(3.6,Math.min(6,been*.16+2.6)),dik=LEG[f]||f==='w'?1.5:f==='h'?1.7:f==='b'?2.7:'gyzf'.includes(f)?2.5:'sxtjp'.includes(f)?1.6:2;
+ const poot=z=>{const heup=B(lp+(z?.1:-.05),-.68),wijd=zit?(z?2.2:-1.4):(z?1:-1)*Math.min(4,1+been*.07),x=heup[0]+wijd+(zit?.6:0),y=grond-.6,kc=dk(l,.2),kl=z?l:kc,L=y-heup[1],hak=[heup[0]+wijd*.45-Math.min(4.5,been*.13+.6),heup[1]+L*(been>24?.5:.55)];
+  let o=(f==='b'||been>6?pad(`M${xy([heup[0]-ry*.26,heup[1]-2])}Q${xy([hak[0]-1.2,mid(heup,hak,.5)[1]])} ${xy([hak[0]-.7,hak[1]-(been>20?been*.3:0)])}L${xy([hak[0]+1,hak[1]-(been>20?been*.3:0)])}Q${xy([heup[0]+ry*.3,mid(heup,hak,.4)[1]])} ${xy([heup[0]+ry*.3,heup[1]-2])}Z`,lum(vent||u)>.9?'#eee':dk(vent||u,z?.06:.16)):'')+lijn(`M${xy(mid(heup,hak,.5))}L${xy(hak)}L${F(x)} ${F(y)}`,kl,dik)+lijn(`M${xy(hak)}l.1 .1`,kl,dik+.8);
+  if(been>5)for(let q=1;q<4;q++){const p=mid(hak,[x,y],q*.24);o+=lijn(`M${xy([p[0]-dik*.4,p[1]])}h${F(dik*.8)}`,dk(l,.4),.35,.6)}
+  if(zit)o+=[-1.8,.2,2.2].map(e=>lijn(`M${F(x)} ${F(y)}q${F(e+.5)} .1 ${F(e+.6)} ${f==='b'?4:3}`,kl,f==='b'?1.9:1.25)+lijn(`M${F(x+e+.6)} ${F(y+(f==='b'?4:3))}l-.3 1.1`,'#222',.7)).join('')+lijn(`M${F(x)} ${F(y)}q-2.4 0-2.8 2.400`,kl,1.200);
+  else if(web)o+=pad(`M${F(x-.8)} ${F(y-.6)}Q${F(x+4)} ${F(y)} ${F(x+teen+3)} ${F(y+1.900)}L${F(x+teen)} ${F(y+2.200)}L${F(x+teen*.5)} ${F(y+2)}L${F(x-1)} ${F(y+2.200)}Z`,kl)+lijn(`M${F(x)} ${F(y)}L${F(x+teen+2.5)} ${F(y+1.800)}M${F(x)} ${F(y)}L${F(x+teen*.6)} ${F(y+2)}`,dk(l,.3),.45,.7);
+  else o+=lijn(`M${F(x)} ${F(y)}l${F(teen)} .9M${F(x)} ${F(y)}l${F(teen*.8)} 2.300M${F(x)} ${F(y)}l${F(teen*.25)} 2.400M${F(x)} ${F(y)}l${F(-teen*(f==='p'||f==='l'?.25:.55))} 1.300`,kl,Math.min(1.5,dik*.75));
+  return o};
+ const stam=boom?Math.max(B(0,-1)[0]+7,hx+hr*.86+bl-1):0;
+ if(!sw&&!boom&&!schuin)s+=poot(0)+poot(1);
+ if(boom)s+=[0,1].map(z=>{const p=B(.3-z*.62,-.72),y=p[1]+(z?3:-1);return lijn(`M${xy(p)}L${F(mid(p,[stam,y])[0])} ${F(mid(p,[stam,y])[1]+2.5)}L${F(stam+1)} ${F(y)}`,l,1.800)+[-3.2,-1.2,2.2].map(e=>lijn(`M${F(stam+1)} ${F(y)}l3.200 ${e}`,l,1.200)+lijn(`M${F(stam+4.2)} ${F(y+e)}l.9 .7`,'#222',.7)).join('')}).join('');
+ if(schuin)s+=[0,1].map(z=>{const p=B(.28-z*.5,-.75),q=B(.36-z*.5,-1-been/ry);return lijn(`M${xy(p)}L${xy(q)}`,l,1.900)+[-.2,-.06,.12].map(e=>lijn(`M${xy(q)}L${xy(B(.36-z*.5+e,-1.13-been/ry))}`,l,1.200)).join('')}).join('');
  // Kuif achter de kop
  if(t){if(N==='Hop')s+=[0,1,2,3,4].map(z=>{const A=(200-z*27)*Math.PI/180,p=[hx+Math.cos(A)*hr*2.35,hy-Math.sin(A)*hr*2.2];return lijn(`M${xy(H(-.2,.5))}L${xy(p)}`,t,3)+lijn(`M${xy(mid(H(0,.4),p,.9))}L${xy(p)}`,'#222',3)}).join('');
   else if('hp'.includes(f)||/Aasgier|Pelikaan|pelikaan/.test(N))s+=lijn(`M${xy(H(-.3,.7))}Q${xy(H(-1.3,.8))} ${xy(H(f==='p'?-2.3:-2.6,f==='p'?1.8:-.1))}`,t,1.5)+lijn(`M${xy(H(-.5,.5))}Q${xy(H(-1.3,.5))} ${xy(H(f==='p'?-2:-2.3,f==='p'?1.2:-.6))}`,t,1.1);
@@ -1431,8 +1676,8 @@ function draw(sp){
  if(D)for(let x=-.75;x<1.15;x+=.17)tx+=lijn(`M${xy(B(x,.1))}Q${xy(B(x+.1,-.5))} ${xy(B(x-.02,-1.1))}`,D,.95,.75);
  if(Z||V)for(let j=0;j<5;j++)for(let i=0;i<8;i++){const p=-.55+i*.21+zig(i,j)*.08+(j%2)*.1,q=.12-j*.2-Math.max(0,.3-p)*.28;if(q<-1||p>1.08)continue;tx+=V?el(B(p,q),.95,1.15,V,a+90,.9):el(B(p,q),1.75,.5,Z,a+38,.85)}
  v+=tx;
- const kc=jk||(f==='z'||f==='h'||f==='d'||f==='y'?h:r||h);
- if(lang)v+=lijn(`M${xy(C(.3))}Q${xy(mid(C(.55),ctl,.15))} ${xy(H(0,0))}`,kc,nw*1.5,.5)+lijn(`M${xy(C(.38))}Q${xy(mid(C(.6),ctl,.15))} ${xy(H(0,0))}`,kc,nw*1.35);
+ const kc=jk||('gu'.includes(f)?r||h:h);
+ if(lang)v+=lijn(sp0([C(.3),C(.5),C(.7),C(.86),[hx,hy]]),kc,nw*1.55,.5)+lijn(sp0([C(.38),C(.55),C(.72),C(.88),[hx,hy]]),kc,nw*1.4);
  v+=rond(H(-.05,-.02),hr*1.1,hr*1.08,h);
  if(!lang&&h!==b)v+=rond(mid(H(-.5,-.6),B(.62,.75),.3),hr*.66,hr*.6,h);
  if(buikstreep)v+=lijn(`M${xy(H(.35,-.8))}Q${xy(B(1,-.5))} ${xy(B(.5,-.85))}T${xy(B(-.3,-.9))}`,buikstreep,3.4);
@@ -1453,7 +1698,7 @@ function draw(sp){
  if(m){const li=lum(m)>.62;v+=li?pad(`M${xy(H(.95,.22))}Q${xy(H(.3,.62))} ${xy(H(-.95,.2))}Q${xy(H(-.2,.3))} ${xy(H(.95,.05))}Z`,m)+lijn(`M${xy(H(.9,.02))}L${xy(H(-.8,-.02))}`,dk(h,.4),.9,.6):pad(`M${xy(H(1,.14))}Q${xy(H(.3,.42))} ${xy(H(-1,.02))}Q${xy(H(-.9,-.22))} ${xy(H(-.4,-.24))}Q${xy(H(.4,-.2))} ${xy(H(1,-.06))}Z`,m)}
  s+=knip('s',v)+lijn(lijf,dk(lum(b)>.85?'#99a':b,.45),.5,.55);
  // Vleugel
- const vt=f==='m'||f==='e'?-1.42:f==='d'||f==='z'?-1.02:f==='a'?-.95:f==='q'?-.95:-1.22,vP=[B(.55,.3),B(.3,.62),B(-.2,.7),B(-.72,.5),B(vt,.1),B(-.78,-.1),B(-.25,-.34),B(.28,-.24)],vl=sp0(vP,1),wl=lum(w),kant=wl<.22?lt(w,.38):wl>.85?'#9aa':dk(w,.42),li=wl<.22?lt(w,.22):lt(w,.28);
+ const vt=valk?-1.5:f==='m'||f==='e'?-1.45:/^(Accipiter|Astur|Nannus|Regulus|Cettia|Aegithalos)/.test(sp.s||'')?-1.02:/^(Apus|Oriolus|Calidris|Bombycilla|Sturnus|Merops|Caprimulgus)/.test(sp.s||'')?-1.32:f==='d'||f==='z'?-1.02:'aqu'.includes(f)?-.95:-1.18,vP=[B(.55,.3),B(.3,.62),B(-.2,.7),B(-.72,.5),B(vt,.1),B(-.78,-.1),B(-.25,-.34),B(.28,-.24)],vl=sp0(vP,1),wl=lum(w),kant=wl<.22?lt(w,.38):wl>.85?'#9aa':dk(w,.42),li=wl<.22?lt(w,.22):lt(w,.28);
  let z=pad('M-60-40h260v180H-60Z',w);
  z+=pad(sp0([B(-.75,.25),B(-.9,.45),B(vt-.2,.3),B(vt-.2,-.1),B(-.8,-.35),B(-.55,-.12)],1),pt||pal.P||dk(w,wl>.85?.06:.32),pt?1:.85);
  z+=[0,1,2,3,4,5].map(i=>lijn(`M${xy(B(-.06-i*.03,-.3+i*.15))}Q${xy(B(-.5,-.24+i*.12))} ${xy(B(vt+.06,.02+i*.03))}`,pt?'#667':kant,.6,.8)).join('');
@@ -1472,24 +1717,34 @@ function draw(sp){
  s+=`<g transform="translate(.5 1.300)">${pad(vl,'#000',.16)}</g>`+knip('v',z)+lijn(vl,kant,.5,.75);
  // Snavel
  const be=hx+hr*.86,by=hy+(f==='b'?0:.5),cv=pal.y||(/wulp$|^Zwarte Ibis$|^Wulp/i.test(N)?9:N==='Kluut'?-8:0),ondr=dk(i,lum(i)<.2?0:.28);let bk;
- if(f==='b')bk=`M${F(be-1)} ${F(by-4)}Q${F(be+7)} ${F(by-4.5)} ${F(be+8)} ${F(by+1)}Q${F(be+8)} ${F(by+4)} ${F(be+6.300)} ${F(by+6.500)}Q${F(be+5.5)} ${F(by+2.800)} ${F(be-1)} ${F(by+3.300)}Z`;
+ const g9=f==='b'||f==='x'&&/parkiet/.test(N),G=(x,y)=>`${F(be+x*bk0)} ${F(by+y*bk0)}`;
+ if(g9)bk=f==='b'?`M${G(-1.5,-4)}Q${G(6.5,-4.6)} ${G(7.6,1)}Q${G(7.800,4)} ${G(6.200,6.600)}Q${G(5.4,2.900)} ${G(-1.5,3.300)}Z`:`M${G(-2,-4.500)}Q${G(6.5,-5)} ${G(6.500,1)}Q${G(6,5)} ${G(3.800,6.800)}Q${G(4,3.500)} ${G(.5,3.600)}L${G(-.5,5.500)}L${G(-2,4)}Z`;
+ else if(N==='Flamingo')bk=`M${F(be-1)} ${F(by-4)}Q${F(be+9)} ${F(by-3)} ${F(be+11)} ${F(by+4)}L${F(be+9)} ${F(by+14)}Q${F(be+5)} ${F(by+11)} ${F(be+3.500)} ${F(by+5.500)}L${F(be-1)} ${F(by+4)}Z`;
+ else if(/^Somateria/.test(sp.s||''))bk=N==='Koningseider'?`M${F(be-2)} ${F(by-1)}Q${F(be+6)} ${F(by-2)} ${F(be+9.500)} ${F(by+1.200)}Q${F(be+11)} ${F(by+3)} ${F(be+9)} ${F(by+4.400)}Q${F(be+3)} ${F(by+5.200)} ${F(be-1.5)} ${F(by+4)}Z`:`M${F(be-5)} ${F(by-3.400)}Q${F(be+1)} ${F(by-4)} ${F(be+7)} ${F(by-1)}Q${F(be+12.800)} ${F(by+1)} ${F(be+13.200)} ${F(by+3)}Q${F(be+13)} ${F(by+5.400)} ${F(be+9.500)} ${F(by+5)}Q${F(be+3)} ${F(by+5.400)} ${F(be-1.5)} ${F(by+4.400)}Q${F(be)} ${F(by+.5)} ${F(be-5)} ${F(by-3.400)}Z`;
+ else if(N==='Slobeend')bk=`M${F(be-1.5)} ${F(by-3)}Q${F(be+bl*.4)} ${F(by+.5)} ${F(be+bl*.7)} ${F(by+.3)}Q${F(be+bl+2)} ${F(by-.5)} ${F(be+bl+1.5)} ${F(by+4)}Q${F(be+bl*.8)} ${F(by+7.500)} ${F(be-1.5)} ${F(by+3.2)}Z`;
  else if(f==='d'||N==='Lepelaar'){const L=bl,z=N==='Lepelaar';bk=z?`M${F(be-1)} ${F(by-1.500)}L${F(be+L-4)} ${F(by+1.500)}Q${F(be+L+2)} ${F(by+1)} ${F(be+L+2)} ${F(by+4)}Q${F(be+L)} ${F(by+6.500)} ${F(be+L-5)} ${F(by+4.500)}L${F(be-1)} ${F(by+1.500)}Z`:/Zaagbek|zaagbek|Nonnetje/.test(N)?`M${F(be-1)} ${F(by-2)}Q${F(be+L*.5)} ${F(by-.5)} ${F(be+L)} ${F(by+1)}q1 1.500-.5 2.500L${F(be-1)} ${F(by+2.300)}Z`:`M${F(be-1.5)} ${F(by-3)}Q${F(be+L*.4)} ${F(by+.5)} ${F(be+L*.8)} ${F(by+1)}Q${F(be+L+1.5)} ${F(by+1.500)} ${F(be+L)} ${F(by+4)}Q${F(be+L*.5)} ${F(by+5)} ${F(be-1.5)} ${F(by+3)}Z`}
  else if(cv)bk=`M${F(be-1)} ${F(by-bh*.42)}Q${F(be+bl*.6)} ${F(by-bh*.2-Math.sign(cv)*.6)} ${F(be+bl)} ${F(by+cv)}Q${F(be+bl*.55)} ${F(by+bh*.25)} ${F(be-1)} ${F(by+bh*.45)}Z`;
  else bk=`M${F(be-1.5)} ${F(by-bh*.5)}Q${F(be+bl*(vink?.6:.55))} ${F(by-bh*(vink?.45:.28))} ${F(be+bl)} ${F(by+1)}Q${F(be+bl*.5)} ${F(by+bh*(vink?.55:.42))} ${F(be-1.5)} ${F(by+bh*.5)}Z`;
  if(/elikaan/.test(N))s+=pad(`M${F(be-3)} ${F(by+1)}Q${F(be+bl*.35)} ${F(by+13)} ${F(be+bl*.97)} ${F(by+1.5)}Z`,g||'#fb6');
  if(/^(Kolgans|Dwerggans)/.test(N))s+=el(H(.82,.1),hr*.28,hr*(N==='Dwerggans'?.75:.55),'#fff');
- s+=pad(bk,i);if(N==='Papegaaiduiker')s+=pad(`M${F(be-1.5)} ${F(by-bh*.5)}L${F(be+2.2)} ${F(by-bh*.46)}V${F(by+bh*.44)}L${F(be-1.5)} ${F(by+bh*.5)}Z`,'#567')+lijn(`M${F(be+3)} ${F(by-bh*.42)}V${F(by+bh*.4)}`,'#fd8',1);const sl=cv?`M${F(be)} ${F(by+.2)}Q${F(be+bl*.6)} ${F(by)} ${F(be+bl*.95)} ${F(by+cv)}`:f==='b'?`M${F(be-1)} ${F(by+1.800)}q3 .6 5-.4`:f==='d'?`M${F(be-1)} ${F(by+1.500)}Q${F(be+bl*.5)} ${F(by+3.200)} ${F(be+bl)} ${F(by+2.800)}`:`M${F(be-1)} ${F(by+.5)}L${F(be+bl*.92)} ${F(by+1)}`;
+ s+=pad(bk,i);if(N==='Papegaaiduiker')s+=pad(`M${F(be-1.5)} ${F(by-bh*.5)}L${F(be+2.2)} ${F(by-bh*.46)}V${F(by+bh*.44)}L${F(be-1.5)} ${F(by+bh*.5)}Z`,'#567')+lijn(`M${F(be+3)} ${F(by-bh*.42)}V${F(by+bh*.4)}`,'#fd8',1);const sl=cv?`M${F(be)} ${F(by+.2)}Q${F(be+bl*.6)} ${F(by)} ${F(be+bl*.95)} ${F(by+cv)}`:g9?`M${G(-1,1.800)}Q${G(2.500,2.400)} ${G(5,1.200)}`:N==='Flamingo'?'M0 0':f==='d'?`M${F(be-1)} ${F(by+1.500)}Q${F(be+bl*.5)} ${F(by+3.200)} ${F(be+bl)} ${F(by+2.800)}`:`M${F(be-1)} ${F(by+.5)}L${F(be+bl*.92)} ${F(by+1)}`;
  s+=lijn(sl,lum(i)<.25?lt(i,.35):ondr,.55,.9);
- if(f==='b'&&!/gier/i.test(N))s+=pad(`M${F(be-1)} ${F(by-3.800)}q3-.6 3.500 .5q-.2 3-.8 5q-1.500 .6-2.700 .4Z`,'#eb3');
+ if(f==='b'&&!/gier/i.test(N))s+=pad(`M${G(-1.300,-3.900)}Q${G(2,-4.400)} ${G(2.400,-3.300)}Q${G(2.300,0)} ${G(1.600,1.800)}Q${G(0,2.400)} ${G(-1.300,2)}Z`,'#eb3');
+ if(f==='s'&&/^Lanius/.test(sp.s||''))s+=pad(`M${F(be+bl*.8)} ${F(by-bh*.2)}Q${F(be+bl+1)} ${F(by)} ${F(be+bl+.3)} ${F(by+2.800)}L${F(be+bl*.72)} ${F(by+1)}Z`,i);if(N==='Flamingo')s+=pad(`M${F(be+8.5)} ${F(by+.5)}L${F(be+11)} ${F(by+4)}L${F(be+9)} ${F(by+14)}Q${F(be+6)} ${F(by+12)} ${F(be+4.700)} ${F(by+8.500)}Z`,'#222');
+ if(N==='Eider'||N==='Brileider')s=s.slice(0,s.lastIndexOf('<path d="'+bk))+pad(`M${xy(H(.1,.98))}Q${xy(H(.75,.75))} ${F(be+(N==='Eider'?5:7.500))} ${F(by-1.800)}L${F(be-1)} ${F(by+2)}L${xy(H(.3,.2))}Z`,N==='Eider'?c:h)+s.slice(s.lastIndexOf('<path d="'+bk));
+ if(N==='Brileider')s+=pad(`M${xy(H(.1,.98))}Q${xy(H(.75,.75))} ${F(be+6.500)} ${F(by-1.400)}Q${F(be+2)} ${F(by+1)} ${F(be-2)} ${F(by+1.500)}Z`,h)+el(H(.3,.14),hr*.47,hr*.44,'#222')+el(H(.3,.14),hr*.4,hr*.37,'#fff');
+ if(N==='Koningseider')s+=el([be+.6,by-3.6],5,4.9,'#222',-30)+el([be+.9,by-3.4],4.300,4.200,'#f9a13a',-30)+pad(`M${F(be-1)} ${F(by-1.500)}h6l-1 2.500h-5Z`,i);
+ if(N==='Brilzee-eend')s+=el([be+2.500,by+.8],2.600,2.700,'#fff')+el([be+1.600,by+.6],1.400,1.500,'#222');
+ if(N==='Grote Zee-eend')s+=pad(`M${F(be-1.5)} ${F(by-3.400)}Q${F(be+2)} ${F(by-5.500)} ${F(be+4.500)} ${F(by-1)}Q${F(be+1)} ${F(by+1)} ${F(be-1.5)} ${F(by+2.800)}Z`,'#222');
  if(basis)s+=`<g clip-path="url(#b)">${pad(`M${F(be-3)} ${F(by-12)}h${F(3+bl*(/^(Toendra|Taiga- of)/.test(N)?.36:N==='Ringsnaveleend'?.1:N==='Kleine Zwaan'?.6:.42))}v24h-${F(bl)}Z`,basis)}</g>`;
- if(N==='Ringsnavelmeeuw')s+=lijn(`M${F(be+bl*.68)} ${F(by-bh*.15)}l.2 ${F(bh*.5)}`,'#222',1.700);else if(punt)s+=f==='m'&&N!=='Audouins Meeuw'?el([be+bl*.7,by+bh*.28],1.1,.9,punt):pad(`M${F(be+bl*.62)} ${F(by-bh*.22)}L${F(be+bl)} ${F(by+1)}L${F(be+bl*.62)} ${F(by+bh*.36)}Z`,punt);
- if(!cv&&f!=='b'&&bl>7)s+=el([be+2.2,by-bh*.14],.7,.35,dk(i,.5));
+ if(N==='Ringsnavelmeeuw')s+=lijn(`M${F(be+bl*.68)} ${F(by-bh*.15)}l.2 ${F(bh*.5)}`,'#222',1.700);else if(punt)s+=f==='m'&&N!=='Audouins Meeuw'?el([be+bl*.7,by+bh*.28],1.1,.9,punt):`<g clip-path="url(#b)">${pad(`M${F(be+bl*(f==='d'?.84:.62))} ${F(by-15)}h40v30h-40Z`,punt)}</g>`;
+ if(!cv&&f!=='b'&&bl>7)s+=el(/eider$|^Eider/.test(N)&&N!=='Stellers Eider'?[be+5.5,by+1]:[be+2.2,by-bh*.14],.7,.35,dk(i,.5));
  if(N==='Knobbelzwaan'||N==='Zwaan onbekend')s+=el([be+.3,by-3],2.1,1.9,'#222');if(N==='Meerkoet')s+=el(H(.82,.42),2.5,3.4,'#fff',-25);if(N==='Waterhoen')s+=el(H(.82,.42),2.2,3,'#d22',-25)+lijn(`M${xy(B(-.55,-.3))}L${xy(B(.35,-.42))}`,'#fff',1.2);
  if(/^(Knobbelz|Zwaan onb)/.test(N))s+=pad(`M${xy(H(1.02,.32))}L${xy(H(.38,.16))}L${xy(H(1,-.28))}Z`,'#222');
- s+=oogje(H(.32,.14),f==='b'?2:hr>10?1.9:1.6,lum(c&&lum(c)<.3&&f!=='p'?c:h)<.45||m&&lum(m)<.3);
+ s+=oogje(f==='l'&&/snip|Bokje/.test(N)?H(.05,.34):H(.32,.14),f==='b'?hr*.185:/^(Griel|Nachtz)/.test(N)?hr*.2:'pqt'.includes(f)||/^(Erithacus|Muscicapa|Ficedula)/.test(sp.s||'')?hr*.17:'hygzm'.includes(f)?hr*.165:hr*.155,lum(c&&lum(c)<.3&&f!=='p'?c:h)<.45||m&&lum(m)<.3);
  if(N==='Zwarte Zee-eend')s+=el([be+1,by-3],2,1.700,'#222')+pad(`M${F(be+2)} ${F(by-1.5)}Q${F(be+6)} ${F(by+.2)} ${F(be+9)} ${F(by+.6)}L${F(be+8)} ${F(by+2)}L${F(be+2)} ${F(by+1)}Z`,'#fb2');
  if(N==='Amerikaanse Zee-eend')s+=el([be+2.5,by-2.5],3.800,2.800,'#fa2')+pad(`M${F(be+bl*.55)} ${F(by+.4)}L${F(be+bl+.6)} ${F(by+1.5)}V${F(by+4)}L${F(be+bl*.5)} ${F(by+4.4)}Z`,'#222');
- if(/^(Zomer|Oosterse T)/.test(N))s+=[0,1,2].map(i=>lijn(`M${xy(H(-.75+i*.28,-1.02-i*.1))}l1.500 3`,'#222',1)+lijn(`M${xy(H(-.61+i*.28,-1.06-i*.1))}l1.500 3`,'#fff',.8)).join('');
+ if(/^(Zomertortel|Oosterse T)/.test(N))s+=[0,1,2].map(i=>lijn(`M${xy(H(-.75+i*.28,-1.02-i*.1))}l1.500 3`,'#222',1)+lijn(`M${xy(H(-.61+i*.28,-1.06-i*.1))}l1.500 3`,'#fff',.8)).join('');
  if(N==='Grijskopspecht')s+=lijn(`M${xy(H(.9,-.1))}L${xy(H(.45,.12))}M${xy(H(.85,-.35))}L${xy(H(.2,-.7))}`,'#222',1);if(N==='Groene Specht')s+=lijn(`M${xy(H(.6,-.5))}L${xy(H(.15,-.72))}`,'#c22',1.300);
  if(N==='Glanskop')s+=el([be+1,by-1],.8,.6,'#fff');
  if(N==='Alk')s+=lijn(`M${F(be+bl*.5)} ${F(by-bh*.3)}l.6 ${F(bh*.65)}M${F(be)} ${F(by-.8)}L${xy(H(.5,.4))}`,'#fff',.8);if(N==='Kortbekzeekoet')s+=lijn(`M${F(be-1)} ${F(by+.4)}h6`,'#fff',.9);
@@ -1497,12 +1752,16 @@ function draw(sp){
  if(N==='Siberische Boompieper')s+=el(H(-.62,.3),1.300,1,'#ffd')+el(H(-.66,-.02),1.200,1,'#432');
  if(N==='Kleine Zilverreiger')s+=lijn(`M${F(B(.22,0)[0]+1.5)} 85.500l6 1.300M${F(B(-.02,0)[0]+1.5)} 85.500l6 1.300`,'#ec2',2);
  // Passend maken in het vak
- const xs=[sb[0]+st[0]*Lt-2,B(vt,.1)[0]-1,H(t?-2.6:-1,0)[0]],x0=Math.min(...xs),x1=be+Math.max(bl,f==='b'?8:0)+2,y0=hy-hr*(t?1.9:1.15)-2,K=Math.min(112/(x1-x0),82/(86-y0),1.22)*(pal.A||10)/10,dx=60-(x0+x1)/2*K,dy=86-86*K;
- let voor='',na='',tk='';
- if(boom)voor=`<path d="M82-90H98L92 180H77Z" fill="#7d5f42"/>`+lijn('M86-60L82 150M92-60L87 150','#5c4430',1,.7)+lijn('M84 20l3 9M90 50l-2 10M83 64l2 8','#a5835f',1);
- else if(zit)tk=tak(dy+80*K);else if(!sw)voor=`<ellipse cx="${F(X+4)}" cy="87.500" rx="${F(rx*.8)}" ry="1.800" fill="#234" opacity=".18"/>`;
- if(sw)na=pad('M-90 70q7.500-4 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0V190H-90Z','#4f9fc0')+lijn('M8 77q6-2.500 12 0t12 0M50 80q6-2.500 12 0t12 0M84 76q5-2 10 0t10 0M26 85q6-2 12 0M92 85q6-2 12 0','#bfe3f0',.9,.8)+el([X+4,72],rx*.75,1.6,'#fff',0,.25);
- return SVG(tk+`<g transform="translate(${F(dx)} ${F(dy)}) scale(${Math.round(K*1000)/1000})">${voor}${s}${na}</g>`,clip('s',lijf)+clip('v',vl)+(basis?clip('b',bk):''))
+ const tp=sp1(Lt,0),xs=[tp[0]-2,sp1(Lt,-th)[0]-1,B(vt,.1)[0]-1,H(t?-2.6:-1,0)[0]],x0=Math.min(...xs),x1=Math.max(boom?stam+10:0,be+(f==='b'?8*bk0:bl)+2,schuin?B(1.3,-1)[0]:0),y0=Math.min(hy-hr*(t?N==='Hop'?2.7:1.9:1.15)-2,tp[1]-th-1),onder='tro'.includes(plek)?86+(Math.max(86,tp[1]+th*.8+1,B(vt,.1)[1]+1)-86)*.8:86,K=Math.min(112/(x1-x0),82/(onder-y0),1.25)*(pal.A||10)/10,dx=60-(x0+x1)/2*K,dy=(onder>86?88:86)-onder*K;
+ let voor='',erop='',achter='';const gy=dy+86*K,fx0=dx+(B(lp,-.7)[0]+2)*K;
+ if(boom)voor=`<path d="M${F(stam)}-90H${F(stam+18)}L${F(stam+13)} 180H${F(stam-5)}Z" fill="#7d5f42"/>`+lijn(`M${F(stam+4)}-60L${F(stam)} 150M${F(stam+10)}-60L${F(stam+6)} 150`,'#5c4430',1,.7)+lijn(`M${F(stam+2)} 20l3 9M${F(stam+9)} 50l-2 10M${F(stam+1)} 64l2 8`,'#a5835f',1);
+ else if(schuin){const p=B(-4,-1.06-been/ry),q=B(4,-1.06-been/ry),m=[-sn*17,cs*17];voor=pad(`M${xy(p)}L${xy(q)}L${xy([q[0]+m[0],q[1]+m[1]])}L${xy([p[0]+m[0],p[1]+m[1]])}Z`,'#7d5f42')+lijn(`M${xy([p[0]+m[0]*.35,p[1]+m[1]*.35])}L${xy([q[0]+m[0]*.3,q[1]+m[1]*.3])}M${xy([p[0]+m[0]*.7,p[1]+m[1]*.7])}L${xy([q[0]+m[0]*.72,q[1]+m[1]*.72])}`,'#5c4430',1,.7)}
+ else if(plek==='r'){const x=fx0,R=(a,w,c)=>lijn(`M${F(x+a)} 92Q${F(x+a+1)} 50 ${F(x+a+4)}-4`,c,w);achter=R(-26,1.5,'#b9a566')+R(-9,1.300,'#a9b56a')+R(22,1.500,'#b9a566')+R(0,2.300,'#9c8a4e')+pad(`M${F(x+1)} ${F(gy-2)}Q${F(x+14)} ${F(gy-18)} ${F(x+34)} ${F(gy-16)}Q${F(x+16)} ${F(gy-12)} ${F(x+1)} ${F(gy+2)}Z`,'#8ea64f')+pad(`M${F(x-25)} 70Q${F(x-38)} 58 ${F(x-52)} 62Q${F(x-38)} 64 ${F(x-25)} 75Z`,'#a5b364')}
+ else if(zit)achter=tak(dy+80*K);
+ else if(plek==='o')achter=pad(`M${F(fx0-34)} 92Q${F(fx0-30)} ${F(gy+1)} ${F(fx0-14)} ${F(gy+.8)}L${F(fx0+13)} ${F(gy)}Q${F(fx0+28)} ${F(gy+1)} ${F(fx0+34)} 92Z`,'#8d9196')+lijn(`M${F(fx0-20)} ${F(gy+2)}L${F(fx0+12)} ${F(gy+1.200)}`,'#b9bdc0',1.200,.8);
+ else if(!sw){achter=pad('M-2 86.300Q30 84.600 60 85.600T122 85V92H-2Z',plek==='s'?'#dcc79c':'#86a757')+(plek==='s'?[[12,88],[31,87.300],[88,88],[104,87],[69,88.600]].map(([x,y])=>el([x,y],1.100,.6,'#b59f74')).join(''):[6,15,27,90,101,112].map((x,i)=>lijn(`M${x} 87q-.6-${4+i%3} -2.200-${6+i%2*2}M${x+1} 87q.3-${4+i%2} .8-${7+i%3}M${x+2} 87q.8-3 2.600-5`,i%2?'#6f9145':'#98b866',.9)).join(''))+`<ellipse cx="${F(fx0+2)}" cy="87" rx="${F(15*K)}" ry="1.200" fill="#234" opacity=".18"/>`}
+ if(sw)erop=pad('M-90 70q7.500-4 15 0t15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0 15 0V190H-90Z','#4f9fc0')+lijn('M8 77q6-2.500 12 0t12 0M50 80q6-2.500 12 0t12 0M84 76q5-2 10 0t10 0M26 85q6-2 12 0M92 85q6-2 12 0','#bfe3f0',.9,.8)+el([X+4,72],rx*.75,1.6,'#fff',0,.25);
+ return SVG(achter+`<g transform="translate(${F(dx)} ${F(dy)}) scale(${Math.round(K*1000)/1000})">${voor}${s}${erop}</g>`,clip('s',lijf)+clip('v',vl)+(basis||punt?clip('b',bk):''))
 }
 const svgCache={};
 // Als afbeelding, zodat een donkere modus van de browser of een extensie de kleuren niet kan omdraaien
