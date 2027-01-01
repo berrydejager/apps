@@ -165,6 +165,7 @@ a{color:inherit}
 <dialog id="dSpraak" aria-labelledby="sK"><div class="bar" style="padding:16px 16px 4px"><h2 id="sK">Inspreken</h2><button id="sHelp" style="margin-left:auto;min-height:44px;padding:0 10px;text-decoration:underline;font-weight:700">Uitleg</button><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
 <div class="db"><button class="mbtn" id="sMic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="sMicT">Start</span></button><p class="note" id="sHint" role="status"></p>
 <div id="sR" aria-live="polite"></div>
+<div id="sLeer" hidden><label><span id="lT"></span><input id="lZ" type="text" autocomplete="off" autocapitalize="off" placeholder="Typ de juiste vogel"></label><div class="chips" id="lK" style="margin-top:8px"></div></div>
 <div id="sTw"><label>Wat je zei<textarea id="sT" rows="2" autocomplete="off" placeholder="Drie houtduiven over, twee merels en een zanglijster zingend"></textarea></label></div>
 <div class="lrow"><button class="lp" id="sP"></button><button class="loc" data-loc="nu" aria-label="Gebruik mijn huidige locatie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
 <label class="check"><input type="checkbox" id="sD">Direct opslaan na elke vogel</label></div>
@@ -193,7 +194,7 @@ a{color:inherit}
 <p class="h" style="margin:14px 0 6px">Per toestel</p>
 <ul><li><b>Android, Chrome:</b> luistert door. Je kunt bij elke vogel een piepje horen.</li>
 <li><b>iPhone, Safari:</b> vraagt soms om voor de volgende vogel opnieuw te tikken.</li>
-<li><b>Andere browsers:</b> luistert de app niet, gebruik dan de microfoon van je toetsenbord. Gesproken opdrachten zoals “nee” en “stop” werken dan niet.</li><li>Tik je opnieuw op de microfoon, dan begint het tekstvak leeg. Wat al is opgeslagen blijft eronder staan.</li></ul></div></details>
+<li><b>Andere browsers:</b> luistert de app niet, gebruik dan de microfoon van je toetsenbord. Gesproken opdrachten zoals “nee” en “stop” werken dan niet.</li><li>Verstaat je telefoon een naam verkeerd, zoals “olijf” in plaats van “duif”? Kies dan de juiste vogel onder de melding. De app onthoudt dat woord. Vergeten kan bij de instellingen.</li><li>Een woord dat de app niet kent, verdwijnt zodra je de volgende vogel zegt.</li><li>Tik je opnieuw op de microfoon, dan begint het tekstvak leeg. Wat al is opgeslagen blijft eronder staan.</li></ul></div></details>
 <details id="hPlek"><summary>Plek en tijd</summary><div><ul>
 <li>Het richtkruis volgt je GPS, ook als je doorloopt. Geef je browser daarvoor toestemming.</li>
 <li>Een vaste plek bewaar je met een naam en coördinaten uit Google Maps.</li>
@@ -1717,14 +1718,16 @@ let toastT;function toast(t,undo,lab='Ongedaan'){$('toast').lastChild.textConten
 const EXACT={},kort=w=>stem(w.replace(/tjes?$/,'')),kort2=w=>stem(w.replace(/jes?$/,''));
 for(const x of SP)EXACT[x.st]??=x;for(const x of SP){if(/^\S+ (\(.*\) )?onbekend$/.test(x.n)){const k=x.ws[0],e=EXACT[stem(k)];if(!e||(e.vaag&&x.n.includes('/')))EXACT[stem(k)]=x}}
 for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','vlaamse gaai':'Gaai',gaaien:'Gaai',kou:'Kauw',kouw:'Kauw',kouwen:'Kauw',kauwen:'Kauw',fink:'Vink',finken:'Vink','tsjif tsjaf':'Tjiftjaf','chif chaf':'Tjiftjaf','tjif tjaf':'Tjiftjaf',sijsje:'Sijs','canadese gans':'Grote Canadese Gans',kerkuiltje:'Kerkuil',goudhaantje:'Goudhaan',vuurgoudhaantje:'Vuurgoudhaan',spreuw:'Spreeuw',spreuwen:'Spreeuw',meeuwtje:'Kokmeeuw',dodaarzen:'Dodaars',baardmannetje:'Baardman',baardmannetjes:'Baardman',baardmees:'Baardman',baardmezen:'Baardman'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
-const GOK={};for(const[a,b]of Object.entries({zilverreiger:'Grote Zilverreiger',tortel:'Turkse Tortel',karekiet:'Kleine Karekiet',gors:'Rietgors',plevier:'Kleine Plevier',stern:'Visdief',lijster:'Zanglijster',kiekendief:'Bruine Kiekendief',klapekster:'Klapekster',wouw:'Rode Wouw',kwikstaart:'Witte Kwikstaart',pieper:'Graspieper',leeuwerik:'Veldleeuwerik',roodstaart:'Zwarte Roodstaart'}))if(BN[b]&&!EXACT[stem(a)])GOK[stem(a)]=BN[b];
+const GOK={};for(const[a,b]of Object.entries({zilverreiger:'Grote Zilverreiger',tortel:'Turkse Tortel',karekiet:'Kleine Karekiet',gors:'Rietgors',plevier:'Kleine Plevier',stern:'Visdief',lijster:'Zanglijster',kiekendief:'Bruine Kiekendief',klapekster:'Klapekster',wouw:'Rode Wouw',kwikstaart:'Witte Kwikstaart',pieper:'Graspieper',leeuwerik:'Veldleeuwerik',roodstaart:'Zwarte Roodstaart',olijf:'Houtduif'}))if(BN[b]&&!EXACT[stem(a)])GOK[stem(a)]=BN[b];
+// Woorden die de spraakherkenning verkeerd verstaat en die de gebruiker zelf aan een vogel koppelde
+let leer=store.get('leer',{});const geleerd=k=>leer[k]&&BN[leer[k].n];
 const KOMMA=SP.filter(x=>x.n.includes(',')).map(x=>x.n.toLowerCase());
 const STOP=new Set('en de het een ik zag hoorde heb daar hier nog ook met van op in er is was zijn waren ca circa ongeveer naar dan die dat deze stuk stuks of te maar toen weer net man mannetje mannetjes vrouw vrouwtje vrouwtjes juv juveniel juveniele ad adult adulte misschien onzeker gezien gehoord boven langs wat paar'.split(' '));
 const isSt=w=>STOP.has(w)||!!getal(w)||w in ACTW;
 function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
 const FUZ=SP.filter(x=>!x.vaag&&x.z<4),fuzC={};
 function lijkt(k){if(k.length<6)return null;if(k in fuzC)return fuzC[k];const m=k.length>=9?2:1;let best=null,d=m+1;for(const x of FUZ){const l=lev(k,x.st,m);if(l<d){d=l;best=x}}return fuzC[k]=best}
-function vogelBij(w,i){for(let n=Math.min(6,w.length-i);n;n--){const p=w.slice(i,i+n);if(n===1&&isSt(p[0]))continue;const x=EXACT[p.map(stem).join('')]||EXACT[p.map(kort).join('')]||EXACT[p.map(kort2).join('')]||EXACT[p.map(w=>stem(w.replace(/([^s])s$/,'$1'))).join('')];if(x)return{x,n}}
+function vogelBij(w,i){for(let n=Math.min(6,w.length-i);n;n--){const p=w.slice(i,i+n);if(n===1&&isSt(p[0]))continue;const x=geleerd(p.map(stem).join(''))||EXACT[p.map(stem).join('')]||EXACT[p.map(kort).join('')]||EXACT[p.map(kort2).join('')]||EXACT[p.map(w=>stem(w.replace(/([^s])s$/,'$1'))).join('')];if(x)return{x,n}}
  if(!isSt(w[i]))for(let n=Math.min(3,w.length-i);n;n--){const p=w.slice(i,i+n);if(p.some(isSt))continue;const x=(n===1&&GOK[stem(p[0])])||lijkt(p.map(stem).join(''));if(x)return{x,n,f:1}}return null}
 function ontleed(tekst){const uit=[],rest=[];let c=null;const SX=/^(man|vrouw)(netjes?|tjes?)?$/,sluit=()=>{if(c?.x){const i=c.w.findIndex(a=>SX.test(a)),z=i<0?'':c.w[i][0],j=i<0?-1:c.w.findIndex((a,n)=>n>i&&SX.test(a)&&a[0]!==z);
   if(j>0){const over=c.w.slice(j+1);for(const d of[[...c.w.slice(0,i+1),...over],c.w.slice(i+1)])uit.push({s:c.x,p:parse(d.join(' ')),f:c.f})}else uit.push({s:c.x,p:parse(c.w.join(' ')),f:c.f})}c=null};
@@ -1750,12 +1753,18 @@ function micUI(t){$('dSpraak').classList.toggle('tb',!spraakKan);$('sMic').class
 // Scherm aan houden tijdens het luisteren
 async function wakker(aan){try{if(aan&&!slot&&navigator.wakeLock){slot=await navigator.wakeLock.request('screen');if(!luister){slot.release();slot=null}}else if(!aan&&slot){slot.release();slot=null}}catch{slot=null}}
 // Plakt een nieuwe zin achter de tekst; een half verstane naam ("grote bonte" ... "specht") wordt aaneengeschreven
-let halfOpen=false;
-function plak(t){return vast0+(vast0?(halfOpen?' ':/[\s,]$/.test(vast0)?'':', '):'')+t}
-function lees1(){const{uit,rest}=ontleed($('sT').value);rij0=uit.map((x,i)=>({...x,k:i+x.s.n}));return rest}
+let halfOpen=false,voor='';
+const NAAMW=new Set(SP.flatMap(x=>norm(x.n).split(' ')));
+// Een niet-herkende uitspraak vervalt bij de volgende, behalve als die twee samen een naam vormen
+function half(t){if(!halfOpen||!t)return;const h=vast0.slice(voor.length).replace(/^[\s,]+/,''),hr=ontleed(h).rest;
+ if(!ontleed(t).uit.length&&hr.every(w=>NAAMW.has(w)))return;
+ if(ontleed(h+' '+t).rest.some(w=>hr.includes(w)))return true}
+function plak(t){if(half(t))return voor+(voor?(/[\s,]$/.test(voor)?'':', '):'')+t;return vast0+(vast0?(halfOpen?' ':/[\s,]$/.test(vast0)?'':', '):'')+t}
+// Het aantal uit een niet-herkende uitspraak ("twee olijven") hoort niet bij de vogel ervoor
+function lees1(){let v=$('sT').value,r0=null;if(halfOpen&&v===vast0){const h=vast0.slice(voor.length);if(norm(h).split(' ').some(getal)){r0=ontleed(h).rest;v=voor}}const{uit,rest:r1}=ontleed(v),rest=r0||r1;rij0=uit.map((x,i)=>({...x,k:i+x.s.n}));return rest}
 const velden=p=>({c:p.c||1,act:p.act||'ter plaatse',met:p.met||'gezien',sex:p.sex||'U',ls:p.ls||'',cm:p.cm||'exact aantal',q:p.q?1:0,note:p.note||''});
 // Houdt de opgeslagen waarnemingen gelijk aan wat er in de tekst staat
-function sync(){const rest=lees1();if(!set.direct){toonS(rest);return}
+function sync(nu){let rest=lees1();if(nu)rest=rest.filter(w=>nu.includes(w));if(!set.direct){toonS(rest);return}
  const P=[],wil=new Set();let nw=null,gewijzigd=null;
  for(const x of rij0){if(weg.has(x.k)||(x.f&&!goed.has(x.k)))continue;wil.add(x.k);const sig=JSON.stringify(x.p),l=live.get(x.k);
   if(!l){const o=nieuw(x.s,x.p);live.set(x.k,{id:o.id,sig});P.push(o);nw=o}
@@ -1765,14 +1774,25 @@ function sync(){const rest=lees1();if(!set.direct){toonS(rest);return}
  const twijfel=zichtbaar().filter(x=>x.f&&!goed.has(x.k)).pop(),L=nw||gewijzigd;
  if(L){teller+=nw?1:0;sHint(`✓ ${L.c} ${L.n} ${nw?'opgeslagen':'aangepast'}${L.p||L.wg?'':', nog zonder plek'}`,true);try{navigator.vibrate?.(40)}catch{}}
  else if(twijfel)sHint(`Bedoel je ${twijfel.s.n}? Zeg “ja” of tik op Ja.`);return L||twijfel}
+// Vraagt welke vogel bedoeld was en onthoudt dat woord
+let leerW='';
+function leerUi(w=''){leerW=w;$('sLeer').hidden=!w;$('lZ').value='';$('lK').innerHTML='';if(w)$('lT').textContent=`Zei je geen “${w}”? Kies de vogel, dan onthoudt de app het.`}
+function kern(t){const w=norm(t).split(/\s+/);while(w.length&&isSt(w[0]))w.shift();while(w.length&&isSt(w.at(-1)))w.pop();return w.length<5&&!w.some(isSt)?w.join(' '):''}
+$('lZ').onfocus=()=>{if(luister){spoelStil();afbreken();micUI('')}};
+$('lZ').oninput=()=>{$('lK').innerHTML=zoek(norm($('lZ').value)).slice(0,5).map(x=>`<button class="chip" data-l="${esc(x.n)}">${esc(x.n)}</button>`).join('')};
+$('lZ').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('lK').querySelector('button')?.click()}};
+$('lK').onclick=e=>{const b=e.target.closest('button');if(!b||!leerW)return;const w=leerW,n=b.dataset.l;leer[w.split(' ').map(stem).join('')]={w,n};store.set('leer',leer);leerUi();halfOpen=false;$('lZ').blur();sync();if(!set.direct)sHint(`“${w}” is voortaan ${n}.`,true);else sHint($('sHint').textContent+`. “${w}” is voortaan ${n}.`,true)};
 // Eén uitgesproken zin verwerken, ook korte opdrachten
-function zin(t){t=t.trim();$('sT').value=vast0;if(!t)return;const k=norm(t);
- if(/^(stop|stoppen|klaar|einde)$/.test(k)){stopS();sHint('Gestopt.');return}
+function zin(t){t=t.trim();$('sT').value=vast0;if(!t)return;const k=norm(t);leerUi();
+ if(/^(stop|stoppen|klaar|einde)$/.test(k)){stopS();sHint('Gestopt.');if(!set.direct)toonS(lees1());return}
  if(/^(ja|ja hoor|klopt|goed)$/.test(k)){const x=zichtbaar().filter(x=>x.f&&!goed.has(x.k)).pop();if(x){goed.add(x.k);sync()}return}
  const m=k.match(/^(nee|ongedaan|ongedaan maken|maak ongedaan|verwijder|verwijderen|wis|wis laatste|verwijder laatste)(?: |$)(.*)$/);
  if(m){const x=zichtbaar().pop();if(x){weg.add(x.k);sync();sHint(`${x.s.n} verwijderd`)}else{const id=eerder.filter(leeft).pop();if(id){const o=items[id];del(o);toonS();sHint(`${o.n} verwijderd`)}}t=t.replace(/^\s*\S+[\s,]*/,'');if(m[1]!=='nee'||!m[2])return}
- const een=ontleed(t);vast0=plak(t);halfOpen=!een.uit.length&&een.rest.length>0;$('sT').value=vast0;
- if(!sync()&&!een.uit.length)sHint(een.rest.length?`Niet verstaan: “${t}”. Zeg het nog eens.`:`${t}…`)}
+ const een=ontleed(t);
+ for(const x of zichtbaar())if(x.f&&!goed.has(x.k)&&een.uit.some(u=>!u.f&&u.s===x.s))weg.add(x.k);
+ if(half(t))vast0=voor;else if(!halfOpen)voor=vast0;const nv=plak(t);if(half(t))halfOpen=false;vast0=nv;halfOpen=!een.uit.length&&een.rest.length>0;$('sT').value=vast0;
+ if(!sync(een.rest)&&!een.uit.length)sHint(een.rest.length?`Niet verstaan: “${t}”. Zeg het nog eens.`:`${t}…`);
+ if(een.uit.length?een.uit.length===1&&een.uit[0].f:een.rest.length)leerUi(kern(t))}
 // Kies uit de alternatieven van de browser de zin met de meeste herkende vogels
 function beste(res){let t='';for(const x of res){let b=x[0].transcript,bs=-99;for(let i=0;i<Math.min(x.length||1,5);i++){const a=x[i]?.transcript;if(!a)continue;const o=ontleed(a),v=o.uit.reduce((n,u)=>n+(u.f?1:3),0)-o.rest.length-i*.1;if(v>bs){bs=v;b=a}}
   b=b.trim();t=t&&b.toLowerCase().startsWith(t.toLowerCase())?b:(t+' '+b).trim()}return t}
@@ -1798,15 +1818,15 @@ function stopS(){if(dict&&luister){dict.stop().catch(()=>{});return}if(rec){luis
 function afbreken(){if(rec){const x=rec;rec=null;luister=false;wakker(0);try{x.abort()}catch{}}else if(luister)stopS()}
 // Opnieuw op de microfoon tikken begint met een leeg tekstvak; wat al is opgeslagen blijft eronder staan
 let eerder=[];const leeft=id=>items[id]&&!items[id].x;
-function ronde(){spoel();for(const l of live.values())if(leeft(l.id))eerder.push(l.id);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];toonS()}
-function startS(){if(luister)return stopS();if(set.direct)ronde();stil=0;
+function ronde(){spoel();for(const l of live.values())if(leeft(l.id))eerder.push(l.id);vast0=voor=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];leerUi();toonS()}
+function startS(){if(luister)return stopS();if(set.direct)ronde();else if(halfOpen){vast0=voor;halfOpen=false;$('sT').value=vast0;toonS(lees1())}stil=0;
  if(dict&&spraakKan){luister=true;wakker(1);micUI('');dict.start({language:'nl'}).catch(x=>{luister=false;wakker(0);if(x?.code==='unavailable')spraakKan=false;micUI(x?.code==='not_granted'?'De microfoon staat uit voor deze app. Gebruik de microfoon op je toetsenbord.':x?.code==='stopped'?undefined:'Luisteren lukt nu niet. Gebruik de microfoon op je toetsenbord.')});return}
  if(Rec&&spraakKan){luister=true;gelukt=false;wakker(1);micUI('');try{webStart()}catch{luister=false;spraakKan=false;micUI('')}return}
  micUI('');$('sT').focus()}
 function toonS(rest=[]){const L=zichtbaar();
  $('sR').innerHTML=[...L].reverse().map(x=>{const l=live.get(x.k),o=l&&items[l.id],p=o&&!o.x?o:velden(x.p),open=x.f&&!goed.has(x.k);if(o?.x)return'';return`<div class="srow">${pic(x.s)}<button class="wat"${o?` data-e="${esc(o.id)}"`:''}><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[o?.t,p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm==='schatting'?'geschat':''].filter(Boolean).map(esc).join(', ')}${p.q?' <span class="bad">onzeker</span>':''}</span>${open?'<span class="bad">Klopt deze vogel?</span>':''}</button><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} ${o?'verwijderen':'weglaten'}" style="font-size:24px">×</button>${open&&set.direct?`<button class="ja" data-j="${esc(x.k)}" style="grid-column:1/-1;margin:0 0 4px">Ja, sla ${esc(x.s.n)} op</button>`:''}</div>`}).join('')+[...eerder].reverse().filter(leeft).map(id=>{const o=items[id];return`<div class="srow">${pic(BY[o.s]||{n:o.n,s:o.s,f:'s'})}<button class="wat" data-e="${esc(id)}"><b>${esc(o.c)} ${esc(o.n)}</b><span class="note" style="display:block">${[o.t,o.act==='baltsend / zingend'?'zingend':o.act,o.met].filter(Boolean).map(esc).join(', ')}</span></button><button class="icon" data-v="${esc(id)}" aria-label="${esc(o.n)} verwijderen" style="font-size:24px">×</button></div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
  if(!set.direct){$('sOk').disabled=!L.length;$('sOk').textContent=L.length>1?`Voeg ${L.length} toe`:'Voeg toe'}else $('sOk').disabled=false;haalFotos()}
-function wisS(){clearTimeout(dT);clearTimeout(sT0);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];eerder=[];teller=0;toonS()}
+function wisS(){clearTimeout(dT);clearTimeout(sT0);vast0=voor=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];eerder=[];teller=0;leerUi();toonS()}
 $('mic').onclick=()=>{wisS();$('dSpraak').showModal();micUI('');startS()};
 $('sMic').onclick=startS;
 $('sT').oninput=()=>{if(luister){spoelStil();afbreken();micUI()}clearTimeout(sT0);if(set.direct)sT0=setTimeout(()=>{vast0=$('sT').value;halfOpen=false;sync()},1500);else{vast0=$('sT').value;halfOpen=false;toonS(lees1())}};
@@ -1880,6 +1900,7 @@ $('tijdBtn').onclick=tijdDlg;
 $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
 function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
  <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon het tabblad Exoten, met onder andere Nijlgans en Halsbandparkiet</label>
+ ${Object.keys(leer).length?`<div><p class="h">Geleerde woorden</p>${Object.entries(leer).map(([k,x])=>`<div style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0">“${esc(x.w)}” is <b>${esc(x.n)}</b></span><button class="icon" data-vg="${esc(k)}" aria-label="Vergeet ${esc(x.w)}" style="font-size:24px">×</button></div>`).join('')}</div>`:''}
  <p class="note">${SP.length} vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
 $('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
 function hulp(deel){for(const d of $('dHelp').querySelectorAll('details'))d.open=d.id===deel;$('dHelp').showModal();$('dHelp').scrollTop=0;if(deel!=='hStart')$(deel).scrollIntoView({block:'start'})}
@@ -1889,7 +1910,7 @@ $('sHelp').onclick=()=>{spoel();afbreken();micUI();hulp('hStem')};
 $('dHelp').onclick=e=>{if(e.target===$('dHelp')||e.target.closest('[data-x]'))$('dHelp').close()};
 $('gear').onclick=instDlg;
 $('picS').onchange=e=>{set.pic=e.target.checked?'foto':'teken';fotoMis=false;saveSet();const y=scrollY;render();scrollTo(0,y);if(inClaude&&e.target.checked)toast('Binnen Claude zie je alleen je eigen foto’s. Op GitHub Pages komen ze van Wikipedia.')};
-$('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
+$('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.vg){delete leer[b.dataset.vg];store.set('leer',leer);instDlg()}if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
 $('dInst').onchange=e=>{if(e.target.id==='iE'){set.exo=e.target.checked;saveSet();render()}};
 
 // ---------- Lijst
