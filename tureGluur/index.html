@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>tureGluur</title>
+<meta name="claude:search" content="Een vriendenlijst voor gebruikers van waarneming.nl. Voeg een vriend toe met een profiellink of gebruikersnummer, open het profiel of de waarnemingen met één tik en houd soortenaantallen, mooie vondsten en notities bij. Blauwgroen en oranje, met een getekende tureluur die door een verrekijker kijkt. Ook wel: vogelvrienden, natuurvrienden volgen.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#006062">
+<meta name="apple-mobile-web-app-title" content="tureGluur">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04211f);--ink:light-dark(#08302f,#e4f5f2);--soft:light-dark(#466665,#9cc0bb);--line:light-dark(#c4dcd9,#1f4a46);--pan:light-dark(#e3f4f1,#0a302d);--teal:light-dark(#00696b,#64d3c8);--on:light-dark(#fff,#04211f);--acc:light-dark(#bd4200,#ff9355)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;overflow-wrap:anywhere}p{margin:0}
+.w{max-width:1100px;margin:auto;padding-inline:16px}
+button,.b{font:600 16px/1.2 Figtree,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--teal);background:none;color:var(--teal);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.p{background:var(--teal);color:var(--on)}
+input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--soft);border-radius:10px;background:var(--bg);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px}label input,label textarea,label select{margin-top:4px;font-weight:400}
+.r{display:flex;flex-wrap:wrap;gap:10px}
+.s{color:var(--soft);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><script>
+// Losse versie: bewaart de lijst in deze browser.
+{const K='turegluur',lees=()=>JSON.parse(localStorage.getItem(K)||'{}'),zet=f=>{const a=lees();f(a);localStorage.setItem(K,JSON.stringify(a))};
+const db={collection:()=>({
+onSnapshot:(ok,fout)=>{const toon=()=>{try{ok({metadata:{},docs:Object.entries(lees()).map(([id,v])=>({id,data:()=>v}))})}catch(e){fout(e)}};toon();addEventListener('storage',e=>{if(e.key===K)toon()})},
+doc:id=>({set:async f=>zet(a=>a[id]=f),delete:async()=>zet(a=>delete a[id])})})};
+window.claude={use:async n=>n==='db'?db:n==='user'?{id:async()=>'ik'}:null}}
+</script></head><body>
+<style>
+header{background:#006062;color:#fff;overflow:hidden}
+header .w>div{position:relative;z-index:1}header .w{position:relative;min-height:190px;padding-block:30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+h1{font-size:clamp(32px,7vw,48px);max-width:7em}
+header p{margin-top:8px;font-size:18px;line-height:1.35;max-width:calc(100vw - 250px)}
+header button{background:#ff8a45;border-color:#ff8a45;color:#07302f}
+#naam{font:inherit;min-height:0;padding:0;background:none;border:0;border-radius:4px;color:inherit}
+#inst{width:46px;padding:0;background:#006062;border-color:#9fd6d1;color:#fff}@media(min-width:560px){#inst{width:auto;padding:0 16px;gap:10px}}@media(max-width:559px){#inst span{display:none}}#inst svg{position:static;width:24px;height:24px}
+header .w>svg{position:absolute;right:0;bottom:0;height:190px;width:auto}
+@media(max-width:420px){header .w>svg{right:-30px}h1{font-size:30px}header p{font-size:16px;max-width:170px}}
+</style>
+<header><div class="w"><div><h1><button id="naam" aria-haspopup="dialog" aria-label="tureGluur, versie en informatie">tureGluur</button></h1><p>Want samen vogels kijken is veel leuker!</p></div><div class="r"><button id="add">Vriend toevoegen</button><button id="inst" aria-label="Instellingen en backup" title="Instellingen en backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h3M12 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></g></svg><span>Instellingen</span></button></div>
+<svg viewBox="0 0 220 190" aria-hidden="true"><circle cx="146" cy="82" r="72" fill="#0d7a7a"/><path d="M204 190C200 130 206 70 214 10M190 190C190 150 184 112 176 84" stroke="#0a4646" stroke-width="6" fill="none"/><path d="M16 190Q60 168 130 166Q190 164 220 168V190Z" fill="#0b8a8c"/><path d="M62 177H112M128 181H186" stroke="#5cc4bd" stroke-width="2.500" stroke-linecap="round"/><path d="M126 124L120 146L124 174M144 122L146 146L140 176" stroke="#ff5436" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 176h22M128 179h24" stroke="#087072" stroke-width="3" stroke-linecap="round"/><path d="M168 84L206 98L198 104L204 110L160 112Z" fill="#f4ead9"/><path d="M180 90L206 98M176 97L200 104M172 104L202 110" stroke="#5b4332" stroke-width="2.500"/><path d="M78 50C80 78 84 104 104 120C128 136 164 126 184 98C168 74 142 70 122 62C114 56 112 46 110 40Z" fill="#f4ead9"/><path d="M104 46C112 64 142 62 164 76C178 84 190 94 198 102C176 114 142 112 124 96C112 84 106 66 104 46Z" fill="#94704f"/><path d="M128 86C150 84 176 94 198 102C176 114 142 112 128 86Z" fill="#6d4f38"/><path d="M122 72l6 5M136 74l6 5M150 78l6 5M130 84l5 4M146 92l8 3M160 98l8 2M144 101l8 3M164 88l6 4" stroke="#3f2c20" stroke-width="3" stroke-linecap="round"/><path d="M92 84l3 6M100 96l3 6M110 108l4 5M94 98l2 5M124 114l5 3M104 84l2 6" stroke="#8a6a4f" stroke-width="2.500" stroke-linecap="round"/><path d="M113 34C112 50 124 60 138 68L112 72L100 56Z" fill="#94704f"/><path d="M72 46C70 26 84 16 97 18C112 20 117 34 112 50C106 64 80 66 72 46Z" fill="#94704f"/><path d="M74 54C82 66 102 66 110 54C104 72 84 74 76 62Z" fill="#f4ead9"/><path d="M90 20l5 3M100 23l4 4M106 32l3 4M104 44l2 4" stroke="#3f2c20" stroke-width="2.500" stroke-linecap="round"/><path d="M78 50L50 57L51 61L80 60Z" fill="#ff5436"/><path d="M52 56.500L22 65L52 61.500Z" fill="#2b1d1a"/><path d="M82 28H64L42 24V46L64 43H82Z" fill="#14272b"/><path d="M82 28H64L42 24V30L64 33H82Z" fill="#3b575c"/><path d="M36 22h8v26h-8q-3-13 0-26Z" fill="#0a1719"/><ellipse cx="36.500" cy="35" rx="3.500" ry="12" fill="#8fe3ec"/><path d="M60 27v17" stroke="#ff8a45" stroke-width="3"/><rect x="80" y="26" width="8" height="19" rx="3" fill="#0a1719"/><path d="M118 92C102 92 84 76 68 48C66 42 73 39 77 44C92 62 112 62 126 72C134 80 130 92 118 92Z" fill="#7d5c42"/><path d="M68 48C66 42 73 39 77 44C82 50 88 55 94 58L84 69C78 63 73 56 68 48Z" fill="#5a412e"/><path d="M96 66l12 7M100 75l12 7" stroke="#3f2c20" stroke-width="3" stroke-linecap="round"/></svg>
+</div></header>
+<style>
+#bar{padding-block:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#tags{padding-top:12px}#tags button{padding:8px 14px;border-radius:22px}#tags [aria-pressed=true]{background:var(--teal);color:var(--on)}
+#list{padding-block:18px 90px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+article{background:var(--pan);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
+article h2{font-size:24px}article .r{margin-top:auto}article .r>*{flex:1 1 auto}
+.n{font:700 30px/1 Gabarito,sans-serif}.up{color:var(--acc);font-weight:600}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.top>:last-child:not(:first-child){text-align:right;flex:none}
+#msg{padding-block:44px 80px;display:grid;gap:12px;justify-items:start}#msg h2{font-size:28px}#msg p{max-width:60ch}
+</style>
+<main>
+<div class="w" id="bar" hidden><label>Zoeken<input id="q" type="search" placeholder="Naam, notitie, vondst"></label><label>Sorteren op<select id="so"><option value="name">Naam</option><option value="look">Langst niet bekeken</option><option value="count">Meeste soorten</option></select></label></div>
+<div class="w r" id="tags"></div>
+<div class="w" id="msg" role="status"><p>Je vrienden worden geladen…</p></div>
+<div class="w" id="list"></div>
+</main>
+<style>
+dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:0;border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#021a19b0}dialog form{display:grid;gap:14px}dialog h2{font-size:28px}
+.err{color:var(--acc);font-weight:600}.err:empty{display:none}
+.sec{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;display:grid;gap:12px}
+.sec ul{list-style:none;margin:0;padding:0}.sec li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sec li a{color:var(--teal);font-weight:600}
+.sec li button{border:0;flex:none;padding:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+#cf{display:flex;align-items:end;gap:12px}#cf label{flex:1}
+#nw{display:flex;gap:16px;align-items:center;margin-block:18px}#nw>div{flex:1}#ovV .s{display:block}#nwTxt{min-height:4.5em;margin-top:6px}
+#nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn.bezig svg{animation:zoek .8s ease-in-out infinite alternate}@keyframes zoek{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font-weight:600}
+#note{white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast button{color:inherit;border-color:currentColor}
+</style>
+<dialog id="ed" aria-labelledby="edh"><form id="ef" novalidate><h2 id="edh">Vriend toevoegen</h2>
+<label>Profiellink of gebruikersnummer<input id="e-id" autocomplete="off" placeholder="https://waarneming.nl/users/…"></label>
+<p class="s">Open de pagina van je vriend op waarneming.nl en kopieer het adres.</p>
+<label>Naam<input id="e-name" autocomplete="off" maxlength="80"></label>
+<label>Interesses, met komma’s ertussen<input id="e-tags" autocomplete="off" placeholder="Vogels, nachtvlinders"></label>
+<label>Notities<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
+<p class="err" id="e-err" role="alert"></p>
+<div class="r"><button class="p">Opslaan</button><button type="button" data-x>Annuleren</button></div></form></dialog>
+<dialog id="dt" aria-labelledby="dh"><div class="top"><h2 id="dh"></h2><button data-x>Sluiten</button></div>
+<p id="note"></p>
+<section class="sec"><h3>Aantal soorten</h3><p class="s">Vul het aantal van het profiel in om de voortgang te volgen.</p><form id="cf" novalidate><label>Soorten gezien<input id="c-n" inputmode="numeric" autocomplete="off"></label><button class="p">Opslaan</button></form><ul id="cl"></ul></section>
+<section class="sec"><h3>Mooie vondsten</h3><form id="sf" novalidate><div class="two"><label>Soort<input id="s-sp" autocomplete="off" maxlength="120"></label><label>Datum<input id="s-d" type="date"></label></div><label>Link naar waarneming (optioneel)<input id="s-u" inputmode="url" autocomplete="off" placeholder="https://waarneming.nl/observation/…"></label><p class="err" id="s-err" role="alert"></p><button class="p">Vondst toevoegen</button></form><ul id="sl"></ul></section>
+<div class="sec r"><button id="edit">Vriend bewerken</button><button id="del">Vriend verwijderen</button></div></dialog>
+<dialog id="in" aria-labelledby="inh"><div class="top"><h2 id="inh">Instellingen</h2><button data-x>Sluiten</button></div>
+<section class="sec" style="border:0;padding-top:0"><h3>Backup</h3>
+<label>Automatische backup<select id="bA"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
+<p class="s" id="bTxt"></p>
+<div class="r"><button class="p" id="bSave">Backup maken</button><button id="bOpen">Backup terugzetten</button><button id="bMap" hidden>Map kiezen</button><button id="bToe" hidden>Geef toegang tot de map</button></div>
+<input type="file" id="bFile" hidden>
+<p class="s">Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
+<p class="s" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld tureGluur. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
+<p class="s">In een backup staan de namen en notities van je vrienden. Zet het bestand dus niet openbaar online.</p>
+<details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.002</b> <span class="s">van 1 januari 2027, 23:10</span></p>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet.</p>
+<p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></dialog>
+<dialog id="ov" aria-labelledby="ovh"><div class="top"><h2 id="ovh">tureGluur</h2><button data-x>Sluiten</button></div>
+<div id="nw"><button id="nwBtn" aria-label="Zoek naar een nieuwe versie"></button><div><p id="ovV"></p><p class="s" id="nwTxt" role="status"></p></div></div>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet.</p></dialog>
+<div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>
+<script type="module">
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const SITE='https://waarneming.nl/users/',DAY=864e5;
+let F=[],col=null,cur=null,tag='',editing=null,undo=null,tt,ready=false;
+const pad=n=>String(n).padStart(2,'0'),ymd=t=>{const d=new Date(t);return`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`};
+const nice=s=>{const [y,m,d]=String(s).split('-').map(Number);return y&&m&&d?new Date(y,m-1,d).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):''};
+const mid=t=>new Date(t).setHours(0,0,0,0);
+const seen=t=>{if(!t)return'Nog niet bekeken';const d=Math.round((mid(Date.now())-mid(t))/DAY);return d<1?'Vandaag bekeken':d<2?'Gisteren bekeken':`${d} dagen geleden bekeken`};
+const last=f=>f.counts?.at(-1)?.n,by=id=>F.find(f=>f.id===id);
+function toast(t,u,knop='Ongedaan maken'){([...document.querySelectorAll('dialog[open]')].at(-1)||document.body).append($('toast'));$('toast').lastChild.textContent=knop;$('toast').hidden=false;$('toast').firstChild.textContent=t;undo=u;$('toast').lastChild.hidden=!u;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+$('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
+// writes run one after another; the local copy updates at once
+let chain=Promise.resolve();
+function save(f,zelfde){f=JSON.parse(JSON.stringify(f));if(!zelfde)f.u=Date.now();gewijzigd();F=F.filter(x=>x.id!==f.id).concat(f);draw();
+ return chain=chain.then(()=>col.doc(f.id).set(f)).catch(()=>toast('De wijziging is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.'))}
+function drop(f){gewijzigd();F=F.filter(x=>x.id!==f.id);draw();
+ chain=chain.then(()=>col.doc(f.id).delete()).catch(()=>{F.push(f);draw();toast('Je vriend kon niet worden verwijderd. Probeer het opnieuw.')})}
+function say(h,p,b){$('msg').hidden=false;$('msg').innerHTML=`<h2>${h}</h2><p>${p}</p>`+(b?'<button class="p" id="first">Eerste vriend toevoegen</button>':'');if(b)$('first').onclick=()=>openEd()}
+function draw(){
+ if(!ready)return;
+ const foc=document.activeElement?.dataset?.k;
+ const tags=[...new Set(F.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b));if(!tags.includes(tag))tag='';
+ $('tags').innerHTML=tags.length?['',...tags].map(t=>`<button data-k="t-${E(t)}" data-t="${E(t)}" aria-pressed="${t===tag}">${E(t||'Iedereen')}</button>`).join(''):'';
+ const q=$('q').value.trim().toLowerCase(),so=$('so').value;
+ const L=F.filter(f=>(!tag||f.tags?.includes(tag))&&(!q||[f.name,f.note,f.id,...(f.tags||[]),...(f.finds||[]).map(s=>s.sp)].join(' ').toLowerCase().includes(q)))
+ .sort((a,b)=>(so==='look'?(a.last||0)-(b.last||0):so==='count'?(last(b)??-1)-(last(a)??-1):0)||a.name.localeCompare(b.name));
+ $('bar').hidden=!F.length;$('msg').hidden=L.length>0;
+ if(!F.length)say('Met wie ga jij het veld in?','Voeg een vriend toe met de link naar het profiel op waarneming.nl. Daarna open je de waarnemingen met één tik en houd je hier het aantal soorten en mooie vondsten bij.',1);
+ else if(!L.length)say('Geen vrienden gevonden','Probeer een andere zoekterm of interesse.');
+ $('list').innerHTML=L.map(f=>{const n=last(f),p=f.counts?.at(-2)?.n,s=f.finds?.[0],u=SITE+encodeURIComponent(f.id)+'/';
+ return`<article><div class="top"><div><h2>${E(f.name)}</h2><p class="s">${seen(f.last)}</p></div>${n==null?'':`<div><div class="n">${n.toLocaleString('nl-NL')}</div><div class="s">${n===1?'soort':'soorten'}${n>p?` <span class="up">+${n-p}</span>`:''}</div></div>`}</div>
+ ${f.tags?.length?`<p class="s">${E(f.tags.join(', '))}</p>`:''}${s?`<p>Laatste vondst: <b>${E(s.sp)}</b></p>`:''}
+ <div class="r"><a class="b p" data-k="o-${E(f.id)}" data-v="${E(f.id)}" href="${u}observations/" target="_blank" rel="noopener">Waarnemingen</a><a class="b" data-k="p-${E(f.id)}" data-v="${E(f.id)}" href="${u}" target="_blank" rel="noopener">Profiel</a><button data-k="d-${E(f.id)}" data-d="${E(f.id)}">Details</button></div></article>`}).join('');
+ if(foc)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===foc)?.focus({preventScroll:true});
+ if($('dt').open){by(cur)?detail():$('dt').close()}
+}
+function detail(){const f=by(cur);$('dh').textContent=f.name;$('note').textContent=f.note||'';$('note').hidden=!f.note;
+ $('cl').innerHTML=(f.counts||[]).map((c,i)=>`<li><span><b>${c.n.toLocaleString('nl-NL')}</b> op ${nice(c.d)}</span><button data-rc="${i}" aria-label="Verwijder aantal ${c.n}">Verwijderen</button></li>`).reverse().join('');
+ $('sl').innerHTML=(f.finds||[]).map((s,i)=>`<li><span>${/^https:\/\//.test(s.u)?`<a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.sp)}</a>`:`<b>${E(s.sp)}</b>`}<br><span class="s">${E(nice(s.d))}</span></span><button data-rs="${i}" aria-label="Verwijder ${E(s.sp)}">Verwijderen</button></li>`).join('')}
+function openDt(id){cur=id;$('cf').reset();$('sf').reset();$('s-err').textContent='';$('s-d').value=ymd(Date.now());detail();$('dt').showModal()}
+function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent='';
+ $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';$('ed').showModal()}
+$('add').onclick=()=>openEd();$('q').oninput=$('so').onchange=draw;
+$('tags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tag=b.dataset.t;draw()}};
+$('list').onclick=e=>{const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');if(d)openDt(d.dataset.d);
+ if(v){const id=v.dataset.v;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()})},0)}};
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('toast')))document.body.append($('toast'))}));
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('ef').onsubmit=e=>{e.preventDefault();const raw=$('e-id').value.trim(),name=$('e-name').value.trim(),err=t=>$('e-err').textContent=t;
+ const id=editing||(raw.match(/^\d+$/)||raw.match(/^(?:https?:\/\/)?(?:www\.)?waarneming\.nl\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.at(-1);
+ if(!id)return err('Vul een profiellink van waarneming.nl in, of het nummer daaruit.');
+ if(!editing&&by(id))return err(`${by(id).name} heeft dit gebruikersnummer al.`);
+ if(!name)return err('Vul een naam in voor je vriend.');
+ const seenT=new Set(),tags=$('e-tags').value.split(',').map(t=>t.trim()).filter(t=>t&&!seenT.has(t.toLowerCase())&&seenT.add(t.toLowerCase()));
+ const old=by(id)||{id,last:0,counts:[],finds:[]};
+ save({...old,name,tags,note:$('e-note').value.trim()});$('ed').close()};
+$('cf').onsubmit=e=>{e.preventDefault();const f=by(cur),t=$('c-n').value.replace(/[.,\s]/g,'');if(!/^\d{1,7}$/.test(t))return toast('Vul het aantal soorten in als heel getal.');
+ const d=ymd(Date.now());save({...f,counts:[...(f.counts||[]).filter(c=>c.d!==d),{n:+t,d}]});$('cf').reset()};
+$('sf').onsubmit=e=>{e.preventDefault();const f=by(cur),sp=$('s-sp').value.trim(),u=$('s-u').value.trim();
+ if(!sp)return $('s-err').textContent='Vul de soort in.';if(u&&!/^https:\/\//.test(u))return $('s-err').textContent='De link moet beginnen met https://';
+ $('s-err').textContent='';save({...f,finds:[...(f.finds||[]),{sp,u,d:$('s-d').value||ymd(Date.now())}].sort((a,b)=>b.d.localeCompare(a.d))});$('sf').reset();$('s-d').value=ymd(Date.now())};
+$('dt').addEventListener('click',e=>{const c=e.target.dataset.rc,s=e.target.dataset.rs,f=by(cur);
+ if(c!=null)save({...f,counts:f.counts.filter((_,i)=>i!=c)});if(s!=null)save({...f,finds:f.finds.filter((_,i)=>i!=s)})});
+$('edit').onclick=()=>{const f=by(cur);$('dt').close();openEd(f)};
+$('del').onclick=()=>{const f=by(cur);$('dt').close();drop(f);toast(`${f.name} is verwijderd`,()=>save(f))};
+// ---------- Backup, net als in vogelVlug: automatisch in de browser (IndexedDB), en als bestand
+const SK='turegluur-instellingen',set={elke:5};try{Object.assign(set,JSON.parse(localStorage.getItem(SK)||'{}'))}catch{}
+if(![0,1,5,60,1440,10080].includes(set.elke))set.elke=5;
+const bewaarSet=()=>{try{localStorage.setItem(SK,JSON.stringify(set))}catch{}};
+let autos=[],map=null,mapOk=false,vuil=false,vuilSinds=0,bkOp=0,idb=null;
+function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
+const IDB=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('turegluur',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>{idb=null;no(q.error)}});
+const haal=async k=>{const d=await IDB();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const leg=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
+const vr=n=>`${n} ${n===1?'vriend':'vrienden'}`;
+const wanneer=ms=>{const d=Math.round((mid(Date.now())-mid(ms))/DAY);return(d<1?'vandaag':d<2?'gisteren':nice(ymd(ms)))+' '+new Date(ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})};
+const maak=()=>JSON.stringify({app:'tureGluur',versie:1,gemaakt:new Date().toISOString(),vrienden:F},null,1);
+// Alleen gegevens in de verwachte vorm overnemen
+function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return null;
+ const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',g=v=>Number.isFinite(v)&&v>0&&v<1e14?v:0,L=v=>Array.isArray(v)?v.slice(0,5000):[],dag=d=>/^\d{4}-\d\d-\d\d$/.test(d),name=t(o.name,80);if(!name)return null;
+ return{id:String(o.id),name,note:t(o.note,2000),tags:L(o.tags).map(x=>t(x,60)).filter(Boolean),last:g(o.last),u:g(o.u),
+ counts:L(o.counts).filter(c=>c&&Number.isInteger(c.n)&&c.n>=0&&c.n<1e7&&dag(c.d)).map(c=>({n:c.n,d:c.d})),
+ finds:L(o.finds).filter(f=>f&&t(f.sp,120)&&dag(f.d)).map(f=>({sp:t(f.sp,120),u:/^https:\/\//.test(f.u)?t(f.u,500):'',d:f.d}))}}
+function lees(t){try{const j=JSON.parse(t);return j?.app==='tureGluur'&&Array.isArray(j.vrienden)?j.vrienden.map(schoon).filter(Boolean):null}catch{return null}}
+// Voegt samen: de nieuwste gegevens tellen, en aantallen en vondsten die hier ontbreken komen terug
+function samen(a,b){const nw=b.u>a.u?b:a,oud=nw===a?b:a,un=(k,key)=>{const m=new Map();for(const x of[...oud[k],...nw[k]])m.set(key(x),x);return[...m.values()]};
+ return{...nw,last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
+const kern=f=>JSON.stringify([f.name,f.note,f.tags,f.last,f.counts.map(c=>c.d+c.n).sort(),f.finds.map(x=>x.sp+x.d+x.u).sort()]);
+function verschil(L){return L.map(b=>{const h=by(b.id),a=h&&schoon(h);if(!a)return b;const m=samen(a,b);return kern(m)===kern(a)?null:m}).filter(Boolean)}
+function zetTerug(L){if(!ready)return toast('Je lijst is nog niet geladen.');const P=verschil(L);if(!P.length)return toast('Alles uit deze backup staat al in je lijst');
+ const oud=P.map(f=>by(f.id)||null);P.forEach(f=>save(f,1));
+ toast(`${vr(P.length)} teruggezet`,()=>{P.forEach((f,i)=>oud[i]?save(oud[i],1):drop(f));bkToon()});bkToon()}
+// Kalenderweek, bijvoorbeeld 2027-week03
+function week(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const j=d.getFullYear(),e=new Date(j,0,4,12);e.setDate(e.getDate()+3-(e.getDay()+6)%7);return j+'-week'+pad(1+Math.round((d-e)/6048e5))}
+const naam=()=>`tureGluur-backup-${week()}`;
+// Map op het toestel (Chrome en Edge). Overschrijft nooit een bestand met iets wat hier niet bekend is: dat krijgt dan een volgnummer.
+const mapKan=!!window.showDirectoryPicker,RW={mode:'readwrite'},iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+async function bkNaam(){if(set.bk?.d===week())return set.bk.n;let n='';for(let i=1;i<100;i++){n=naam()+(i>1?'-'+i:'')+'.json';let t;try{t=await(await(await map.getFileHandle(n)).getFile()).text()}catch(x){if(x?.name==='NotFoundError')break;throw x}
+ if(!t.trim())break;const L=lees(t);if(L&&!verschil(L).length)break}set.bk={d:week(),n};bewaarSet();return n}
+async function inMap(){try{const n=await bkNaam(),w=await(await map.getFileHandle(n,{create:true})).createWritable();await w.write(maak());await w.close();set.bestand=Date.now();set.bestN=n;bewaarSet();return true}catch{mapOk=false;return false}}
+async function nieuwste(){let b=null;try{for await(const h of map.values())if(h.kind==='file'&&/^tureGluur-backup.*\.json$/.test(h.name)){const f=await h.getFile();if(!b||f.lastModified>b.lastModified)b=f}return b?lees(await b.text()):null}catch{return null}}
+async function kiesMap(nieuw){let gekozen=false;
+ try{if(map&&!nieuw){mapOk=await map.requestPermission(RW)==='granted';if(!mapOk)return bkToon()}
+  else{const d=await showDirectoryPicker({id:'turegluur',mode:'readwrite',startIn:'documents'});map=d.name.toLowerCase()==='tureGluur'.toLowerCase()?d:await d.getDirectoryHandle('tureGluur',{create:true});mapOk=gekozen=true;delete set.bk;bewaarSet();await leg('map',map).catch(()=>{})}}
+ catch(x){if(x?.name!=='AbortError')toast('Deze map kan niet worden gebruikt. Kies een andere map.');return bkToon()}
+ const L=gekozen&&await nieuwste(),mist=L?verschil(L):[],ok=F.length?await inMap():true;bkToon();
+ if(mist.length)toast(`In de map staat een backup met gegevens van ${vr(mist.length)} die je hier niet hebt`,()=>zetTerug(L),'Zet terug');
+ else toast(ok?'Backups gaan voortaan naar de map tureGluur':'Opslaan in deze map lukt niet')}
+// Korte tussentijd telt vanaf de wijziging, een uur of langer vanaf de vorige backup. De allereerste volgt altijd snel.
+let klaar=false;
+function aanDeBeurt(weg){if(!set.elke||!vuil||!klaar||!ready)return false;const nu=Date.now(),vorige=Math.max(bkOp,autos[0]?.op||0);return set.elke<=5||!vorige?weg||nu-vuilSinds>=Math.min(set.elke,5)*6e4:nu-vorige>=set.elke*6e4}
+async function autoBackup(){if(!vuil||!F.length)return;vuil=false;const nu=bkOp=Date.now();
+ try{const dagen=new Set(),alle=[{op:nu,n:F.length,vrienden:JSON.parse(JSON.stringify(F))},...(await haal('autos')||[])];
+  autos=alle.filter((x,i)=>{const d=ymd(x.op),eerste=!dagen.has(d);dagen.add(d);return i<8||(eerste&&dagen.size<=14)});await leg('autos',autos)}catch{vuil=true;vuilSinds=nu}
+ if(map&&mapOk)await inMap();if($('in').open)bkToon()}
+setInterval(()=>{if(aanDeBeurt())autoBackup()},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&aanDeBeurt(1))autoBackup()});addEventListener('pagehide',()=>{if(aanDeBeurt(1))autoBackup()});
+function bkToon(){$('bA').value=set.elke;const a=autos[0];
+ $('bTxt').textContent=(!set.elke?'Automatische backup staat uit. ':a?`Laatste automatische backup: ${wanneer(a.op)}. `:F.length?`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `:'Je lijst is nog leeg. Voeg eerst een vriend toe. ')+(set.bestand?`Laatste bestand: ${set.bestN}, ${wanneer(set.bestand)}.`:F.length?'Je hebt nog geen backupbestand.':'');
+ $('bMap').hidden=!mapKan;$('bMap').textContent=map?'Andere map kiezen':'Map kiezen';$('bToe').hidden=!map||mapOk;$('bTip').hidden=!iOS;
+ $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<li><span>${E(wanneer(x.op))}, ${vr(+x.n)}</span><button data-i="${i}">Zet terug</button></li>`).join('')}
+// ---------- Versie en bijwerken, net als in vogelVlug: haalt de pagina vers op en herlaadt als daar een andere versie staat
+let nwBezig=false,nwKlok=null;const nwZeg=t=>{$('nwTxt').textContent=t},nwStop=()=>{clearInterval(nwKlok);nwKlok=null;nwBezig=false};
+{const v=document.querySelector('header .w>svg').cloneNode(true);v.setAttribute('viewBox','16 2 112 112');$('nwBtn').append(v)}
+$('naam').onclick=()=>{$('ovV').innerHTML=document.querySelector('#over p').innerHTML;nwZeg('Tik op de tureluur om bij te werken.');$('ov').showModal()};
+async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nwBezig=true;$('nwBtn').classList.add('bezig');nwZeg('Zoeken naar een nieuwe versie…');
+ try{const a=await fetch(location.pathname,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!a.ok)throw 0;
+  const n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1],nu=document.querySelector('#over b').textContent.replace('Versie ','');if(!n)throw 0;
+  if(n!==nu){$('nwBtn').classList.remove('bezig');if(!$('ov').open)return nwStop();
+   // Tien tellen wachten, of meteen bij een tik. Venster dicht: niet herladen.
+   let over=10;const toon=()=>nwZeg(`Versie ${n} is klaar. Herlaadt over ${over} s of tik.`);toon();nwKlok=setInterval(()=>{if(--over>0)toon();else{clearInterval(nwKlok);location.reload()}},1000);return}
+  nwZeg('Je hebt de nieuwste versie.')}
+ catch{nwZeg('Bijwerken lukt nu niet. Heb je internet?')}
+ $('nwBtn').classList.remove('bezig');nwBezig=false}
+$('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').addEventListener('close',()=>{if(nwKlok)nwStop()});
+$('inst').onclick=()=>{bkToon();$('in').showModal()};
+$('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
+$('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
+ if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
+ const n=naam()+'.json',file=new File([maak()],n,{type:'application/json'});
+ if(iOS&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(x){return toast(x?.name==='AbortError'?'Niet opgeslagen':'Opslaan lukt hier niet')}}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+ set.bestand=Date.now();set.bestN=n;bewaarSet();bkToon();toast('Backupbestand gemaakt')};
+$('bOpen').onclick=()=>$('bFile').click();
+$('bFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text().catch(()=>'');e.target.value='';const L=lees(t);if(!L)return toast('Dit is geen backup van tureGluur');zetTerug(L)};
+$('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].vrienden.map(schoon).filter(Boolean))};
+$('bMap').onclick=()=>kiesMap(true);$('bToe').onclick=()=>kiesMap();
+(async()=>{try{autos=await haal('autos')||[];if(mapKan){map=await haal('map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}klaar=true;
+ if(map&&!mapOk)toast('Geef opnieuw toegang tot de map tureGluur, dan gaat de backup daar door.',()=>kiesMap(),'Geef toegang');
+ setTimeout(()=>{if(F.length&&(!autos.length||F.some(f=>f.u>autos[0].op)))gewijzigd()},500)})();
+// keep half-typed forms when the page updates
+const ids=['e-id','e-name','e-tags','e-note','c-n','s-sp','s-d','s-u','q','so'];
+let back=null;const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({v:ids.map(i=>[i,$(i).value]),tag,cur,editing,open:$('ed').open?'ed':$('dt').open?'dt':''}));
+const restore=()=>{const b=back;back=null;if(!b?.v)return;tag=b.tag;if(b.open==='ed')openEd(by(b.editing));if(b.open==='dt'&&by(b.cur))openDt(b.cur);b.v.forEach(([i,v])=>{if($(i))$(i).value=v});draw()};
+hot?.ready?.(d=>{back=d;if(ready)restore()});
+const fail=()=>{if(!ready)say('Je lijst kon niet worden geladen','Sta opslag toe voor deze pagina in je browser en laad de pagina opnieuw.')};
+const timer=setTimeout(fail,10000);
+try{
+ const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const me=await user?.id();
+ if(!db||!me)throw 0;
+ const c=db.collection('data/users/'+me);
+ c.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);col=c;F=s.docs.map(d=>({...d.data(),id:d.id})).filter(f=>f.name);const first=!ready;ready=true;draw();if(first)restore()},()=>{clearTimeout(timer);fail()});
+}catch{clearTimeout(timer);fail()}
+</script></body></html>
