@@ -37,7 +37,7 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 .sw input::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw input:checked{background:#e8702a}.sw input:checked::after{transform:translateX(22px)}.sw input:focus-visible{outline-color:#fff}
 .icon{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
-.ctx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;margin-top:8px}
+.ctx #help{justify-content:center;padding:0;font-size:22px;font-weight:800}.ctx{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 48px;gap:8px;margin-top:8px}
 .ctx button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 12px;border-radius:12px;background:#ffffff26;text-align:left;font-weight:700}
 .ctx button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctx button.warn{background:#ffd9a8;color:#3a1a00}
@@ -45,8 +45,8 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 </style>
 <header><div class="in">
  <div class="bar"><h1>vogelVlug</h1><label class="sw" id="picSw"><span>Tekening</span><input type="checkbox" role="switch" id="picS" aria-label="Foto’s in plaats van tekeningen"><span>Foto</span></label><button class="icon" id="gear" aria-label="Instellingen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button></div>
- <div class="ctx"><button id="plekBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="plekTxt">Kies een plek</span></button>
- <button id="tijdBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tijdTxt">Nu</span></button></div>
+ <div class="ctx"><button id="plekBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><span id="plekTxt">Kies plek</span></button>
+ <button id="tijdBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="tijdTxt">Nu</span></button><button id="help" aria-label="Hulp en uitleg">?</button></div>
 </div></header>
 
 <style>
@@ -142,17 +142,62 @@ a{color:inherit}
 <style>
 .mbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;border-radius:16px;background:var(--hot);color:var(--hotink);font-weight:800;font-size:18px}
 .mbtn.aan{background:var(--top);color:#fff}.mbtn.aan svg{animation:puls 1.1s ease-in-out infinite alternate}@keyframes puls{to{transform:scale(1.25)}}
-#sT{min-height:96px;font-size:18px;resize:vertical}
-.srow{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.nopic .srow{grid-template-columns:minmax(0,1fr) 44px}
+#dSpraak .db{align-content:start}#dSpraak.tb #sTw{order:-1}#dSpraak.tb #sMic{display:none}#sHint{font-size:16px;min-height:1.45em}#sHint.goed{color:light-dark(#0b6b3a,#7fdca4);font-weight:800;font-size:18px}#sT{min-height:72px;font-size:18px;resize:vertical}
+.srow>button:first-child,.srow .wat{text-align:left}.ja{min-height:44px;padding:0 14px;border-radius:12px;background:var(--hot);color:var(--hotink);font-weight:800;margin-top:6px}.srow{display:grid;grid-template-columns:56px minmax(0,1fr) 44px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.nopic .srow{grid-template-columns:minmax(0,1fr) 44px}
 .srow .pic{border-radius:9px}.srow b{font-size:17px}.srow .bad{color:var(--hot);font-weight:700}
 </style>
-<dialog id="dSpraak" aria-labelledby="sK"><div class="bar" style="padding:16px 16px 4px"><h2 id="sK">Spreek je vogels in</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
+<dialog id="dSpraak" aria-labelledby="sK"><div class="bar" style="padding:16px 16px 4px"><h2 id="sK">Inspreken</h2><button id="sHelp" style="margin-left:auto;min-height:44px;padding:0 10px;text-decoration:underline;font-weight:700">Uitleg</button><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
 <div class="db"><button class="mbtn" id="sMic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="sMicT">Start</span></button><p class="note" id="sHint" role="status"></p>
+<div id="sR" aria-live="polite"></div>
+<div id="sTw"><label>Wat je zei<textarea id="sT" rows="2" autocomplete="off" placeholder="Drie houtduiven over, twee merels en een zanglijster zingend"></textarea></label></div>
 <div class="lrow"><button class="lp" id="sP"></button><button class="loc" data-loc="nu" aria-label="Gebruik mijn huidige locatie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.500" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
-<label>Wat je zei<textarea id="sT" rows="3" autocomplete="off" placeholder="Drie houtduiven over, twee merels en een zanglijster zingend"></textarea></label>
-<div id="sR" aria-live="polite"></div></div>
+<label class="check"><input type="checkbox" id="sD">Direct opslaan na elke vogel</label></div>
 <div class="foot"><button class="btn" id="sOk" disabled>Voeg toe</button><button class="btn alt" id="sLeeg">Wis</button></div></dialog>
 <dialog id="dInst" aria-label="Instellingen"></dialog>
+<style>
+#dHelp details{border-bottom:1px solid var(--line)}#dHelp summary{color:var(--ink);font-size:18px;min-height:52px;list-style-position:inside;display:list-item;padding-block:13px}
+#dHelp details>div{display:block;padding:0 0 16px}#dHelp ol,#dHelp ul{margin:0;padding-left:22px}#dHelp li{margin-bottom:8px}#dHelp p{margin-bottom:10px}
+#dHelp dl{margin:0 0 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0 12px}#dHelp dt,#dHelp dd{margin:0;padding:8px 0;border-top:1px solid var(--line)}#dHelp dt{font-weight:700}
+</style>
+<dialog id="dHelp" aria-labelledby="hK"><div class="bar" style="padding:16px 16px 4px"><h2 id="hK">Zo werkt vogelVlug</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div>
+<div class="db" style="gap:0">
+<details id="hStart"><summary>Een vogel invoeren</summary><div><ol>
+<li>Kies bovenaan je plek, of tik op het richtkruis voor je huidige locatie.</li>
+<li>Zoek een vogel, of blader door de groepen.</li>
+<li>Stel met − en + het aantal in.</li>
+<li>Tik op de naam. De vogel staat in je lijst.</li></ol>
+<p style="margin-top:10px">Tik op het plaatje om gedrag, geslacht, leeftijd of een opmerking toe te voegen.</p>
+<p>Je kunt ook alles in één keer typen in het zoekveld, zoals <b>3 houtduif over</b>.</p></div></details>
+<details id="hStem"><summary>Inspreken</summary><div>
+<p>Tik op de oranje microfoon en zeg een vogel. Wacht even: hij wordt opgeslagen met tijd en plek, en je kunt door met de volgende.</p>
+<dl><dt>“Drie houtduiven over”</dt><dd>Opgeslagen, klaar voor de volgende</dd><dt>“Zingend”</dt><dd>Komt bij de laatste vogel</dd><dt>“Nee, ekster”</dt><dd>Vervangt de laatste vogel</dd><dt>“Ja”</dt><dd>Bevestigt een vogel waar de app over twijfelt</dd><dt>“Ongedaan”</dt><dd>Verwijdert de laatste vogel</dd><dt>“Stop”</dt><dd>Stopt met luisteren</dd></dl>
+<ul><li>Meerdere vogels in één zin mag: “twee merels en een zanglijster zingend”.</li>
+<li>Tik op een vogel in beeld om hem te wijzigen, of op × om hem te verwijderen.</li>
+<li>Liever eerst nakijken? Zet “Direct opslaan na elke vogel” uit.</li></ul>
+<p class="h" style="margin:14px 0 6px">Per toestel</p>
+<ul><li><b>Android, Chrome:</b> luistert door. Je kunt bij elke vogel een piepje horen.</li>
+<li><b>iPhone, Safari:</b> vraagt soms om voor de volgende vogel opnieuw te tikken.</li>
+<li><b>Claude-app:</b> gebruik de microfoon van je toetsenbord. Na een korte pauze wordt elke vogel opgeslagen. “Nee”, “ja”, “ongedaan” en “stop” werken daar niet.</li></ul></div></details>
+<details id="hPlek"><summary>Plek en tijd</summary><div><ul>
+<li>Het richtkruis volgt je GPS, ook als je doorloopt. Dit werkt op je eigen site, niet binnen Claude.</li>
+<li>Een vaste plek bewaar je met een naam en coördinaten uit Google Maps.</li>
+<li>Vergeten een plek te kiezen? Kies er alsnog een. Alle nieuwe vogels zonder plek krijgen die dan.</li>
+<li>Thuis invoeren? Tik op “Nu” en kies de datum en tijd van je wandeling.</li></ul></div></details>
+<details id="hUp"><summary>Uploaden naar waarneming.nl</summary><div><ol>
+<li>Tik onderaan op Uploaden en daarna op CSV opslaan.</li>
+<li>Tik op Open de import en log in. Zet de site op Nederlands.</li>
+<li>Kies het .csv-bestand. Je krijgt een e-mail als de import klaar is.</li></ol>
+<ul style="margin-top:12px"><li>Is het bestand grijs op Android? Sla het dan op als Excel.</li>
+<li>Import afgekeurd? Tik op Zet terug bij nieuw, verbeter de fout en sla opnieuw op.</li>
+<li>Foto’s voeg je na de import toe op waarneming.nl.</li></ul></div></details>
+<details id="hPic"><summary>Foto’s en tekeningen</summary><div><ul>
+<li>Wissel bovenaan met de schuif tussen Tekening en Foto.</li>
+<li>Foto’s komen van Wikipedia. Binnen Claude zie je alleen foto’s die je zelf kiest.</li>
+<li>Een eigen foto kies je op de vogelkaart.</li>
+<li>De plaatjes helpen je zoeken, maar zijn niet bedoeld om een vogel te determineren.</li></ul></div></details>
+<details id="hData"><summary>Waar staan mijn gegevens?</summary><div>
+<p><span id="hOpslag"></span></p><p>Upload regelmatig, dan staan je waarnemingen ook veilig op waarneming.nl.</p></div></details>
+</div><div class="foot"><button class="btn" data-x>Sluiten</button></div></dialog>
 <input type="file" id="foto" accept="image/*" hidden>
 
 <script>
@@ -1650,24 +1695,35 @@ let fix=null,watch=null;
 const gpsKan=!inClaude&&isSecureContext&&!!navigator.geolocation;
 const GO={enableHighAccuracy:true,maximumAge:10000,timeout:30000},afm=p=>({n:'GPS',lat:p.coords.latitude,lng:p.coords.longitude,a:Math.round(p.coords.accuracy)});
 function gpsUit(){if(watch!==null)navigator.geolocation.clearWatch(watch);watch=null;fix=null}
-function gps(){if(!gpsKan||watch!==null)return;watch=navigator.geolocation.watchPosition(p=>{fix={...afm(p),op:Date.now()};
-  const w=obs().filter(o=>!o.p&&!o.e&&o.wg&&Date.now()-o.wg<120000);if(w.length)put(...w.map(o=>{const q={...o,p:plekNu()};delete q.wg;return q}));else ctx()},
+let geefGps=false;
+// Vogels die nog geen plek hebben krijgen de plek die je net kiest
+function geefPlek(p){const w=nieuwe().filter(o=>!o.p);if(!p||!w.length)return false;const oud=w.map(o=>({...o}));put(...w.map(o=>{const q={...o,p:{...p}};delete q.wg;return q}));
+ toast(`${w.length===1?'1 vogel zonder plek staat':w.length+' vogels zonder plek staan'} nu op ${p.n==='GPS'?'je GPS-locatie':p.n}`,()=>put(...oud.map(o=>{delete o.wg;return o})));return true}
+function nieuwFix(p){fix={...afm(p),op:Date.now()};if(set.plek!=='gps')return;
+  if(geefGps){geefGps=false;if(geefPlek(plekNu()))return}
+  const w=obs().filter(o=>!o.p&&!o.e&&o.wg&&Date.now()-o.wg<120000);if(w.length)put(...w.map(o=>{const q={...o,p:plekNu()};delete q.wg;return q}));else ctx()}
+// Stilstaand geeft een telefoon soms geen nieuwe positie door: vraag die dan zelf op
+const ververs=()=>{if(watch!==null&&!document.hidden&&(!fix||Date.now()-fix.op>40000))navigator.geolocation.getCurrentPosition(nieuwFix,()=>{},GO)};
+setInterval(ververs,45000);document.addEventListener('visibilitychange',ververs);
+function gps(){if(!gpsKan||watch!==null)return;watch=navigator.geolocation.watchPosition(nieuwFix,
  e=>{if(e.code!==1){if(!fix)toast('GPS zoekt nog. Buiten gaat het sneller.');return}gpsUit();if(set.plek==='gps'){set.plek='';saveSet()}ctx();toast('Locatie staat uit. Geef toestemming in je browser of kies een plek.')},GO)}
 function hier(){return new Promise((ok,no)=>{if(fix&&Date.now()-fix.op<15000)return ok({n:'GPS',lat:fix.lat,lng:fix.lng,a:fix.a});navigator.geolocation.getCurrentPosition(p=>ok(afm(p)),no,GO)})}
 const locFout=e=>toast(e?.code===1?'Locatie staat uit. Geef toestemming in je browser.':'Je locatie is nu niet te vinden. Probeer het buiten nog eens.');
 document.addEventListener('click',async e=>{const b=e.target.closest('.loc');if(!b)return;const m=b.dataset.loc;
  if(!gpsKan){if(m==='nu')plekDlg(GEENGPS);else toast(GEENGPS);return}
- if(m==='nu'){if(set.plek==='gps'){gpsUit()}set.plek='gps';saveSet();ctx();gps();return}
+ if(m==='nu'){gpsUit();geefGps=true;set.plek='gps';saveSet();ctx();gps();return}
  b.classList.add('zoekt');try{const p=await hier();
   if(m==='veld'&&$('pC')){$('pC').value=p.lat.toFixed(6)+', '+p.lng.toFixed(6);$('pA').value=Math.min(1000,Math.max(1,p.a));$('pE').hidden=true}
   if(m==='kaart'&&$('dBird').open){lees();F.p=p;delete F.wg;const y=$('dBird').scrollTop;kaart();$('dBird').scrollTop=y}}catch(x){locFout(x)}b.classList.remove('zoekt')});
-function plekNu(){if(set.plek==='gps')return fix&&Date.now()-fix.op<180000?{n:'GPS',lat:fix.lat,lng:fix.lng,a:fix.a}:null;const p=items[set.plek];return p&&!p.x?{n:p.n,lat:p.lat,lng:p.lng,a:p.a}:null}
-function coords(t){const ok=(a,b)=>{a=+a;b=+b;return Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lng:b}:null};
- let m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/mlat=(-?\d+\.\d+)&mlon=(-?\d+\.\d+)/)||t.match(/#map=[\d.]+\/(-?\d+\.\d+)\/(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d{2,})\s*[,;\s]\s*(-?\d{1,3}\.\d{2,})/)||t.match(/(-?\d{1,2}),(\d{2,})\s*[;\s]\s*(-?\d{1,3}),(\d{2,})/);
+function plekNu(){if(set.plek==='gps')return fix&&Date.now()-fix.op<300000?{n:'GPS',lat:fix.lat,lng:fix.lng,a:fix.a}:null;const p=items[set.plek];return p&&!p.x?{n:p.n,lat:p.lat,lng:p.lng,a:p.a}:null}
+function coords(t){const ok=(a,b)=>{a=+a;b=+b;if(a>2&&a<8&&b>50&&b<54)[a,b]=[b,a];return Math.abs(a)<=90&&Math.abs(b)<=180?{lat:a,lng:b}:null};
+ const g=[...t.matchAll(/(\d+(?:[.,]\d+)?)\s*°\s*(?:(\d+(?:[.,]\d+)?)\s*['’′]\s*)?(?:(\d+(?:[.,]\d+)?)\s*(?:["”″]|'')\s*)?([NZSOEW])?/gi)];
+ if(g.length===2){const f=x=>{const n=k=>+(x[k]||'0').replace(',','.');return(n(1)+n(2)/60+n(3)/3600)*(/[ZSW]/i.test(x[4]||'')?-1:1)};return ok(f(g[0]),f(g[1]))}
+ const m=t.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||t.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/)||t.match(/mlat=(-?\d+\.\d+)&mlon=(-?\d+\.\d+)/)||t.match(/#map=[\d.]+\/(-?\d+\.\d+)\/(-?\d+\.\d+)/)||t.match(/(-?\d{1,2}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)/)||t.match(/(-?\d{1,2}),(\d+)\s*[;\s]\s*(-?\d{1,3}),(\d+)/);
  if(!m)return null;return m.length===5?ok(m[1]+'.'+m[2],m[3]+'.'+m[4]):ok(m[1],m[2])}
 const MND='jan feb mrt apr mei jun jul aug sep okt nov dec'.split(' ');
 function dagTxt(d){const g=new Date();g.setDate(g.getDate()-1);if(d===vandaag())return'Vandaag';if(d===vandaag(g))return'Gisteren';const[y,m,a]=d.split('-');return+a+' '+MND[m-1]+(+y===new Date().getFullYear()?'':' '+y)}
-function ctx(){const p=plekNu();$('plekTxt').textContent=set.plek==='gps'?(p?'GPS, ± '+p.a+' m':'GPS zoekt…'):p?p.n:'Kies een plek';$('plekBtn').className=p?'':'warn';$('sP').textContent='Plek: '+$('plekTxt').textContent;document.querySelectorAll('[data-loc=nu]').forEach(b=>{b.setAttribute('aria-pressed',set.plek==='gps');b.classList.toggle('zoekt',set.plek==='gps'&&!p)});
+function ctx(){const p=plekNu();$('plekTxt').textContent=set.plek==='gps'?(p?'GPS, ± '+p.a+' m':'GPS zoekt…'):p?p.n:'Kies plek';$('plekBtn').className=p?'':'warn';$('sP').textContent=p||set.plek==='gps'?'Plek: '+$('plekTxt').textContent:'Kies een plek';document.querySelectorAll('[data-loc=nu]').forEach(b=>{b.setAttribute('aria-pressed',set.plek==='gps');b.classList.toggle('zoekt',set.plek==='gps'&&!p)});
  $('tijdTxt').textContent=set.tijd?dagTxt(set.tijd.d)+(set.tijd.t?' '+set.tijd.t:''):'Nu';$('tijdBtn').className=set.tijd?'warn':''}
 
 // ---------- Zoeken en typen: "3 houtduif over", "zanglijster zingend", "ca 40 kol gans naar zuid"
@@ -1717,7 +1773,7 @@ function haalFotos(){if(inClaude||set.pic!=='foto')return;clearTimeout(wikiT);wi
  try{const r=await fetch('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'330',pilimit:'50',titles:nodig.join('|')}));if(!r.ok)throw 0;const q=(await r.json()).query||{},map={};
   for(const x of[...q.normalized||[],...q.redirects||[]])map[x.from]=x.to;const pg={};for(const p of q.pages||[])pg[p.title]=p;
   for(const s of nodig){let t=s;for(let i=0;i<4&&map[t];i++)t=map[t];const p=pg[t];wiki[s]=p?.thumbnail?.source?.startsWith('https://')?{u:p.thumbnail.source,f:p.pageimage}:0}
-  store.set('wiki',wiki);document.querySelectorAll('.pic').forEach(e=>{const w=wiki[e.dataset.s];if(w&&!fotos[e.dataset.s]&&!e.querySelector('img'))e.innerHTML=`<img alt="" src="${esc(w.u)}">`});haalFotos()}catch{nodig.forEach(s=>gevraagd.delete(s));if(!fotoMis){fotoMis=true;toast('Foto’s laden lukt nu niet. Je ziet zolang tekeningen.')}}},250)}
+  store.set('wiki',wiki);document.querySelectorAll('.pic').forEach(e=>{const w=wiki[e.dataset.s];if(w&&!fotos[e.dataset.s]&&!e.querySelector('img'))e.innerHTML=`<img alt="" src="${esc(w.u)}">`});haalFotos()}catch{nodig.forEach(s=>gevraagd.delete(s));if(!fotoMis&&$('toast').hidden){fotoMis=true;toast('Foto’s laden lukt nu niet. Je ziet zolang tekeningen.')}}},250)}
 addEventListener('error',e=>{const t=e.target;if(t?.tagName==='IMG'&&t.parentNode?.dataset?.s){const s=BY[t.parentNode.dataset.s];if(s)t.parentNode.innerHTML=draw(s)}},true);
 
 // ---------- Invoerscherm
@@ -1758,62 +1814,107 @@ let toastT;function toast(t,undo){const e=$('toast');e.hidden=false;e.firstChild
 // ---------- Inspreken: haalt meerdere vogels uit gewone zinnen
 const EXACT={},kort=w=>stem(w.replace(/tjes?$/,'')),kort2=w=>stem(w.replace(/jes?$/,''));
 for(const x of SP)EXACT[x.st]??=x;for(const x of SP){if(/^\S+ (\(.*\) )?onbekend$/.test(x.n)){const k=x.ws[0],e=EXACT[stem(k)];if(!e||(e.vaag&&x.n.includes('/')))EXACT[stem(k)]=x}}
-for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','bosuil mannetje':'Bosuil'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
+for(const[a,b]of Object.entries({'bonte specht':'Grote Bonte Specht',winterkoninkje:'Winterkoning',mus:'Huismus',reiger:'Blauwe Reiger',tortelduif:'Turkse Tortel',puttertje:'Putter',distelvink:'Putter',meerkoetje:'Meerkoet',waterhoentje:'Waterhoen',aalscholvers:'Aalscholver','vlaamse gaai':'Gaai',gaaien:'Gaai',kou:'Kauw',kouw:'Kauw',kouwen:'Kauw',kauwen:'Kauw',fink:'Vink',finken:'Vink','tsjif tsjaf':'Tjiftjaf','chif chaf':'Tjiftjaf','tjif tjaf':'Tjiftjaf',sijsje:'Sijs','canadese gans':'Grote Canadese Gans',kerkuiltje:'Kerkuil',goudhaantje:'Goudhaan',vuurgoudhaantje:'Vuurgoudhaan',spreuw:'Spreeuw',spreuwen:'Spreeuw',meeuwtje:'Kokmeeuw',dodaarzen:'Dodaars',baardmannetje:'Baardman',baardmannetjes:'Baardman',baardmees:'Baardman',baardmezen:'Baardman'}))if(BN[b])EXACT[a.split(' ').map(stem).join('')]=BN[b];
+const GOK={};for(const[a,b]of Object.entries({zilverreiger:'Grote Zilverreiger',tortel:'Turkse Tortel',karekiet:'Kleine Karekiet',gors:'Rietgors',plevier:'Kleine Plevier',stern:'Visdief',lijster:'Zanglijster',kiekendief:'Bruine Kiekendief',klapekster:'Klapekster',wouw:'Rode Wouw',kwikstaart:'Witte Kwikstaart',pieper:'Graspieper',leeuwerik:'Veldleeuwerik',roodstaart:'Zwarte Roodstaart'}))if(BN[b]&&!EXACT[stem(a)])GOK[stem(a)]=BN[b];
 const KOMMA=SP.filter(x=>x.n.includes(',')).map(x=>x.n.toLowerCase());
 const STOP=new Set('en de het een ik zag hoorde heb daar hier nog ook met van op in er is was zijn waren ca circa ongeveer naar dan die dat deze stuk stuks of te maar toen weer net man mannetje mannetjes vrouw vrouwtje vrouwtjes juv juveniel juveniele ad adult adulte misschien onzeker gezien gehoord boven langs wat paar'.split(' '));
 const isSt=w=>STOP.has(w)||!!getal(w)||w in ACTW;
 function lev(a,b,m){if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]}
 const FUZ=SP.filter(x=>!x.vaag&&x.z<4),fuzC={};
 function lijkt(k){if(k.length<6)return null;if(k in fuzC)return fuzC[k];const m=k.length>=9?2:1;let best=null,d=m+1;for(const x of FUZ){const l=lev(k,x.st,m);if(l<d){d=l;best=x}}return fuzC[k]=best}
-function vogelBij(w,i){for(let n=Math.min(6,w.length-i);n;n--){const p=w.slice(i,i+n);if(n===1&&isSt(p[0]))continue;const x=EXACT[p.map(stem).join('')]||EXACT[p.map(kort).join('')]||EXACT[p.map(kort2).join('')];if(x)return{x,n}}
- if(!isSt(w[i]))for(let n=Math.min(3,w.length-i);n;n--){const p=w.slice(i,i+n);if(p.some(isSt))continue;const x=lijkt(p.map(stem).join(''));if(x)return{x,n,f:1}}return null}
+function vogelBij(w,i){for(let n=Math.min(6,w.length-i);n;n--){const p=w.slice(i,i+n);if(n===1&&isSt(p[0]))continue;const x=EXACT[p.map(stem).join('')]||EXACT[p.map(kort).join('')]||EXACT[p.map(kort2).join('')]||EXACT[p.map(w=>stem(w.replace(/([^s])s$/,'$1'))).join('')];if(x)return{x,n}}
+ if(!isSt(w[i]))for(let n=Math.min(3,w.length-i);n;n--){const p=w.slice(i,i+n);if(p.some(isSt))continue;const x=(n===1&&GOK[stem(p[0])])||lijkt(p.map(stem).join(''));if(x)return{x,n,f:1}}return null}
 function ontleed(tekst){const uit=[],rest=[];let c=null;const SX=/^(man|vrouw)(netjes?|tjes?)?$/,sluit=()=>{if(c?.x){const i=c.w.findIndex(a=>SX.test(a)),z=i<0?'':c.w[i][0],j=i<0?-1:c.w.findIndex((a,n)=>n>i&&SX.test(a)&&a[0]!==z);
   if(j>0){const over=c.w.slice(j+1);for(const d of[[...c.w.slice(0,i+1),...over],c.w.slice(i+1)])uit.push({s:c.x,p:parse(d.join(' ')),f:c.f})}else uit.push({s:c.x,p:parse(c.w.join(' ')),f:c.f})}c=null};
  tekst=tekst.toLowerCase();for(const k of KOMMA)if(tekst.includes(k))tekst=tekst.replaceAll(k,k.replace(/,/g,''));
  tekst=tekst.replace(/gezien en gehoord/g,'gezien_en_gehoord').replace(/(\d)\.(\d{3})\b/g,'$1$2').replace(/(\d+)\s*[x×](?=\s|$)/g,'$1 ');
  for(const deel of tekst.split(/[.,;:!\n]+|\ben\b/)){const w=norm(deel.replace(/\?/g,' onzeker ').replace(/gezien_en_gehoord/g,'gezienengehoord')).split(' ').filter(Boolean);if(!w.length)continue;
   const V=[];for(let i=0;i<w.length;){const v=vogelBij(w,i);if(v){V.push({i,...v});i+=v.n}else i++}
-  if(V.length&&c?.x)sluit();
+  if(c?.x&&(V.length||w.every(a=>getal(a)||/^(ca|circa|ongeveer)$/.test(a))))sluit();
   for(let i=0;i<w.length;){const v=V.find(v=>v.i===i);
    if(v){if(c?.x)sluit();c??={w:[]};c.x=v.x;c.f=v.f;i+=v.n;continue}
    const a=w[i++];if(c?.x&&getal(a)&&V.some(v=>v.i>=i))sluit();
    c??={w:[]};if(a==='gezienengehoord')c.w.push('gezien','en','gehoord');else if(isSt(a)||(DIR[a]&&a.length>2))c.w.push(a);else rest.push(a)}}
  sluit();return{uit,rest}}
 const Rec=!inClaude&&(window.SpeechRecognition||window.webkitSpeechRecognition);
-let dict=null,rec=null,luister=false,stil=0,vast0='',weg=new Set(),spraakKan=!!Rec,rij0=[];
-if(window.claude)claude.use('dictation').then(d=>{if(!d)return;dict=d;spraakKan=true;
- d.onPartial(({text})=>{if(luister){$('sT').value=vast0+text;toonS()}});d.onFinal(({text})=>{if(!$('dSpraak').open)return;vast0=(vast0+text).trimStart();$('sT').value=vast0;toonS()});
- d.onState(({state,reason})=>{const was=luister;luister=state!=='idle';if(!luister&&reason==='unavailable')spraakKan=false;if(was!==luister)micUI(luister||['stopped','viewer_stopped','hidden'].includes(reason)?'':'Luisteren stopte. Tik nog eens, of gebruik de microfoon op je toetsenbord.')})}).catch(()=>{});
-const TB='Tik in het tekstvak en gebruik de microfoon op je toetsenbord. Noem gerust meerdere vogels achter elkaar.';
-function micUI(t){$('sMic').classList.toggle('aan',luister);$('sMicT').textContent=luister?'Ik luister, tik om te stoppen':spraakKan?'Start met praten':'Open toetsenbord';$('sHint').textContent=t||(luister?'Zeg aantal, vogel en wat hij deed. Noem gerust meerdere vogels.':spraakKan?'':TB)}
-function plak(t){return vast0+(vast0&&!/[\s,]$/.test(vast0)?', ':'')+t}
-function webStart(){rec=new Rec();rec.lang='nl-NL';rec.interimResults=true;rec.continuous=false;let t='',fout='';const ik=rec;
- rec.onresult=e=>{if(ik!==rec)return;t=[...e.results].map(x=>x[0].transcript).join(' ').replace(/\s+/g,' ').trim();stil=0;$('sT').value=plak(t);toonS()};
+if(set.direct===undefined)set.direct=true;
+let dict=null,rec=null,luister=false,stil=0,vast0='',weg=new Set(),goed=new Set(),spraakKan=!!Rec,rij0=[],live=new Map(),tussen='',dbuf='',dT,sT0,gelukt=false,slot=null,teller=0;
+const zichtbaar=()=>rij0.filter(x=>!weg.has(x.k));
+function sHint(t,ok){$('sHint').textContent=t;$('sHint').classList.toggle('goed',!!ok)}
+const TB='Tik in het tekstvak en daarna op de microfoon van je toetsenbord.';
+function micUI(t){$('dSpraak').classList.toggle('tb',!spraakKan);$('sMic').classList.toggle('aan',luister);$('sMicT').textContent=luister?'Ik luister, tik om te stoppen':'Start met praten';$('sD').checked=set.direct;
+ $('sOk').textContent=set.direct?'Klaar':'Voeg toe';$('sLeeg').hidden=set.direct;
+ if(t!==undefined)sHint(t||(luister?(set.direct?'Zeg een vogel, wacht even en zeg de volgende.':'Zeg aantal, vogel en wat hij deed.'):spraakKan?'':TB))}
+// Scherm aan houden tijdens het luisteren
+async function wakker(aan){try{if(aan&&!slot&&navigator.wakeLock){slot=await navigator.wakeLock.request('screen');if(!luister){slot.release();slot=null}}else if(!aan&&slot){slot.release();slot=null}}catch{slot=null}}
+// Plakt een nieuwe zin achter de tekst; een half verstane naam ("grote bonte" ... "specht") wordt aaneengeschreven
+let halfOpen=false;
+function plak(t){return vast0+(vast0?(halfOpen?' ':/[\s,]$/.test(vast0)?'':', '):'')+t}
+function lees1(){const{uit,rest}=ontleed($('sT').value);rij0=uit.map((x,i)=>({...x,k:i+x.s.n}));return rest}
+const velden=p=>({c:p.c||1,act:p.act||'ter plaatse',met:p.met||'gezien',sex:p.sex||'U',ls:p.ls||'',cm:p.cm||'exact aantal',q:p.q?1:0,note:p.note||''});
+// Houdt de opgeslagen waarnemingen gelijk aan wat er in de tekst staat
+function sync(){const rest=lees1();if(!set.direct){toonS(rest);return}
+ const P=[],wil=new Set();let nw=null,gewijzigd=null;
+ for(const x of rij0){if(weg.has(x.k)||(x.f&&!goed.has(x.k)))continue;wil.add(x.k);const sig=JSON.stringify(x.p),l=live.get(x.k);
+  if(!l){const o=nieuw(x.s,x.p);live.set(x.k,{id:o.id,sig});P.push(o);nw=o}
+  else if(l.sig!==sig){l.sig=sig;const o=items[l.id];if(o&&!o.x&&!o.e){gewijzigd={...o,...velden(x.p)};P.push(gewijzigd)}}}
+ for(const[k,l]of[...live])if(!wil.has(k)){live.delete(k);const o=items[l.id];if(o&&!o.x&&!o.e)P.push({id:o.id,k:o.k,x:1})}
+ if(P.length)put(...P);toonS(rest);
+ const twijfel=zichtbaar().filter(x=>x.f&&!goed.has(x.k)).pop(),L=nw||gewijzigd;
+ if(L){teller+=nw?1:0;sHint(`✓ ${L.c} ${L.n} ${nw?'opgeslagen':'aangepast'}${L.p||L.wg?'':', nog zonder plek'}`,true);try{navigator.vibrate?.(40)}catch{}}
+ else if(twijfel)sHint(`Bedoel je ${twijfel.s.n}? Zeg “ja” of tik op Ja.`);return L||twijfel}
+// Eén uitgesproken zin verwerken, ook korte opdrachten
+function zin(t){t=t.trim();$('sT').value=vast0;if(!t)return;const k=norm(t);
+ if(/^(stop|stoppen|klaar|einde)$/.test(k)){stopS();sHint('Gestopt.');return}
+ if(/^(ja|ja hoor|klopt|goed)$/.test(k)){const x=zichtbaar().filter(x=>x.f&&!goed.has(x.k)).pop();if(x){goed.add(x.k);sync()}return}
+ const m=k.match(/^(nee|ongedaan|ongedaan maken|maak ongedaan|verwijder|verwijderen|wis|wis laatste|verwijder laatste)(?: |$)(.*)$/);
+ if(m){const x=zichtbaar().pop();if(x){weg.add(x.k);sync();sHint(`${x.s.n} verwijderd`)}t=t.replace(/^\s*\S+[\s,]*/,'');if(m[1]!=='nee'||!m[2])return}
+ const een=ontleed(t);vast0=plak(t);halfOpen=!een.uit.length&&een.rest.length>0;$('sT').value=vast0;
+ if(!sync()&&!een.uit.length)sHint(een.rest.length?`Niet verstaan: “${t}”. Zeg het nog eens.`:`${t}…`)}
+// Kies uit de alternatieven van de browser de zin met de meeste herkende vogels
+function beste(res){let t='';for(const x of res){let b=x[0].transcript,bs=-99;for(let i=0;i<Math.min(x.length||1,5);i++){const a=x[i]?.transcript;if(!a)continue;const o=ontleed(a),v=o.uit.reduce((n,u)=>n+(u.f?1:3),0)-o.rest.length-i*.1;if(v>bs){bs=v;b=a}}
+  b=b.trim();t=t&&b.toLowerCase().startsWith(t.toLowerCase())?b:(t+' '+b).trim()}return t}
+function webStart(){rec=new Rec();rec.lang='nl-NL';rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=5;let fout='';const ik=rec;tussen='';
+ rec.onresult=e=>{if(ik!==rec)return;gelukt=true;tussen=beste(e.results);stil=0;$('sT').value=plak(tussen);if(!set.direct)toonS(lees1());else sHint('… '+tussen)};
  rec.onerror=e=>{fout=e.error};
- rec.onend=()=>{if(ik!==rec)return;if(t){vast0=plak(t);$('sT').value=vast0;toonS()}
-  if(luister&&(!fout||fout==='no-speech')&&++stil<4){setTimeout(()=>{if(luister&&ik===rec)try{webStart()}catch{luister=false;micUI()}},150);return}
-  luister=false;rec=null;if(['not-allowed','service-not-allowed','language-not-supported'].includes(fout))spraakKan=false;
-  micUI(fout==='not-allowed'||fout==='service-not-allowed'?'De microfoon mag hier niet gebruikt worden. Geef toestemming in je browser, of gebruik de microfoon op je toetsenbord.':fout==='audio-capture'?'Geen microfoon gevonden.':fout==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':'')};
+ rec.onend=()=>{if(ik!==rec)return;const t=tussen;tussen='';if(t)zin(t);
+  if(luister&&(!fout||fout==='no-speech')&&++stil<15){setTimeout(()=>{if(luister&&ik===rec)try{webStart()}catch{luister=false;rec=null;wakker(0);micUI('Tik op de knop voor de volgende vogel.')}},120);return}
+  const was=luister;luister=false;rec=null;wakker(0);const nee=fout==='not-allowed'||fout==='service-not-allowed';
+  if(nee&&gelukt){micUI('Tik op de knop voor de volgende vogel.');return}
+  if(nee||fout==='language-not-supported')spraakKan=false;
+  micUI(nee?'De microfoon mag hier niet gebruikt worden. Geef toestemming in je browser, of gebruik de microfoon op je toetsenbord.':fout==='audio-capture'?'Geen microfoon gevonden.':fout==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':was&&!t?'Ik hoorde een tijdje niets. Tik om verder te gaan.':undefined)};
  rec.start()}
-function stopS(){if(dict&&luister){dict.stop().catch(()=>{});return}if(rec){luister=false;try{rec.stop()}catch{}micUI()}}
-function startS(){if(luister)return stopS();vast0=$('sT').value.trim();stil=0;
- if(dict&&spraakKan){if(vast0)vast0+=', ';luister=true;micUI();dict.start({language:'nl'}).catch(x=>{luister=false;if(x?.code==='unavailable')spraakKan=false;micUI(x?.code==='not_granted'?'De microfoon staat uit voor deze app. Gebruik de microfoon op je toetsenbord.':x?.code==='stopped'?'':'Luisteren lukt nu niet. Gebruik de microfoon op je toetsenbord.')});return}
- if(Rec&&spraakKan){luister=true;micUI();try{webStart()}catch{luister=false;spraakKan=false;micUI()}return}
- micUI();$('sT').focus()}
-function toonS(){const{uit,rest}=ontleed($('sT').value);rij0=uit.map((x,i)=>({...x,k:i+x.s.n})).filter(x=>!weg.has(x.k));
- $('sR').innerHTML=rij0.map(x=>{const p=x.p;return`<div class="srow">${pic(x.s)}<span><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm].filter(Boolean).map(esc).join(', ')}${x.f?' <span class="bad">Klopt deze vogel?</span>':p.q?' <span class="bad">onzeker</span>':''}</span></span><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} weglaten" style="font-size:24px">×</button></div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
- $('sOk').disabled=!rij0.length;$('sOk').textContent=rij0.length>1?`Voeg ${rij0.length} toe`:'Voeg toe';haalFotos()}
-function wisS(){vast0='';$('sT').value='';weg.clear();toonS()}
-$('mic').onclick=()=>{wisS();$('dSpraak').showModal();micUI();startS()};
+if(window.claude)claude.use('dictation').then(d=>{if(!d)return;dict=d;spraakKan=true;if($('dSpraak').open)micUI();
+ const straks=()=>{clearTimeout(dT);dT=setTimeout(()=>{const t=dbuf;dbuf='';tussen='';zin(t)},1100)};
+ d.onPartial(({text})=>{if(!luister||!text)return;tussen=(dbuf+text).trim();$('sT').value=plak(tussen);if(set.direct)sHint('… '+tussen);else toonS(lees1());straks2()});
+ const straks2=()=>{clearTimeout(dT);if(dbuf)dT=setTimeout(()=>{const t=dbuf;dbuf='';tussen='';zin(t)},2500)};
+ d.onFinal(({text})=>{if(!$('dSpraak').open)return;dbuf+=text;tussen=dbuf.trim();$('sT').value=plak(tussen);straks()});
+ d.onState(({state,reason})=>{const was=luister;luister=state!=='idle';if(!luister&&reason==='unavailable')spraakKan=false;if(was!==luister){wakker(luister);micUI(luister||['stopped','viewer_stopped','hidden'].includes(reason)?undefined:'Luisteren stopte. Tik nog eens, of gebruik de microfoon op je toetsenbord.')}})}).catch(()=>{});
+// Maakt af wat nog onderweg is
+function spoel(){clearTimeout(dT);clearTimeout(sT0);if(tussen||dbuf){const t=tussen||dbuf;tussen=dbuf='';zin(t)}else if($('sT').value!==vast0){vast0=$('sT').value;halfOpen=false;sync()}}
+function stopS(){if(dict&&luister){dict.stop().catch(()=>{});return}if(rec){luister=false;wakker(0);try{rec.stop()}catch{}micUI()}}
+function afbreken(){if(rec){const x=rec;rec=null;luister=false;wakker(0);try{x.abort()}catch{}}else if(luister)stopS()}
+function startS(){if(luister)return stopS();stil=0;
+ if(dict&&spraakKan){luister=true;wakker(1);micUI('');dict.start({language:'nl'}).catch(x=>{luister=false;wakker(0);if(x?.code==='unavailable')spraakKan=false;micUI(x?.code==='not_granted'?'De microfoon staat uit voor deze app. Gebruik de microfoon op je toetsenbord.':x?.code==='stopped'?undefined:'Luisteren lukt nu niet. Gebruik de microfoon op je toetsenbord.')});return}
+ if(Rec&&spraakKan){luister=true;gelukt=false;wakker(1);micUI('');try{webStart()}catch{luister=false;spraakKan=false;micUI('')}return}
+ micUI('');$('sT').focus()}
+function toonS(rest=[]){const L=zichtbaar();
+ $('sR').innerHTML=[...L].reverse().map(x=>{const l=live.get(x.k),o=l&&items[l.id],p=o&&!o.x?o:velden(x.p),open=x.f&&!goed.has(x.k);if(o?.x)return'';return`<div class="srow">${pic(x.s)}<button class="wat"${o?` data-e="${esc(o.id)}"`:''}><b>${p.c} ${esc(x.s.n)}</b><span class="note" style="display:block">${[o?.t,p.act==='baltsend / zingend'?'zingend':p.act,p.met,p.sex==='M'?'man':p.sex==='F'?'vrouw':'',p.ls,p.cm==='schatting'?'geschat':''].filter(Boolean).map(esc).join(', ')}${p.q?' <span class="bad">onzeker</span>':''}</span>${open?'<span class="bad">Klopt deze vogel?</span>':''}</button><button class="icon" data-w="${esc(x.k)}" aria-label="${esc(x.s.n)} ${o?'verwijderen':'weglaten'}" style="font-size:24px">×</button>${open&&set.direct?`<button class="ja" data-j="${esc(x.k)}" style="grid-column:1/-1;margin:0 0 4px">Ja, sla ${esc(x.s.n)} op</button>`:''}</div>`}).join('')+(rest.length?`<p class="note" style="margin-top:8px">Niet herkend: ${esc([...new Set(rest)].join(', '))}</p>`:'');
+ if(!set.direct){$('sOk').disabled=!L.length;$('sOk').textContent=L.length>1?`Voeg ${L.length} toe`:'Voeg toe'}else $('sOk').disabled=false;haalFotos()}
+function wisS(){clearTimeout(dT);clearTimeout(sT0);vast0=tussen=dbuf='';halfOpen=false;$('sT').value='';weg.clear();goed.clear();live.clear();rij0=[];teller=0;toonS()}
+$('mic').onclick=()=>{wisS();$('dSpraak').showModal();micUI('');startS()};
 $('sMic').onclick=startS;
-$('sT').oninput=()=>{if(luister&&rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}micUI()}else if(luister)stopS();vast0=$('sT').value;toonS()};
-$('sLeeg').onclick=()=>{if(rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}micUI()}else stopS();wisS()};
-$('sR').onclick=e=>{const b=e.target.closest('[data-w]');if(b){weg.add(b.dataset.w);toonS()}};
-$('sOk').onclick=()=>{const L=rij0.map(x=>nieuw(x.s,x.p));if(!L.length)return;$('dSpraak').close();put(...L);if(L.length===1)meld(L[0]);else toast(`${L.length} waarnemingen toegevoegd${L[0].p?'':', nog zonder plek'}`,()=>put(...L.map(o=>({id:o.id,k:o.k,x:1}))))};
+$('sT').oninput=()=>{if(luister){spoelStil();afbreken();micUI()}clearTimeout(sT0);if(set.direct)sT0=setTimeout(()=>{vast0=$('sT').value;halfOpen=false;sync()},1500);else{vast0=$('sT').value;halfOpen=false;toonS(lees1())}};
+const spoelStil=()=>{clearTimeout(dT);tussen=dbuf=''};
+$('sD').onchange=e=>{spoel();set.direct=e.target.checked;saveSet();if(set.direct)sync();else{wisS();afbreken()}micUI('')};
+$('sLeeg').onclick=()=>{spoelStil();afbreken();wisS();micUI('')};
+$('sR').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.w){weg.add(b.dataset.w);sync()}else if(b.dataset.j){goed.add(b.dataset.j);sync()}else if(b.dataset.e&&items[b.dataset.e]&&!items[b.dataset.e].x){spoel();afbreken();micUI();open(items[b.dataset.e],false)}};
+$('dBird').addEventListener('close',()=>{if($('dSpraak').open)setTimeout(()=>toonS(lees1()),0)});
+$('sOk').onclick=()=>{if(set.direct){spoel();return $('dSpraak').close()}const L=zichtbaar().map(x=>nieuw(x.s,x.p));if(!L.length)return;spoelStil();vast0=$('sT').value;$('dSpraak').close();put(...L);if(L.length===1)meld(L[0]);else toast(`${L.length} waarnemingen toegevoegd${L[0].p?'':', nog zonder plek'}`,()=>put(...L.map(o=>({id:o.id,k:o.k,x:1}))))};
 $('sP').onclick=()=>plekDlg();
 $('dSpraak').onclick=e=>{if(e.target===$('dSpraak')||e.target.closest('[data-x]'))$('dSpraak').close()};
-$('dSpraak').addEventListener('close',()=>{if(rec){const x=rec;rec=null;luister=false;try{x.abort()}catch{}}else stopS()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec)stopS()});
+$('dSpraak').addEventListener('close',()=>{if(set.direct)spoel();else spoelStil();afbreken();const n=[...live.values()].filter(l=>items[l.id]&&!items[l.id].x).length;if(set.direct&&n)toast(`${n} ${n===1?'waarneming':'waarnemingen'} ingesproken`)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){spoel();afbreken();micUI('Gestopt. Tik om verder te gaan.')}});
 
 // ---------- Vogelkaart: toevoegen en wijzigen
 let F=null,isNieuw=true,meer=false;
@@ -1864,7 +1965,7 @@ function plekDlg(uitleg){$('dPlek').innerHTML=`<div class="bar" style="padding:1
  <label>Nauwkeurigheid in meters<input id="pA" inputmode="numeric" value="50"></label><p id="pE" role="alert" class="h" style="color:var(--hot);margin:0" hidden></p></div>
  <div class="foot"><button class="btn" data-ok>Bewaar en gebruik</button></div>`;if(!$('dPlek').open)$('dPlek').showModal()}
 $('plekBtn').onclick=()=>plekDlg();
-function kies(id){if(id!=='gps')gpsUit();set.plek=id;saveSet();$('dPlek').close();render()}
+function kies(id){if(id!=='gps')gpsUit();set.plek=id;saveSet();$('dPlek').close();geefGps=id==='gps';if(!geefGps&&geefPlek(plekNu()))return;render()}
 $('dPlek').onclick=e=>{if(e.target===$('dPlek'))return $('dPlek').close();const b=e.target.closest('button');if(!b)return;const a=b.dataset;if('x'in a)$('dPlek').close();if(a.id)kies(a.id);if('gps'in a){kies('gps');gps()}
  if(a.d){const p=items[a.d];del(p);plekDlg();toast(p.n+' verwijderd',()=>put({...p}))}
  if('ok'in a){const t=$('pC').value.trim(),c=coords(t),n=$('pN').value.trim(),er=x=>{$('pE').hidden=false;$('pE').textContent=x};if(!c)return er(/goo\.gl/.test(t)?'Een korte kaartlink bevat geen coördinaten. Plak de coördinaten zelf.':'Plak coördinaten zoals 52.4512, 5.3561.');
@@ -1875,6 +1976,11 @@ $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const 
 function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('dInst').innerHTML=`<div class="bar" style="padding:16px 16px 4px"><h2>Instellingen</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" style="padding-bottom:24px"><div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Zonder foto of internet zie je een tekening.'}</p></div>
  <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon ook ingeburgerde exoten, zoals Nijlgans en Halsbandparkiet</label>
  <p class="note">${SP.length} vogels: inheems, trekvogels en dwaalgasten. Namen volgen waarneming.nl.</p></div>`;if(!$('dInst').open)$('dInst').showModal()}
+$('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
+function hulp(deel){for(const d of $('dHelp').querySelectorAll('details'))d.open=d.id===deel;$('dHelp').showModal();$('dHelp').scrollTop=0;if(deel!=='hStart')$(deel).scrollIntoView({block:'start'})}
+$('help').onclick=()=>hulp({Invoer:'hStart',Lijst:'hStart',Klaar:'hUp'}[view]);
+$('sHelp').onclick=()=>{spoel();afbreken();micUI();hulp('hStem')};
+$('dHelp').onclick=e=>{if(e.target===$('dHelp')||e.target.closest('[data-x]'))$('dHelp').close()};
 $('gear').onclick=instDlg;
 $('picS').onchange=e=>{set.pic=e.target.checked?'foto':'teken';fotoMis=false;saveSet();const y=scrollY;render();scrollTo(0,y);if(inClaude&&e.target.checked)toast('Binnen Claude zie je alleen je eigen foto’s. Op GitHub Pages komen ze van Wikipedia.')};
 $('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const b=e.target.closest('button');if(b&&'x'in b.dataset)$('dInst').close();if(b?.dataset.p){set.pic=b.dataset.p;saveSet();render();instDlg()}};
@@ -1892,10 +1998,10 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('m'in b
 // ---------- Uploaden
 const nieuwe=()=>obs().filter(o=>!o.e),klaar=()=>nieuwe().filter(o=>o.p).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,5000);
 function upl(){const k=klaar(),z=nieuwe().filter(o=>!o.p),p=plekNu(),l=Math.max(0,...obs().map(o=>o.e||0)),q=obs().filter(o=>l&&o.e===l);
- $('kTitel').textContent=k.length?`${k.length} ${k.length===1?'waarneming':'waarnemingen'} klaar`:'Niets nieuws te uploaden';$('kSub').textContent=k.length?`${new Set(k.map(o=>o.s)).size} soorten, ${new Set(k.map(o=>o.d)).size===1?dagTxt(k[0].d).toLowerCase():new Set(k.map(o=>o.d)).size+' dagen'}`:'Voer eerst vogels in, dan maak je hier het bestand.';
- $('kWarn').innerHTML=z.length?`<div class="warnbox"><p><b>${z.length} zonder plek.</b> Waarneming.nl vraagt altijd een plek, dus deze gaan nog niet mee.</p><button class="btn" id="geef">${p?'Geef ze '+esc(p.n):'Kies een plek'}</button></div>`:'';
- if(z.length)$('geef').onclick=()=>p?put(...z.map(o=>({...o,p}))):plekDlg();
- $('save').disabled=!k.length;$('saveX').hidden=!k.length&&!q.length;$('undoStep').hidden=!q.length;$('undoTxt').textContent=`Bij een fout neemt waarneming.nl niets over. Zet de laatste ${q.length} dan terug en verbeter de fout uit de e-mail. Doe dit niet na een gelukte import.`}
+ $('kTitel').textContent=k.length?`${k.length} ${k.length===1?'waarneming':'waarnemingen'} klaar`:z.length?`${z.length} ${z.length===1?'vogel wacht':'vogels wachten'} op een plek`:'Niets nieuws te uploaden';$('kSub').textContent=k.length?`${new Set(k.map(o=>o.s)).size} soorten, ${new Set(k.map(o=>o.d)).size===1?dagTxt(k[0].d).toLowerCase():new Set(k.map(o=>o.d)).size+' dagen'}`:z.length?'Kies waar je was, dan kun je het bestand opslaan.':'Voer eerst vogels in, dan maak je hier het bestand.';
+ $('kWarn').innerHTML=z.length&&k.length?`<div class="warnbox"><p><b>${z.length} zonder plek.</b> Waarneming.nl vraagt altijd een plek, dus deze gaan nog niet mee.</p><button class="btn" id="geef">${p?'Geef ze '+esc(p.n):'Kies een plek'}</button></div>`:'';
+ if(z.length&&k.length)$('geef').onclick=()=>p?geefPlek(p):plekDlg();
+ $('save').disabled=!k.length&&!z.length;$('save').textContent=!k.length&&z.length?'Kies eerst een plek':'CSV opslaan';$('saveX').hidden=!k.length&&!q.length;$('undoStep').hidden=!q.length;$('undoTxt').textContent=`Bij een fout neemt waarneming.nl niets over. Zet de laatste ${q.length} dan terug en verbeter de fout uit de e-mail. Doe dit niet na een gelukte import.`}
 $('undoExp').onclick=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));put(...obs().filter(o=>l&&o.e===l).map(o=>({...o,e:0})));$('saveMsg').hidden=true};
 const KOL=['date','time','scientific name','lat','lng','accuracy','number','notes','sex','is certain','activity','life stage','method','counting method','uuid','obscurity'];
 const rij=o=>[o.d,o.t||'',o.s,+(+o.p.lat).toFixed(6),+(+o.p.lng).toFixed(6),o.p.a<=1000?Math.max(1,Math.round(o.p.a)):999,o.c,o.note||'',o.sex||'U',o.q?'False':'True',o.act||'',o.ls||'',o.met||'',o.cm||'',o.id,o.ob?1:''];
@@ -1913,7 +2019,7 @@ function xlsx(rows){const H='<?xml version="1.0" encoding="UTF-8" standalone="ye
 const dl=window.claude?claude.use('downloads').catch(()=>null):null;
 const csv=rows=>new Blob([rows.map(r=>r.map(v=>{v=String(v);return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'});
 const laatste=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));return obs().filter(o=>l&&o.e===l&&o.p)};
-$('save').onclick=()=>bewaar('csv',klaar());
+$('save').onclick=()=>{const k=klaar(),p=plekNu();if(k.length)bewaar('csv',k);else if(p)geefPlek(p);else plekDlg()};
 $('saveX').onclick=()=>{const k=klaar();bewaar('xlsx',k.length?k:laatste())};
 async function bewaar(ext,k){if(!k.length)return;const f=`waarneming-${vandaag()}-${klok().replace(':','')}.${ext}`,R=[KOL,...k.map(rij)],b=ext==='csv'?csv(R):xlsx(R),M=t=>{$('saveMsg').hidden=false;$('saveMsg').textContent=t};$('save').disabled=true;
  try{if(dl){const d=await dl;if(!d)throw{code:'unavailable'};await d.save({filename:f,data:b})}else if(navigator.standalone&&navigator.canShare?.({files:[new File([b],f,{type:b.type})]})){try{await navigator.share({files:[new File([b],f,{type:b.type})]})}catch(x){throw{code:x?.name==='AbortError'?'declined':'unavailable'}}}
@@ -1927,8 +2033,8 @@ function render(){telF();document.body.classList.toggle('nopic',set.pic==='uit')
  document.querySelectorAll('nav button').forEach(b=>{b.toggleAttribute('aria-current',false);if(b.dataset.v===view)b.setAttribute('aria-current','page');b.textContent={Invoer:'Invoeren',Lijst:'Mijn lijst',Klaar:n?`Uploaden (${n})`:'Uploaden'}[b.dataset.v]});
  if(view==='Invoer')grid();else if(view==='Lijst')lijst();else upl()}
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b){orden();view=b.dataset.v;$('toast').hidden=true;$('saveMsg').hidden=true;render();scrollTo(0,0)}};
-const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI();toonS()}};
-hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,q:$('q').value,S:$('dSpraak').open?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
+const hot=window.claude?.hot,start=d=>{orden();if(d?.view){view=d.view;cat=d.cat||cat;$('q').value=d.q||''}render();if(set.plek==='gps')gps();if(d?.F)open(d.F,d.nw);if(d?.S){$('sT').value=d.S;$('dSpraak').showModal();micUI('');toonS(lees1())}};
+hot?.snapshot?.(()=>{if($('dBird').open)lees();return{view,cat,q:$('q').value,S:$('dSpraak').open&&!set.direct?$('sT').value:'',F:$('dBird').open?F:null,nw:isNieuw}});
 if(hot?.ready)hot.ready(start);else start(hot?.data);
 }
 </script>
