@@ -97,7 +97,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <section id="vLijst" hidden><div id="list"></div>
 <style>
 #bk{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}#bk>*+*{margin-top:12px}
-#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere}#bWaar[hidden]{display:none}#bLeeg{padding:12px 14px;border-radius:14px;border:1.5px solid var(--hot)}
+#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere}#bWaar[hidden]{display:none}#over{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}#over>*+*{margin-top:12px}#bLeeg{padding:12px 14px;border-radius:14px;border:1.5px solid var(--hot)}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.brow button{min-height:44px;padding:0 12px;text-decoration:underline;font-weight:700}
 </style>
 </section>
@@ -176,7 +176,10 @@ a{color:inherit}
 <div class="chips"><button class="btn alt" id="bSave">Backup maken</button><button class="btn alt" id="bOpen">Backup terugzetten</button><button class="btn alt" id="bMap" hidden></button><button class="btn alt" id="bToe" hidden>Geef toegang tot de map</button></div>
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de backup.</p>
 <p class="note" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs daar de map aan, bijvoorbeeld een map vogelVlug. Doe dit na elke dag vogelen. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
-<details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div></div><input type="file" id="bFile" hidden></dialog>
+<details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div><section id="over"><h2 class="day">Over vogelVlug</h2>
+<p><b>Versie 2027.01.001</b><span class="note"> van 1 januari 2027, 21:26</span></p>
+<p class="note"><span id="ovN"></span> vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>
+<p class="note">De tekeningen zijn een geheugensteun, geen determinatiehulp. Foto’s komen van Wikipedia. vogelVlug is geen app van waarneming.nl.</p></section></div><input type="file" id="bFile" hidden></dialog>
 <style>
 #dHelp details{border-bottom:1px solid var(--line)}#dHelp summary{color:var(--ink);font-size:18px;min-height:52px;list-style-position:inside;display:list-item;padding-block:13px}
 #dHelp details>div{display:block;padding:0 0 16px}#dHelp ol,#dHelp ul{margin:0;padding-left:22px}#dHelp li{margin-bottom:8px}#dHelp p{margin-bottom:10px}
@@ -3165,8 +3168,7 @@ $('tijdBtn').onclick=tijdDlg;
 $('dTijd').onclick=e=>{if(e.target===$('dTijd'))return $('dTijd').close();const b=e.target.closest('button');if(!b)return;if('nu'in b.dataset)set.tijd=null;if('ok'in b.dataset)set.tijd={d:$('tD').value||vandaag(),t:$('tT').value,op:vandaag()};saveSet();$('dTijd').close();render()};
 function instDlg(){const P=[['teken','Tekening'],['foto','Foto’s'],['uit','Uit']];$('iIn').innerHTML=`<div><p class="h">Plaatjes</p><div class="chips">${P.map(x=>`<button class="chip" data-p="${x[0]}" aria-pressed="${set.pic===x[0]}">${x[1]}</button>`).join('')}</div><p class="note" style="margin-top:8px">${inClaude?'Tekeningen zijn een geheugensteun, geen determinatiehulp. Lastige soortparen lijken sterk op elkaar. Binnen Claude toont Foto’s alleen eigen foto’s, die je per soort op de vogelkaart kiest.':'Foto’s komen van Wikipedia, of kies per soort een eigen foto op de vogelkaart. Is er geen foto, dan zie je een tekening.'}</p></div>
  <label class="check"><input type="checkbox" id="iE"${set.exo?' checked':''}>Toon het tabblad Exoten, met onder andere Nijlgans en Halsbandparkiet</label>
- ${Object.keys(leer).length?`<div><p class="h">Geleerde woorden</p>${Object.entries(leer).map(([k,x])=>`<div style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0">“${esc(x.w)}” is <b>${esc(x.n)}</b></span><button class="icon" data-vg="${esc(k)}" aria-label="Vergeet ${esc(x.w)}" style="font-size:24px">×</button></div>`).join('')}</div>`:''}
- <p class="note">${SP.length} vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>`;bkToon();if(!$('dInst').open)$('dInst').showModal()}
+ ${Object.keys(leer).length?`<div><p class="h">Geleerde woorden</p>${Object.entries(leer).map(([k,x])=>`<div style="display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line)"><span style="flex:1;min-width:0">“${esc(x.w)}” is <b>${esc(x.n)}</b></span><button class="icon" data-vg="${esc(k)}" aria-label="Vergeet ${esc(x.w)}" style="font-size:24px">×</button></div>`).join('')}</div>`:''}`;$('ovN').textContent=SP.length;bkToon();if(!$('dInst').open)$('dInst').showModal()}
 $('hOpslag').textContent=inClaude?'Binnen Claude worden ze bewaard bij je account, zodat je ze op je andere toestellen ook ziet. Eigen foto’s blijven op dit toestel.':'Alleen in deze browser op dit toestel. Wis je de browsergegevens, dan zijn ze weg.';
 function hulp(deel){for(const d of $('dHelp').querySelectorAll('details'))d.open=d.id===deel;$('dHelp').showModal();$('dHelp').scrollTop=0;if(deel!=='hStart')$(deel).scrollIntoView({block:'start'})}
 $('help').onclick=()=>hulp({Invoer:'hStart',Lijst:'hStart',Klaar:'hUp'}[view]);
