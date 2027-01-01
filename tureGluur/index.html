@@ -39,32 +39,62 @@ header{background:#006062;color:#fff;overflow:hidden}
 header .w>div{position:relative;z-index:1}header .w{position:relative;min-height:190px;padding-block:30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
 h1{font-size:clamp(32px,7vw,48px);max-width:7em}
 header p{margin-top:8px;font-size:18px;line-height:1.35;max-width:calc(100vw - 250px)}
-header button{background:#ff8a45;border-color:#ff8a45;color:#07302f}
+header button{background:#64d3c8;border-color:#64d3c8;color:#04211f}
+.puls{animation:puls 2s ease-out infinite}@keyframes puls{0%,55%,100%{background:#64d3c8;box-shadow:0 0 0 0 #b9fff700}18%{background:#d6fffa;box-shadow:0 0 18px 5px #b9fff7b0}}
 #naam{font:inherit;min-height:0;padding:0;background:none;border:0;border-radius:4px;color:inherit}
-#inst{width:46px;padding:0;background:#006062;border-color:#9fd6d1;color:#fff}@media(min-width:560px){#inst{width:auto;padding:0 16px;gap:10px}}@media(max-width:559px){#inst span{display:none}}#inst svg{position:static;width:24px;height:24px}
 header .w>svg{position:absolute;right:0;bottom:0;height:190px;width:auto}
 @media(max-width:420px){header .w>svg{right:-30px}h1{font-size:30px}header p{font-size:16px;max-width:170px}}
 </style>
-<header><div class="w"><div><h1><button id="naam" aria-haspopup="dialog" aria-label="tureGluur, versie en informatie">tureGluur</button></h1><p>Want samen vogels kijken is veel leuker!</p></div><div class="r"><button id="add">Vriend toevoegen</button><button id="inst" aria-label="Instellingen en backup" title="Instellingen en backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8M17 7h4M3 17h3M12 17h9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></g></svg><span>Instellingen</span></button></div>
+<header><div class="w"><div><h1><button id="naam" aria-haspopup="dialog" aria-label="tureGluur, versie en informatie">tureGluur</button></h1><p>Want samen vogels kijken is veel leuker!</p></div><div class="r"><button id="add">Vriend toevoegen</button></div>
 <svg viewBox="0 0 220 190" aria-hidden="true"><circle cx="146" cy="82" r="72" fill="#0d7a7a"/><path d="M204 190C200 130 206 70 214 10M190 190C190 150 184 112 176 84" stroke="#0a4646" stroke-width="6" fill="none"/><path d="M16 190Q60 168 130 166Q190 164 220 168V190Z" fill="#0b8a8c"/><path d="M62 177H112M128 181H186" stroke="#5cc4bd" stroke-width="2.500" stroke-linecap="round"/><path d="M126 124L120 146L124 174M144 122L146 146L140 176" stroke="#ff5436" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 176h22M128 179h24" stroke="#087072" stroke-width="3" stroke-linecap="round"/><path d="M168 84L206 98L198 104L204 110L160 112Z" fill="#f4ead9"/><path d="M180 90L206 98M176 97L200 104M172 104L202 110" stroke="#5b4332" stroke-width="2.500"/><path d="M78 50C80 78 84 104 104 120C128 136 164 126 184 98C168 74 142 70 122 62C114 56 112 46 110 40Z" fill="#f4ead9"/><path d="M104 46C112 64 142 62 164 76C178 84 190 94 198 102C176 114 142 112 124 96C112 84 106 66 104 46Z" fill="#94704f"/><path d="M128 86C150 84 176 94 198 102C176 114 142 112 128 86Z" fill="#6d4f38"/><path d="M122 72l6 5M136 74l6 5M150 78l6 5M130 84l5 4M146 92l8 3M160 98l8 2M144 101l8 3M164 88l6 4" stroke="#3f2c20" stroke-width="3" stroke-linecap="round"/><path d="M92 84l3 6M100 96l3 6M110 108l4 5M94 98l2 5M124 114l5 3M104 84l2 6" stroke="#8a6a4f" stroke-width="2.500" stroke-linecap="round"/><path d="M113 34C112 50 124 60 138 68L112 72L100 56Z" fill="#94704f"/><path d="M72 46C70 26 84 16 97 18C112 20 117 34 112 50C106 64 80 66 72 46Z" fill="#94704f"/><path d="M74 54C82 66 102 66 110 54C104 72 84 74 76 62Z" fill="#f4ead9"/><path d="M90 20l5 3M100 23l4 4M106 32l3 4M104 44l2 4" stroke="#3f2c20" stroke-width="2.500" stroke-linecap="round"/><path d="M78 50L50 57L51 61L80 60Z" fill="#ff5436"/><path d="M52 56.500L22 65L52 61.500Z" fill="#2b1d1a"/><path d="M82 28H64L42 24V46L64 43H82Z" fill="#14272b"/><path d="M82 28H64L42 24V30L64 33H82Z" fill="#3b575c"/><path d="M36 22h8v26h-8q-3-13 0-26Z" fill="#0a1719"/><ellipse cx="36.500" cy="35" rx="3.500" ry="12" fill="#8fe3ec"/><path d="M60 27v17" stroke="#ff8a45" stroke-width="3"/><rect x="80" y="26" width="8" height="19" rx="3" fill="#0a1719"/><path d="M118 92C102 92 84 76 68 48C66 42 73 39 77 44C92 62 112 62 126 72C134 80 130 92 118 92Z" fill="#7d5c42"/><path d="M68 48C66 42 73 39 77 44C82 50 88 55 94 58L84 69C78 63 73 56 68 48Z" fill="#5a412e"/><path d="M96 66l12 7M100 75l12 7" stroke="#3f2c20" stroke-width="3" stroke-linecap="round"/></svg>
 </div></header>
 <style>
 #bar{padding-block:18px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #tags{padding-top:12px}#tags button{padding:8px 14px;border-radius:22px}#tags [aria-pressed=true]{background:var(--teal);color:var(--on)}
-#list{padding-block:18px 90px;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
-article{background:var(--pan);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:12px}
-#list{align-items:start}[data-w]::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}[data-w][aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+#list{padding-block:14px 90px;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr))}
+article{background:var(--pan);border-radius:14px;padding:10px 12px 12px 14px;display:grid;gap:6px}article .top{align-items:center;gap:10px}article .top>.p{padding:10px 12px;font-size:15px}
+.nm{border:0;padding:6px 0;min-height:36px;font:inherit;text-align:left;justify-content:flex-start;color:var(--ink);text-decoration:underline;text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px;overflow-wrap:anywhere}
+#st{padding-top:12px}#list{align-items:start}[data-w]::after{content:"";width:8px;height:8px;margin:-4px 0 0 10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}[data-w][aria-expanded=true]::after{transform:rotate(225deg);margin-top:4px}
+#tabs{border-bottom:1px solid var(--line)}#tabs .w{display:flex;gap:6px}#tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;color:var(--soft);padding:14px 12px 11px}#tabs [aria-selected=true]{color:var(--teal);border-color:var(--teal)}
+#in{padding-block:18px 90px}#in h2{font-size:26px;margin-bottom:12px}#in h3{font-size:20px}#in>section{max-width:640px}#in ul{list-style:none;margin:0;padding:0}
+#tabs svg.br{width:48px!important}#tabs svg{width:26px;height:26px;margin-right:8px;flex:none}@media(max-width:520px){#tabs button{flex:1;flex-direction:column;gap:4px;padding:10px 4px 7px;font-size:14px}#tabs svg{margin:0;width:30px;height:30px}}
+#stat{padding-block:18px 90px}#stat h2{font-size:26px;margin-bottom:12px}#stat h3{font-size:20px;margin-top:30px}#stat h4{margin:16px 0 0;font-size:16px}#stat h4::first-letter{text-transform:uppercase}#stat ul,#stat ol{list-style:none;margin:0;padding:0}#stat a{color:var(--teal);font-weight:600}#stat .bron a{color:inherit;font-weight:400}#stat .bron{margin-top:20px}#stat .al li.mf{display:flex;gap:12px;align-items:center}.bk li.mt{display:flex;gap:12px;align-items:center}.mt>div,.mf>div{flex:1}.ft:empty{display:none}.ft.tk{width:76px;height:57px}
+.ft{flex:none;width:72px;height:72px;border-radius:10px;overflow:hidden;background:var(--pan)}.ft a,.ft img{display:block;width:100%;height:100%}.ft img{object-fit:cover}
+#stat .al li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.cf{display:flex;flex-wrap:wrap;gap:8px 28px}.cf div{font-size:15px;color:var(--soft)}.cf b{display:block;font:700 32px/1.1 Gabarito,sans-serif;color:var(--ink)}
+.bk li{padding:7px 0}.bk .l{overflow-wrap:anywhere}.bk .l span{display:block;font-size:15px;color:var(--soft)}.bk i{display:block;height:8px;border-radius:4px;background:var(--teal);margin-top:4px;min-width:4px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 32px}
 .wn{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px}.wn ul{list-style:none;margin:0;padding:0}.wn li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.wn li a,.al{color:var(--teal);font-weight:600}.al{padding-block:8px}.wn p a{color:inherit}
-article h2{font-size:24px}article .r{margin-top:auto}article .r>*{flex:1 1 auto}
+article h2{font-size:20px}
 .n{font:700 30px/1 Gabarito,sans-serif}.up{color:var(--acc);font-weight:600}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.top>:last-child:not(:first-child){text-align:right;flex:none}
 #msg{padding-block:44px 80px;display:grid;gap:12px;justify-items:start}#msg h2{font-size:28px}#msg p{max-width:60ch}
 </style>
 <main>
-<div class="w" id="bar" hidden><label>Zoeken<input id="q" type="search" placeholder="Naam, notitie, vondst"></label><label>Sorteren op<select id="so"><option value="name">Naam</option><option value="look">Langst niet bekeken</option><option value="count">Meeste soorten</option></select></label></div>
+<nav id="tabs"><div class="w" role="tablist" aria-label="Weergave"><button role="tab" id="t-v" aria-controls="list" aria-selected="true"><svg viewBox="-1.5 2 43 21.5" class=br aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(20 0) scale(-1 1)"><path d="M6.500 8a2.900 2.900 0 0 1 5.800 0c0 2.200 1.700 2.600 3.400 3.300l4.300 2.900c-2 1.600-4.200 2.300-6.800 2.300c-3.700 0-5.700-2.400-5.700-5.300c0-1.300-1-1.700-1-3.200zM6.500 8L1.500 9M12 16.500V21.500M15 16.500V21.500"/></g><g transform="translate(20 0)"><path d="M6.500 8a2.900 2.900 0 0 1 5.800 0c0 2.200 1.700 2.600 3.400 3.300l4.300 2.900c-2 1.600-4.200 2.300-6.800 2.300c-3.700 0-5.700-2.400-5.700-5.300c0-1.300-1-1.700-1-3.200zM6.500 8L1.500 9M12 16.500V21.500M15 16.500V21.500"/></g></svg>Vrienden</button><button role="tab" id="t-s" aria-controls="stat" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 21.500h19M6 21.500V17M12 21.500V13.500M18 21.500V15.500M6 17c-2-2.300-2-6.700 0-9.500c2 2.800 2 7.200 0 9.500zM12 13.500c-2.200-2.800-2.200-8 0-11.500c2.200 3.500 2.200 8.700 0 11.500zM18 15.500c-2-2.300-2-6.700 0-9.500c2 2.800 2 7.200 0 9.500z"/></svg>Statistieken</button><button role="tab" id="t-i" aria-controls="in" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.500 12h19c-.3 5.300-4.200 8.500-9.500 8.500S2.800 17.300 2.500 12zM5 16.200h14M6 12c0-4 1.300-6.500 3-6.500s3 2.500 3 6.500M12 12c0-4 1.300-6.500 3-6.500s3 2.500 3 6.500"/></svg>Instellingen</button></div></nav>
+<div class="w" id="bar" hidden><label>Zoeken<input id="q" type="search" placeholder="Naam, notitie, soort"></label><label>Sorteren op<select id="so"><option value="name">Naam</option><option value="look">Langst niet bekeken</option><option value="count">Meeste soorten</option></select></label></div>
 <div class="w r" id="tags"></div>
+<p class="w s" id="st" role="status" hidden></p>
 <div class="w" id="msg" role="status"><p>Je vrienden worden geladen…</p></div>
-<div class="w" id="list"></div>
+<div class="w" id="list" role="tabpanel" aria-labelledby="t-v"></div>
+<div class="w" id="stat" role="tabpanel" aria-labelledby="t-s" hidden></div>
+<div class="w" id="in" role="tabpanel" aria-labelledby="t-i" hidden><h2>Instellingen</h2>
+<section class="sec" style="border:0;padding-top:0"><h3>Backup</h3>
+<label>Automatische backup<select id="bA"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
+<p class="s" id="bTxt"></p>
+<div class="r"><button class="p" id="bSave">Backup maken</button><button id="bOpen">Backup terugzetten</button><button id="bMap" hidden>Map kiezen</button><button id="bToe" hidden>Geef toegang tot de map</button></div>
+<input type="file" id="bFile" hidden>
+<p class="s">Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
+<p class="s" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld tureGluur. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
+<p id="bIn"></p>
+<p class="s">In een backup staan de namen, notities en opgeslagen waarnemingen van je vrienden. Zet het bestand dus niet openbaar online.</p>
+<details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
+<section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
+<div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
+<p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.031</b> <span class="s">van 2 januari 2027, 00:50</span></p>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
+<p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
 <style>
 dialog{width:min(560px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:2px solid var(--teal);border-radius:18px;padding:22px;background:var(--bg);color:var(--ink)}
@@ -78,7 +108,8 @@ dialog::backdrop{background:#021a19b0}dialog form{display:grid;gap:14px}dialog h
 #nw{display:flex;gap:16px;align-items:center;margin-block:18px}#nw>div{flex:1}#ovV .s{display:block}#nwTxt{min-height:4.5em;margin-top:6px}
 #nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn.bezig svg{animation:zoek .8s ease-in-out infinite alternate}@keyframes zoek{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font-weight:600}
-#note{white-space:pre-wrap;overflow-wrap:anywhere}
+.ch:empty{display:none}.ch button{padding:8px 14px;border-radius:22px}.ch [aria-pressed=true]{background:var(--teal);color:var(--on)}.ch [aria-pressed=true]::before{content:"✓";margin-right:6px}
+#d-pr{margin:14px 0}#note{white-space:pre-wrap;overflow-wrap:anywhere}
 #toast{position:fixed;left:16px;right:16px;bottom:16px;margin:auto;max-width:440px;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}#toast button{color:inherit;border-color:currentColor}
 </style>
 <dialog id="ed" aria-labelledby="edh"><form id="ef" novalidate><h2 id="edh">Vriend toevoegen</h2>
@@ -87,33 +118,18 @@ summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font
 <p class="ok" id="e-ok" role="status"></p>
 <label>Naam<input id="e-name" autocomplete="off" maxlength="80"></label>
 <label>Interesses, met komma’s ertussen<input id="e-tags" autocomplete="off" placeholder="Vogels, nachtvlinders"></label>
+<div class="r ch" id="e-ch" role="group" aria-label="Kies uit bestaande interesses"></div>
 <label>Notities<textarea id="e-note" rows="3" maxlength="2000"></textarea></label>
 <p class="err" id="e-err" role="alert"></p>
 <div class="r"><button class="p">Opslaan</button><button type="button" data-x>Annuleren</button></div></form></dialog>
 <dialog id="dt" aria-labelledby="dh"><div class="top"><h2 id="dh"></h2><button data-x>Sluiten</button></div>
-<p id="note"></p>
-<section class="sec"><h3>Aantal soorten</h3><p class="s">Vul het aantal van het profiel in om de voortgang te volgen.</p><form id="cf" novalidate><label>Soorten gezien<input id="c-n" inputmode="numeric" autocomplete="off"></label><button class="p">Opslaan</button></form><ul id="cl"></ul></section>
-<section class="sec"><h3>Mooie vondsten</h3><form id="sf" novalidate><div class="two"><label>Soort<input id="s-sp" autocomplete="off" maxlength="120"></label><label>Datum<input id="s-d" type="date"></label></div><label>Link naar waarneming (optioneel)<input id="s-u" inputmode="url" autocomplete="off" placeholder="https://waarneming.nl/observation/…"></label><p class="err" id="s-err" role="alert"></p><button class="p">Vondst toevoegen</button></form><ul id="sl"></ul></section>
+<p><a class="b p" id="d-pr" href="#" target="_blank" rel="noopener">Profiel op waarneming.nl</a></p><p id="note"></p>
+<section class="sec" id="d-ts"><h3>Interesses</h3><div class="r ch" id="d-ch" role="group" aria-label="Interesses"></div><p class="s">Tik om een interesse toe te voegen of weg te halen. Een nieuwe typ je bij Vriend bewerken.</p></section>
+<section class="sec"><h3>Soorten</h3><p class="s" id="o-t" role="status"></p><ul id="o-l"></ul><div class="r"><button id="o-m" hidden>Toon alle soorten</button><button id="o-h">Waarnemingen ophalen</button></div><p class="s">Bron: <a href="https://www.gbif.org/dataset/8a863029-f435-446a-821e-275f4f641165" target="_blank" rel="noopener" style="color:inherit">Observation.org via GBIF</a>, CC BY-NC 4.0.</p></section>
 <div class="sec r"><button id="edit">Vriend bewerken</button><button id="del">Vriend verwijderen</button></div></dialog>
-<dialog id="in" aria-labelledby="inh"><div class="top"><h2 id="inh">Instellingen</h2><button data-x>Sluiten</button></div>
-<section class="sec" style="border:0;padding-top:0"><h3>Backup</h3>
-<label>Automatische backup<select id="bA"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
-<p class="s" id="bTxt"></p>
-<div class="r"><button class="p" id="bSave">Backup maken</button><button id="bOpen">Backup terugzetten</button><button id="bMap" hidden>Map kiezen</button><button id="bToe" hidden>Geef toegang tot de map</button></div>
-<input type="file" id="bFile" hidden>
-<p class="s">Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
-<p class="s" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld tureGluur. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
-<p class="s">In een backup staan de namen en notities van je vrienden. Zet het bestand dus niet openbaar online.</p>
-<details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
-<section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
-<div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
-<p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.014</b> <span class="s">van 2 januari 2027, 00:15</span></p>
-<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken.</p>
-<p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></dialog>
 <dialog id="ov" aria-labelledby="ovh"><div class="top"><h2 id="ovh">tureGluur</h2><button data-x>Sluiten</button></div>
 <div id="nw"><button id="nwBtn" aria-label="Zoek naar een nieuwe versie"></button><div><p id="ovV"></p><p class="s" id="nwTxt" role="status"></p></div></div>
-<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken.</p></dialog>
+<p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p></dialog>
 <div id="toast" role="status" hidden><span></span><button>Ongedaan maken</button></div>
 <script type="module">
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
@@ -123,7 +139,7 @@ const pad=n=>String(n).padStart(2,'0'),ymd=t=>{const d=new Date(t);return`${d.ge
 const nice=s=>{const [y,m,d]=String(s).split('-').map(Number);return y&&m&&d?new Date(y,m-1,d).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric'}):''};
 const mid=t=>new Date(t).setHours(0,0,0,0);
 const seen=t=>{if(!t)return'Nog niet bekeken';const d=Math.round((mid(Date.now())-mid(t))/DAY);return d<1?'Vandaag bekeken':d<2?'Gisteren bekeken':`${d} dagen geleden bekeken`};
-const last=f=>f.counts?.at(-1)?.n,by=id=>F.find(f=>f.id===id);
+const last=f=>f.tot?.s||undefined,by=id=>F.find(f=>f.id===id);
 function toast(t,u,knop='Ongedaan maken'){([...document.querySelectorAll('dialog[open]')].at(-1)||document.body).append($('toast'));$('toast').lastChild.textContent=knop;$('toast').hidden=false;$('toast').firstChild.textContent=t;undo=u;$('toast').lastChild.hidden=!u;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 $('toast').lastChild.onclick=()=>{$('toast').hidden=true;undo?.()};
 // writes run one after another; the local copy updates at once
@@ -139,48 +155,115 @@ function draw(){
  const tags=[...new Set(F.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b));if(!tags.includes(tag))tag='';
  $('tags').innerHTML=tags.length?['',...tags].map(t=>`<button data-k="t-${E(t)}" data-t="${E(t)}" aria-pressed="${t===tag}">${E(t||'Iedereen')}</button>`).join(''):'';
  const q=$('q').value.trim().toLowerCase(),so=$('so').value;
- const L=F.filter(f=>(!tag||f.tags?.includes(tag))&&(!q||[f.name,f.note,f.id,...(f.tags||[]),...(f.finds||[]).map(s=>s.sp)].join(' ').toLowerCase().includes(q)))
+ const L=F.filter(f=>(!tag||f.tags?.includes(tag))&&(!q||[f.name,f.note,f.id,...(f.tags||[]),...Object.values(f.obs||{}).map(o=>o.s+' '+o.w)].join(' ').toLowerCase().includes(q)))
  .sort((a,b)=>(so==='look'?(a.last||0)-(b.last||0):so==='count'?(last(b)??-1)-(last(a)??-1):0)||a.name.localeCompare(b.name));
  $('bar').hidden=!F.length;$('msg').hidden=L.length>0;
- if(!F.length)say('Met wie ga jij het veld in?','Voeg een vriend toe met de link naar het profiel op waarneming.nl. Daarna open je de waarnemingen met één tik en houd je hier het aantal soorten en mooie vondsten bij.',1);
+ if(!F.length)say('Met wie ga jij het veld in?','Voeg een vriend toe met de link naar het profiel op waarneming.nl. Daarna haal je met één tik de laatste waarnemingen op en bewaart tureGluur de soorten.',1);
  else if(!L.length)say('Geen vrienden gevonden','Probeer een andere zoekterm of interesse.');
- $('list').innerHTML=L.map(f=>{const n=last(f),p=f.counts?.at(-2)?.n,s=f.finds?.[0],u=SITE+encodeURIComponent(f.id)+'/';
- return`<article><div class="top"><div><h2>${E(f.name)}</h2><p class="s">${seen(f.last)}</p></div>${n==null?'':`<div><div class="n">${n.toLocaleString('nl-NL')}</div><div class="s">${n===1?'soort':'soorten'}${n>p?` <span class="up">+${n-p}</span>`:''}</div></div>`}</div>
- ${f.tags?.length?`<p class="s">${E(f.tags.join(', '))}</p>`:''}${s?`<p>Laatste vondst: <b>${E(s.sp)}</b></p>`:''}
- <div class="r"><button class="p" data-k="o-${E(f.id)}" data-w="${E(f.id)}" aria-expanded="${open.has(f.id)}">Waarnemingen</button><a class="b" data-k="p-${E(f.id)}" data-v="${E(f.id)}" href="${u}" target="_blank" rel="noopener">Profiel</a><button data-k="d-${E(f.id)}" data-d="${E(f.id)}">Details</button></div>${open.has(f.id)?gbHtml(f.id,u):''}</article>`}).join('');
+ $('add').classList.toggle('puls',!F.length);
+ const st=tab==='s'&&F.length>0,ins=tab==='i';for(const k of'vsi'){const a=tab===k;$('t-'+k).setAttribute('aria-selected',a);$('t-'+k).tabIndex=a?0:-1}
+ $('list').hidden=tab!=='v';$('stat').hidden=!st;$('in').hidden=!ins;$('so').parentElement.hidden=st;$('bar').style.gridTemplateColumns=st?'minmax(0,1fr)':'';$('tags').hidden=ins;if(ins){$('bar').hidden=$('msg').hidden=true}if(st){$('msg').hidden=true;toonStat(F.filter(f=>!tag||f.tags?.includes(tag)),q)}
+ $('list').innerHTML=L.map(f=>{const n=last(f),u=SITE+encodeURIComponent(f.id)+'/';
+ const ond=f.tags?.join(', ');
+ return`<article><div class="top"><div><h2><button class="nm" data-k="d-${E(f.id)}" data-d="${E(f.id)}" aria-haspopup="dialog">${E(f.name)}</button></h2><p class="s">${n==null?'':`<b>${n>=1000?'1.000+':E(n)}</b> ${n===1?'soort':'soorten'}, `}${n==null?seen(f.last):seen(f.last).toLowerCase()}</p></div><button class="p" data-k="o-${E(f.id)}" data-w="${E(f.id)}" aria-expanded="${open.has(f.id)}">Waarnemingen</button></div>${ond?`<p class="s">${E(ond)}</p>`:''}${open.has(f.id)?gbHtml(f.id,u):''}</article>`}).join('');
  if(foc)[...document.querySelectorAll('[data-k]')].find(e=>e.dataset.k===foc)?.focus({preventScroll:true});
  if($('dt').open){by(cur)?detail():$('dt').close()}
 }
-function detail(){const f=by(cur);$('dh').textContent=f.name;$('note').textContent=f.note||'';$('note').hidden=!f.note;
- $('cl').innerHTML=(f.counts||[]).map((c,i)=>`<li><span><b>${c.n.toLocaleString('nl-NL')}</b> op ${nice(c.d)}</span><button data-rc="${i}" aria-label="Verwijder aantal ${c.n}">Verwijderen</button></li>`).reverse().join('');
- $('sl').innerHTML=(f.finds||[]).map((s,i)=>`<li><span>${/^https:\/\//.test(s.u)?`<a href="${E(s.u)}" target="_blank" rel="noopener">${E(s.sp)}</a>`:`<b>${E(s.sp)}</b>`}<br><span class="s">${E(nice(s.d))}</span></span><button data-rs="${i}" aria-label="Verwijder ${E(s.sp)}">Verwijderen</button></li>`).join('')}
+// Interesses van al je vrienden als knoppen, om met een tik te geven of weg te halen
+let keus=[];const zelfdeT=(a,b)=>a.toLowerCase()===b.toLowerCase(),uniek=L=>L.filter((t,i)=>t&&L.findIndex(x=>zelfdeT(x,t))===i);
+const alleT=()=>uniek(F.flatMap(f=>f.tags||[])).sort((a,b)=>a.localeCompare(b)),splits=t=>uniek(t.split(',').map(x=>x.trim()));
+function chips(el,heeft){const a=document.activeElement?.closest?.('#'+el)?document.activeElement.dataset.c:null;$(el).innerHTML=keus.map(t=>`<button type="button" data-c="${E(t)}" aria-pressed="${heeft.some(x=>zelfdeT(x,t))}">${E(t)}</button>`).join('');if(a!=null)[...$(el).children].find(b=>b.dataset.c===a)?.focus()}
+const wissel=(L,t)=>L.some(x=>zelfdeT(x,t))?L.filter(x=>!zelfdeT(x,t)):[...L,t];
+function detail(){const f=by(cur);$('dh').textContent=f.name;$('d-ts').hidden=!keus.length;chips('d-ch',f.tags||[]);$('d-pr').href=SITE+encodeURIComponent(f.id)+'/';$('note').textContent=f.note||'';$('note').hidden=!f.note;
+ soortLijst(f)}
 // ---------- Waarnemingen via GBIF: openbaar en zonder login. Waarneming.nl levert daar gegevens aan onder "User <nummer>"
 const GB='https://api.gbif.org/v1/',SET='8a863029-f435-446a-821e-275f4f641165',gbMem=new Map();
 // Bij te veel verzoeken (429) even wachten en opnieuw proberen
 const gbHaal=async(u,keer=0)=>{const r=await fetch(GB+u,{signal:AbortSignal.timeout(20000)});if(r.status===429&&keer<3){await new Promise(f=>setTimeout(f,[1500,4000,8000][keer]));return gbHaal(u,keer+1)}if(!r.ok)throw new Error(r.status);return r.json()};
-const nlMem=new Map();
-async function nlNaam(x){const k=x.speciesKey||x.taxonKey;if(!k)return'';if(!nlMem.has(k))nlMem.set(k,gbHaal(`species/${Number(k)}/vernacularNames?limit=300`).then(j=>{const t={};for(const v of j.results||[])if(v.language==='nld'&&v.vernacularName){const n=v.vernacularName.trim().toLowerCase();t[n]=(t[n]||0)+1}
- const n=Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';return n&&n[0].toUpperCase()+n.slice(1)}).catch(()=>{nlMem.delete(k);return''}));return nlMem.get(k)}
-// Totaal, aantal soorten en de nieuwste waarnemingen van een gebruikersnummer
-function gbInfo(id){const h=gbMem.get(id);if(h&&Date.now()-h.op<36e5)return h.p;
- const p=(async()=>{const wie=`occurrence/search?datasetKey=${SET}&recordedBy=${encodeURIComponent('User '+id)}`,t=await gbHaal(wie+'&limit=0&facet=speciesKey&facetLimit=1000');
-  const uit={aantal:t.count,soorten:(t.facets||[]).find(f=>f.field==='SPECIES_KEY')?.counts.length||0,rij:[]};if(!uit.aantal)return uit;
-  // Zoekt steeds verder terug tot er genoeg staat
-  for(const d of[10,20,40,120,400,0]){const per=d?`&eventDate=${ymd(Date.now()-d*DAY)},${ymd(Date.now()+DAY)}`:'';let R=[],n=0;
-   for(let o=0;o<900;o+=300){const j=await gbHaal(`${wie}${per}&limit=300&offset=${o}`);n=j.count;R.push(...j.results);if(j.endOfRecords||(d&&n<5))break}
-   const m=new Map();for(const x of R.sort((a,b)=>String(b.eventDate||'').localeCompare(String(a.eventDate||'')))){const dag=String(x.eventDate||'').slice(0,10),s=x.speciesKey||x.taxonKey||x.scientificName;if(dag&&!m.has(s+dag))m.set(s+dag,{x,dag})}
-   if(m.size>=5||!d){uit.rij=[...m.values()].slice(0,5);break}}
-  uit.rij=await Promise.all(uit.rij.map(async({x,dag})=>({naam:await nlNaam(x)||x.vernacularName||x.species||x.scientificName||'Onbekende soort',dag,wet:x.species||'',n:+x.individualCount||1,prov:typeof x.stateProvince==='string'?x.stateProvince:'',foto:!!x.media?.length,link:/^https:\/\/observation\.org\/observation\/\d+/.test(x.occurrenceID)?x.occurrenceID:''})));return uit})();
- gbMem.set(id,{op:Date.now(),p});p.catch(()=>gbMem.delete(id));return p}
+const NK='turegluur-namen';let namen={};try{namen=JSON.parse(localStorage.getItem(NK)||'{}')}catch{}
+async function nlNaam(k){if(!k)return'';if(k in namen)return namen[k];try{const j=await gbHaal(`species/${Number(k)}/vernacularNames?limit=300`),t={};for(const v of j.results||[])if(v.language==='nld'&&v.vernacularName){const n=v.vernacularName.trim().toLowerCase();t[n]=(t[n]||0)+1}
+ const n=Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';return namen[k]=n.startsWith('ij')?'IJ'+n.slice(2):n&&n[0].toUpperCase()+n.slice(1)}catch{return''}}
+const sleutel=x=>String(x.occurrenceID||'').match(/^https:\/\/observation\.org\/observation\/(\d+)/)?.[1]||'';
+const obsRij=f=>Object.entries(f?.obs||{}).map(([k,o])=>({k,...o})).sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);
+// Haalt totalen en de nieuwste waarnemingen op. Gaat zo ver terug dat er geen gat ontstaat met wat al is opgeslagen.
+async function gbInfo(id,nieuwste){const wie=`occurrence/search?datasetKey=${SET}&recordedBy=${encodeURIComponent('User '+id)}`,t=await gbHaal(wie+'&limit=0&facet=speciesKey&facetLimit=1000');
+ const uit={aantal:t.count,soorten:(t.facets||[]).find(f=>f.field==='SPECIES_KEY')?.counts.length||0,obs:{}};if(!uit.aantal)return uit;
+ const nodig=nieuwste?Math.ceil((Date.now()-new Date(nieuwste+'T12:00'))/DAY)+14:0;let R=[];
+ for(const d of[10,20,40,120,400,0]){if(d&&d<nodig)continue;const per=d?`&eventDate=${ymd(Date.now()-d*DAY)},${ymd(Date.now()+DAY)}`:'';R=[];
+  for(let o=0;o<900;o+=300){const j=await gbHaal(`${wie}${per}&limit=300&offset=${o}`);R.push(...j.results);if(j.endOfRecords)break}
+  if(!d||new Set(R.map(x=>(x.speciesKey||x.taxonKey)+String(x.eventDate).slice(0,10))).size>=5)break}
+ R=R.filter(x=>sleutel(x)&&/^\d{4}-\d\d-\d\d/.test(x.eventDate)).sort((a,b)=>b.eventDate.localeCompare(a.eventDate));if(!nieuwste)R=R.slice(0,100);
+ const K=[...new Set(R.map(x=>x.speciesKey||x.taxonKey))],nl={};await Promise.all([0,1,2].map(async()=>{while(K.length){const k=K.shift();nl[k]=await nlNaam(k)}}));try{localStorage.setItem(NK,JSON.stringify(namen))}catch{}
+ for(const x of R)uit.obs[sleutel(x)]={s:nl[x.speciesKey||x.taxonKey]||x.vernacularName||x.species||x.scientificName||'Onbekende soort',w:x.species||'',d:x.eventDate.slice(0,10),n:x.individualCount>0?Math.round(x.individualCount):1,p:typeof x.stateProvince==='string'?x.stateProvince:'',f:+(x.media||[]).map(m=>/^https:\/\/observation\.org\/photos\/(\d+)\.jpg$/.exec(m.identifier)?.[1]).find(Boolean)||(x.media?.length?1:0)};
+ return uit}
 const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTotaal=i=>`${getal(i.aantal,'waarneming','waarnemingen')}, ${i.soorten>=1000?'1.000 of meer soorten':getal(i.soorten,'soort','soorten')}`;
 // Uitklaplijst op de kaart, onder de knop Waarnemingen
 const open=new Set,uitk=new Map;
-function gbLaad(id){if(!uitk.get(id)?.ok)uitk.set(id,{t:'Laden…',rij:[]});
- gbInfo(id).then(i=>uitk.set(id,{ok:1,t:i.aantal?`Bij GBIF: ${gbTotaal(i)}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',rij:i.rij}),()=>uitk.set(id,{t:'Laden lukt nu niet. Controleer je internet of probeer het zo nog eens.',rij:[]})).then(()=>{if(open.has(id))draw()})}
-function gbHtml(id,u){const i=uitk.get(id)||{t:'Laden…',rij:[]};return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${i.rij.map(r=>`<li>${r.link?`<a href="${E(r.link)}" target="_blank" rel="noopener">${E(r.naam)}</a>`:`<b>${E(r.naam)}</b>`}${r.n>1?` <b>${E(r.n.toLocaleString('nl-NL'))} ×</b>`:''}${r.wet?`<br><i>${E(r.wet)}</i>`:''}<br><span class="s">${E([nice(r.dag),r.prov,r.foto?'met foto':''].filter(Boolean).join(', '))}</span></li>`).join('')}</ul><p class="s" role="status">${E(i.t)}</p>
+// Nog eens ophalen overschrijft dezelfde nummers en voegt alleen nieuwe toe
+function gbLaad(id){const h=uitk.get(id);if(h&&(h.bezig||h.op>Date.now()-36e5))return;uitk.set(id,{bezig:1,t:'Ophalen…'});
+ const klaar=(t,op)=>{uitk.set(id,{t,op});draw()};
+ return gbInfo(id,obsRij(by(id))[0]?.d).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...oud,...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
+  if(JSON.stringify([obs,tot])!==JSON.stringify([oud,f.tot]))save({...f,obs,tot},1);
+  klaar(i.aantal?`Bijgewerkt, ${nw?getal(nw,'nieuwe waarneming','nieuwe waarnemingen')+' opgeslagen':'niets nieuws'}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',Date.now());gehaald[id]=Date.now();try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}return nw})
+ .catch(()=>{klaar('Ophalen lukt nu niet. Controleer je internet of probeer het zo nog eens.');return-1})}
+// Bij het starten, of als je na een uur terugkomt: alle vrienden één voor één, hooguit eens per uur
+const HK='turegluur-gehaald';let gehaald={},rondeBezig=false;try{gehaald=JSON.parse(localStorage.getItem(HK)||'{}')||{}}catch{}
+async function ronde(){if(rondeBezig||!ready)return;const L=[...F].sort((a,b)=>a.name.localeCompare(b.name)).map(f=>f.id).filter(id=>!(gehaald[id]>Date.now()-36e5));if(!L.length)return;rondeBezig=true;const st=t=>{$('st').hidden=!t;$('st').textContent=t};let nw=0,mis=0;
+ for(const[i,id]of L.entries()){st(`Waarnemingen ophalen, ${i+1} van ${L.length}…`);if(!by(id))continue;const n=await gbLaad(id);if(n>0)nw+=n;if(n===-1&&++mis>1)break}
+ rondeBezig=false;st(mis?'Niet alle waarnemingen konden worden opgehaald. De app probeert het later opnieuw.':nw?`${getal(nw,'nieuwe waarneming','nieuwe waarnemingen')} opgeslagen.`:'Waarnemingen zijn bijgewerkt.');setTimeout(()=>{if(!rondeBezig)st('')},6000)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)ronde()});
+const obsLink=(k,t)=>`<a href="https://observation.org/observation/${E(k)}" target="_blank" rel="noopener">${E(t)}</a>`;
+function gbHtml(id,u){const f=by(id),m=new Map();for(const o of obsRij(f)){if(m.size>=5)break;if(!m.has(o.s+o.d))m.set(o.s+o.d,o)}
+ return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${[...m.values()].map(o=>`<li>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(o.n.toLocaleString('nl-NL'))} ×</b>`:''}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${E([nice(o.d),o.p,o.f?'eigen foto':''].filter(Boolean).join(', '))}</span></li>`).join('')}</ul><p class="s" role="status">${f.tot?.a?E(`Bij GBIF: ${gbTotaal({aantal:f.tot.a,soorten:f.tot.s})}. `):''}${E(uitk.get(id)?.t||'')}</p>
  <a class="al" data-v="${E(id)}" href="${u}observations/" target="_blank" rel="noopener">Alle waarnemingen op waarneming.nl</a><p class="s">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet.</p></section>`}
-function openDt(id){cur=id;$('cf').reset();$('sf').reset();$('s-err').textContent='';$('s-d').value=ymd(Date.now());detail();$('dt').showModal()}
-function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=''; $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';$('ed').showModal()}
+// Foto's: van de waarneming zelf, en anders een voorbeeld van de soort via Wikipedia (onthouden in de browser)
+const PK='turegluur-plaatjes',WU=/^https:\/\/(upload|thumb)\.wikimedia\.org\//;let wiki={},wikiBezig=false;try{wiki=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch{}
+function fotoHtml(o){if(o.f>1)return`<a href="https://observation.org/observation/${E(o.k)}" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" alt="Foto van de waarneming: ${E(o.s)}" src="https://observation.org/photos/${E(o.f)}.jpg"></a>`;
+ const w=wiki[o.w];return w&&WU.test(w.u)?`<a href="https://commons.wikimedia.org/wiki/File:${E(encodeURIComponent(w.f))}" target="_blank" rel="noopener"><img loading="lazy" alt="Voorbeeldfoto: ${E(o.s)}" src="${E(w.u)}"></a>`:''}
+const fotoVul=e=>{const d=e.dataset;e.innerHTML=fotoHtml({k:d.k,w:d.w,s:d.s,f:+d.f||0})};
+async function haalFotos(){if(wikiBezig)return;const nodig=[...new Set([...$('stat').querySelectorAll('.ft')].filter(e=>!e.dataset.f&&e.dataset.w&&!e.firstChild&&!(e.dataset.w in wiki)).map(e=>e.dataset.w))].slice(0,50);if(!nodig.length)return;wikiBezig=true;let gelukt=false;
+ try{let rest=nodig;for(const taal of['nl','en']){if(!rest.length)break;const r=await fetch(`https://${taal}.wikipedia.org/w/api.php?`+new URLSearchParams({action:'query',format:'json',formatversion:'2',origin:'*',redirects:'1',prop:'pageimages',piprop:'thumbnail|name',pithumbsize:'250',pilimit:'50',titles:rest.join('|')}),{signal:AbortSignal.timeout(15000)});if(!r.ok)throw 0;
+   const q=(await r.json()).query||{},naar={};for(const n of[...(q.normalized||[]),...(q.redirects||[])])naar[n.from]=n.to;const P=new Map((q.pages||[]).map(p=>[p.title,p]));
+   for(const t of rest){let n=naar[t]||t;n=naar[n]||n;const g=P.get(n),u=g?.thumbnail?.source?.split('?')[0];if(u&&WU.test(u)&&g.pageimage)wiki[t]={u,f:g.pageimage}}rest=rest.filter(t=>!wiki[t])}
+  for(const t of rest)wiki[t]=0;gelukt=true;try{localStorage.setItem(PK,JSON.stringify(wiki))}catch{}
+  $('stat').querySelectorAll('.ft').forEach(e=>{if(!e.firstChild)fotoVul(e)})}catch{}
+ wikiBezig=false;if(gelukt)haalFotos()}
+// Laadt een foto niet, dan de voorbeeldfoto proberen, en anders leeg laten
+$('stat').addEventListener('error',e=>{const f=e.target.closest?.('.ft');if(!f)return;if(f.dataset.f){f.dataset.f='';fotoVul(f);haalFotos()}else f.textContent=''},true);
+// Tekeningen komen uit het gedeelde bestand van vogelVlug. Wordt pas geladen als je Statistieken opent.
+let tekStand=0;
+function laadTek(){if(tekStand)return;tekStand=1;const k=document.createElement('script'),klaar=n=>{tekStand=n;if(tab==='s')draw()};k.src='../vogelVlug/vogeltekeningen.js';k.onload=()=>klaar(2);k.onerror=()=>{k.remove();klaar(3);setTimeout(()=>tekStand=0,60000)};document.head.append(k)}
+const tekening=(w,naam)=>{try{return window.vogelTekeningen?.img([w,naam],'',`Tekening: ${naam}`)||''}catch{return''}};
+// Tekeningenbestand niet beschikbaar: geen plaatjes, geen melding
+function soortPlaat(a){if(tekStand!==2)return'';const t=tekening(a.wet,a.s);return t?`<span class="ft tk">${t}</span>`:`<span class="ft tk" data-w="${E(a.wet)}" data-s="${E(a.s)}" data-k="" data-f="">${fotoHtml({w:a.wet,s:a.s,f:0})}</span>`}
+// Tabblad Statistieken: telt alle opgeslagen waarnemingen samen. Volgt de interesse en het zoekveld.
+let tab='v',alleN=30;
+const dagKop=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+function toonStat(L,q){laadTek();let R=L.flatMap(f=>{const naam=f.name.toLowerCase().includes(q)||f.tags?.join(' ').toLowerCase().includes(q);return obsRij(f).filter(o=>!q||naam||(o.s+' '+o.w).toLowerCase().includes(q)).map(o=>({...o,wie:f.name,id:f.id}))});
+ if(!R.length){$('stat').innerHTML=`<h2>Alle tureGluurders</h2><p>${q||tag?'Geen opgeslagen waarnemingen gevonden. Probeer een andere zoekterm of interesse.':'Er zijn nog geen waarnemingen opgeslagen. De app haalt ze op zodra je internet hebt.'}</p>`;return}
+ R.sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);const S=new Map(),V=new Map(),nl=n=>n.toLocaleString('nl-NL');
+ for(const o of R){const k=o.w||o.s,a=S.get(k)||{s:o.s,wet:o.w,n:0,w:new Set};a.n++;a.w.add(o.id);S.set(k,a);const v=V.get(o.id)||{s:o.wie,n:0,k:new Set};v.n++;v.k.add(k);V.set(o.id,v)}
+ const staaf=(A,t,plaat)=>{const m=Math.max(...A.map(a=>a.n));return`<ol class="bk">${A.map(a=>`<li${plaat?' class="mt"':''}>${plaat?plaat(a):''}<div><div class="l"><b>${E(a.s)}</b><span>${E(t(a))}</span></div><i style="width:${(a.n/m*100).toFixed(1)}%"></i></div></li>`).join('')}</ol>`},rang=M=>[...M.values()].sort((a,b)=>b.n-a.n||a.s.localeCompare(b.s));
+ let d='',h='';for(const o of R.slice(0,alleN)){if(o.d!==d){h+=(d?'</ul>':'')+`<h4>${E(dagKop(d=o.d))}</h4><ul class="al">`}
+  h+=`<li class="mf"><span class="ft" data-w="${E(o.w)}" data-s="${E(o.s)}" data-k="${E(o.k)}" data-f="${o.f>1?o.f:''}">${fotoHtml(o)}</span><div>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(nl(o.n))} ×</b>`:''}<br><span class="s"><b>${E(o.wie)}</b>${E([o.p,o.f?'eigen foto':''].filter(Boolean).map(x=>', '+x).join(''))}</span></div></li>`}
+ $('stat').innerHTML=`<h2>Alle tureGluurders</h2><div class="cf"><div><b>${nl(R.length)}</b>${R.length===1?'waarneming':'waarnemingen'}</div><div><b>${nl(S.size)}</b>${S.size===1?'soort':'soorten'}</div><div><b>${nl(V.size)}</b>${V.size===1?'vriend':'vrienden'}</div></div><p class="s" style="margin-top:10px">Van ${E(nice(R.at(-1).d))} tot en met ${E(nice(R[0].d))}. Telt alleen wat tureGluur heeft opgeslagen, niet de hele geschiedenis.</p>
+ <div class="duo"><section><h3>Meest gezien</h3>${staaf(rang(S).slice(0,10),a=>`${nl(a.n)} keer, ${getal(a.w.size,'vriend','vrienden')}`,soortPlaat)}</section><section><h3>Per vriend</h3>${staaf(rang(V),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}`)}</section></div>
+ <section><h3>Alle waarnemingen</h3>${h}</ul>${R.length>alleN?`<p style="margin-top:14px"><button data-k="meer" id="st-m">Toon meer (nog ${nl(R.length-alleN)})</button></p>`:''}</section><p class="s bron">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet. ${tekStand===2?'De vogeltekeningen komen uit vogelVlug. ':''}Foto’s zijn van de waarnemer zelf of een voorbeeld van de soort via Wikipedia. Tik op een foto voor de maker en licentie.</p>`;haalFotos()}
+$('stat').onclick=e=>{if(e.target.closest('#st-m')){alleN+=50;draw()}};
+function naarTab(t){if(tab===t)return;tab=t;alleN=30;if(t==='i')bkToon();draw()}
+$('t-v').onclick=()=>naarTab('v');$('t-s').onclick=()=>naarTab('s');$('t-i').onclick=()=>naarTab('i');
+$('tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const T='vsi';naarTab(T[(T.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3]);$('t-'+tab).focus()}};
+// Details: alle soorten uit de opgeslagen waarnemingen
+let alles=false;
+function soortLijst(f){const R=obsRij(f),m=new Map();for(const o of R){const k=o.w||o.s,h=m.get(k);if(h)h.x++;else m.set(k,{...o,x:1})}const S=[...m.values()],st=uitk.get(f.id)?.t||'';
+ $('o-t').textContent=(R.length?`${getal(S.length,'soort','soorten')} uit ${getal(R.length,'opgeslagen waarneming','opgeslagen waarnemingen')}, vanaf ${nice(R.at(-1).d)}. `:'Nog geen waarnemingen opgeslagen. ')+st;
+ $('o-l').innerHTML=S.slice(0,alles?S.length:10).map(o=>`<li><span>${obsLink(o.k,o.s)}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${o.x>1?`${o.x} keer, laatst `:''}${E(nice(o.d))}</span></span></li>`).join('');
+ $('o-m').hidden=alles||S.length<=10;$('o-m').textContent=`Toon alle ${S.length} soorten`;$('o-h').disabled=!!uitk.get(f.id)?.bezig}
+function openDt(id){cur=id;keus=alleT();alles=false;detail();$('dt').showModal()}
+function openEd(f){if(!ready)return toast('Je lijst is nog niet geladen.');editing=f?.id||null;$('edh').textContent=f?'Vriend bewerken':'Vriend toevoegen';$('e-err').textContent=$('e-ok').textContent=''; $('e-id').value=f?SITE+f.id+'/':'';$('e-id').readOnly=!!f;$('e-name').value=f?.name||'';$('e-tags').value=(f?.tags||[]).join(', ');$('e-note').value=f?.note||'';keus=alleT();chips('e-ch',f?.tags||[]);$('ed').showModal()}
+$('e-tags').oninput=()=>chips('e-ch',splits($('e-tags').value));
+$('e-ch').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const L=wissel(splits($('e-tags').value),b.dataset.c);$('e-tags').value=L.join(', ');chips('e-ch',L)};
+$('d-ch').onclick=e=>{const b=e.target.closest('[data-c]'),f=by(cur);if(b&&f)save({...f,tags:wissel(f.tags||[],b.dataset.c)})};
 $('add').onclick=()=>openEd();$('q').oninput=$('so').onchange=draw;
 $('tags').onclick=e=>{const b=e.target.closest('[data-t]');if(b){tag=b.dataset.t;draw()}};
 $('list').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const id=w.dataset.w,f=by(id);if(open.delete(id))return draw();open.add(id);gbLaad(id);return save({...f,last:Date.now()},1)}
@@ -196,16 +279,11 @@ $('ef').onsubmit=e=>{e.preventDefault();const raw=$('e-id').value.trim(),name=$(
  if(!id)return err('Vul een profiellink van waarneming.nl in, of het nummer daaruit.');
  if(!editing&&by(id))return err(`${by(id).name} heeft dit gebruikersnummer al.`);
  if(!name)return err('Vul een naam in voor je vriend.');
- const seenT=new Set(),tags=$('e-tags').value.split(',').map(t=>t.trim()).filter(t=>t&&!seenT.has(t.toLowerCase())&&seenT.add(t.toLowerCase()));
+ const tags=splits($('e-tags').value);
  const old=by(id)||{id,last:0,counts:[],finds:[]};
- save({...old,name,tags,note:$('e-note').value.trim()});$('ed').close()};
-$('cf').onsubmit=e=>{e.preventDefault();const f=by(cur),t=$('c-n').value.replace(/[.,\s]/g,'');if(!/^\d{1,7}$/.test(t))return toast('Vul het aantal soorten in als heel getal.');
- const d=ymd(Date.now());save({...f,counts:[...(f.counts||[]).filter(c=>c.d!==d),{n:+t,d}]});$('cf').reset()};
-$('sf').onsubmit=e=>{e.preventDefault();const f=by(cur),sp=$('s-sp').value.trim(),u=$('s-u').value.trim();
- if(!sp)return $('s-err').textContent='Vul de soort in.';if(u&&!/^https:\/\//.test(u))return $('s-err').textContent='De link moet beginnen met https://';
- $('s-err').textContent='';save({...f,finds:[...(f.finds||[]),{sp,u,d:$('s-d').value||ymd(Date.now())}].sort((a,b)=>b.d.localeCompare(a.d))});$('sf').reset();$('s-d').value=ymd(Date.now())};
-$('dt').addEventListener('click',e=>{const c=e.target.dataset.rc,s=e.target.dataset.rs,f=by(cur);
- if(c!=null)save({...f,counts:f.counts.filter((_,i)=>i!=c)});if(s!=null)save({...f,finds:f.finds.filter((_,i)=>i!=s)})});
+ save({...old,name,tags,note:$('e-note').value.trim()});if(!editing)gbLaad(id);$('ed').close()};
+$('d-pr').onclick=()=>{const id=cur;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()},1)},0)};
+$('o-m').onclick=()=>{alles=true;detail()};$('o-h').onclick=()=>{uitk.delete(cur);gbLaad(cur);detail()};
 $('edit').onclick=()=>{const f=by(cur);$('dt').close();openEd(f)};
 $('del').onclick=()=>{const f=by(cur);$('dt').close();drop(f);toast(`${f.name} is verwijderd`,()=>save(f))};
 // ---------- Backup, net als in vogelVlug: automatisch in de browser (IndexedDB), en als bestand
@@ -220,21 +298,25 @@ const leg=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=
 const vr=n=>`${n} ${n===1?'vriend':'vrienden'}`;
 const wanneer=ms=>{const d=Math.round((mid(Date.now())-mid(ms))/DAY);return(d<1?'vandaag':d<2?'gisteren':nice(ymd(ms)))+' '+new Date(ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})};
 const maak=()=>JSON.stringify({app:'tureGluur',versie:1,gemaakt:new Date().toISOString(),vrienden:F},null,1);
+// Waarnemingen: { nummer: {s:soort, w:wetenschappelijk, d:datum, n:aantal, p:provincie, f:fotonummer, of 1 als dat onbekend is} }. Het nummer is de sleutel, dus nooit dubbel.
+function obsSchoon(o){const u={};if(!o||typeof o!=='object'||Array.isArray(o))return u;const t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+ for(const[k,v]of Object.entries(o).slice(0,5000))if(/^\d{1,15}$/.test(k)&&v&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0};return u}
 // Alleen gegevens in de verwachte vorm overnemen
 function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return null;
  const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',g=v=>Number.isFinite(v)&&v>0&&v<1e14?v:0,L=v=>Array.isArray(v)?v.slice(0,5000):[],dag=d=>/^\d{4}-\d\d-\d\d$/.test(d),name=t(o.name,80);if(!name)return null;
  return{id:String(o.id),name,note:t(o.note,2000),tags:L(o.tags).map(x=>t(x,60)).filter(Boolean),last:g(o.last),u:g(o.u),
  counts:L(o.counts).filter(c=>c&&Number.isInteger(c.n)&&c.n>=0&&c.n<1e7&&dag(c.d)).map(c=>({n:c.n,d:c.d})),
+ obs:obsSchoon(o.obs),...(o.tot&&Number.isInteger(o.tot.a)&&Number.isInteger(o.tot.s)?{tot:{a:o.tot.a,s:o.tot.s}}:{}),
  finds:L(o.finds).filter(f=>f&&t(f.sp,120)&&dag(f.d)).map(f=>({sp:t(f.sp,120),u:/^https:\/\//.test(f.u)?t(f.u,500):'',d:f.d}))}}
 function lees(t){try{const j=JSON.parse(t);return j?.app==='tureGluur'&&Array.isArray(j.vrienden)?j.vrienden.map(schoon).filter(Boolean):null}catch{return null}}
 // Voegt samen: de nieuwste gegevens tellen, en aantallen en vondsten die hier ontbreken komen terug
 function samen(a,b){const nw=b.u>a.u?b:a,oud=nw===a?b:a,un=(k,key)=>{const m=new Map();for(const x of[...oud[k],...nw[k]])m.set(key(x),x);return[...m.values()]};
- return{...nw,last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
-const kern=f=>JSON.stringify([f.name,f.note,f.tags,f.last,f.counts.map(c=>c.d+c.n).sort(),f.finds.map(x=>x.sp+x.d+x.u).sort()]);
+ return{...nw,obs:{...oud.obs,...nw.obs},...(nw.tot||oud.tot?{tot:nw.tot||oud.tot}:{}),last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
+const kern=f=>JSON.stringify([f.name,f.note,f.tags,f.last,f.counts.map(c=>c.d+c.n).sort(),f.finds.map(x=>x.sp+x.d+x.u).sort(),Object.keys(f.obs).sort().join()]);
 function verschil(L){return L.map(b=>{const h=by(b.id),a=h&&schoon(h);if(!a)return b;const m=samen(a,b);return kern(m)===kern(a)?null:m}).filter(Boolean)}
 function zetTerug(L){if(!ready)return toast('Je lijst is nog niet geladen.');const P=verschil(L);if(!P.length)return toast('Alles uit deze backup staat al in je lijst');
  const oud=P.map(f=>by(f.id)||null);P.forEach(f=>save(f,1));
- toast(`${vr(P.length)} teruggezet`,()=>{P.forEach((f,i)=>oud[i]?save(oud[i],1):drop(f));bkToon()});bkToon()}
+ toast(`${vr(P.length)} teruggezet`,()=>{P.forEach((f,i)=>oud[i]?save(oud[i],1):drop(f));bkToon()});bkToon();setTimeout(ronde,500)}
 // Kalenderweek, bijvoorbeeld 2027-week03
 function week(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const j=d.getFullYear(),e=new Date(j,0,4,12);e.setDate(e.getDate()+3-(e.getDay()+6)%7);return j+'-week'+pad(1+Math.round((d-e)/6048e5))}
 const naam=()=>`tureGluur-backup-${week()}`;
@@ -257,10 +339,10 @@ function aanDeBeurt(weg){if(!set.elke||!vuil||!klaar||!ready)return false;const 
 async function autoBackup(){if(!vuil||!F.length)return;vuil=false;const nu=bkOp=Date.now();
  try{const dagen=new Set(),alle=[{op:nu,n:F.length,vrienden:JSON.parse(JSON.stringify(F))},...(await haal('autos')||[])];
   autos=alle.filter((x,i)=>{const d=ymd(x.op),eerste=!dagen.has(d);dagen.add(d);return i<8||(eerste&&dagen.size<=14)});await leg('autos',autos)}catch{vuil=true;vuilSinds=nu}
- if(map&&mapOk)await inMap();if($('in').open)bkToon()}
+ if(map&&mapOk)await inMap();if(tab==='i')bkToon()}
 setInterval(()=>{if(aanDeBeurt())autoBackup()},10000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&aanDeBeurt(1))autoBackup()});addEventListener('pagehide',()=>{if(aanDeBeurt(1))autoBackup()});
-function bkToon(){$('bA').value=set.elke;const a=autos[0];
+function bkToon(){const w=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);$('bIn').textContent=F.length?`In je backup: ${vr(F.length)} en ${getal(w,'opgeslagen waarneming','opgeslagen waarnemingen')}.`:'';$('bA').value=set.elke;const a=autos[0];
  $('bTxt').textContent=(!set.elke?'Automatische backup staat uit. ':a?`Laatste automatische backup: ${wanneer(a.op)}. `:F.length?`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `:'Je lijst is nog leeg. Voeg eerst een vriend toe. ')+(set.bestand?`Laatste bestand: ${set.bestN}, ${wanneer(set.bestand)}.`:F.length?'Je hebt nog geen backupbestand.':'');
  $('bMap').hidden=!mapKan;$('bMap').textContent=map?'Andere map kiezen':'Map kiezen';$('bToe').hidden=!map||mapOk;$('bTip').hidden=!iOS;
  $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<li><span>${E(wanneer(x.op))}, ${vr(+x.n)}</span><button data-i="${i}">Zet terug</button></li>`).join('')}
@@ -278,7 +360,6 @@ async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nw
  catch{nwZeg('Bijwerken lukt nu niet. Heb je internet?')}
  $('nwBtn').classList.remove('bezig');nwBezig=false}
 $('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').addEventListener('close',()=>{if(nwKlok)nwStop()});
-$('inst').onclick=()=>{bkToon();$('in').showModal()};
 $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
  if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
@@ -303,7 +384,7 @@ const BM='javascript:'+encodeURIComponent(`(()=>{const m=location.pathname.match
 $('bm').href=BM;$('bm').onclick=e=>{e.preventDefault();toast('Sleep deze knop naar je bladwijzerbalk')};
 $('bmK').onclick=()=>(navigator.clipboard?.writeText(BM)??Promise.reject()).then(()=>toast('Code gekopieerd. Plak die als adres van een nieuwe bladwijzer.')).catch(()=>toast('Kopiëren lukt hier niet'));
 // keep half-typed forms when the page updates
-const ids=['e-id','e-name','e-tags','e-note','c-n','s-sp','s-d','s-u','q','so'];
+const ids=['e-id','e-name','e-tags','e-note','q','so'];
 let back=null;const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({v:ids.map(i=>[i,$(i).value]),tag,cur,editing,open:$('ed').open?'ed':$('dt').open?'dt':''}));
 const restore=()=>{const b=back;back=null;if(!b?.v)return;tag=b.tag;if(b.open==='ed')openEd(by(b.editing));if(b.open==='dt'&&by(b.cur))openDt(b.cur);b.v.forEach(([i,v])=>{if($(i))$(i).value=v});draw()};
@@ -314,6 +395,6 @@ try{
  const [db,user]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const me=await user?.id();
  if(!db||!me)throw 0;
  const c=db.collection('data/users/'+me);
- c.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);col=c;F=s.docs.map(d=>{const{sinds,...f}=d.data();return{...f,id:d.id}}).filter(f=>f.name);const first=!ready;ready=true;draw();if(first){restore();ontvang()}},()=>{clearTimeout(timer);fail()});
+ c.onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;clearTimeout(timer);col=c;F=s.docs.map(d=>{const{sinds,...f}=d.data();return{...f,id:d.id}}).filter(f=>f.name);const first=!ready;ready=true;draw();if(first){restore();ontvang();ronde()}},()=>{clearTimeout(timer);fail()});
 }catch{clearTimeout(timer);fail()}
 </script></body></html>
