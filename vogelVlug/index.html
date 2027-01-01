@@ -158,7 +158,7 @@ details>summary{min-height:44px;display:flex;align-items:center;font-weight:700;
 .prow{display:flex;gap:8px}.prow .chip{flex:1;text-align:left;border-radius:12px}
 a{color:inherit}
 #naamBtn{min-height:44px;margin:-6px 0;padding:0;font:inherit;color:inherit;text-align:left}
-#dOver{width:calc(100% - 32px);max-width:400px;margin:auto;border-bottom:2px solid light-dark(#38a3d1,#6ba6c4);border-radius:22px}#dOver .kop{display:flex;align-items:center;gap:14px}#dOver .kop .tk{width:96px;height:auto;flex:none;border-radius:14px;display:block}#nwBtn{padding:0;flex:none;border-radius:14px;outline-offset:3px}#nwBtn.bezig{animation:nw .7s ease-in-out infinite alternate}@keyframes nw{to{opacity:.45}}#nwTxt{margin-top:6px}#dOver .kop p{font-size:17px}#dOver .kop .note{font-size:15px}
+#dOver{width:calc(100% - 32px);max-width:400px;margin:auto;border-bottom:2px solid light-dark(#38a3d1,#6ba6c4);border-radius:22px}#dOver .kop{display:flex;align-items:center;gap:14px}#dOver .kop .tk{width:96px;height:auto;flex:none;border-radius:14px;display:block}#nwBtn{padding:0;flex:none;border-radius:14px;outline-offset:3px}#nwBtn.bezig{animation:nw .7s ease-in-out infinite alternate}@keyframes nw{to{opacity:.45}}#nwTxt{margin-top:6px;display:grid}#nwTxt span{grid-area:1/1;visibility:hidden}#nwTxt .aan{visibility:visible}#dOver .kop p{font-size:17px}#dOver .kop .note{font-size:15px}
 </style>
 <dialog id="dOver" aria-labelledby="oK"><div class="bar" style="padding:16px 16px 4px 20px"><h2 id="oK">vogelVlug</h2><button class="icon" data-x aria-label="Sluiten" style="font-size:28px">×</button></div><div class="db" id="oIn" style="padding:6px 20px 24px"></div></dialog>
 <dialog id="dBird" aria-labelledby="bNaam"></dialog>
@@ -189,7 +189,7 @@ a{color:inherit}
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de backup.</p>
 <p class="note" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs daar de map aan, bijvoorbeeld een map vogelVlug. Doe dit na elke dag vogelen. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><div style="display:block" id="bRij"></div></details></div><section id="over"><h2 class="day">Over vogelVlug</h2>
-<p><b>Versie 2027.01.015</b><span class="note"> van 1 januari 2027, 22:16</span></p>
+<p><b>Versie 2027.01.016</b><span class="note"> van 1 januari 2027, 22:19</span></p>
 <p class="note"><span id="ovN"></span> vogels: stand-, broed- en trekvogels, dwaalgasten en ingeburgerde exoten, volgens de Nederlandse lijst van Dutch Avifauna (CDNA). Namen volgen waarneming.nl.</p>
 <p class="note">De tekeningen zijn een geheugensteun, geen determinatiehulp. Foto’s komen van Wikipedia. Plaatsnamen: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-bijdragers. vogelVlug is geen app van waarneming.nl.</p></section></div><input type="file" id="bFile" hidden></dialog>
 <style>
@@ -3244,13 +3244,15 @@ $('dInst').onclick=e=>{if(e.target===$('dInst'))return $('dInst').close();const 
 // Een melding moet boven het open venster staan
 // Versie-informatie achter de naam bovenaan, met dezelfde tekst als onderaan Instellingen
 $('naamBtn').onclick=()=>{$('ovN').textContent=SP.length;const[v,...t]=[...document.querySelectorAll('#over p')].map(p=>{const k=p.cloneNode(true);k.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return k});
- const k=document.createElement('div'),d=document.createElement('div');k.className='kop';k.innerHTML=inClaude?teken(BY['Erithacus rubecula']):`<button id="nwBtn" aria-label="Zoek naar een nieuwe versie">${teken(BY['Erithacus rubecula'])}</button>`;const n=v.querySelector('.note');n.style.display='block';d.append(v);if(!inClaude){const m=document.createElement('p');m.id='nwTxt';m.className='note';m.setAttribute('role','status');m.textContent='Tik op het roodborstje om bij te werken.';d.append(m)}k.append(d);$('oIn').replaceChildren(k,...t);$('dOver').showModal()};
+ const k=document.createElement('div'),d=document.createElement('div');k.className='kop';k.innerHTML=inClaude?teken(BY['Erithacus rubecula']):`<button id="nwBtn" aria-label="Zoek naar een nieuwe versie">${teken(BY['Erithacus rubecula'])}</button>`;const n=v.querySelector('.note');n.style.display='block';d.append(v);if(!inClaude){const m=document.createElement('p');m.id='nwTxt';m.className='note';m.setAttribute('role','status');// Alle meldingen liggen op dezelfde plek, zodat de popup altijd even hoog blijft
+m.innerHTML=NW.map((t,i)=>`<span${i?'':' class="aan"'}>${t}</span>`).join('');d.append(m)}k.append(d);$('oIn').replaceChildren(k,...t);$('dOver').showModal()};
 // Haal de pagina vers van internet en herlaad als daar een nieuwere versie staat. De vogellijst blijft op het toestel staan.
 let nwBezig=false;
-async function werkBij(){if(nwBezig)return;nwBezig=true;const z=t=>{if($('nwTxt'))$('nwTxt').textContent=t};$('nwBtn').classList.add('bezig');z('Zoeken naar een nieuwe versie…');
+const NW=['Tik op het roodborstje om bij te werken.','Zoeken naar een nieuwe versie…','Versie 2027.01.000 wordt geladen…','Je hebt de nieuwste versie.','Bijwerken lukt nu niet. Heb je internet?'];
+async function werkBij(){if(nwBezig)return;nwBezig=true;const z=(i,t)=>{const m=$('nwTxt');if(!m)return;[...m.children].forEach((x,j)=>x.classList.toggle('aan',i===j));if(t)m.children[i].textContent=t};$('nwBtn').classList.add('bezig');z(1);
  try{const a=await fetch(location.pathname,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!a.ok)throw 0;const n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1],nu=document.querySelector('#over b').textContent.replace('Versie ','');if(!n)throw 0;
-  if(n!==nu){z(`Versie ${n} wordt geladen…`);setTimeout(()=>location.reload(),600);return}z('Je hebt de nieuwste versie.')}
- catch{z('Bijwerken lukt nu niet. Controleer je internet en probeer het opnieuw.')}
+  if(n!==nu){z(2,`Versie ${n} wordt geladen…`);setTimeout(()=>location.reload(),600);return}z(3)}
+ catch{z(4)}
  $('nwBtn')?.classList.remove('bezig');nwBezig=false}
 $('dOver').onclick=e=>{if(e.target.closest('#nwBtn'))return werkBij();if(e.target===$('dOver')||e.target.closest('[data-x]'))$('dOver').close()};
 $('dInst').addEventListener('close',()=>document.body.append($('toast')));
