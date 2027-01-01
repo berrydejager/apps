@@ -99,8 +99,8 @@ header h1{font-size:24px;font-weight:800;line-height:1.1}
 <section id="vKlaar" hidden>
  <h2 id="kTitel"></h2><p class="note" id="kSub"></p><div id="kWarn"></div>
  <div style="margin-top:18px">
- <div class="step"><h3>Sla het importbestand op</h3><p class="note">Alle nieuwe waarnemingen in één Excel-bestand, in het formaat van waarneming.nl.</p><button class="btn" id="save">Bestand opslaan</button><p id="saveMsg" role="status" hidden></p></div>
- <div class="step"><h3>Kies dat bestand op waarneming.nl</h3><p class="note">Log in, zet de site op Nederlands en kies het bestand. Je krijgt een e-mail als de import klaar is.</p><a class="btn alt" href="https://waarneming.nl/import/observations/" target="_blank" rel="noopener">Open de import</a></div>
+ <div class="step"><h3>Sla het importbestand op</h3><p class="note">Alle nieuwe waarnemingen in één .csv-bestand, in het formaat van waarneming.nl.</p><button class="btn" id="save">CSV opslaan</button><p id="saveMsg" role="status" hidden></p></div>
+ <div class="step"><h3>Kies dat bestand op waarneming.nl</h3><p class="note">Log in, zet de site op Nederlands en kies het .csv-bestand. Je krijgt een e-mail als de import klaar is.</p><a class="btn alt" href="https://waarneming.nl/import/observations/" target="_blank" rel="noopener">Open de import</a><button id="saveX" class="note" style="text-decoration:underline;min-height:44px;text-align:left" hidden>Is het .csv-bestand grijs op Android? Sla het op als Excel</button></div>
  <div class="step"><h3>Foto’s erbij?</h3><p class="note">De import neemt geen foto’s mee. Voeg ze daarna op waarneming.nl toe bij de waarneming.</p></div>
  <div class="step" id="undoStep" hidden><h3>Import afgekeurd?</h3><p class="note" id="undoTxt"></p><button class="btn alt" id="undoExp">Zet terug bij nieuw</button></div>
  </div>
@@ -1895,7 +1895,7 @@ function upl(){const k=klaar(),z=nieuwe().filter(o=>!o.p),p=plekNu(),l=Math.max(
  $('kTitel').textContent=k.length?`${k.length} ${k.length===1?'waarneming':'waarnemingen'} klaar`:'Niets nieuws te uploaden';$('kSub').textContent=k.length?`${new Set(k.map(o=>o.s)).size} soorten, ${new Set(k.map(o=>o.d)).size===1?dagTxt(k[0].d).toLowerCase():new Set(k.map(o=>o.d)).size+' dagen'}`:'Voer eerst vogels in, dan maak je hier het bestand.';
  $('kWarn').innerHTML=z.length?`<div class="warnbox"><p><b>${z.length} zonder plek.</b> Waarneming.nl vraagt altijd een plek, dus deze gaan nog niet mee.</p><button class="btn" id="geef">${p?'Geef ze '+esc(p.n):'Kies een plek'}</button></div>`:'';
  if(z.length)$('geef').onclick=()=>p?put(...z.map(o=>({...o,p}))):plekDlg();
- $('save').disabled=!k.length;$('undoStep').hidden=!q.length;$('undoTxt').textContent=`Bij een fout neemt waarneming.nl niets over. Zet de laatste ${q.length} dan terug en verbeter de fout uit de e-mail. Doe dit niet na een gelukte import.`}
+ $('save').disabled=!k.length;$('saveX').hidden=!k.length&&!q.length;$('undoStep').hidden=!q.length;$('undoTxt').textContent=`Bij een fout neemt waarneming.nl niets over. Zet de laatste ${q.length} dan terug en verbeter de fout uit de e-mail. Doe dit niet na een gelukte import.`}
 $('undoExp').onclick=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));put(...obs().filter(o=>l&&o.e===l).map(o=>({...o,e:0})));$('saveMsg').hidden=true};
 const KOL=['date','time','scientific name','lat','lng','accuracy','number','notes','sex','is certain','activity','life stage','method','counting method','uuid','obscurity'];
 const rij=o=>[o.d,o.t||'',o.s,+(+o.p.lat).toFixed(6),+(+o.p.lng).toFixed(6),o.p.a<=1000?Math.max(1,Math.round(o.p.a)):999,o.c,o.note||'',o.sex||'U',o.q?'False':'True',o.act||'',o.ls||'',o.met||'',o.cm||'',o.id,o.ob?1:''];
@@ -1911,11 +1911,15 @@ function xlsx(rows){const H='<?xml version="1.0" encoding="UTF-8" standalone="ye
  ['xl/_rels/workbook.xml.rels',H+`<Relationships xmlns="${N}package/2006/relationships"><Relationship Id="rId1" Type="${N}officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`],
  ['xl/worksheets/sheet1.xml',H+`<worksheet xmlns="${N}spreadsheetml/2006/main"><sheetData>${rows.map((r,i)=>`<row r="${i+1}">${r.map((v,c)=>cel(v,c,i)).join('')}</row>`).join('')}</sheetData></worksheet>`]])}
 const dl=window.claude?claude.use('downloads').catch(()=>null):null;
-$('save').onclick=async()=>{const k=klaar();if(!k.length)return;const f=`waarneming-${vandaag()}-${klok().replace(':','')}.xlsx`,b=xlsx([KOL,...k.map(rij)]),M=t=>{$('saveMsg').hidden=false;$('saveMsg').textContent=t};$('save').disabled=true;
+const csv=rows=>new Blob([rows.map(r=>r.map(v=>{v=String(v);return/[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\r\n')+'\r\n'],{type:'text/csv'});
+const laatste=()=>{const l=Math.max(0,...obs().map(o=>o.e||0));return obs().filter(o=>l&&o.e===l&&o.p)};
+$('save').onclick=()=>bewaar('csv',klaar());
+$('saveX').onclick=()=>{const k=klaar();bewaar('xlsx',k.length?k:laatste())};
+async function bewaar(ext,k){if(!k.length)return;const f=`waarneming-${vandaag()}-${klok().replace(':','')}.${ext}`,R=[KOL,...k.map(rij)],b=ext==='csv'?csv(R):xlsx(R),M=t=>{$('saveMsg').hidden=false;$('saveMsg').textContent=t};$('save').disabled=true;
  try{if(dl){const d=await dl;if(!d)throw{code:'unavailable'};await d.save({filename:f,data:b})}else if(navigator.standalone&&navigator.canShare?.({files:[new File([b],f,{type:b.type})]})){try{await navigator.share({files:[new File([b],f,{type:b.type})]})}catch(x){throw{code:x?.name==='AbortError'?'declined':'unavailable'}}}
   else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
   const nu=Date.now();put(...k.map(o=>({...items[o.id],e:nu})));M(`${f} is opgeslagen. Open nu de import.`)}
- catch(x){M(x?.code==='declined'?'Niet opgeslagen. Je waarnemingen staan nog klaar.':x?.code==='rate_limited'?'Er staat al een vraag open. Probeer het zo nog eens.':'Opslaan lukt hier niet. Open deze app in je browser en probeer het daar. Je waarnemingen staan nog klaar.');$('save').disabled=false}};
+ catch(x){M(x?.code==='declined'?'Niet opgeslagen. Je waarnemingen staan nog klaar.':x?.code==='rate_limited'?'Er staat al een vraag open. Probeer het zo nog eens.':'Opslaan lukt hier niet. Open deze app in je browser en probeer het daar. Je waarnemingen staan nog klaar.');$('save').disabled=!klaar().length}}
 
 // ---------- Samen
 function render(){telF();document.body.classList.toggle('nopic',set.pic==='uit');ctx();$('picSw').hidden=set.pic==='uit';$('picS').checked=set.pic==='foto';
