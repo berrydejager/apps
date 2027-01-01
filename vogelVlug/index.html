@@ -97,7 +97,7 @@ input[type=search]::-webkit-search-cancel-button{display:none}
 <section id="vLijst" hidden><div id="list"></div>
 <style>
 #bk{margin-top:30px;padding-top:4px;border-top:1px solid var(--line)}#bk>*+*{margin-top:12px}
-#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar[hidden]{display:none}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+#bWaar{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 0;padding:12px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:14px}#bWaar dt{color:var(--soft)}#bWaar dd{margin:0;font-weight:700;overflow-wrap:anywhere;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}#bWaar button{flex:none;min-height:44px;margin:-10px -6px -10px 0;padding:0 6px;color:var(--hot);font-weight:800;text-decoration:underline}#bUit:empty{display:none}
 .brow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}.brow button{min-height:44px;padding:0 12px;text-decoration:underline;font-weight:700}
 </style>
 </section>
@@ -170,8 +170,9 @@ a{color:inherit}
 <div style="padding:0 16px 24px"><div id="bk"><div class="bar"><h2 class="day">Back-up</h2><button id="bHulp" style="min-height:44px;padding:0 10px;text-decoration:underline;font-weight:700">Uitleg</button></div>
 <label class="check"><input type="checkbox" id="bA">Automatisch een back-up, elke 5 minuten</label>
 <p class="note" id="bTxt" role="status"></p>
-<dl id="bWaar" hidden></dl>
-<div class="chips"><button class="btn alt" id="bSave">Bewaar als bestand</button><button class="btn alt" id="bOpen">Zet terug uit bestand</button><button class="btn alt" id="bVast" hidden></button></div>
+<dl id="bWaar"></dl>
+<p class="note" id="bUit"></p>
+<div class="chips"><button class="btn alt" id="bSave">Bewaar als bestand</button><button class="btn alt" id="bOpen">Zet terug uit bestand</button></div>
 <p class="note">Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt. Maak na elke upload een nieuw bestand, zodat je geen vogels dubbel uploadt. Gebruik voor waarneming.nl altijd het bestand van Uploaden, niet de back-up.</p>
 <p class="note" id="bTip" hidden>Tip voor iPhone: kies na Bewaar als bestand voor “Bewaar in Bestanden” en maak daar een map vogelVlug.</p>
 <details id="bLijst" hidden><summary>Automatische back-ups</summary><div style="display:block" id="bRij"></div></details></div></div><input type="file" id="bFile" hidden></dialog>
@@ -224,10 +225,10 @@ a{color:inherit}
 <p><b>Automatisch.</b> Staat standaard aan. Zolang de app open is, maakt hij elke 5 minuten een back-up als je iets hebt gewijzigd. Dat gebeurt ook als je de app verlaat. Uitzetten kan bij Instellingen, de knop met de schuifjes rechtsboven.</p>
 <p><b>Iets per ongeluk verwijderd?</b> Open bij Instellingen de automatische back-ups en tik op Zet terug.</p>
 <p class="h" style="margin:16px 0 6px">De map vogelVlug</p>
-<ul><li><b>Android, Chrome:</b> tik één keer op Kies map en kies bijvoorbeeld Documenten. De app maakt daar de map vogelVlug en zet de back-ups er voortaan zelf in. Vraagt Chrome later opnieuw om toegang, kies dan voor toestaan bij elk bezoek.</li>
+<ul><li><b>Android, Chrome:</b> tik bij Instellingen, achter Locatie, op Kies en wijs bijvoorbeeld Documenten aan. De app maakt daar de map vogelVlug en zet de back-ups er voortaan zelf in. Vraagt Chrome later opnieuw om toegang, kies dan voor toestaan bij elk bezoek.</li>
 <li><b>iPhone:</b> een website mag daar niet zelf in een map schrijven. Tik bij Instellingen op Bewaar als bestand, kies Bewaar in Bestanden en maak een map vogelVlug. Bestaat het weekbestand al, kies dan Vervang. Oude bestanden verwijder je zelf.</li></ul>
 <p class="h" style="margin:16px 0 6px">De bestanden</p>
-<ul><li>Bij Instellingen, onder Back-up, zie je de gekozen map en het laatste bestand.</li>
+<ul><li>Bij Instellingen, onder Back-up, zie je de locatie en het laatste bestand. Met Wijzig kies je een andere locatie. Oude bestanden blijven op de vorige plek staan.</li>
 <li>Er is één bestand per week, bijvoorbeeld <b>vogelVlug-backup-2027-week03.csv</b>. Dat wordt elke 5 minuten overschreven met de nieuwste stand.</li>
 <li>Elk bestand bevat je hele lijst en je bewaarde plekken, niet alleen die week. Je hebt dus alleen het nieuwste nodig.</li>
 <li>De laatste 8 weken blijven staan. Oudere bestanden ruimt de app op, behalve als er vogels in staan die je hier niet hebt.</li>
@@ -2942,12 +2943,12 @@ async function ruimOp(nu){if(geruimd===nu)return;geruimd=nu;try{const A=[];for a
   for(const h of A){if(h.name===nu||houd.includes(M(h.name)))continue;const j=leesBackup(await(await h.getFile()).text());if(j&&j.items.every(o=>items[o.id]))await map.removeEntry(h.name)}}catch{}}
 async function inMap(){try{const naam=await bkNaam(),h=await map.getFileHandle(naam,{create:true}),w=await h.createWritable();await w.write(maak());await w.close();set.bestand=Date.now();set.bestN=naam;set.bestW='map';saveSet();await ruimOp(naam);return true}catch{mapOk=false;banier();return false}}
 async function nieuwsteInMap(){let b=null;try{for await(const h of map.values())if(h.kind==='file'&&/^vogelVlug-backup.*\.(csv|json)$/.test(h.name)){const f=await h.getFile();if(!b||f.lastModified>b.lastModified)b=f}return b?leesBackup(await b.text()):null}catch{return null}}
-async function kiesMap(){let d;try{if(map&&!mapOk&&!mapWeg){mapOk=await map.requestPermission(RW)==='granted';if(!mapOk)return banier()}else{d=await showDirectoryPicker({id:'vogelvlug',mode:'readwrite',startIn:'documents'});
-   map=norm(d.name)==='vogelvlug'?d:await d.getDirectoryHandle('vogelVlug',{create:true});mapOk=true;mapWeg=false;await kv('put','map',map).catch(()=>{})}}
+async function kiesMap(nieuw){let d,zelfde=false;try{if(map&&!mapOk&&!mapWeg&&!nieuw){mapOk=await map.requestPermission(RW)==='granted';if(!mapOk){bkToon();return banier()}}else{d=await showDirectoryPicker({id:'vogelvlug',mode:'readwrite',startIn:'documents'});
+   const m=norm(d.name)==='vogelvlug'?d:await d.getDirectoryHandle('vogelVlug',{create:true});zelfde=!!map&&await m.isSameEntry(map).catch(()=>false);map=m;mapOk=true;mapWeg=false;await kv('put','map',map).catch(()=>{})}}
   catch(x){if(x?.name==='NotFoundError')mapWeg=true;if(x?.name!=='AbortError')toast('Deze map kan niet worden gebruikt. Maak een map vogelVlug in Documenten en kies die.');banier();bkToon();return}
- set.mapNee=0;if(d){delete set.bk;geruimd='';set.mapIn=norm(d.name)==='vogelvlug'?'':d.name;if(set.bestW==='map'){set.bestN='';set.bestW=''}}saveSet();const oud=d&&await nieuwsteInMap(),mist=oud?oud.items.map(schoon).filter(o=>o&&o.k==='o'&&!items[o.id]).length:0;
+ set.mapNee=0;if(d&&norm(d.name)!=='vogelvlug')set.mapIn=d.name;else if(d&&!zelfde)set.mapIn='';if(d&&!zelfde){delete set.bk;geruimd='';if(set.bestW!=='deel'&&set.bestW!=='dl'){set.bestN='';set.bestW=''}}saveSet();const oud=d&&await nieuwsteInMap(),mist=oud?oud.items.map(schoon).filter(o=>o&&o.k==='o'&&!items[o.id]).length:0;
  const ok=obs().length?await inMap():true;banier();bkToon();
- if(mist)toast(`In de map staat een back-up met ${mist} ${mist===1?'vogel':'vogels'} die je hier niet hebt`,()=>zetTerug(oud.items,oud.fotos),'Zet terug');else if(ok)toast('Back-ups gaan voortaan naar de map vogelVlug')}
+ if(mist)toast(`In de map staat een back-up met ${mist} ${mist===1?'vogel':'vogels'} die je hier niet hebt`,()=>zetTerug(oud.items,oud.fotos),'Zet terug');else if(ok)toast(`Back-ups gaan naar ${set.mapIn?set.mapIn+' › ':''}${map.name}`)}
 function banier(){const hervat=map&&!mapOk,toon=mapKan&&mapKlaar&&set.auto&&!banDicht&&(hervat||(!map&&!set.mapNee&&obs().length>0));$('ban').hidden=!toon;if(!toon)return;
  $('banT').textContent=hervat?'Geef opnieuw toegang tot de map vogelVlug, dan gaat de automatische back-up door.':'Bewaar je back-ups automatisch in de map vogelVlug op dit toestel. Kies bijvoorbeeld Documenten, dan maakt de app de map zelf.';$('banJa').textContent=hervat?'Geef toegang':'Kies map'}
 let banDicht=false,mapKlaar=false;
@@ -2961,17 +2962,19 @@ function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
 setInterval(()=>{if(vuil&&Date.now()-vuilSinds>=300000)autoBackup()},15000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)autoBackup()});addEventListener('pagehide',autoBackup);
 // Gekozen map en laatste bestand. De browser geeft alleen mapnamen door, nooit het volledige pad.
-function waarToon(){const R=[],inM=set.bestW==='map'||(!set.bestW&&map&&set.bk);
- if(map)R.push(['Map',(set.mapIn?set.mapIn+' › ':'')+map.name],['Toegang',mapOk?'ja':'nee, tik op Geef toegang tot de map']);
- const n=set.bestN||(inM?set.bk?.n:'');
+function waarToon(){const R=[],inM=set.bestW==='map'||(!set.bestW&&map&&set.bk),n=set.bestN||(inM?set.bk?.n:''),kn=(k,t)=>` <button data-loc="${k}">${t}</button>`;
+ if(map){R.push(['Locatie',(set.mapIn?set.mapIn+' › ':'')+map.name,kn('wijzig','Wijzig')]);if(!mapOk)R.push(['Toegang','de app mag hier nu niet schrijven',kn('toegang','Geef toegang')])}
+ else if(mapKan)R.push(['Locatie','nog niet gekozen',kn('wijzig','Kies')]);
+ else R.push(['Locatie',n?set.bestW==='deel'?'de plek die je koos bij het bewaren':'de map Downloads, of de plek die je zelf koos':'kies je bij het bewaren']);
  if(n)R.push(['Bestand',n]);else if(map)R.push(['Bestand','volgt bij de eerste back-up']);
  if(n&&set.bestand)R.push(['Bewaard',wanneer(set.bestand)]);
- if(n&&!inM)R.push(['Plek',set.bestW==='deel'?'de plek die je koos bij het bewaren':'de map Downloads, of de plek die je zelf koos']);
+ if(map&&n&&!inM)R.push(['Let op','dit bestand staat nog niet in de gekozen map']);
  if(set.terug)R.push(['Teruggezet uit',`${set.terug.n}, ${wanneer(set.terug.op).toLowerCase()}`]);
- $('bWaar').hidden=!R.length;$('bWaar').innerHTML=R.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}
+ $('bWaar').innerHTML=R.map(([a,b,k=''])=>`<dt>${a}</dt><dd><span>${esc(b)}</span>${k}</dd>`).join('');
+ $('bUit').textContent=map?(set.mapIn?'':'Kies de locatie opnieuw om ook de map erboven te zien. ')+'Je browser geeft alleen de namen van de mappen door, niet het volledige pad. Wijzig je de locatie, dan blijven oude bestanden op de vorige plek staan.':mapKan?'':inClaude?'Hier kan de app geen vaste map gebruiken. Dat kan wel als je de app op GitHub Pages opent in Chrome of Edge.':'In deze browser kan de app geen vaste map gebruiken. Dat kan wel in Chrome of Edge, op een computer of Android.'}
 function bkToon(){$('bA').checked=set.auto;const a=autos[0],los=set.bestand?obs().filter(o=>o.u>set.bestand).length:obs().length;
  $('bTxt').textContent=(set.auto?a?`Laatste automatische back-up: ${wanneer(a.op).toLowerCase()}. `:'De eerste automatische back-up volgt binnen 5 minuten na een wijziging. ':'Automatische back-up staat uit. ')+(set.bestand?`Laatste bestand: ${wanneer(set.bestand).toLowerCase()}${los?`, daarna ${los} ${los===1?'vogel':'vogels'} nieuw of gewijzigd`:''}.`:'Je hebt nog geen back-upbestand.');
- $('bSave').disabled=!obs().length;$('bVast').hidden=!mapKan;$('bVast').textContent=!map?'Kies map vogelVlug':mapOk?'Andere map kiezen':'Geef toegang tot de map';
+ $('bSave').disabled=!obs().length;
  waarToon();$('bTip').hidden=!iOS||inClaude;
  $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<div class="brow"><span>${esc(wanneer(x.op))}<span class="note">, ${+x.n} ${x.n===1?'vogel':'vogels'}</span></span><button data-i="${i}">Zet terug</button></div>`).join('')}
 // Alleen gegevens in de verwachte vorm overnemen
@@ -2990,8 +2993,8 @@ $('bSave').onclick=async()=>{let weg='dl';if(map&&mapOk){if(await inMap())toast(
 $('bOpen').onclick=()=>$('bFile').click();
 $('bFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const j=leesBackup(await f.text());if(!j)return toast('Dit is geen back-up van vogelVlug');set.terug={n:f.name,op:Date.now()};saveSet();zetTerug(j.items,j.fotos);bkToon()};
 $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].items)};
-$('bVast').onclick=()=>{if(map&&mapOk)mapWeg=true;kiesMap()};
-$('banJa').onclick=kiesMap;$('banNee').onclick=()=>{banDicht=true;if(!map){set.mapNee=1;saveSet()}banier()};
+$('bWaar').onclick=e=>{const k=e.target.closest('[data-loc]')?.dataset.loc;if(k)kiesMap(k==='wijzig')};
+$('banJa').onclick=()=>kiesMap();$('banNee').onclick=()=>{banDicht=true;if(!map){set.mapNee=1;saveSet()}banier()};
 (async()=>{try{autos=await kv('get','autos')||[];if(mapKan){map=await kv('get','map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}mapKlaar=true;banier();if($('dInst').open)bkToon()})();
 
 const nieuwe=()=>obs().filter(o=>!o.e),klaar=()=>nieuwe().filter(o=>o.p).sort((a,b)=>(a.d+a.t).localeCompare(b.d+b.t)).slice(0,5000);
