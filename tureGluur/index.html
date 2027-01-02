@@ -94,16 +94,18 @@ article h2{font-size:20px}
 <label>Automatische backup<select id="bA"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
 <p class="s" id="bTxt"></p>
 <div class="r"><button class="p" id="bSave">Backup maken</button><button id="bOpen">Backup terugzetten</button><button id="bMap" hidden>Map kiezen</button><button id="bToe" hidden>Geef toegang tot de map</button></div>
-<input type="file" id="bFile" hidden>
+<input type="file" id="bFile" multiple hidden>
 <p class="s">Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
 <p class="s" id="bTip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld tureGluur. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
 <p id="bIn"></p>
-<p class="s">In een backup staan de namen, notities en opgeslagen waarnemingen van je vrienden. Zet het bestand dus niet openbaar online.</p>
+<p class="s">Een backup bestaat uit twee bestanden: <b>tureGluur-backup</b> met je vrienden en notities, en <b>tureGluur-statistieken</b> met hun waarnemingen. Bij het terugzetten kun je ze allebei tegelijk kiezen, of maar één. Zet ze niet openbaar online.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
+<section class="sec"><h3>Statistieken</h3><p class="s">Opnieuw vullen gooit de opgeslagen waarnemingen weg en haalt ze over dezelfde periode opnieuw op. Lukt dat bij een vriend niet, dan blijven de oude gegevens staan. Je vrienden, notities en interesses veranderen niet.</p>
+<div class="r"><button class="p" id="sVul">Legen en opnieuw vullen</button><button id="sLeeg">Alleen legen</button></div><p class="s">Na alleen legen haalt de app de recente waarnemingen later vanzelf weer op.</p></section>
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.052</b> <span class="s">van 2 januari 2027, 01:52</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.054</b> <span class="s">van 2 januari 2027, 03:25</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -220,10 +222,10 @@ const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTot
 // Uitklaplijst op de kaart, onder de knop Waarnemingen
 const open=new Set,uitk=new Map;
 // Nog eens ophalen overschrijft dezelfde nummers en voegt alleen nieuwe toe
-function gbLaad(id){const h=uitk.get(id);if(h&&(h.bezig||h.op>Date.now()-36e5))return;uitk.set(id,{bezig:1,t:'Ophalen…'});
+function gbLaad(id,vanaf){const h=uitk.get(id);if(h&&(h.bezig||h.op>Date.now()-36e5))return;uitk.set(id,{bezig:1,t:'Ophalen…'});
  const klaar=(t,op)=>{uitk.set(id,{t,op});draw()};
  const rij=obsRij(by(id)),zonder=rij.filter(onvol);
- return gbInfo(id,(zonder.at(-1)||rij[0])?.d).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,onvol(o)?{l:'',z:'',...o}:o])),...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
+ return gbInfo(id,vanaf||(zonder.at(-1)||rij[0])?.d).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,onvol(o)?{l:'',z:'',...o}:o])),...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
   if(JSON.stringify([obs,tot])!==JSON.stringify([oud,f.tot]))save({...f,obs,tot},1);
   klaar(i.aantal?`Bijgewerkt, ${nw?getal(nw,'nieuwe waarneming','nieuwe waarnemingen')+' opgeslagen':'niets nieuws'}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',Date.now());gehaald[id]=Date.now();try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}return nw})
  .catch(()=>{klaar('Ophalen lukt nu niet. Controleer je internet of probeer het zo nog eens.');return-1})}
@@ -359,7 +361,10 @@ const haal=async k=>{const d=await IDB();return new Promise((ok,no)=>{const q=d.
 const leg=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
 const vr=n=>`${n} ${n===1?'vriend':'vrienden'}`;
 const wanneer=ms=>{const d=Math.round((mid(Date.now())-mid(ms))/DAY);return(d<1?'vandaag':d<2?'gisteren':nice(ymd(ms)))+' '+new Date(ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})};
-const maak=()=>JSON.stringify({app:'tureGluur',versie:1,gemaakt:new Date().toISOString(),vrienden:F},null,1);
+// Twee bestanden: de vrienden zelf, en los daarvan hun waarnemingen (voor de statistieken)
+const maak=()=>JSON.stringify({app:'tureGluur',versie:2,gemaakt:new Date().toISOString(),vrienden:F.map(({obs,tot,...f})=>f)},null,1);
+const maakStat=()=>JSON.stringify({app:'tureGluur',soort:'statistieken',versie:1,gemaakt:new Date().toISOString(),waarnemingen:Object.fromEntries(F.filter(f=>f.tot||Object.keys(f.obs||{}).length).map(f=>[f.id,{naam:f.name,tot:f.tot,obs:f.obs||{}}]))});
+const heeftStat=()=>F.some(f=>Object.keys(f.obs||{}).length);
 // Waarnemingen: { nummer: {s:soort, w:wetenschappelijk, d:datum, n:aantal, p:provincie, f:fotonummer, of 1 als dat onbekend is, c:1 vogel of 2 iets anders, l:gebied, z:landcode, leeg voor Nederland} }. Het nummer is de sleutel, dus nooit dubbel.
 function obsSchoon(o){const u={};if(!o||typeof o!=='object'||Array.isArray(o))return u;const t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
  for(const[k,v]of Object.entries(o).slice(0,5000))if(/^\d{1,15}$/.test(k)&&v&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0,...(v.c===1||v.c===2?{c:v.c}:{}),...(typeof v.l==='string'?{l:v.l.slice(0,80)}:{}),...(/^([A-Z]{2})?$/.test(v.z??'-')?{z:v.z}:{})};return u}
@@ -370,7 +375,11 @@ function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return n
  counts:L(o.counts).filter(c=>c&&Number.isInteger(c.n)&&c.n>=0&&c.n<1e7&&dag(c.d)).map(c=>({n:c.n,d:c.d})),
  obs:obsSchoon(o.obs),...(o.tot&&Number.isInteger(o.tot.a)&&Number.isInteger(o.tot.s)?{tot:{a:o.tot.a,s:o.tot.s}}:{}),
  finds:L(o.finds).filter(f=>f&&t(f.sp,120)&&dag(f.d)).map(f=>({sp:t(f.sp,120),u:/^https:\/\//.test(f.u)?t(f.u,500):'',d:f.d}))}}
-function lees(t){try{const j=JSON.parse(t);return j?.app==='tureGluur'&&Array.isArray(j.vrienden)?j.vrienden.map(schoon).filter(Boolean):null}catch{return null}}
+// Leest beide soorten, en ook oude backups waarin alles nog in één bestand stond
+function lees(t){try{const j=JSON.parse(t);if(j?.app!=='tureGluur')return null;if(Array.isArray(j.vrienden))return j.vrienden.map(schoon).filter(Boolean);
+ if(j.soort==='statistieken'&&j.waarnemingen&&typeof j.waarnemingen==='object')return Object.entries(j.waarnemingen).map(([id,w])=>schoon({id,name:w?.naam,u:1,obs:w?.obs,tot:w?.tot})).filter(Boolean);return null}catch{return null}}
+// Meer bestanden tegelijk: per vriend samenvoegen
+const bijeen=L=>{const m=new Map();for(const f of L)m.set(f.id,m.has(f.id)?samen(m.get(f.id),f):f);return[...m.values()]};
 // Voegt samen: de nieuwste gegevens tellen, en aantallen en vondsten die hier ontbreken komen terug
 function samen(a,b){const nw=b.u>a.u?b:a,oud=nw===a?b:a,un=(k,key)=>{const m=new Map();for(const x of[...oud[k],...nw[k]])m.set(key(x),x);return[...m.values()]};
  return{...nw,obs:{...oud.obs,...nw.obs},...(nw.tot||oud.tot?{tot:nw.tot||oud.tot}:{}),last:Math.max(a.last,b.last),counts:un('counts',c=>c.d).sort((x,y)=>x.d.localeCompare(y.d)),finds:un('finds',f=>f.sp+'|'+f.d+'|'+f.u).sort((x,y)=>y.d.localeCompare(x.d)||x.sp.localeCompare(y.sp))}}
@@ -381,16 +390,19 @@ function zetTerug(L){if(!ready)return toast('Je lijst is nog niet geladen.');con
  toast(`${vr(P.length)} teruggezet`,()=>{P.forEach((f,i)=>oud[i]?save(oud[i],1):drop(f));bkToon()});bkToon();setTimeout(ronde,500)}
 // Kalenderweek, bijvoorbeeld 2027-week03
 function week(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const j=d.getFullYear(),e=new Date(j,0,4,12);e.setDate(e.getDate()+3-(e.getDay()+6)%7);return j+'-week'+pad(1+Math.round((d-e)/6048e5))}
-const naam=()=>`tureGluur-backup-${week()}`;
+const naam=stat=>`tureGluur-${stat?'statistieken':'backup'}-${week()}`;
 // Map op het toestel (Chrome en Edge). Overschrijft nooit een bestand met iets wat hier niet bekend is: dat krijgt dan een volgnummer.
 const mapKan=!!window.showDirectoryPicker,RW={mode:'readwrite'},iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-async function bkNaam(){if(set.bk?.d===week())return set.bk.n;let n='';for(let i=1;i<100;i++){n=naam()+(i>1?'-'+i:'')+'.json';let t;try{t=await(await(await map.getFileHandle(n)).getFile()).text()}catch(x){if(x?.name==='NotFoundError')break;throw x}
- if(!t.trim())break;const L=lees(t);if(L&&!verschil(L).length)break}set.bk={d:week(),n};bewaarSet();return n}
-async function inMap(){try{const n=await bkNaam(),w=await(await map.getFileHandle(n,{create:true})).createWritable();await w.write(maak());await w.close();set.bestand=Date.now();set.bestN=n;bewaarSet();return true}catch{mapOk=false;return false}}
-async function nieuwste(){let b=null;try{for await(const h of map.values())if(h.kind==='file'&&/^tureGluur-backup.*\.json$/.test(h.name)){const f=await h.getFile();if(!b||f.lastModified>b.lastModified)b=f}return b?lees(await b.text()):null}catch{return null}}
+async function bkNaam(stat){const sk=stat?'bs':'bk';if(set[sk]?.d===week())return set[sk].n;let n='';for(let i=1;i<100;i++){n=naam(stat)+(i>1?'-'+i:'')+'.json';let t;try{t=await(await(await map.getFileHandle(n)).getFile()).text()}catch(x){if(x?.name==='NotFoundError')break;throw x}
+ if(!t.trim())break;const L=lees(t);if(L&&!verschil(L).length)break}set[sk]={d:week(),n};bewaarSet();return n}
+async function schrijf(stat){const n=await bkNaam(stat),w=await(await map.getFileHandle(n,{create:true})).createWritable();await w.write(stat?maakStat():maak());await w.close();return n}
+// Eerst de waarnemingen, zodat die nooit verloren gaan als een oud gezamenlijk bestand wordt overschreven
+async function inMap(){try{if(heeftStat())await schrijf(1);set.bestN=await schrijf();set.bestand=Date.now();bewaarSet();return true}catch{mapOk=false;return false}}
+async function nieuwste(){const b={};try{for await(const h of map.values()){const m=h.kind==='file'&&/^tureGluur-(backup|statistieken).*\.json$/.exec(h.name);if(!m)continue;const f=await h.getFile();if(!b[m[1]]||f.lastModified>b[m[1]].lastModified)b[m[1]]=f}
+ const L=(await Promise.all(Object.values(b).map(f=>f.text()))).map(lees).filter(Boolean).flat();return L.length?bijeen(L):null}catch{return null}}
 async function kiesMap(nieuw){let gekozen=false;
  try{if(map&&!nieuw){mapOk=await map.requestPermission(RW)==='granted';if(!mapOk)return bkToon()}
-  else{const d=await showDirectoryPicker({id:'turegluur',mode:'readwrite',startIn:'documents'});map=d.name.toLowerCase()==='tureGluur'.toLowerCase()?d:await d.getDirectoryHandle('tureGluur',{create:true});mapOk=gekozen=true;delete set.bk;bewaarSet();await leg('map',map).catch(()=>{})}}
+  else{const d=await showDirectoryPicker({id:'turegluur',mode:'readwrite',startIn:'documents'});map=d.name.toLowerCase()==='tureGluur'.toLowerCase()?d:await d.getDirectoryHandle('tureGluur',{create:true});mapOk=gekozen=true;delete set.bk;delete set.bs;bewaarSet();await leg('map',map).catch(()=>{})}}
  catch(x){if(x?.name!=='AbortError')toast('Deze map kan niet worden gebruikt. Kies een andere map.');return bkToon()}
  const L=gekozen&&await nieuwste(),mist=L?verschil(L):[],ok=F.length?await inMap():true;bkToon();
  if(mist.length)toast(`In de map staat een backup met gegevens van ${vr(mist.length)} die je hier niet hebt`,()=>zetTerug(L),'Zet terug');
@@ -430,12 +442,23 @@ $('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').
 $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
  if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
- const n=naam()+'.json',file=new File([maak()],n,{type:'application/json'});
- if(iOS&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(x){return toast(x?.name==='AbortError'?'Niet opgeslagen':'Opslaan lukt hier niet')}}
- else{const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
- set.bestand=Date.now();set.bestN=n;bewaarSet();bkToon();toast('Backupbestand gemaakt')};
+ const n=naam()+'.json',files=[new File([maak()],n,{type:'application/json'}),...(heeftStat()?[new File([maakStat()],naam(1)+'.json',{type:'application/json'})]:[])];
+ if(iOS&&navigator.canShare?.({files})){try{await navigator.share({files})}catch(x){return toast(x?.name==='AbortError'?'Niet opgeslagen':'Opslaan lukt hier niet')}}
+ else for(const[i,file]of files.entries()){if(i)await new Promise(k=>setTimeout(k,400));const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+ set.bestand=Date.now();set.bestN=n;bewaarSet();bkToon();toast(files.length>1?'Twee backupbestanden gemaakt':'Backupbestand gemaakt')};
+// Statistieken legen en opnieuw vullen. De weekbackup in de map wordt daarna niet over de oude heen geschreven.
+const stWeg=f=>{const{obs,tot,...r}=f;return r},stKlaar=()=>{delete set.bs;bewaarSet();bkToon()};
+const stTerug=O=>()=>{for(const o of O){const f=by(o.id);if(f)save({...f,obs:{...o.obs,...f.obs},...(f.tot||o.tot?{tot:f.tot||o.tot}:{})},1)}stKlaar()};
+$('sLeeg').onclick=()=>{if(rondeBezig)return toast('De app haalt nu waarnemingen op. Probeer het zo nog eens.');const O=F.filter(f=>f.tot||Object.keys(f.obs||{}).length);if(!O.length)return toast('De statistieken zijn al leeg');
+ for(const f of O){save(stWeg(f),1);uitk.delete(f.id);gehaald[f.id]=Date.now()}try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}stKlaar();toast('De statistieken zijn leeg',stTerug(O))};
+$('sVul').onclick=async()=>{if(rondeBezig)return toast('De app haalt nu waarnemingen op. Probeer het zo nog eens.');if(!F.length)return toast('Je lijst is nog leeg. Voeg eerst een vriend toe.');
+ rondeBezig=true;$('sVul').disabled=$('sLeeg').disabled=true;const O=[...F].sort((a,b)=>a.name.localeCompare(b.name));let mis=0;
+ for(const[i,o]of O.entries()){if(!by(o.id))continue;$('st').hidden=false;$('sVul').textContent=`Ophalen, ${i+1} van ${O.length}…`;$('st').textContent=`Statistieken opnieuw vullen, ${i+1} van ${O.length}…`;const vanaf=obsRij(o).at(-1)?.d;uitk.delete(o.id);save(stWeg(by(o.id)),1);
+  if(await gbLaad(o.id,vanaf)===-1){mis++;stTerug([o])()}}
+ rondeBezig=false;$('sVul').disabled=$('sLeeg').disabled=false;$('sVul').textContent='Legen en opnieuw vullen';$('st').hidden=true;stKlaar();const n=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);
+ toast(mis?`Bij ${vr(mis)} lukte het niet, daar staan de oude gegevens nog`:`Opnieuw gevuld met ${getal(n,'waarneming','waarnemingen')}`,stTerug(O))};
 $('bOpen').onclick=()=>$('bFile').click();
-$('bFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const t=await f.text().catch(()=>'');e.target.value='';const L=lees(t);if(!L)return toast('Dit is geen backup van tureGluur');zetTerug(L)};
+$('bFile').onchange=async e=>{const B=[...e.target.files];if(!B.length)return;const T=await Promise.all(B.map(f=>f.text().catch(()=>'')));e.target.value='';const R=T.map(lees),L=R.filter(Boolean).flat();if(!L.length)return toast(B.length>1?'Dit zijn geen backups van tureGluur':'Dit is geen backup van tureGluur');zetTerug(bijeen(L))};
 $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].vrienden.map(schoon).filter(Boolean))};
 $('bMap').onclick=()=>kiesMap(true);$('bToe').onclick=()=>kiesMap();
 (async()=>{try{autos=await haal('autos')||[];if(mapKan){map=await haal('map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}klaar=true;
