@@ -93,7 +93,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.040</b> <span class="s">van 2 januari 2027, 01:07</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.041</b> <span class="s">van 2 januari 2027, 01:14</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -157,7 +157,7 @@ function draw(){
  const tags=[...new Set(F.flatMap(f=>f.tags||[]))].sort((a,b)=>a.localeCompare(b));if(!tags.includes(tag))tag='';
  $('tags').innerHTML=tags.length?['',...tags].map(t=>`<button data-k="t-${E(t)}" data-t="${E(t)}" aria-pressed="${t===tag}">${E(t||'Iedereen')}</button>`).join(''):'';
  const q=$('q').value.trim().toLowerCase(),so=$('so').value;
- const L=F.filter(f=>(!tag||f.tags?.includes(tag))&&(!q||[f.name,f.note,f.id,...(f.tags||[]),...Object.values(f.obs||{}).map(o=>o.s+' '+o.w+' '+(o.l||''))].join(' ').toLowerCase().includes(q)))
+ const L=F.filter(f=>(!tag||f.tags?.includes(tag))&&(!q||[f.name,f.note,f.id,...(f.tags||[]),...Object.values(f.obs||{}).map(o=>o.s+' '+o.w+' '+(o.l||'')+' '+land(o.z))].join(' ').toLowerCase().includes(q)))
  .sort((a,b)=>(so==='look'?(a.last||0)-(b.last||0):so==='count'?(last(b)??-1)-(last(a)??-1):0)||a.name.localeCompare(b.name));
  $('bar').hidden=!F.length;$('msg').hidden=L.length>0;
  if(!F.length)say('Met wie ga jij het veld in?','Voeg een vriend toe met de link naar het profiel op waarneming.nl. Daarna haal je met één tik de laatste waarnemingen op en bewaart tureGluur de soorten.',1);
@@ -187,6 +187,10 @@ async function nlNaam(k){if(!k)return'';if(k in namen)return namen[k];try{const 
  const n=Object.entries(t).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';return namen[k]=n.startsWith('ij')?'IJ'+n.slice(2):n&&n[0].toUpperCase()+n.slice(1)}catch{return''}}
 // Alleen het gebied, zoals Texel of Lauwersmeer, niet de exacte plek
 const gebied=t=>typeof t==='string'?t.split(' - ')[0].replace(/\s+e\.?o\.?$/i,'').trim().slice(0,80):'';
+// Landnaam in het Nederlands, leeg voor Nederland
+const landen=(()=>{try{return new Intl.DisplayNames('nl',{type:'region'})}catch{return null}})(),land=z=>{try{return z?landen?.of(z)||z:''}catch{return z}};
+const plekT=o=>[o.p,land(o.z)].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', ');
+const onvol=o=>o.l===undefined||o.z===undefined;
 const sleutel=x=>String(x.occurrenceID||'').match(/^https:\/\/observation\.org\/observation\/(\d+)/)?.[1]||'';
 const obsRij=f=>Object.entries(f?.obs||{}).map(([k,o])=>({k,...o})).sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);
 // Haalt totalen en de nieuwste waarnemingen op. Gaat zo ver terug dat er geen gat ontstaat met wat al is opgeslagen.
@@ -198,7 +202,7 @@ async function gbInfo(id,nieuwste){const wie=`occurrence/search?datasetKey=${SET
   if(!d||new Set(R.map(x=>(x.speciesKey||x.taxonKey)+String(x.eventDate).slice(0,10))).size>=5)break}
  R=R.filter(x=>sleutel(x)&&/^\d{4}-\d\d-\d\d/.test(x.eventDate)).sort((a,b)=>b.eventDate.localeCompare(a.eventDate));if(!nieuwste)R=R.slice(0,100);
  const K=[...new Set(R.map(x=>x.speciesKey||x.taxonKey))],nl={};await Promise.all([0,1,2].map(async()=>{while(K.length){const k=K.shift();nl[k]=await nlNaam(k)}}));try{localStorage.setItem(NK,JSON.stringify(namen))}catch{}
- for(const x of R)uit.obs[sleutel(x)]={s:nl[x.speciesKey||x.taxonKey]||x.vernacularName||x.species||x.scientificName||'Onbekende soort',w:x.species||'',d:x.eventDate.slice(0,10),n:x.individualCount>0?Math.round(x.individualCount):1,p:typeof x.stateProvince==='string'?x.stateProvince:'',l:gebied(x.locality),f:+(x.media||[]).map(m=>/^https:\/\/observation\.org\/photos\/(\d+)\.jpg$/.exec(m.identifier)?.[1]).find(Boolean)||(x.media?.length?1:0),...(x.classKey||x.class?{c:x.classKey===212||x.class==='Aves'?1:2}:{})};
+ for(const x of R)uit.obs[sleutel(x)]={s:nl[x.speciesKey||x.taxonKey]||x.vernacularName||x.species||x.scientificName||'Onbekende soort',w:x.species||'',d:x.eventDate.slice(0,10),n:x.individualCount>0?Math.round(x.individualCount):1,p:typeof x.stateProvince==='string'?x.stateProvince:'',l:gebied(x.locality),z:/^[A-Z]{2}$/.test(x.countryCode)&&!['NL','ZZ'].includes(x.countryCode)?x.countryCode:'',f:+(x.media||[]).map(m=>/^https:\/\/observation\.org\/photos\/(\d+)\.jpg$/.exec(m.identifier)?.[1]).find(Boolean)||(x.media?.length?1:0),...(x.classKey||x.class?{c:x.classKey===212||x.class==='Aves'?1:2}:{})};
  return uit}
 const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTotaal=i=>`${getal(i.aantal,'waarneming','waarnemingen')}, ${i.soorten>=1000?'1.000 of meer soorten':getal(i.soorten,'soort','soorten')}`;
 // Uitklaplijst op de kaart, onder de knop Waarnemingen
@@ -206,20 +210,20 @@ const open=new Set,uitk=new Map;
 // Nog eens ophalen overschrijft dezelfde nummers en voegt alleen nieuwe toe
 function gbLaad(id){const h=uitk.get(id);if(h&&(h.bezig||h.op>Date.now()-36e5))return;uitk.set(id,{bezig:1,t:'Ophalen…'});
  const klaar=(t,op)=>{uitk.set(id,{t,op});draw()};
- const rij=obsRij(by(id)),zonder=rij.filter(o=>o.l===undefined);
- return gbInfo(id,(zonder.at(-1)||rij[0])?.d).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,o.l===undefined?{...o,l:''}:o])),...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
+ const rij=obsRij(by(id)),zonder=rij.filter(onvol);
+ return gbInfo(id,(zonder.at(-1)||rij[0])?.d).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,onvol(o)?{l:'',z:'',...o}:o])),...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
   if(JSON.stringify([obs,tot])!==JSON.stringify([oud,f.tot]))save({...f,obs,tot},1);
   klaar(i.aantal?`Bijgewerkt, ${nw?getal(nw,'nieuwe waarneming','nieuwe waarnemingen')+' opgeslagen':'niets nieuws'}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',Date.now());gehaald[id]=Date.now();try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}return nw})
  .catch(()=>{klaar('Ophalen lukt nu niet. Controleer je internet of probeer het zo nog eens.');return-1})}
 // Bij het starten, of als je na een uur terugkomt: alle vrienden één voor één, hooguit eens per uur
 const HK='turegluur-gehaald';let gehaald={},rondeBezig=false;try{gehaald=JSON.parse(localStorage.getItem(HK)||'{}')||{}}catch{}
-async function ronde(){if(rondeBezig||!ready)return;const L=[...F].sort((a,b)=>a.name.localeCompare(b.name)).filter(f=>!(gehaald[f.id]>Date.now()-36e5)||Object.values(f.obs||{}).some(o=>o.l===undefined)).map(f=>f.id);if(!L.length)return;rondeBezig=true;const st=t=>{$('st').hidden=!t;$('st').textContent=t};let nw=0,mis=0;
+async function ronde(){if(rondeBezig||!ready)return;const L=[...F].sort((a,b)=>a.name.localeCompare(b.name)).filter(f=>!(gehaald[f.id]>Date.now()-36e5)||Object.values(f.obs||{}).some(onvol)).map(f=>f.id);if(!L.length)return;rondeBezig=true;const st=t=>{$('st').hidden=!t;$('st').textContent=t};let nw=0,mis=0;
  for(const[i,id]of L.entries()){st(`Waarnemingen ophalen, ${i+1} van ${L.length}…`);if(!by(id))continue;const n=await gbLaad(id);if(n>0)nw+=n;if(n===-1&&++mis>1)break}
  rondeBezig=false;st(mis?'Niet alle waarnemingen konden worden opgehaald. De app probeert het later opnieuw.':nw?`${getal(nw,'nieuwe waarneming','nieuwe waarnemingen')} opgeslagen.`:'Waarnemingen zijn bijgewerkt.');setTimeout(()=>{if(!rondeBezig)st('')},6000)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)ronde()});
 const obsLink=(k,t)=>`<a href="https://waarneming.nl/observation/${E(k)}/" target="_blank" rel="noopener">${E(t)}</a>`;
 function gbHtml(id,u){const f=by(id),m=new Map();for(const o of obsRij(f)){if(m.size>=5)break;if(!m.has(o.s+o.d))m.set(o.s+o.d,o)}
- return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${[...m.values()].map(o=>`<li>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(o.n.toLocaleString('nl-NL'))} ×</b>`:''}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${E([nice(o.d),o.p,o.f?'eigen foto':''].filter(Boolean).join(', '))}</span></li>`).join('')}</ul><p class="s" role="status">${f.tot?.a?E(`Bij GBIF: ${gbTotaal({aantal:f.tot.a,soorten:f.tot.s})}. `):''}${E(uitk.get(id)?.t||'')}</p>
+ return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${[...m.values()].map(o=>`<li>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(o.n.toLocaleString('nl-NL'))} ×</b>`:''}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${E([nice(o.d),plekT(o),o.f?'eigen foto':''].filter(Boolean).join(', '))}</span></li>`).join('')}</ul><p class="s" role="status">${f.tot?.a?E(`Bij GBIF: ${gbTotaal({aantal:f.tot.a,soorten:f.tot.s})}. `):''}${E(uitk.get(id)?.t||'')}</p>
  <a class="al" data-v="${E(id)}" href="${u}observations/" target="_blank" rel="noopener">Alle waarnemingen op waarneming.nl</a><p class="s">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet.</p></section>`}
 // Foto's: van de waarneming zelf, en anders een voorbeeld van de soort via Wikipedia (onthouden in de browser)
 const PK='turegluur-plaatjes',WU=/^https:\/\/(upload|thumb)\.wikimedia\.org\//;let wiki={},wikiBezig=false;try{wiki=JSON.parse(localStorage.getItem(PK)||'{}')||{}}catch{}
@@ -246,26 +250,26 @@ async function zoekVogels(){if(vBezig)return;const K=[...new Set(F.flatMap(f=>Ob
 // Tabblad Statistieken: telt alle opgeslagen vogels samen. Volgt de interesse en het zoekveld.
 let tab='v',alleN=30;
 const dagKop=d=>{const[y,m,g]=d.split('-').map(Number);return new Date(y,m-1,g).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
-function toonStat(L,q){zoekVogels();let R=L.flatMap(f=>{const naam=f.name.toLowerCase().includes(q)||f.tags?.join(' ').toLowerCase().includes(q);return vogelRij(f).filter(o=>!q||naam||(o.s+' '+o.w+' '+(o.l||'')).toLowerCase().includes(q)).map(o=>({...o,wie:f.name,id:f.id}))});
+function toonStat(L,q){zoekVogels();let R=L.flatMap(f=>{const naam=f.name.toLowerCase().includes(q)||f.tags?.join(' ').toLowerCase().includes(q);return vogelRij(f).filter(o=>!q||naam||(o.s+' '+o.w+' '+(o.l||'')+' '+land(o.z)).toLowerCase().includes(q)).map(o=>({...o,wie:f.name,id:f.id}))});
  if(!R.length){$('stat').innerHTML=`<h2>Alle tureGluurders</h2><p>${q||tag?'Geen opgeslagen vogels gevonden. Probeer een andere zoekterm of interesse.':'Er zijn nog geen vogels opgeslagen. De app haalt ze op zodra je internet hebt.'}</p>`;return}
  R.sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);const S=new Map(),V=new Map(),P=new Map(),nl=n=>n.toLocaleString('nl-NL');
- for(const o of R){const k=o.w||o.s,a=S.get(k)||{s:o.s,wet:o.w,n:0,w:new Set};a.n++;a.w.add(o.id);S.set(k,a);const v=V.get(o.id)||{s:o.wie,n:0,k:new Set};v.n++;v.k.add(k);V.set(o.id,v);if(o.l){const g=P.get(o.l)||{s:o.l,n:0,k:new Set,w:new Set};g.n++;g.k.add(k);g.w.add(o.id);P.set(o.l,g)}}
+ for(const o of R){const k=o.w||o.s,a=S.get(k)||{s:o.s,wet:o.w,n:0,w:new Set};a.n++;a.w.add(o.id);S.set(k,a);const v=V.get(o.id)||{s:o.wie,n:0,k:new Set};v.n++;v.k.add(k);V.set(o.id,v);if(o.l){const pk=o.l+'|'+(o.z||''),g=P.get(pk)||{s:o.l+(o.z&&land(o.z)!==o.l?` (${land(o.z)})`:''),pk,n:0,k:new Set,w:new Set};g.n++;g.k.add(k);g.w.add(o.id);P.set(pk,g)}}
  const staaf=(A,t,plaat,knop)=>{const m=Math.max(...A.map(a=>a.n));return`<ol class="bk">${A.map(a=>`<li${plaat?' class="mt"':''}>${plaat?plaat(a):''}<div><div class="l">${knop?`<button class="nm" ${knop(a)} aria-haspopup="dialog">${E(a.s)}</button>`:`<b>${E(a.s)}</b>`}<span>${E(t(a))}</span></div><i style="width:${(a.n/m*100).toFixed(1)}%"></i></div></li>`).join('')}</ol>`},rang=M=>[...M.values()].sort((a,b)=>b.n-a.n||a.s.localeCompare(b.s));
  let d='',h='';for(const o of R.slice(0,alleN)){if(o.d!==d){h+=(d?'</ul>':'')+`<h4>${E(dagKop(d=o.d))}</h4><ul class="al">`}
-  h+=`<li class="mf"><span class="ft" data-w="${E(o.w)}" data-s="${E(o.s)}" data-k="${E(o.k)}" data-f="${o.f>1?o.f:''}">${fotoHtml(o)}</span><div>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(nl(o.n))} ×</b>`:''}<br><span class="s"><b>${E(o.wie)}</b>${E([o.p,o.f?'eigen foto':''].filter(Boolean).map(x=>', '+x).join(''))}</span></div></li>`}
+  h+=`<li class="mf"><span class="ft" data-w="${E(o.w)}" data-s="${E(o.s)}" data-k="${E(o.k)}" data-f="${o.f>1?o.f:''}">${fotoHtml(o)}</span><div>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(nl(o.n))} ×</b>`:''}<br><span class="s"><b>${E(o.wie)}</b>${E([plekT(o),o.f?'eigen foto':''].filter(Boolean).map(x=>', '+x).join(''))}</span></div></li>`}
  $('stat').innerHTML=`<h2>Alle tureGluurders</h2><div class="cf"><div><b>${nl(R.length)}</b>${R.length===1?'waarneming':'waarnemingen'}</div><div><b>${nl(S.size)}</b>${S.size===1?'vogelsoort':'vogelsoorten'}</div><div><b>${nl(V.size)}</b>${V.size===1?'vriend':'vrienden'}</div></div><p class="s" style="margin-top:10px">Van ${E(nice(R.at(-1).d))} tot en met ${E(nice(R[0].d))}. Telt alleen vogels die tureGluur heeft opgeslagen, niet de hele geschiedenis.</p>
- <div class="duo"><section><h3>Meest gezien</h3>${staaf(rang(S).slice(0,10),a=>`${nl(a.n)} keer, ${getal(a.w.size,'vriend','vrienden')}`,soortPlaat,a=>`data-soort="${E(a.wet||a.s)}"`)}</section><section><h3>Per vriend</h3>${staaf(rang(V),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}`)}</section>${P.size?`<section><h3>Per locatie</h3>${staaf(rang(P).slice(0,10),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}, ${getal(a.w.size,'vriend','vrienden')}`,null,a=>`data-plek="${E(a.s)}"`)}${P.size>10?`<p class="s" style="margin-top:8px">En nog ${getal(P.size-10,'andere locatie','andere locaties')}. Zoek op naam om die te vinden.</p>`:''}</section>`:''}</div>
+ <div class="duo"><section><h3>Meest gezien</h3>${staaf(rang(S).slice(0,10),a=>`${nl(a.n)} keer, ${getal(a.w.size,'vriend','vrienden')}`,soortPlaat,a=>`data-soort="${E(a.wet||a.s)}"`)}</section><section><h3>Per vriend</h3>${staaf(rang(V),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}`)}</section>${P.size?`<section><h3>Per locatie</h3>${staaf(rang(P).slice(0,10),a=>`${getal(a.n,'waarneming','waarnemingen')}, ${getal(a.k.size,'soort','soorten')}, ${getal(a.w.size,'vriend','vrienden')}`,null,a=>`data-plek="${E(a.pk)}"`)}${P.size>10?`<p class="s" style="margin-top:8px">En nog ${getal(P.size-10,'andere locatie','andere locaties')}. Zoek op naam om die te vinden.</p>`:''}</section>`:''}</div>
  <section><h3>Alle waarnemingen</h3>${h}</ul>${R.length>alleN?`<p style="margin-top:14px"><button data-k="meer" id="st-m">Toon meer (nog ${nl(R.length-alleN)})</button></p>`:''}</section><p class="s bron">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. Loopt enkele dagen achter en is niet compleet. Foto’s zijn van de waarnemer zelf of een voorbeeld van de soort via Wikipedia. Tik op een foto voor de maker en licentie.</p>`;haalFotos()}
 // Venster van een soort: wie hem heeft gezien, de nieuwste waarneming eerst
 function toonSoort(k){const V=F.filter(f=>!tag||f.tags?.includes(tag)).map(f=>({f,R:vogelRij(f).filter(o=>(o.w||o.s)===k)})).filter(v=>v.R.length).sort((a,b)=>b.R[0].d.localeCompare(a.R[0].d)||a.f.name.localeCompare(b.f.name));if(!V.length)return;
  const o=V[0].R[0],n=V.reduce((a,v)=>a+v.R.length,0),foto=fotoHtml({w:o.w,s:o.s,f:0});$('sdh').textContent=o.s;
  $('sdi').innerHTML=`${o.w&&o.w!==o.s?`<p><i>${E(o.w)}</i></p>`:''}${foto?`<div class="sf">${foto}</div>`:''}<p class="s">${E(getal(n,'waarneming','waarnemingen'))} van ${E(getal(V.length,'vriend','vrienden'))}${tag?` met de interesse ${E(tag)}`:''}. De nieuwste staat bovenaan.</p>
- <ul class="sv">${V.map(({f,R})=>`<li><div><b>${E(f.name)}</b><span>${E(nice(R[0].d))}</span></div><p class="s">${E([R.length===1?'1 keer':`${R.length.toLocaleString('nl-NL')} keer`,R[0].p,R[0].n>1?`${R[0].n.toLocaleString('nl-NL')} bij elkaar`:''].filter(Boolean).join(', '))}</p><p class="sl">${R.slice(0,8).map(x=>obsLink(x.k,nice(x.d))).join(' ')}${R.length>8?`<span class="s">en nog ${R.length-8}</span>`:''}</p></li>`).join('')}</ul><p class="s">Telt alleen wat tureGluur heeft opgeslagen. Tik op een datum voor de waarneming op waarneming.nl.</p>`;
+ <ul class="sv">${V.map(({f,R})=>`<li><div><b>${E(f.name)}</b><span>${E(nice(R[0].d))}</span></div><p class="s">${E([R.length===1?'1 keer':`${R.length.toLocaleString('nl-NL')} keer`,plekT(R[0]),R[0].n>1?`${R[0].n.toLocaleString('nl-NL')} bij elkaar`:''].filter(Boolean).join(', '))}</p><p class="sl">${R.slice(0,8).map(x=>obsLink(x.k,nice(x.d))).join(' ')}${R.length>8?`<span class="s">en nog ${R.length-8}</span>`:''}</p></li>`).join('')}</ul><p class="s">Telt alleen wat tureGluur heeft opgeslagen. Tik op een datum voor de waarneming op waarneming.nl.</p>`;
  $('sd').showModal();$('sd').scrollTop=0}
 // Venster van een locatie: welke soorten er zijn gezien, de nieuwste eerst
-function toonPlek(l){const R=F.filter(f=>!tag||f.tags?.includes(tag)).flatMap(f=>vogelRij(f).filter(o=>o.l===l).map(o=>({...o,id:f.id}))).sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);if(!R.length)return;
+function toonPlek(pk){const[l,z]=pk.split('|'),R=F.filter(f=>!tag||f.tags?.includes(tag)).flatMap(f=>vogelRij(f).filter(o=>o.l===l&&(o.z||'')===z).map(o=>({...o,id:f.id}))).sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);if(!R.length)return;
  const S=new Map();for(const o of R){const k=o.w||o.s,h=S.get(k);if(h)h.x++;else S.set(k,{...o,x:1})}
- $('sdh').textContent=l;$('sdi').innerHTML=`${R[0].p&&R[0].p!==l?`<p class="s">${E(R[0].p)}</p>`:''}<p class="s">${E(getal(R.length,'waarneming','waarnemingen'))} van ${E(getal(S.size,'vogelsoort','vogelsoorten'))}, door ${E(getal(new Set(R.map(o=>o.id)).size,'vriend','vrienden'))}${tag?` met de interesse ${E(tag)}`:''}. De nieuwste staat bovenaan.</p>
+ $('sdh').textContent=l;$('sdi').innerHTML=`${[R[0].p,land(z)].some(x=>x&&x!==l)?`<p class="s">${E([R[0].p,land(z)].filter((x,i,a)=>x&&x!==l&&a.indexOf(x)===i).join(', '))}</p>`:''}<p class="s">${E(getal(R.length,'waarneming','waarnemingen'))} van ${E(getal(S.size,'vogelsoort','vogelsoorten'))}, door ${E(getal(new Set(R.map(o=>o.id)).size,'vriend','vrienden'))}${tag?` met de interesse ${E(tag)}`:''}. De nieuwste staat bovenaan.</p>
  <ul class="sv">${[...S.values()].map(o=>`<li><div>${obsLink(o.k,o.s)}<span>${E(nice(o.d))}</span></div><p class="s">${o.w?`<i>${E(o.w)}</i>, `:''}${o.x} keer</p></li>`).join('')}</ul><p class="s">Telt alleen wat tureGluur heeft opgeslagen. Tik op een soort voor de laatste waarneming op waarneming.nl.</p>`;
  $('sd').showModal()}
 $('sdi').addEventListener('error',e=>{const f=e.target.closest?.('.sf');if(f)f.remove()},true);
@@ -323,9 +327,9 @@ const leg=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=
 const vr=n=>`${n} ${n===1?'vriend':'vrienden'}`;
 const wanneer=ms=>{const d=Math.round((mid(Date.now())-mid(ms))/DAY);return(d<1?'vandaag':d<2?'gisteren':nice(ymd(ms)))+' '+new Date(ms).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})};
 const maak=()=>JSON.stringify({app:'tureGluur',versie:1,gemaakt:new Date().toISOString(),vrienden:F},null,1);
-// Waarnemingen: { nummer: {s:soort, w:wetenschappelijk, d:datum, n:aantal, p:provincie, f:fotonummer, of 1 als dat onbekend is, c:1 vogel of 2 iets anders, l:gebied} }. Het nummer is de sleutel, dus nooit dubbel.
+// Waarnemingen: { nummer: {s:soort, w:wetenschappelijk, d:datum, n:aantal, p:provincie, f:fotonummer, of 1 als dat onbekend is, c:1 vogel of 2 iets anders, l:gebied, z:landcode, leeg voor Nederland} }. Het nummer is de sleutel, dus nooit dubbel.
 function obsSchoon(o){const u={};if(!o||typeof o!=='object'||Array.isArray(o))return u;const t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
- for(const[k,v]of Object.entries(o).slice(0,5000))if(/^\d{1,15}$/.test(k)&&v&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0,...(v.c===1||v.c===2?{c:v.c}:{}),...(typeof v.l==='string'?{l:v.l.slice(0,80)}:{})};return u}
+ for(const[k,v]of Object.entries(o).slice(0,5000))if(/^\d{1,15}$/.test(k)&&v&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0,...(v.c===1||v.c===2?{c:v.c}:{}),...(typeof v.l==='string'?{l:v.l.slice(0,80)}:{}),...(/^([A-Z]{2})?$/.test(v.z??'-')?{z:v.z}:{})};return u}
 // Alleen gegevens in de verwachte vorm overnemen
 function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return null;
  const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',g=v=>Number.isFinite(v)&&v>0&&v<1e14?v:0,L=v=>Array.isArray(v)?v.slice(0,5000):[],dag=d=>/^\d{4}-\d\d-\d\d$/.test(d),name=t(o.name,80);if(!name)return null;
