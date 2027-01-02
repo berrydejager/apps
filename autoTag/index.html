@@ -3,13 +3,19 @@
 <head>
 <meta charset="utf-8">
 <title>autoTag</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="autoTag">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#111,#f4f4f1);--soft:light-dark(#5c5c58,#b0b0aa);--line:light-dark(#dcdcd6,#383836);--good:light-dark(#0b6b3a,#6fd89f);--bad:light-dark(#b3201a,#ff8d84);--plate:#f9c900;--eu:#0b3ea8}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::backdrop{touch-action:pan-x pan-y}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;padding:0 16px;cursor:pointer}
@@ -78,7 +84,10 @@ small{display:block;font-size:13px;color:var(--soft);margin-top:20px}
   #cam,#bar,main{grid-column:1}
   #side{margin:0;grid-column:2;grid-row:1/span 4;position:sticky;top:0;height:100dvh;overflow-y:auto;width:100%;border-left:1px solid var(--line)}
 }
-#files{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.scan #files,.scan #filenote{display:none}
+#backup{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #backup p{margin:12px 0;color:var(--soft)}#about #backup h2{font-size:20px;margin:0 0 10px}#backup h3{font-size:16px;margin:0 0 4px}
+#backup label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#backup select{font:16px system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+#backup .acts{display:flex;flex-wrap:wrap;gap:8px}#backup button{font-size:16px}#bsave{background:var(--ink);color:var(--bg);font-weight:600}#about #backup #bnote{color:var(--ink);font-weight:600}
+#backup summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}#backup ul{list-style:none;margin:0;padding:0}#backup li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
 body:not(.details) #car{display:none}
 @media(max-width:859px){body.details:not(.scan):has(#car:not([hidden])) #side{display:none}}
 .details #thumb{outline:3px solid var(--plate);outline-offset:2px}
@@ -98,6 +107,19 @@ body.scan{display:block;overflow:hidden}
 .scan #bar{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));background:none;padding:0;display:block;z-index:2}
 .scan #scan{background:#b3201a;border-color:#fff;min-height:52px;padding:0 24px}
 .scan #msg{bottom:calc(82px + env(safe-area-inset-bottom))}
+#brand{position:absolute;left:max(14px,env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:9px;font-size:18px;font-weight:700;text-shadow:0 1px 4px #000;padding:0;border:0}
+#brand svg{display:block;width:44px;height:44px}
+.scan #brand span{display:none}.scan #dot{top:calc(66px + env(safe-area-inset-top))}
+#about{width:min(480px,calc(100% - 24px));max-height:88dvh;overflow:auto;border:2px solid var(--line);border-radius:18px;padding:20px;background:var(--bg);color:var(--ink)}
+#about::backdrop{background:#000a}
+#about .top{position:sticky;top:-20px;z-index:1;margin:-20px -20px 0;padding:16px 20px 8px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:12px}#about h2{margin:0;font-size:26px}
+#about p{margin:0}#about .soft{color:var(--soft);font-size:15px}
+#newer{display:flex;gap:16px;align-items:center;margin:18px 0}#newer>div{flex:1}#newer b+.soft{display:block}
+#newbtn{flex:none;width:112px;height:112px;padding:0;border:0;border-radius:22px;overflow:hidden}#newbtn svg{display:block;width:100%;height:100%}#newbtn:disabled{opacity:1;cursor:default}
+#newtxt{min-height:4.5em;margin-top:6px!important}
+.glow{opacity:0}.lit .glow{animation:licht 1.8s ease-in-out}#newbtn.busy .glow{animation:licht 1.8s ease-in-out infinite}
+@keyframes licht{0%,50%,100%{opacity:0}18%,32%,68%,84%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.lit .glow,#newbtn.busy .glow{animation:none;opacity:1}}
 #dot{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));background:#000a;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
 #dot::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff4438;margin-right:7px}
 </style>
@@ -106,6 +128,7 @@ body.scan{display:block;overflow:hidden}
 <section id="cam" aria-label="Camera">
   <video id="video" playsinline muted autoplay></video>
   <div id="guide"></div>
+  <button id="brand" type="button" aria-haspopup="dialog" aria-label="autoTag, versie en instellingen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><clipPath id="ic"><rect width="112" height="112" rx="24"/></clipPath></defs><g clip-path="url(#ic)"><rect width="112" height="112" fill="#f9c900"/><circle cx="56" cy="50" r="46" fill="#ffdd4d"/><path d="M0 93h112v19H0z" fill="#2b2b2b"/><path d="M15 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4zM81 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#111"/><path d="M32 18h48a4 4 0 0 1 3.800 2.800L92 48H20l8.200-27.200A4 4 0 0 1 32 18z" fill="#0f5f59"/><path d="M34 24h44l6.500 22h-57z" fill="#bfe6f5"/><path d="M50 24h13L54 46H40z" fill="#e6f7fd"/><path d="M7 38h11v9H7zM94 38h11v9H94z" fill="#1d2b2b"/><path d="M14 45h84a6 6 0 0 1 6 6v36a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V51a6 6 0 0 1 6-6z" fill="#16877e"/><path d="M12 53h88v14H12z" fill="#1d2b2b"/><path d="M14 55h17v10H14zM81 55h17v10H81z" fill="#cfc79c"/><path d="M14 55h5v10h-5zM93 55h5v10h-5z" fill="#f08a24"/><path d="M35 57.500h42M35 62.500h42" stroke="#5d6f6f" stroke-width="2"/><path d="M5 74h102v12a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#344545"/><rect x="22" y="69" width="68" height="22" rx="4" fill="#f9c900" stroke="#111" stroke-width="3"/><path d="M25 70.500h8v19h-8a1.500 1.500 0 0 1-1.500-1.500V72a1.500 1.500 0 0 1 1.500-1.500z" fill="#0b3ea8"/><path d="M39 86l4.500-12 4.500 12M41 82h5M66 74.500h10M71 74.500V86M54 80.500h6" fill="none" stroke="#111" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><g class="glow"><g fill="#fff7b0"><g opacity=".3"><ellipse cx="25" cy="60" rx="25" ry="20"/><ellipse cx="87" cy="60" rx="25" ry="20"/></g><g opacity=".5"><ellipse cx="25" cy="60" rx="17" ry="12"/><ellipse cx="87" cy="60" rx="17" ry="12"/></g></g><path d="M19 55h12v10H19zM81 55h12v10H81z" fill="#fff"/></g></g></svg><span>autoTag</span></button>
   <button id="torch" type="button" aria-pressed="false" hidden>Lamp</button>
   <span id="dot" hidden>Scant</span>
   <p id="msg" role="status">Camera starten…</p>
@@ -137,6 +160,20 @@ body.scan{display:block;overflow:hidden}
   <small>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</small>
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
+<dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.001</b> <span class="soft">van 2 januari 2027, 06:53</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
+  <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
+    <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
+    <p id="bstate"></p>
+    <div class="acts"><button id="bsave" type="button">Backup maken</button><button id="bopen" type="button">Backup terugzetten</button><button id="bfolder" type="button" hidden>Map kiezen</button><button id="ballow" type="button" hidden>Geef toegang tot de map</button></div>
+    <input id="bfile" type="file" hidden>
+    <p id="bnote" role="status" hidden><span></span> <button type="button" hidden></button></p>
+    <p>In een backup zitten je historie en je tags. Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
+    <p id="btip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld autoTag. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
+    <details id="blist" hidden><summary>Automatische backups</summary><ul></ul><p>Alles wissen bij Historie laat deze backups staan.</p><button id="bclear" type="button">Automatische backups wissen</button></details>
+  </section>
+</dialog>
 <dialog id="tagbox" aria-labelledby="tagtitle"><h2 id="tagtitle"></h2><div id="taglist" class="tags"></div>
   <form id="tagform"><input id="tagname" aria-label="Naam van de tag" placeholder="Naam, bijvoorbeeld Mooie oldtimer" maxlength="24" autocomplete="off"><fieldset id="tagcolors" aria-label="Kleur"></fieldset>
   <label class="check"><input id="tagalert" type="checkbox"> Waarschuw tijdens het scannen</label>
@@ -150,8 +187,6 @@ body.scan{display:block;overflow:hidden}
   <p id="empty">Nog geen kentekens. Maak een foto of druk op Scannen.</p>
   <ul id="log"></ul>
   <button id="older" type="button" hidden>Toon meer</button>
-  <div id="files"><button id="export" type="button">Bewaar JSON</button><button id="import" type="button">Open JSON</button><input id="json" type="file" accept=".json,application/json" hidden></div>
-  <p id="filenote" role="status" hidden></p>
 </aside>
 
 <script>
@@ -581,7 +616,11 @@ async function lookup(list,fromPhoto,quiet){
 const KEY='kentekencheck', MAX=3000;
 let shown=150, open='', fresh='';
 let log=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY)); return Array.isArray(r)?r.map(x=>typeof x==='string'?{k:x,t:0,n:1}:x).filter(x=>x&&x.k):[]}catch{return[]}})();
-function save(){log=log.filter((x,i)=>i<MAX||x.g?.length); try{localStorage.setItem(KEY,JSON.stringify(log))}catch{log=log.slice(0,log.length>>1);try{localStorage.setItem(KEY,JSON.stringify(log))}catch{}} draw()}
+// Alleen een echte wijziging telt voor de automatische backup. Staat ook in de browser, zodat een gemiste backup later alsnog volgt
+const DUE='autotag-backup-nodig'; let dirty=0, restored=null;
+function changed(since){restored=null; if(!dirty){dirty=since||Date.now();try{localStorage.setItem(DUE,dirty)}catch{}}}
+function keep(key,value){const t=JSON.stringify(value); let old=null; try{old=localStorage.getItem(key)}catch{} if(t===old) return; changed(); localStorage.setItem(key,t)}
+function save(){log=log.filter((x,i)=>i<MAX||x.g?.length); try{keep(KEY,log)}catch{log=log.slice(0,log.length>>1);try{keep(KEY,log)}catch{}} draw()}
 const nameOf=v=>{const b=v.merk||'',m=(v.handelsbenaming||'').replace(new RegExp('^'+(v.merk||'').replace(/[^\w ]/g,'.')+'\\s+','i'),'');return (b+' '+m).trim()};
 // Voegt toe of zet bovenaan; binnen een minuut telt het als dezelfde keer
 function record(v,k=v.kenteken,count=false){
@@ -590,10 +629,10 @@ function record(v,k=v.kenteken,count=false){
   if(v.kenteken) Object.assign(x,{m:nameOf(v),c:nice(known(v.eerste_kleur)),y:(v.datum_eerste_toelating||'').slice(0,4),a:v.vervaldatum_apk||'',w:v.wam_verzekerd||'',x:/^ja$/i.test(v.taxi_indicator||'')?1:0,s:v.voertuigsoort||''});
   log.unshift(x); fresh=k; save(); fresh='';
 }
-/* Eigen tags: naam, kleur en of je een waarschuwing wilt. Blijven op dit toestel en in je JSON-bestand */
+/* Eigen tags: naam, kleur en of je een waarschuwing wilt. Blijven op dit toestel en in je backup */
 const TAGS='autotag-tags', COLORS=[['#b3201a','Rood'],['#a34a00','Oranje'],['#1c7a45','Groen'],['#0b3ea8','Blauw'],['#7a2f9a','Paars'],['#55554f','Grijs']];
 let tags=(()=>{try{const t=JSON.parse(localStorage.getItem(TAGS));return Array.isArray(t)?t.filter(x=>x&&x.id&&x.name):[]}catch{return[]}})(), filter='', current='', editing='', target='';
-const saveTags=()=>{try{localStorage.setItem(TAGS,JSON.stringify(tags))}catch{}};
+const saveTags=()=>{try{keep(TAGS,tags)}catch{}};
 const tagsOf=x=>(x.g||[]).map(id=>tags.find(t=>t.id===id)).filter(Boolean);
 const byName=n=>tags.find(t=>t.name.toLowerCase()===n.toLowerCase());
 function addTag(name,color,alert){const t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,color:COLORS.some(c=>c[0]===color)?color:COLORS[tags.length%6][0],alert:!!alert};tags.push(t);saveTags();return t}
@@ -645,36 +684,129 @@ function draw(){
     return li;
   }));
 }
-// Historie als JSON-bestand bewaren en weer inlezen
-const told=t=>{$('filenote').textContent=t;$('filenote').hidden=!t};
-$('export').onclick=async()=>{
-  if(!log.length){told('Er is nog geen historie om te bewaren.');return}
-  const iso=a=>/^\d{8}$/.test(a||'')?`${a.slice(0,4)}-${a.slice(4,6)}-${a.slice(6)}`:null, d=new Date(), two=n=>String(n).padStart(2,'0');
-  const data={app:'autoTag',versie:1,gemaakt:d.toISOString(),aantal:log.length,tags:tags.map(t=>({naam:t.name,kleur:t.color,waarschuwen:t.alert})),historie:log.map(x=>({kenteken:dashed(x.k),laatst_gezien:x.t?new Date(x.t).toISOString():null,aantal_keer:x.n,voertuig:x.m||null,soort:x.s||null,kleur:x.c||null,bouwjaar:x.y||null,apk_tot:iso(x.a),wa_verzekerd:x.w||null,taxi:!!x.x,tags:tagsOf(x).map(t=>t.name)}))};
-  const name=`autotag-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}.json`, file=new File([JSON.stringify(data,null,2)],name,{type:'application/json'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})) try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError') return}
-  const a=document.createElement('a'), url=URL.createObjectURL(file); a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
-  told(`${log.length} kentekens bewaard in ${name}.`);
-};
-$('import').onclick=()=>$('json').click();
-$('json').onchange=async e=>{
-  const f=e.target.files[0]; e.target.value=''; if(!f) return;
+// ---------- Backup, net als in vogelVlug en tureGluur: automatisch in de browser (IndexedDB), en als bestand
+const SET='autotag-instellingen', set={every:5}; try{Object.assign(set,JSON.parse(localStorage.getItem(SET)||'{}'))}catch{}
+if(![0,1,5,60,1440,10080].includes(set.every)) set.every=5;
+const saveSet=()=>{try{localStorage.setItem(SET,JSON.stringify(set))}catch{}};
+let autos=[], folder=null, folderOk=false, lastAuto=0, failed=0, ready=false, idb=null;
+const IDB=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('autotag',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{q.result.onclose=()=>{idb=null};ok(q.result)};q.onerror=()=>{idb=null;no(q.error)}});
+const dbGet=async k=>{const d=await IDB();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
+const dbPut=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
+const plural=n=>`${n} ${n===1?'kenteken':'kentekens'}`, two=n=>String(n).padStart(2,'0');
+function told(t,go,label){const p=$('bnote'), b=p.querySelector('button'); p.querySelector('span').textContent=t; p.hidden=!t; b.hidden=!go; b.textContent=label||''; b.onclick=()=>{told('');go()}}
+function pack(){
+  const iso=a=>/^\d{8}$/.test(a||'')?`${a.slice(0,4)}-${a.slice(4,6)}-${a.slice(6)}`:null;
+  return {app:'autoTag',versie:1,gemaakt:new Date().toISOString(),aantal:log.length,tags:tags.map(t=>({naam:t.name,kleur:t.color,waarschuwen:t.alert})),historie:log.map(x=>({kenteken:dashed(x.k),laatst_gezien:x.t?new Date(x.t).toISOString():null,aantal_keer:x.n,voertuig:x.m||null,soort:x.s||null,kleur:x.c||null,bouwjaar:x.y||null,apk_tot:iso(x.a),wa_verzekerd:x.w||null,taxi:!!x.x,tags:tagsOf(x).map(t=>t.name)}))};
+}
+// Leest een backup, ook de eerdere JSON-bestanden
+function unpack(t){try{const j=JSON.parse(t);return j&&Array.isArray(j.historie)&&(!j.app||/^autotag$/i.test(j.app))?j:null}catch{return null}}
+// Voegt een backup samen met wat er al is, zonder iets op te slaan. n = aantal kentekens en tags dat daardoor verandert
+function merge(file){
+  const L=structuredClone(log), T=structuredClone(tags), by=new Map(L.map(x=>[x.k,x])), hit=new Set(), str=v=>typeof v==='string'?v.slice(0,120):'';
+  const defs=(Array.isArray(file.tags)?file.tags:[]).filter(d=>d&&typeof d==='object'); let newTags=0;
+  const idFor=n=>{
+    const name=str(n).trim().slice(0,24), d=defs.find(d=>d.naam===n); if(!name) return '';
+    let t=T.find(t=>t.name.toLowerCase()===name.toLowerCase());
+    if(!t){t={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name,color:COLORS.some(c=>c[0]===d?.kleur)?d.kleur:COLORS[T.length%6][0],alert:d?!!d.waarschuwen:n==='Aso-rijder'};T.push(t);newTags++}
+    return t.id;
+  };
+  defs.forEach(d=>idFor(d.naam));
+  for(const q of file.historie){
+    const k=clean(str(q?.kenteken)); if(k.length!==6) continue;
+    const g=[...(Array.isArray(q.tags)?q.tags:[]),...(q.aso_rijder?['Aso-rijder']:[])].map(idFor).filter(Boolean), t=Date.parse(q.laatst_gezien)||0, n=Math.max(1,Math.floor(+q.aantal_keer)||1);
+    const info={m:str(q.voertuig),s:str(q.soort),c:str(q.kleur),y:str(q.bouwjaar),a:str(q.apk_tot).replace(/-/g,''),w:str(q.wa_verzekerd)}, old=by.get(k);
+    if(!old){const x={k,t,n,...info,x:q.taxi?1:0,g};L.push(x);by.set(k,x);hit.add(k);continue}
+    const all=[...new Set([...(old.g||[]),...g])];
+    if(all.length>(old.g||[]).length){old.g=all;hit.add(k)}
+    if(t>old.t){old.t=t;hit.add(k)}
+    if(n>old.n){old.n=n;hit.add(k)}
+    if(!old.m&&info.m){Object.assign(old,info,{x:q.taxi?1:0});hit.add(k)}
+  }
+  L.sort((a,b)=>b.t-a.t); return {L,T,n:hit.size,newTags};
+}
+function restore(file){
+  const r=merge(file); if(!r.n&&!r.newTags){told('Alles uit deze backup staat al in je historie.');return}
+  const was={log,tags}; noUndo(); tags=r.T; log=r.L; saveTags(); save(); carTags(); restored=was;
+  told(`${r.n?plural(r.n):r.newTags+(r.newTags===1?' tag':' tags')} teruggezet.`,()=>{
+    if(restored!==was){told('Ongedaan maken kan niet meer: je historie is daarna gewijzigd.');return}
+    tags=was.tags; log=was.log; saveTags(); save(); carTags(); showBackup(); told('Terugzetten ongedaan gemaakt.');
+  },'Ongedaan'); showBackup(); complete();
+}
+// Kalenderweek, bijvoorbeeld 2027-week03
+function week(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const y=d.getFullYear(),e=new Date(y,0,4,12);e.setDate(e.getDate()+3-(e.getDay()+6)%7);return y+'-week'+two(1+Math.round((d-e)/6048e5))}
+const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1), RW={mode:'readwrite'};
+// Map op het toestel (Chrome en Edge). Overschrijft nooit een bestand met kentekens die hier niet bekend zijn: dan komt er een volgnummer
+async function folderName(){
+  if(set.week===week()&&set.name) return set.name; let n='';
+  for(let i=1;i<100;i++){
+    n=`autoTag-backup-${week()}${i>1?'-'+i:''}.json`; let t;
+    try{t=await(await(await folder.getFileHandle(n)).getFile()).text()}catch(e){if(e?.name==='NotFoundError') break; throw e}
+    if(!t.trim()) break; const j=unpack(t), r=j&&merge(j); if(r&&!r.n&&!r.newTags) break;
+  }
+  set.week=week(); set.name=n; saveSet(); return n;
+}
+async function toFolder(){
+  try{const n=await folderName(), w=await(await folder.getFileHandle(n,{create:true})).createWritable(); await w.write(JSON.stringify(pack(),null,1)); await w.close(); set.file=Date.now(); set.fileName=n; saveSet(); return true}
+  catch{folderOk=false; return false}
+}
+async function newest(){
+  let b=null; try{for await(const h of folder.values()) if(h.kind==='file'&&/^autoTag-backup.*\.json$/.test(h.name)){const f=await h.getFile(); if(!b||f.lastModified>b.lastModified) b=f} return b&&unpack(await b.text())}catch{return null}
+}
+async function pickFolder(fresh){
+  let picked=false;
   try{
-    const file=JSON.parse(await f.text()), rows=file.historie; let added=0; if(!Array.isArray(rows)) throw 0;
-    const str=v=>typeof v==='string'?v.slice(0,120):'';
-    const defs=Array.isArray(file.tags)?file.tags:[];
-    const idFor=n=>{const d=defs.find(d=>d?.naam===n), name=str(n).trim().slice(0,24); return name&&(byName(name)||addTag(name,d?.kleur,d?d.waarschuwen:n==='Aso-rijder')).id};
-    defs.forEach(d=>idFor(d?.naam));
-    for(const q of rows){
-      const g=[...(Array.isArray(q?.tags)?q.tags:[]),...(q?.aso_rijder?['Aso-rijder']:[])].map(idFor).filter(Boolean);
-      const k=clean(str(q?.kenteken)); if(k.length!==6) continue;
-      const t=Date.parse(q.laatst_gezien)||0, old=log.find(x=>x.k===k);
-      if(old){old.g=[...new Set([...(old.g||[]),...g])]; old.t=Math.max(old.t,t);old.n=Math.max(old.n,+q.aantal_keer||1);continue}
-      log.push({k,t,n:+q.aantal_keer||1,m:str(q.voertuig),s:str(q.soort),c:str(q.kleur),y:str(q.bouwjaar),a:str(q.apk_tot).replace(/-/g,''),w:str(q.wa_verzekerd),x:q.taxi?1:0,g}); added++;
-    }
-    log.sort((a,b)=>b.t-a.t); save(); told(`${added} kentekens toegevoegd uit ${f.name}.`);
-  }catch{told('Dit is geen historiebestand van autoTag.')}
+    if(folder&&!fresh){folderOk=await folder.requestPermission(RW)==='granted'; if(!folderOk) return showBackup()}
+    else{const d=await showDirectoryPicker({id:'autotag',mode:'readwrite',startIn:'documents'}); folder=d.name.toLowerCase()==='autotag'?d:await d.getDirectoryHandle('autoTag',{create:true}); folderOk=picked=true; delete set.week; delete set.name; saveSet(); await dbPut('folder',folder).catch(()=>{})}
+  }catch(e){if(e?.name!=='AbortError') told('Deze map kan niet worden gebruikt. Kies een andere map.'); return showBackup()}
+  const j=picked&&await newest(), r=j&&merge(j), ok=log.length?await toFolder():true; showBackup();
+  if(r&&r.n) told(`In de map staat een backup met gegevens van ${plural(r.n)} die je hier niet hebt.`,()=>restore(j),'Zet terug');
+  else told(ok?'Backups gaan voortaan naar de map autoTag.':'Opslaan in deze map lukt niet.');
+}
+// Korte tussentijd telt vanaf de wijziging, een uur of langer vanaf de vorige backup. De allereerste volgt altijd snel
+const before=()=>Math.max(lastAuto,autos[0]?.op||0), nextAt=()=>set.every<=5||!before()?dirty+Math.min(set.every,5)*6e4:before()+set.every*6e4;
+function isDue(leaving){if(!set.every||!dirty||!ready||!log.length) return false; const now=Date.now(); return now>=failed+6e4&&(leaving&&(set.every<=5||!before())||now>=nextAt())}
+async function autoBackup(){
+  if(!dirty||!log.length) return; const was=dirty, now=Date.now(), item={op:now,n:log.length,data:pack()}; dirty=0;
+  // Bewaart de laatste 8, en daarvóór één per dag tot 14 dagen
+  const put=async()=>{const days=new Set(), A=[item,...(await dbGet('autos')||[])].filter((x,i)=>{const d=new Date(x.op).toDateString(), first=!days.has(d); days.add(d); return i<8||(first&&days.size<=14)}); await dbPut('autos',A); autos=A};
+  // Safari verbreekt de opslag soms op de achtergrond: dan één keer met een nieuwe verbinding
+  try{await put().catch(()=>{idb=null;return put()}); lastAuto=now; failed=0; if(!dirty) try{localStorage.setItem(DUE,0)}catch{}}
+  catch{idb=null; failed=Date.now(); dirty=was}
+  if(folder&&folderOk) await toFolder(); showBackup();
+}
+setInterval(()=>{if(isDue()) autoBackup(); else showState()},10000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&isDue(true)) autoBackup()}); addEventListener('pagehide',()=>{if(isDue(true)) autoBackup()});
+const moment=t=>{const d=new Date(t), days=Math.round((new Date().setHours(12,0,0,0)-new Date(t).setHours(12,0,0,0))/864e5); return (days<1?'vandaag':days<2?'gisteren':d.toLocaleDateString('nl-NL',{day:'numeric',month:'long'}))+' '+d.toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'})};
+function showState(){
+  const a=autos[0]; let t=!set.every?'Automatische backup staat uit. ':a?`Laatste automatische backup: ${moment(a.op)}. `+(!log.length?'':failed?'De laatste poging lukte niet, de app probeert het zo opnieuw. ':dirty?'Er zijn wijzigingen die nog volgen. ':'Sindsdien is er niets gewijzigd. ')
+    :!log.length?'Je historie is nog leeg. ':failed?'De automatische backup lukte niet, de app probeert het zo opnieuw. ':`De eerste automatische backup volgt binnen ${set.every===1?'1 minuut':'5 minuten'} na een wijziging. `;
+  t+=set.file?`Laatste bestand: ${set.fileName}, ${moment(set.file)}.`:log.length?'Je hebt nog geen backupbestand.':''; if($('bstate').textContent!==t) $('bstate').textContent=t;
+}
+function showBackup(){
+  $('bevery').value=set.every; showState(); $('bfolder').hidden=!window.showDirectoryPicker; $('bfolder').textContent=folder?'Andere map kiezen':'Map kiezen'; $('ballow').hidden=!folder||folderOk; $('btip').hidden=!IOS; $('blist').hidden=!autos.length;
+  $('blist').querySelector('ul').replaceChildren(...autos.map(a=>{const li=document.createElement('li'), s=document.createElement('span'), b=document.createElement('button'); s.textContent=`${moment(a.op)}, ${plural(a.n)}`; b.type='button'; b.textContent='Zet terug'; b.onclick=()=>restore(a.data); li.append(s,b); return li}));
+}
+$('bevery').onchange=()=>{set.every=+$('bevery').value; saveSet(); if(set.every&&!autos.length&&log.length){changed();autoBackup()} showBackup()};
+$('bsave').onclick=async()=>{
+  if(!log.length&&!tags.length){told('Je historie is nog leeg, er is niets om te bewaren.');return}
+  if(folder&&folderOk){told(await toFolder()?'Backup opgeslagen in de map autoTag.':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return showBackup()}
+  const name=`autoTag-backup-${week()}.json`, file=new File([JSON.stringify(pack(),null,1)],name,{type:'application/json'});
+  if(IOS&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]})}catch(e){told(e?.name==='AbortError'?'Geannuleerd, er is geen backupbestand opgeslagen.':'Opslaan lukt hier niet.');return}}
+  else{const a=document.createElement('a'), url=URL.createObjectURL(file); a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  set.file=Date.now(); set.fileName=name; saveSet(); showBackup(); told('Backupbestand gemaakt.');
 };
+$('bopen').onclick=()=>$('bfile').click();
+$('bfile').onchange=async e=>{const f=e.target.files[0]; if(!f) return; const j=unpack(await f.text().catch(()=>'')); e.target.value=''; if(j) restore(j); else told('Dit is geen backup van autoTag.')};
+$('bfolder').onclick=()=>pickFolder(true); $('ballow').onclick=()=>pickFolder();
+let clearing=0;
+$('bclear').onclick=async()=>{
+  const b=$('bclear'); if(Date.now()-clearing>4000){clearing=Date.now();b.textContent='Echt wissen?';setTimeout(()=>{b.textContent='Automatische backups wissen'},4000);return}
+  clearing=0; b.textContent='Automatische backups wissen'; try{await dbPut('autos',[]);autos=[];lastAuto=0;told('Automatische backups gewist.')}catch{told('Wissen lukt nu niet.')} showBackup();
+};
+(async()=>{
+  try{autos=await dbGet('autos')||[]; if(window.showDirectoryPicker){folder=await dbGet('folder')||null; if(folder) folderOk=await folder.queryPermission(RW)==='granted'}}catch{}
+  ready=true; let due=null; try{due=localStorage.getItem(DUE)}catch{} if(log.length&&(due===null||+due)) dirty||=+due||Date.now(); showBackup();
+})();
 // Eén kenteken verwijderen, met korte tijd om het terug te zetten
 let undone=null, undoTimer=0;
 function noUndo(){undone=null;clearTimeout(undoTimer);$('undo').hidden=true}
@@ -687,7 +819,7 @@ $('undo').querySelector('button').onclick=()=>{
   if(undone&&!log.some(x=>x.k===undone.x.k)) log.splice(Math.min(undone.i,log.length),0,undone.x); noUndo(); save(); carTags();
 };
 let wiping=0;
-$('wipe').onclick=()=>{const b=$('wipe'); if(Date.now()-wiping<4000){log=[];noUndo();wiping=0;b.textContent='Alles wissen';save();return} wiping=Date.now();b.textContent='Echt alles wissen?';setTimeout(()=>{b.textContent='Alles wissen'},4000)};
+$('wipe').onclick=()=>{const b=$('wipe'); if(Date.now()-wiping<4000){log=[];noUndo();wiping=0;b.textContent='Alles wissen';save();showState();return} wiping=Date.now();b.textContent='Echt alles wissen?';setTimeout(()=>{b.textContent='Alles wissen'},4000)};
 $('older').onclick=()=>{shown+=150;draw()};
 
 /* ---------- Scannen als dashcam ---------- */
@@ -820,6 +952,36 @@ async function start(){
   if(!busy) live();
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!track||track.readyState==='ended') start(); if(scanning) keepAwake()}});
+// Niet zoomen: Safari negeert de viewport-instelling, dus houd ook het knijpgebaar tegen
+for(const g of ['gesturestart','gesturechange']) document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1) e.preventDefault()},{passive:false});
+// Versie en bijwerken, net als in vogelVlug en tureGluur: haalt de pagina vers op en herlaadt als daar een andere versie staat
+let upBusy=false, upClock=null;
+const upSay=t=>{$('newtxt').textContent=t}, upStop=()=>{clearInterval(upClock);upClock=null;upBusy=false};
+{const v=$('brand').querySelector('svg').cloneNode(true); v.innerHTML=v.innerHTML.replaceAll('ic"','ic2"').replaceAll('#ic)','#ic2)'); $('newbtn').append(v)}
+// De koplampen lichten vanzelf op, telkens 1 tot 3 minuten na de vorige keer
+function lights(){for(const b of [$('brand'),$('newbtn')]){b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),1800)}}
+(function lightsLater(){setTimeout(()=>{if(!document.hidden) lights(); lightsLater()},6e4+Math.random()*12e4)})();
+$('brand').onclick=()=>{if(!upBusy) upSay('Tik op de auto om bij te werken.'); told(''); showBackup(); $('about').showModal(); $('about').scrollTop=0};
+async function update(){
+  const b=$('newbtn'); if(upClock){location.reload();return}
+  if(upBusy) return; upBusy=b.disabled=true; b.classList.add('busy'); upSay('Zoeken naar een nieuwe versie…');
+  let n, bad=false; const now=$('version').querySelector('b').textContent.replace('Versie ','');
+  try{
+    const [a]=await Promise.all([fetch(location.pathname,{cache:'reload',signal:AbortSignal.timeout(20000)}),new Promise(ok=>setTimeout(ok,1800))]);
+    if(!a.ok) throw 0; n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1]; if(!n) throw 0;
+  }catch{bad=true}
+  b.disabled=false; b.classList.remove('busy');
+  if(!bad&&n!==now){
+    if(!$('about').open) return upStop();
+    // Tien tellen wachten, of meteen bij een tik. Venster dicht: niet herladen.
+    let left=10; const show=()=>upSay(`Versie ${n} is klaar. Herlaadt over ${left} s of tik.`); show();
+    upClock=setInterval(()=>{if(--left>0) show(); else{clearInterval(upClock);location.reload()}},1000); return;
+  }
+  upSay(bad?'Bijwerken lukt nu niet. Heb je internet?':'Je hebt de nieuwste versie.'); upBusy=false;
+}
+$('newbtn').onclick=update; $('newtxt').onclick=()=>{if(upClock) update()};
+$('aboutclose').onclick=()=>$('about').close(); $('about').addEventListener('close',()=>{if(upClock) upStop()});
 draw(); complete(); start();
 }
 </script>

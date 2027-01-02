@@ -54,7 +54,7 @@ Lees een Nederlands kenteken met je camera en bekijk de voertuiggegevens van de 
 - Leest gele, blauwe, zwarte en witte platen, ook vierkante van motoren en brommers
 - Historie met hoe vaak je een kenteken hebt gezien
 - Eigen tags, met een waarschuwing tijdens het scannen als je dat wilt
-- Bewaar en open je historie en tags als JSON-bestand
+- Automatische backups van je historie en tags
 
 Je ziet er niet in wie de eigenaar is en ook niet of een auto gestolen is.
 

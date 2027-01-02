@@ -9,7 +9,7 @@ Webapp die Nederlandse kentekens leest met de camera en de voertuiggegevens opzo
 - RDW-gegevens, zoals APK, verzekering en brandstof
 - Historie met datum, tijd en aantal keer gespot
 - Eigen tags, met waarschuwing tijdens het scannen
-- Historie en tags bewaren en openen als JSON
+- Automatische backups, en zelf een backup maken of terugzetten
 - Werkt door als de RDW niet bereikbaar is
 
 ## Gebruik
