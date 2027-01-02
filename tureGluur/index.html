@@ -105,7 +105,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.064</b> <span class="s">van 2 januari 2027, 04:04</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.065</b> <span class="s">van 2 januari 2027, 04:08</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -371,8 +371,10 @@ const SK='turegluur-instellingen',set={elke:5};try{Object.assign(set,JSON.parse(
 if(![0,1,5,60,1440,10080].includes(set.elke))set.elke=5;
 const bewaarSet=()=>{try{localStorage.setItem(SK,JSON.stringify(set))}catch{}};
 let autos=[],map=null,mapOk=false,vuil=false,vuilSinds=0,bkOp=0,idb=null;
-function gewijzigd(){if(!vuil){vuil=true;vuilSinds=Date.now()}}
-const IDB=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('turegluur',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>ok(q.result);q.onerror=()=>{idb=null;no(q.error)}});
+// Staat ook in de browser: herlaadt of sluit de app voor de backup klaar is, dan volgt die de volgende keer alsnog
+const VUK='turegluur-backup-nodig';let bkMis=0;
+function gewijzigd(sinds){if(!vuil){vuil=true;vuilSinds=sinds||Date.now();try{localStorage.setItem(VUK,vuilSinds)}catch{}}}
+const IDB=()=>idb??=new Promise((ok,no)=>{const q=indexedDB.open('turegluur',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>{q.result.onclose=()=>{idb=null};ok(q.result)};q.onerror=()=>{idb=null;no(q.error)}});
 const haal=async k=>{const d=await IDB();return new Promise((ok,no)=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})};
 const leg=async(k,v)=>{const d=await IDB();return new Promise((ok,no)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error)})};
 const vr=n=>`${n} ${n===1?'vriend':'vrienden'}`;
@@ -425,15 +427,21 @@ async function kiesMap(nieuw){let gekozen=false;
  else toast(ok?'Backups gaan voortaan naar de map tureGluur':'Opslaan in deze map lukt niet')}
 // Korte tussentijd telt vanaf de wijziging, een uur of langer vanaf de vorige backup. De allereerste volgt altijd snel.
 let klaar=false;
-function aanDeBeurt(weg){if(!set.elke||!vuil||!klaar||!ready)return false;const nu=Date.now(),vorige=Math.max(bkOp,autos[0]?.op||0);return set.elke<=5||!vorige?weg||nu-vuilSinds>=Math.min(set.elke,5)*6e4:nu-vorige>=set.elke*6e4}
-async function autoBackup(){if(!vuil||!F.length)return;vuil=false;const nu=bkOp=Date.now();
- try{const dagen=new Set(),alle=[{op:nu,n:F.length,vrienden:JSON.parse(JSON.stringify(F))},...(await haal('autos')||[])];
-  autos=alle.filter((x,i)=>{const d=ymd(x.op),eerste=!dagen.has(d);dagen.add(d);return i<8||(eerste&&dagen.size<=14)}).map((x,i)=>i<3?x:{...x,vrienden:x.vrienden.map(stWeg)});await leg('autos',autos)}catch{vuil=true;vuilSinds=nu}
+function aanDeBeurt(weg){if(!set.elke||!vuil||!klaar||!ready)return false;const nu=Date.now();return nu>=bkMis+6e4&&(weg&&(set.elke<=5||!vorigeBk())||nu>=bkOm())}
+const vorigeBk=()=>Math.max(bkOp,autos[0]?.op||0),bkOm=()=>set.elke<=5||!vorigeBk()?vuilSinds+Math.min(set.elke,5)*6e4:vorigeBk()+set.elke*6e4;
+async function autoBackup(){if(!vuil||!F.length)return;vuil=false;const nu=Date.now(),was=vuilSinds,nieuw={op:nu,n:F.length,vrienden:JSON.parse(JSON.stringify(F))};
+ const bewaar=async()=>{const dagen=new Set(),alle=[nieuw,...(await haal('autos')||[])],A=alle.filter((x,i)=>{const d=ymd(x.op),eerste=!dagen.has(d);dagen.add(d);return i<8||(eerste&&dagen.size<=14)}).map((x,i)=>i<3?x:{...x,vrienden:x.vrienden.map(stWeg)});await leg('autos',A);autos=A};
+ // Safari verbreekt de opslag soms op de achtergrond: dan één keer met een nieuwe verbinding
+ try{await bewaar().catch(()=>{idb=null;return bewaar()});bkOp=nu;bkMis=0;if(!vuil)try{localStorage.setItem(VUK,0)}catch{}}
+ catch{idb=null;bkMis=Date.now();vuil=false;gewijzigd(was)}
  if(map&&mapOk)await inMap();if(tab==='i')bkToon()}
-setInterval(()=>{if(aanDeBeurt())autoBackup()},10000);
+setInterval(()=>{if(aanDeBeurt())autoBackup();else if(tab==='i')bkTekst()},10000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&aanDeBeurt(1))autoBackup()});addEventListener('pagehide',()=>{if(aanDeBeurt(1))autoBackup()});
-function bkToon(){const w=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);$('bIn').textContent=F.length?`In je backup: ${vr(F.length)} en ${getal(w,'opgeslagen waarneming','opgeslagen waarnemingen')}.`:'';$('bA').value=set.elke;const a=autos[0];
- $('bTxt').textContent=(!set.elke?'Automatische backup staat uit. ':a?`Laatste automatische backup: ${wanneer(a.op)}. `:F.length?`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `:'Je lijst is nog leeg. Voeg eerst een vriend toe. ')+(set.bestand?`Laatste bestand: ${set.bestN}, ${wanneer(set.bestand)}.`:F.length?'Je hebt nog geen backupbestand.':'');
+function bkTekst(){const a=autos[0],om=bkOm();let t='Automatische backup staat uit. ';
+ if(set.elke)t=a?`Laatste automatische backup: ${wanneer(a.op)}. `+(!F.length?'':bkMis?'De laatste poging lukte niet, de app probeert het zo opnieuw. ':!vuil?'Sindsdien is er niets gewijzigd. ':om>Date.now()+15e3?`Er zijn wijzigingen, de volgende is om ${om<Date.now()+DAY?new Date(om).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):nice(ymd(om))}. `:'Er zijn wijzigingen, de volgende komt zo. ')
+  :!F.length?'Je lijst is nog leeg. Voeg eerst een vriend toe. ':bkMis?'De automatische backup lukte niet, de app probeert het zo opnieuw. ':`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `;
+ $('bTxt').textContent=t+(set.bestand?`Laatste bestand: ${set.bestN}, ${wanneer(set.bestand)}.`:F.length?'Je hebt nog geen backupbestand.':'')}
+function bkToon(){const w=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);$('bIn').textContent=F.length?`In je backup: ${vr(F.length)} en ${getal(w,'opgeslagen waarneming','opgeslagen waarnemingen')}.`:'';$('bA').value=set.elke;bkTekst();
  $('bMap').hidden=!mapKan;$('bMap').textContent=map?'Andere map kiezen':'Map kiezen';$('bToe').hidden=!map||mapOk;$('bTip').hidden=!iOS;
  $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<li><span>${E(wanneer(x.op))}, ${vr(+x.n)}</span><button data-i="${i}">Zet terug</button></li>`).join('')}
 // ---------- Versie en bijwerken, net als in vogelVlug: haalt de pagina vers op en herlaadt als daar een andere versie staat
@@ -481,7 +489,7 @@ $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.le
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
  if(map&&mapOk){toast(await inMap()?'Backup opgeslagen in de map tureGluur':'Opslaan in de map lukt niet. Geef opnieuw toegang of kies een andere map.');return bkToon()}
  const n=naam()+'.json',files=[new File([maak()],n,{type:'application/json'}),...(heeftStat()?[new File([maakStat()],naam(1)+'.json',{type:'application/json'})]:[])];
- if(iOS&&navigator.canShare?.({files})){try{await navigator.share({files})}catch(x){return toast(x?.name==='AbortError'?'Niet opgeslagen':'Opslaan lukt hier niet')}}
+ if(iOS&&navigator.canShare?.({files})){try{await navigator.share({files})}catch(x){return toast(x?.name==='AbortError'?'Geannuleerd, er is geen backupbestand opgeslagen':'Opslaan lukt hier niet')}}
  else for(const[i,file]of files.entries()){if(i)await new Promise(k=>setTimeout(k,400));const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
  set.bestand=Date.now();set.bestN=n;bewaarSet();bkToon();toast(files.length>1?'Twee backupbestanden gemaakt':'Backupbestand gemaakt')};
 // Statistieken legen en opnieuw vullen. De weekbackup in de map wordt daarna niet over de oude heen geschreven.
@@ -501,7 +509,8 @@ $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b
 $('bMap').onclick=()=>kiesMap(true);$('bToe').onclick=()=>kiesMap();
 (async()=>{try{autos=await haal('autos')||[];if(mapKan){map=await haal('map')||null;if(map)mapOk=await map.queryPermission(RW)==='granted'}}catch{}klaar=true;
  if(map&&!mapOk)toast('Geef opnieuw toegang tot de map tureGluur, dan gaat de backup daar door.',()=>kiesMap(),'Geef toegang');
- setTimeout(()=>{if(F.length&&(!autos.length||F.some(f=>f.u>autos[0].op)))gewijzigd()},500)})();
+ // Zonder aantekening (eerste keer met deze versie) altijd een backup maken
+ setTimeout(()=>{let v=null;try{v=localStorage.getItem(VUK)}catch{}if(F.length&&(!autos.length||v===null||+v||F.some(f=>f.u>autos[0].op)))gewijzigd(+v)},500)})();
 // ---------- Naam en nummer van een profiel overnemen met de bladwijzer op waarneming.nl
 const idUit=t=>{t=t.trim();return(t.match(/^(\d+)$/)||t.match(/^(?:https?:\/\/)?(?:www\.)?(?:waarneming\.nl|observation\.org|waarnemingen\.be)\/users?\/(?:view\/)?(\d+)(?:[\/?#]|$)/i))?.[1]||''};
 function ontvang(){const h=/^#profiel=(.+)$/.exec(location.hash)?.[1];if(!h||!ready)return;history.replaceState(null,'',location.pathname+location.search);
