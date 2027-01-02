@@ -2,7 +2,7 @@
 <html lang="nl"><head><meta charset="utf-8">
 <title>tureGluur</title>
 <meta name="claude:search" content="Een vriendenlijst voor gebruikers van waarneming.nl. Voeg een vriend toe met een profiellink of gebruikersnummer, open het profiel of de waarnemingen met één tik en houd soortenaantallen, mooie vondsten en notities bij. Blauwgroen en oranje, met een getekende tureluur die door een verrekijker kijkt. Ook wel: vogelvrienden, natuurvrienden volgen.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -13,7 +13,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#04211f);--ink:light-dark(#08302f,#e4f5f2);--soft:light-dark(#466665,#9cc0bb);--line:light-dark(#c4dcd9,#1f4a46);--pan:light-dark(#e3f4f1,#0a302d);--teal:light-dark(#00696b,#64d3c8);--on:light-dark(#fff,#04211f);--acc:light-dark(#bd4200,#ff9355)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.1;margin:0;overflow-wrap:anywhere}p{margin:0}
@@ -93,7 +93,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.039</b> <span class="s">van 2 januari 2027, 01:01</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.040</b> <span class="s">van 2 januari 2027, 01:07</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -290,6 +290,9 @@ $('list').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const id=w.data
  const v=e.target.closest('[data-v]'),d=e.target.closest('[data-d]');if(d)openDt(d.dataset.d);
  if(v){const id=v.dataset.v;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()})},0)}};
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('close',()=>{if(d.contains($('toast')))document.body.append($('toast'))}));
+// Niet zoomen met twee vingers. Safari negeert de instelling in de pagina zelf, vandaar ook hier.
+for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 // Een venster opent altijd bovenaan, zonder dat er al een knop is geselecteerd
 document.querySelectorAll('dialog').forEach(d=>{const open=d.showModal;d.tabIndex=-1;d.autofocus=true;d.showModal=()=>{open.call(d);d.focus({preventScroll:true});d.scrollTop=0;requestAnimationFrame(()=>{d.scrollTop=0})}});
 // Tik naast een venster: hetzelfde als Sluiten. Alleen als de tik daar ook begon, dus niet bij tekst selecteren.
