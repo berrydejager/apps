@@ -21,7 +21,8 @@ Webapp die Nederlandse kentekens leest met de camera en de voertuiggegevens opzo
 
 - **Foto:** zet het kenteken in het kader en druk op de ronde knop.
 - **Scannen:** leest kentekens achter elkaar, zoals een dashcam.
-- **Inspreken:** tik rechtsboven op de microfoon; de camera gaat dan uit. Terug naar de camera gaat met dezelfde knop.
+- **Zoomen:** schuif onder in het camerabeeld. Werkt bij foto's en tijdens het scannen. Met **Auto** zoomt en schuift de app zelf naar het kenteken.
+- **Inspreken:** tik rechtsboven op de microfoon; de camera gaat dan uit. Zeg de kentekens achter elkaar. Met "fout" haal je het laatste weg.
 - **Bijwerken en backup:** tik linksboven op het logo.
 
 Controleer het resultaat altijd: schuine, donkere of verre platen worden soms verkeerd gelezen.

@@ -24,6 +24,11 @@ button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px 
 #cam{position:relative;height:min(38dvh,420px);min-height:232px;background:#111;color:#fff;overflow:hidden}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #guide{position:absolute;left:50%;top:50%;width:min(86%,520px);aspect-ratio:3.4;transform:translate(-50%,-50%);border:3px solid var(--plate);border-radius:12px;box-shadow:0 0 0 2000px #0008}
+#cam video{transform:translate(var(--x,0px),var(--y,0px)) scale(var(--z,1));max-width:none}#cam.auto video{transition:transform .25s ease-out}@media(prefers-reduced-motion:reduce){#cam.auto video{transition:none}}
+#zoom{position:absolute;left:14px;right:14px;bottom:38px;display:flex;align-items:center;gap:8px;max-width:420px;margin:auto}#zoom[hidden]{display:none}
+#zoomer{flex:1;min-width:0;height:44px;margin:0;touch-action:none;accent-color:var(--plate);filter:drop-shadow(0 1px 3px #000)}
+#zoom button{flex:none;min-width:54px;min-height:36px;padding:0 6px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;background:#000a;border-color:#fff8;color:#fff}#zoom #autozoom[aria-pressed=true]{background:var(--plate);border-color:var(--plate);color:#111}
+.scan #zoomer{flex:1 0 100%}.scan #zoom{flex-wrap:wrap;gap:4px 8px;bottom:calc(138px + env(safe-area-inset-bottom))}
 #msg{position:absolute;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-weight:600;text-shadow:0 1px 4px #000}
 #tools{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));max-width:calc(100% - 86px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #tools button{background:#000a;border-color:#fff8}#tools button{width:48px;padding:0;display:grid;place-items:center}#tools svg{width:26px;height:26px}#torch .rays{display:none}#torch[aria-pressed=true]{background:var(--plate)!important;color:#111}#torch[aria-pressed=true] .rays{display:inline}#camera[data-on=true] .cam,#camera[data-on=false] .mic{display:none}
@@ -89,7 +94,8 @@ h2{font-size:18px;margin:18px 0 4px}
   #cam,#bar,main{grid-column:1}
   #side{margin:0;grid-column:2;grid-row:1/span 4;position:sticky;top:0;height:100dvh;overflow-y:auto;width:100%;border-left:1px solid var(--line)}
 }
-#backup{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #backup p{margin:12px 0;color:var(--soft)}#info{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #info p{color:var(--soft)}#about #info h2,#about #backup h2{font-size:20px;margin:0 0 10px}#backup h3{font-size:16px;margin:0 0 4px}
+#backup{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #backup p{margin:12px 0;color:var(--soft)}#info{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #info p{color:var(--soft)}#talkhelp{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#talkhelp p{color:var(--soft)}#talkhelp ul{margin:8px 0;padding-left:20px;line-height:1.6}#about #talkhelp li{display:list-item;border:0;padding:0;margin:0}#talkhelp summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}#slogt{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.5 ui-monospace,monospace;background:#8881;border-radius:8px;padding:10px;max-height:240px;overflow:auto}
+#about #talkhelp h2,#about #info h2,#about #backup h2{font-size:20px;margin:0 0 10px}#backup h3{font-size:16px;margin:0 0 4px}
 #backup label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#backup select{font:16px system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
 #backup .acts{display:flex;flex-wrap:wrap;gap:8px}#backup button{font-size:16px}#bsave{background:var(--ink);color:var(--bg);font-weight:600}#about #backup #bnote{color:var(--ink);font-weight:600}
 #backup summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}#backup ul{list-style:none;margin:0;padding:0}#backup li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
@@ -135,6 +141,7 @@ body.scan{display:block;overflow:hidden}
   <div id="guide"></div>
   <button id="brand" type="button" aria-haspopup="dialog" aria-label="autoTag, versie en instellingen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><clipPath id="ic"><rect width="112" height="112" rx="24"/></clipPath></defs><g clip-path="url(#ic)"><rect width="112" height="112" fill="#f9c900"/><circle cx="56" cy="50" r="46" fill="#ffdd4d"/><path d="M0 93h112v19H0z" fill="#2b2b2b"/><path d="M15 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4zM81 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#111"/><path d="M32 18h48a4 4 0 0 1 3.800 2.800L92 48H20l8.200-27.200A4 4 0 0 1 32 18z" fill="#0f5f59"/><path d="M34 24h44l6.500 22h-57z" fill="#bfe6f5"/><path d="M50 24h13L54 46H40z" fill="#e6f7fd"/><path d="M7 38h11v9H7zM94 38h11v9H94z" fill="#1d2b2b"/><path d="M14 45h84a6 6 0 0 1 6 6v36a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V51a6 6 0 0 1 6-6z" fill="#16877e"/><path d="M12 53h88v14H12z" fill="#1d2b2b"/><path d="M14 55h17v10H14zM81 55h17v10H81z" fill="#cfc79c"/><path d="M14 55h5v10h-5zM93 55h5v10h-5z" fill="#f08a24"/><path d="M35 57.500h42M35 62.500h42" stroke="#5d6f6f" stroke-width="2"/><path d="M5 74h102v12a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#344545"/><rect x="22" y="69" width="68" height="22" rx="4" fill="#f9c900" stroke="#111" stroke-width="3"/><path d="M25 70.500h8v19h-8a1.500 1.500 0 0 1-1.500-1.500V72a1.500 1.500 0 0 1 1.500-1.500z" fill="#0b3ea8"/><path d="M39 86l4.500-12 4.500 12M41 82h5M66 74.500h10M71 74.500V86M54 80.500h6" fill="none" stroke="#111" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><g class="glow"><g fill="#fff7b0"><g opacity=".3"><ellipse cx="25" cy="60" rx="25" ry="20"/><ellipse cx="87" cy="60" rx="25" ry="20"/></g><g opacity=".5"><ellipse cx="25" cy="60" rx="17" ry="12"/><ellipse cx="87" cy="60" rx="17" ry="12"/></g></g><path d="M19 55h12v10H19zM81 55h12v10H81z" fill="#fff"/></g></g></svg><span>autoTag</span></button>
   <div id="tools"><button id="torch" type="button" aria-pressed="false" aria-label="Lamp" title="Lamp aan of uit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v3l-2.500 3.500V22h-5v-8.500L7 10zM12 15.500v2"/><path class="rays" d="M12 1v2.500M6 1.500l1.200 2M18 1.500l-1.200 2"/></svg></button><button id="camera" type="button" data-on="true" aria-label="Camera uit en inspreken" title="Camera uit en inspreken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cam"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4z"/></g><g class="mic"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g></svg></button></div>
+  <div id="zoom" hidden><input id="zoomer" type="range" min="0" max="100" step="1" value="0" aria-label="Zoom"><button id="zoomtxt" type="button" title="Terug naar 1×">1×</button><button id="autozoom" type="button" aria-pressed="false" title="Zoomt en schuift vanzelf naar een kenteken">Auto</button></div>
   <span id="dot" hidden>Scant</span>
   <div id="voice" hidden><button id="mic" type="button" aria-pressed="false" aria-label="Kenteken inspreken" title="Kenteken inspreken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p id="heard" role="status"></p></div>
   <p id="msg" role="status">Camera starten…</p>
@@ -166,7 +173,7 @@ body.scan{display:block;overflow:hidden}
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
 <dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
-  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.007</b> <span class="soft">van 2 januari 2027, 07:41</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.008</b> <span class="soft">van 2 januari 2027, 14:47</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
   <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
   <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
     <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
@@ -178,6 +185,9 @@ body.scan{display:block;overflow:hidden}
     <p id="btip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld autoTag. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups. <b>Maak altijd eerst een backup voordat je autoTag van je beginscherm haalt:</b> je iPhone wist dan je historie.</p>
     <details id="blist" hidden><summary>Automatische backups</summary><ul></ul><p>Alles wissen bij Historie laat deze backups staan.</p><button id="bclear" type="button">Automatische backups wissen</button></details>
   </section>
+  <section id="talkhelp"><h2>Inspreken</h2><p>Zet de camera uit, tik één keer op de microfoon en zeg de kentekens achter elkaar. Een kenteken is klaar na zes tekens, je hoeft dus niets extra te zeggen. Handig om te weten:</p>
+    <ul><li><b>“fout”</b> haalt het laatste kenteken weg</li><li><b>“opnieuw”</b> begint het huidige kenteken opnieuw</li><li><b>“volgende”</b> of <b>“klaar”</b> rondt het meteen af</li><li><b>“stop”</b> zet de microfoon uit</li></ul>
+    <details id="slog"><summary>Werkt het niet goed? Bekijk het logboek</summary><p>Hierin staat wat de app hoorde. Het blijft op dit scherm en verdwijnt als je de app sluit.</p><pre id="slogt"></pre><button id="slogc" type="button">Kopieer</button></details></section>
   <section id="info"><h2>Over de gegevens</h2><p>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Bij inspreken kan het geluid naar de spraakdienst van je browser gaan, zoals Apple of Google. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</p></section>
 </dialog>
 <dialog id="tagbox" aria-labelledby="tagtitle"><h2 id="tagtitle"></h2><div id="taglist" class="tags"></div>
@@ -596,24 +606,25 @@ const note=t=>{$('note').textContent=t||'';$('note').hidden=!t};
 function chips(box,keys,go){box.querySelector('div').replaceChildren(...keys.map(k=>{const b=document.createElement('button');b.type='button';b.textContent=dashed(k);b.onclick=()=>go(k);return b}));box.hidden=!keys.length}
 
 // Zoekt alle mogelijkheden in één keer op; het waarschijnlijkste bestaande kenteken wint
-async function lookup(list,fromPhoto,quiet){
+const dropped=new Set();
+async function lookup(list,fromPhoto,quiet,spoken){
   const my=++ticket;
   $('car').hidden=true; $('alts').hidden=true; if(!fromPhoto) $('pics').hidden=true; details(!fromPhoto);
   input.value=dashed(list[0].k); note('Opzoeken bij de RDW…');
   let found;
   try{found=await rdw('m9d7-ebf2',list.map(c=>c.k))}
   catch{
-    if(my!==ticket) return; const {k,p}=list[0];
+    const {k,p}=list[0]; if(my!==ticket){if(spoken&&!dropped.has(my)&&issued(k)) record({},k);return}
     // Een onzekere lezing niet ongezien opslaan: eerst zelf bevestigen met Zoek
     if(!issued(k)||(fromPhoto&&p<-1.2)){note('De RDW is niet bereikbaar en het kenteken is niet zeker. Controleer het en druk op Zoek.');return}
     if(!quiet) record({},k); showSaved(k); note(EMBED?PREVIEW:'De RDW is niet bereikbaar. Het kenteken is wel bewaard; de gegevens volgen zodra er verbinding is.'); return;
   }
-  if(my!==ticket) return;
+  if(my!==ticket){const v=found.find(v=>v.kenteken===list[0].k); if(spoken&&v&&!dropped.has(my)) record(v); return}
   const hits=list.map(c=>found.find(v=>v.kenteken===c.k)).filter(Boolean);
   if(!hits.length){note(`${dashed(list[0].k)} staat niet in het RDW-register. ${fromPhoto?'Verbeter het kenteken of maak een nieuwe foto.':'Controleer of je het goed hebt ingevuld.'}`);return}
   const v=hits[0]; input.value=dashed(v.kenteken);
   let fuels=[]; try{fuels=await rdw('8ys7-d773',[v.kenteken])}catch{}
-  if(my!==ticket) return;
+  if(my!==ticket){if(spoken&&!dropped.has(my)) record(v);return}
   note(fromPhoto?'Klopt het kenteken met de foto?':''); show(v,fuels); if(!quiet) record(v); current=v.kenteken; carTags();
   chips($('alts'),hits.slice(1,5).map(x=>x.kenteken),k=>lookup([{k}],true));
 }
@@ -866,8 +877,8 @@ async function startScan(){
   scanning=true; filter=''; draw(); live(); document.body.classList.add('scan'); $('dot').hidden=false; $('scan').textContent='Stop'; $('scan').setAttribute('aria-pressed',true); msg.textContent='Richt op het verkeer'; keepAwake();
   while(scanning){
     if(!document.hidden&&video.videoWidth){
-      const z=Math.min(1,1280/video.videoWidth), c=canvas(video.videoWidth*z,video.videoHeight*z); c.getContext('2d').drawImage(video,0,0,c.width,c.height);
-      try{for(const x of await plates(c,1280,6,false)) if(x.p>-1.2&&scanning) vote(x)}catch(e){console.error(e)}
+      const c=frame(1280,3), was=view();
+      try{const all=await plates(c,1280,6,false); for(const x of all) if(x.p>-1.2&&scanning) vote(x); if(scanning) aim(all,c,was)}catch(e){console.error(e)}
     }
     await new Promise(r=>setTimeout(r,document.hidden?500:40));
   }
@@ -939,16 +950,83 @@ $('enlarge').onclick=()=>$('big').showModal();
 $('back').onclick=()=>details(false);
 $('big').onclick=e=>{if(e.target!==shot) $('big').close()};
 function live(){
-  const off=!track&&!(camOn&&starting); $('guide').hidden=!track; $('camera').dataset.on=!off; $('camera').title=off?'Camera aan':'Camera uit en inspreken'; $('camera').setAttribute('aria-label',$('camera').title); voice(off);
+  const off=!track&&!(camOn&&starting); $('guide').hidden=$('zoom').hidden=!track; $('camera').dataset.on=!off; $('camera').title=off?'Camera aan':'Camera uit en inspreken'; $('camera').setAttribute('aria-label',$('camera').title); voice(off);
   msg.textContent=track?'Zet het kenteken in het kader':!off?'Camera starten…':camOn?'Druk op de ronde knop voor een foto':''; msg.hidden=!msg.textContent;
 }
 
+// ---------- Zoom. Eerst met de lens of camera zelf als de browser dat kan, de rest door het midden van het beeld uit te snijden
+// pan = welk punt van het camerabeeld in het midden staat; lens = hoever de camera zelf mag zoomen
+let zoom=1, digital=1, pan={x:.5,y:.5}, lens=null, panGoal=null, native=null, zoomBusy=false, zoomNext=false, lampOn=false;
+const zoomMax=()=>Math.min(8,Math.max(4,native?native.max/native.base:1)), nowNative=()=>native?(track?.getSettings?.().zoom||native.base)/native.base:1;
+function zoomReady(){
+  const c=track?.getCapabilities?.().zoom, at=track?.getSettings?.().zoom;
+  native=c&&c.max>c.min?{min:c.min,max:c.max,base:Math.max(c.min,at||1)}:null; lampOn=false; setZoom(zoom);
+}
+// Het hele camerabeeld op ware verhouding achter het venster leggen, zodat er bij het verschuiven geen rand ontbreekt
+function place(){
+  const b=$('cam').getBoundingClientRect(), w=video.videoWidth, h=video.videoHeight; if(!w||!b.width) return {W:1,H:1};
+  const k=Math.max(b.width/w,b.height/h), W=w*k, H=h*k; Object.assign(video.style,{inset:'auto',width:W+'px',height:H+'px',left:(b.width-W)/2+'px',top:(b.height-H)/2+'px'}); return {W,H};
+}
+function showZoom(){
+  const lim=.5-.5/digital, fit=v=>Math.min(.5+lim,Math.max(.5-lim,v)); pan={x:fit(pan.x),y:fit(pan.y)};
+  const {W,H}=place(); video.style.setProperty('--z',digital); video.style.setProperty('--x',(.5-pan.x)*W*digital+'px'); video.style.setProperty('--y',(.5-pan.y)*H*digital+'px');
+  const t=zoom.toLocaleString('nl-NL',{maximumFractionDigits:1})+'×';
+  $('zoomtxt').textContent=t; $('zoomer').setAttribute('aria-valuetext',t); $('zoomer').value=100*Math.log(zoom)/Math.log(zoomMax());
+}
+video.addEventListener('resize',showZoom); video.addEventListener('loadedmetadata',showZoom); new ResizeObserver(showZoom).observe($('cam'));
+// Alles in één keer doorgeven: de lamp zou anders uitgaan zodra je zoomt, en andersom
+const camSettings=()=>track.applyConstraints({width:{ideal:1920},height:{ideal:1080},advanced:[{...(native?{zoom:Math.min(native.max,native.base*(lens||zoom))}:{}),...($('torch').hidden?{}:{torch:lampOn})}]});
+async function setZoom(z,at={x:.5,y:.5},maxLens=null){
+  zoom=Math.min(zoomMax(),Math.max(1,z)); pan=panGoal=at; lens=maxLens; digital=Math.max(1,zoom/nowNative()); showZoom();
+  if(!native||!track) return; if(zoomBusy){zoomNext=true;return}
+  zoomBusy=true;
+  do{zoomNext=false; try{await camSettings()}catch{native=null}}while(zoomNext&&track&&native);
+  zoomBusy=false; if(!track) return; if(auto) movedAt=Date.now(); pan=panGoal||pan; digital=Math.max(1,zoom/nowNative()); showZoom();
+}
+// Autozoom: staat er een kenteken in beeld, zoom dan tot het goed leesbaar is. Zie je niets, kijk dan om de beurt dichtbij en verder weg
+let auto=false, hitAt=0, movedAt=0, step=0;
+// Staat het buiten het vak, dan schuift het beeld ernaartoe
+const view=()=>[zoom,digital,pan.x,pan.y].join();
+function aim(all,c,was){
+  if(!auto||!track||zoomBusy||was!==view()) return;
+  const now=Date.now(), t=all.filter(x=>x.h&&x.p>-3).map(x=>({...x,o:Math.hypot(x.cx-.5,x.cy-.5)})).sort((a,b)=>(b.p-b.o)-(a.p-a.o))[0];
+  if(t){
+    hitAt=now; step=0; if(now-movedAt<500) return;
+    // Een kenteken is ongeveer 6,5 keer zo breed als de tekst hoog is
+    const wide=t.h*6.5/c.width, high=t.h*1.5/c.height, {W,H}=place(), g=$('guide').getBoundingClientRect(), bx=scanning?.3:g.width/2/W, by=scanning?.3:g.height/2/H;
+    const out=Math.abs(t.cx-.5)+wide/2>bx||Math.abs(t.cy-.5)+high/2>by, f=(scanning?.24:.4)/wide; if(!out&&f<1.25&&f>.75) return;
+    // Waar staat het in het hele camerabeeld, en hoe ver uit het midden
+    const n=nowNative(), nMax=native?native.max/native.base:1, X=pan.x+(t.cx-.5)/digital, Y=pan.y+(t.cy-.5)/digital, o=Math.max(Math.abs(X-.5),Math.abs(Y-.5));
+    let z=zoom*Math.min(2,Math.max(.5,f));
+    if(out) z=Math.max(z,Math.min(n/Math.max(.1,1-2*o),zoom*.62/wide,zoom*2));
+    z=Math.min(zoomMax(),Math.max(1,z),nMax*2.5);
+    // De lens zoomt alleen naar het midden. Staat het opzij, zoom dan minder met de lens en meer door te verschuiven
+    const m=Math.max(1,Math.min(nMax,z,.5/(o/n+.5/z))); z=Math.min(z,m*3);
+    movedAt=now; setZoom(z,{x:.5+(X-.5)*m/n,y:.5+(Y-.5)*m/n},m);
+    return;
+  }
+  if(now-hitAt>(scanning?2500:1800)&&now-movedAt>(step?1800:3000)){const L=[1,2,3]; step=(step+1)%L.length; movedAt=now; setZoom(L[step])}
+}
+function setAuto(on){auto=on; hitAt=movedAt=Date.now(); step=0; $('autozoom').setAttribute('aria-pressed',on); $('cam').classList.toggle('auto',on)}
+$('autozoom').onclick=()=>setAuto(!auto);
+// Tijdens het scannen kijkt de scanner zelf mee; anders een paar keer per seconde even kijken
+(async()=>{for(;;){
+  await new Promise(r=>setTimeout(r,auto?350:600));
+  if(auto&&track&&!scanning&&!busy&&!document.hidden&&video.videoWidth){const c=frame(1280,3), was=view(); try{const all=await plates(c,1280,4,false); if(!scanning&&!busy) aim(all,c,was)}catch{}}
+}})();
+$('zoomer').oninput=()=>{if(auto) setAuto(false); const z=zoomMax()**($('zoomer').value/100); setZoom(z<1.06?1:z)};
+$('zoomtxt').onclick=()=>{if(auto) setAuto(false); setZoom(1)};
+// Het camerabeeld zoals je het ziet: bij digitale zoom alleen het midden
+function frame(size=1e5,grow=1){
+  const w=video.videoWidth/digital, h=video.videoHeight/digital, f=Math.min(grow,size/w), c=canvas(w*f,h*f);
+  const q=c.getContext('2d'); q.imageSmoothingQuality='high'; q.drawImage(video,video.videoWidth*pan.x-w/2,video.videoHeight*pan.y-h/2,w,h,0,0,c.width,c.height); return c;
+}
 snap.onclick=()=>{
   if(!camOn){camera(true);return}
   if(!track||!video.videoWidth){$('file').setAttribute('capture','environment');$('file').click();return}
-  const full=canvas(video.videoWidth,video.videoHeight); full.getContext('2d').drawImage(video,0,0);
+  const full=frame(Math.max(1280,video.videoWidth/digital),3);
   // Van kader op het scherm naar pixels in het camerabeeld (object-fit: cover)
-  const v=video.getBoundingClientRect(), g=$('guide').getBoundingClientRect(), z=Math.max(v.width/full.width,v.height/full.height);
+  const v=$('cam').getBoundingClientRect(), g=$('guide').getBoundingClientRect(), z=Math.max(v.width/full.width,v.height/full.height);
   const ox=(full.width*z-v.width)/2, oy=(full.height*z-v.height)/2, m=.12*g.width;
   const x=Math.max(0,(g.left-v.left-m+ox)/z), y=Math.max(0,(g.top-v.top-m+oy)/z);
   const cw=Math.min(full.width-x,(g.width+2*m)/z), ch=Math.min(full.height-y,(g.height+2*m)/z);
@@ -998,59 +1076,96 @@ function endSession(r,ended){
   const c=closing=new Promise(ok=>{if(ended) return ok(); r.onend=ok; try{r.stop()}catch{} setTimeout(()=>{try{r.abort()}catch{}},700); setTimeout(ok,2500)}).then(()=>new Promise(ok=>setTimeout(ok,250))).then(()=>{if(closing===c) closing=null});
 }
 function micOff(){const s=talk; if(!s) return; talk=null; clearTimeout(s.timer); clearTimeout(s.dog); $('mic').setAttribute('aria-pressed',false); endSession(s.r); s.r=null}
-// Net als in vogelVlug blijft hij luisteren tot je tikt. Elke uitspraak eindigt vanzelf en daarna begint de volgende.
-// Niet zelf afbreken na een kenteken: een iPhone hoort daarna vaak niets meer
+// Logboek voor als inspreken hapert. Blijft in het geheugen, wordt nergens opgeslagen of verstuurd
+const diary=[]; let diaryAt=0;
+function logS(t){const n=performance.now(); diary.push(`+${((n-diaryAt)/1000).toFixed(1)}s ${t}`); diaryAt=n; if(diary.length>80) diary.shift(); if($('slog').open) $('slogt').textContent=diary.join('\n')}
+// Woorden waarmee je stuurt. Niet verplicht
+const SAYS={klaar:'end',volgende:'end',oke:'end',okay:'end',ok:'end',fout:'wrong',verkeerd:'wrong',foutje:'wrong',foute:'wrong',vout:'wrong',opnieuw:'again',stop:'stop',stoppen:'stop'};
+// Knipt tekst in losse stukjes: cijfers per cijfer, "1GXS86B" in 1 GXS 86 B, "ZTJ" in Z T J
+function pieces(t){
+  return (t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').match(/[A-Za-z]+|\d/g)||[]).flatMap(w=>{const l=w.toLowerCase(); return SAY.has(l)||SAYS[l]||l.length>6||/[aeiou]/.test(l)?[w]:[...w]});
+}
+// Gewone woorden tussendoor ("mooi weer vandaag") horen nergens bij: begin erna opnieuw
+const afterTalk=(p,at)=>{for(let i=p.length-1;i>=at;i--){const l=p[i].toLowerCase(); if(l.length>2&&!SAY.has(l)&&!SAYS[l]&&!FILL.has(l)&&!/^dubbele?$/.test(l)&&i<p.length-1) return i+1} return at};
+const readS=p=>p.length?heard(p.join(' ')):null;
+// Blijft luisteren tot je tikt of stop zegt. Een iPhone plakt alles achter elkaar in één groeiende tekst en sluit die vaak niet af;
+// andere browsers beginnen na elke zin opnieuw. Daarom: zelf bijhouden wat al verwerkt is en nooit wachten op een einde
 function listen(){
   if(!Rec){tell(KEYS);input.focus();return}
-  const s=talk={part:'',partAt:0,last:'',lastAt:0,heard:false,active:Date.now(),quick:0}; $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); session(s);
+  const s=talk={carry:[],cut:0,last:'',lastAt:0,heard:false,active:Date.now(),fails:0}; $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); logS('--- start'+(navigator.standalone?' (beginscherm)':'')); session(s);
 }
-// Kenteken gevonden: opzoeken en doorluisteren
 function found(s,k){
-  s.part=''; if(k===s.last&&Date.now()-s.lastAt<5000) return; s.last=k; s.lastAt=Date.now();
-  tell('',dashed(k)); const p=document.createElement('span'); p.textContent='Zeg het volgende kenteken, of tik om te stoppen'; $('heard').append(p);
-  input.value=dashed(k); try{navigator.vibrate?.(40)}catch{} lookup([{k}]);
+  logS('kenteken '+dashed(k)); if(k===s.last&&Date.now()-s.lastAt<2500) return; s.last=k; s.lastAt=Date.now();
+  tell('',dashed(k)); const p=document.createElement('span'); p.textContent='Zeg het volgende kenteken. Niet goed? Zeg “fout”.'; $('heard').append(p);
+  input.value=dashed(k); lookup([{k}],false,false,true); s.ticket=ticket;
+}
+function wrong(s){
+  const k=s.last; if(!k){tell('Zeg het kenteken opnieuw.');return} s.last=''; dropped.add(s.ticket); if(s.ticket===ticket) ticket++;
+  const x=log.find(x=>x.k===k); if(x&&x.t>=s.lastAt){if(x.n>1){x.n--;save()} else remove(k)} details(false); note(''); input.value='';
+  tell(`${dashed(k)} is weggehaald. Zeg het opnieuw.`); logS('weggehaald '+dashed(k));
 }
 async function session(s){
   while(closing) await closing; if(talk!==s) return;
-  const r=s.r=new Rec(), born=Date.now(); let fail='', got='', tries=[], best=null, done=''; r.lang='nl-NL'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
-  const live=()=>talk===s&&s.r===r, pick=list=>list.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.03}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
-  const use=k=>{clearTimeout(s.timer); if(done!==k){done=k;found(s,k)}};
-  const next=()=>{clearTimeout(s.dog); clearTimeout(s.timer); s.r=null; setTimeout(()=>{if(talk===s&&!s.r) session(s)},Date.now()-born<400?600:120)};
-  // Alleen als er echt niets meer gebeurt: deze sessie afsluiten en een nieuwe beginnen
-  const watch=ms=>{clearTimeout(s.dog);s.dog=setTimeout(()=>{if(!live()) return; settle(); if(talk!==s) return; s.r=null; endSession(r); session(s)},ms)};
-  // De uitspraak is klaar: kijk wat het was
-  const settle=()=>{
-    clearTimeout(s.timer); if(!got||done) {got='';return}
-    if(best){use(best.k);got='';return}
-    // Half kenteken? Plak het achter het vorige stuk, behalve als je opnieuw begint
-    const raw=t=>(t.toUpperCase().match(/[A-Z0-9]/g)||[]).join('').slice(0,2), fresh=s.part&&Date.now()-s.partAt<9000&&raw(s.part)!==raw(got), b=fresh&&pick(tries.map(t=>s.part+' '+t));
-    if(b&&b.c<1.5){use(b.k);got='';return}
-    s.part=fresh?(s.part+' '+got).slice(-80):got; s.partAt=Date.now(); tell(`Ik hoorde “${s.part}”. Maak het af, of zeg het hele kenteken opnieuw.`); got='';
+  const r=s.r=new Rec(), born=Date.now(); let fail='', P=[], alts=[], text='', done=[], cmds=0, grew=born, brk=0, count=0; r.lang='nl-NL'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
+  const live=()=>talk===s&&s.r===r;
+  // Waar begint het stuk dat nog niet verwerkt is? Na het laatste stuurwoord en na de kentekens die al gevonden zijn
+  const open=Q=>{
+    let at=0; Q.forEach((w,i)=>{if(SAYS[w.toLowerCase()]) at=i+1});
+    for(const d of done){if(d.end<=at&&d.cmds<cmds) continue; let e=0; for(let n=at+1;n<=Math.min(Q.length,at+10);n++) if(readS(Q.slice(at,n))?.k===d.k){e=n;break} at=e||Math.max(at,Math.min(d.end,Q.length))}
+    return at;
   };
+  const take=(k,end)=>{done.push({k,end,cmds}); s.carry=[]; brk=0; found(s,k)};
+  // quiet: het is even stil, dus het kenteken is waarschijnlijk af
+  const judge=quiet=>{
+    if(talk!==s) return; clearTimeout(s.timer);
+    for(let guard=0;guard<4;guard++){
+      const from=open(P), at=afterTalk(P,from), rest=P.slice(at), all=[...s.carry,...rest], split=s.carry.length||brk>at; if(!all.length) return;
+      if(!split) for(let n=1;n<=rest.length;n++){const h=readS(rest.slice(0,n)); if(h&&h.c<1){if(!quiet){s.timer=setTimeout(()=>{if(live()) judge(true)},350);show(all);return} take(h.k,at+n); break}}
+      if(open(P)!==from) continue;
+      if(!quiet){show(all);s.timer=setTimeout(()=>{if(live()) judge(true)},1100);return}
+      // Na een pauze opnieuw begonnen? Dan telt het laatste stuk; anders alles samen, en anders wat de spraakdienst ook nog dacht te horen
+      const tail=brk>at?P.slice(brk):rest, other=alts.map(a=>{const Q=pieces(a);return readS(Q.slice(open(Q)))}).filter(Boolean).sort((a,b)=>a.c-b.c)[0], a=readS(tail), b=readS(all), h=a&&a.c<1.5?a:b&&b.c<1.5?b:other&&other.c<1?other:a||b||other;
+      if(h){take(h.k,P.length);return}
+      logS('nog geen kenteken: '+all.join(' ')); tell(`Ik hoorde “${all.join(' ')}”. Maak het af, of zeg “opnieuw”.`); return;
+    }
+  };
+  const show=all=>{const h=readS(all); h&&h.c<1?tell('',dashed(h.k)):tell('… '+all.join(' '))};
+  const watch=ms=>{clearTimeout(s.dog);s.dog=setTimeout(()=>{if(!live()) return; logS('niets meer binnengekomen, nieuwe sessie'); keep(); s.r=null; if(idle()) return; endSession(r); session(s)},ms)};
+  const keep=()=>{const rest=P.slice(open(P)); s.carry=[...s.carry,...rest].slice(-14)};
+  const idle=()=>{if(Date.now()-s.active<45000) return false; micOff(); tell('Ik hoorde een tijdje niets. Tik op de microfoon om verder te gaan.'+(!s.heard&&navigator.standalone?' Lukt het niet? '+KEYS:'')); return true};
+  r.onstart=()=>logS('luistert');
   r.onresult=e=>{
-    if(!live()) return; s.heard=true; s.active=Date.now();
-    const R=[...e.results], last=R[R.length-1], head=R.slice(0,-1).map(x=>x[0].transcript).join(' '); got=R.map(x=>x[0].transcript.trim()).join(' ');
-    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, en naar de andere mogelijkheden
-    tries=[got,...[...last].flatMap(a=>[head+' '+a.transcript,a.transcript])]; best=pick(tries);
-    clearTimeout(s.timer); watch(4000);
-    if(best&&best.k===done) return;
-    if(best) tell('',dashed(best.k)); else if(!done) tell('… '+got);
-    // Zes duidelijke tekens: bijna meteen opzoeken. Bij twijfel wachten tot de uitspraak klaar is
-    if(best&&best.c<1){if(last.isFinal) use(best.k); else s.timer=setTimeout(()=>{if(live()&&best) use(best.k)},400)}
+    if(!live()) return; const R=[...e.results].map(x=>x[0].transcript.trim()).filter(Boolean);
+    // Android herhaalt soms alles in het volgende deel
+    const T=R.reduce((a,t)=>a&&t.toLowerCase().startsWith(a.toLowerCase())?t:(a+' '+t).trim(),''); watch(12000);
+    if(!T){logS('leeg resultaat');return} if(T===text) return; text=T; s.heard=true; s.fails=0; s.active=Date.now();
+    const last=e.results[e.results.length-1], head=R.slice(0,-1).join(' '), Q=pieces(T); alts=[...last].slice(1).map(a=>head+' '+a.transcript); logS(`${last.isFinal?'klaar':'hoort'}: ${T.slice(-60)}`);
+    if(Q.length>P.length&&Date.now()-grew>1200&&P.length) brk=P.length; if(Q.length!==P.length) grew=Date.now(); P=Q; brk=Math.min(brk,P.length);
+    const words=P.map((w,i)=>[SAYS[w.toLowerCase()],i]).filter(x=>x[0]);
+    for(;cmds<words.length;){
+      const [c,i]=words[cmds], full=P, from=open(P.slice(0,i));
+      if(c==='end'){const all=[...s.carry,...full.slice(from,i)], h=readS(all); cmds++; if(h){done.push({k:h.k,end:i,cmds:cmds-1});found(s,h.k)} else if(all.length) tell(`Ik hoorde “${all.join(' ')}”, maar herken daarin geen kenteken. Zeg het opnieuw.`)}
+      else if(c==='wrong'){cmds++; if(s.carry.length||i>from) tell('Zeg het kenteken opnieuw.'); else wrong(s)}
+      else if(c==='again'){cmds++; tell('Zeg het kenteken opnieuw.')}
+      else{cmds++; micOff(); tell(TAP); return}
+      s.carry=[]; brk=0;
+    }
+    judge(false);
   };
-  r.onerror=e=>{fail=e.error};
+  r.onerror=e=>{fail=e.error; logS('fout: '+fail)};
   r.onend=()=>{
-    if(!live()) return; settle(); if(talk!==s) return; const no=fail==='not-allowed'||fail==='service-not-allowed';
+    if(!live()) return; logS('einde'); judge(true); if(talk!==s) return; clearTimeout(s.timer); clearTimeout(s.dog); s.r=null; const no=fail==='not-allowed'||fail==='service-not-allowed';
     if(no||fail==='audio-capture'||fail==='network'||fail==='language-not-supported'){
-      s.r=null; micOff();
-      if(no&&s.heard){if(!$('heard').querySelector('b')) tell('Tik op de microfoon voor het volgende kenteken.'); else $('heard').querySelector('span').textContent='Tik op de microfoon voor het volgende kenteken'; return}
+      micOff();
+      if(no&&s.heard){tell('Tik op de microfoon voor het volgende kenteken.');return}
       tell(no?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':KEYS); return;
     }
-    if(Date.now()-s.active>40000){s.r=null;micOff();tell('Ik hoorde een tijdje niets. Tik op de microfoon om verder te gaan.'+(!s.heard&&navigator.standalone?' Lukt het niet? '+KEYS:''));return}
-    next();
+    keep(); if(idle()) return; setTimeout(()=>{if(talk===s&&!s.r) session(s)},Date.now()-born<400?600:120);
   };
-  try{r.start(); watch(15000)}catch{s.r=null; if(++s.quick>5){micOff();tell(KEYS);return} setTimeout(()=>{if(talk===s&&!s.r) session(s)},500)}
+  try{r.start(); watch(12000)}catch(e){logS('starten lukt niet: '+e.name); s.r=null; if(++s.fails>5){micOff();tell(KEYS);return} setTimeout(()=>{if(talk===s&&!s.r) session(s)},500)}
 }
+$('slog').ontoggle=()=>{$('slogt').textContent=diary.join('\n')||'Nog niets ingesproken sinds je de app opende.'};
+$('slogc').onclick=async()=>{try{await navigator.clipboard.writeText('autoTag '+$('version').textContent+'\n'+navigator.userAgent+'\n'+diary.join('\n'));$('slogc').textContent='Gekopieerd'}catch{$('slogc').textContent='Kopiëren lukt niet'} setTimeout(()=>{$('slogc').textContent='Kopieer'},2000)};
 $('mic').onclick=()=>{if(talk){micOff();tell(TAP)} else listen()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&talk){micOff();tell(TAP)}});
 $('form').onsubmit=e=>{
@@ -1061,7 +1176,7 @@ $('form').onsubmit=e=>{
 };
 $('torch').onclick=async()=>{
   const on=$('torch').getAttribute('aria-pressed')!=='true';
-  try{await track.applyConstraints({advanced:[{torch:on}]});$('torch').setAttribute('aria-pressed',on)}catch{}
+  lampOn=on; try{await camSettings();$('torch').setAttribute('aria-pressed',on)}catch{lampOn=!on}
 };
 // Nooit twee keer tegelijk starten, anders blijft er een camera ongemerkt aan staan
 function start(){return starting||=(async()=>{
@@ -1070,7 +1185,7 @@ function start(){return starting||=(async()=>{
     if(!camOn) s.getTracks().forEach(t=>t.stop());
     else{
       track=s.getVideoTracks()[0]; video.srcObject=s; track.onended=()=>{track=null;if(camOn&&!document.hidden) start()};
-      await video.play().catch(()=>{}); if(track){$('torch').hidden=!track.getCapabilities?.().torch;$('torch').setAttribute('aria-pressed',false)}
+      await video.play().catch(()=>{}); if(track){$('torch').hidden=!track.getCapabilities?.().torch;$('torch').setAttribute('aria-pressed',false);zoomReady()}
     }
   }catch{track=null}
   starting=null; if(camOn&&!track&&again){again=false;return start()} again=false; if(!busy&&!scanning) live();
