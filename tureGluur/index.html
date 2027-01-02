@@ -105,7 +105,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.058</b> <span class="s">van 2 januari 2027, 03:51</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.059</b> <span class="s">van 2 januari 2027, 03:53</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -361,7 +361,7 @@ $('ef').onsubmit=e=>{e.preventDefault();const raw=$('e-id').value.trim(),name=$(
  if(!name)return err('Vul een naam in voor je vriend.');
  const tags=splits($('e-tags').value);
  const old=by(id)||{id,last:0,counts:[],finds:[]};
- save({...old,name,tags,note:$('e-note').value.trim()});if(!editing)gbLaad(id);$('ed').close()};
+ save({...old,name,tags,note:$('e-note').value.trim()});if(!editing){gbLaad(id);setTimeout(knicks,400)}$('ed').close()};
 $('d-pr').onclick=()=>{const id=cur;setTimeout(()=>{const f=by(id);if(f)save({...f,last:Date.now()},1)},0)};
 $('o-m').onclick=()=>{alles=true;detail()};$('o-h').onclick=()=>{uitk.delete(cur);gbLaad(cur);detail()};
 $('edit').onclick=()=>{const f=by(cur);$('dt').close();openEd(f)};
@@ -444,12 +444,13 @@ const stel=()=>{const v=$('vogel');v.classList.remove('stel');v.getBoundingClien
 // En vanzelf, op een willekeurig moment tussen 30 en 60 seconden
 let stelT;function straks(){clearTimeout(stelT);stelT=setTimeout(()=>document.hidden?straks():stel(),30000+Math.random()*30000)}straks();
 $('vogel').addEventListener('click',stel);$('vogel').addEventListener('animationend',e=>{if(e.animationName==='kj')$('vogel').classList.remove('stel')});
-// Bedankje: na een gelukte update zakt de tureluur 2 seconden na het opstarten even door zijn knietjes
-function knicks(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const v=$('vogel'),p=v.querySelector('.pt'),l=v.querySelector('.lf'),d0=p.getAttribute('d'),T=2000,t0=performance.now();clearTimeout(stelT);v.classList.remove('stel');
+// Bedankje: na een gelukte update (2 seconden na het opstarten) en na het toevoegen van een vriend zakt de tureluur even door zijn knietjes
+let knikt=false;
+function knicks(){if(knikt||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const v=$('vogel'),p=v.querySelector('.pt'),l=v.querySelector('.lf'),d0=p.getAttribute('d'),T=2000,t0=performance.now();knikt=true;clearTimeout(stelT);v.classList.remove('stel');
  const ease=x=>x<.5?2*x*x:1-(2-2*x)**2/2,diep=t=>t<.3?ease(t/.3):t<.55?1:t<.9?1-ease((t-.55)/.35):0;
  (function stap(nu){const t=Math.min(1,Math.max(0,(nu-t0)/T)),y=20*diep(t);
   p.setAttribute('d',`M126 ${124+y}L${120+y*.9} ${146+y*.55}L124 174M144 ${122+y}L${146+y*.9} ${146+y*.55}L140 176`);l.setAttribute('transform',`translate(0 ${y}) rotate(${-y*.45} 140 110)`);
-  if(t<1)requestAnimationFrame(stap);else{p.setAttribute('d',d0);l.removeAttribute('transform');straks()}})(t0)}
+  if(t<1)requestAnimationFrame(stap);else{p.setAttribute('d',d0);l.removeAttribute('transform');knikt=false;straks()}})(t0)}
 {const VS='turegluur-versie',nu=document.querySelector('#over b').textContent;let was=null,bekend=false;try{was=localStorage.getItem(VS);bekend=!!localStorage.getItem('turegluur');localStorage.setItem(VS,nu)}catch{}
  // Nog geen versie onthouden maar wel een lijst: ook bijgewerkt
  if(was?was!==nu:bekend)setTimeout(function start(){if(document.hidden)document.addEventListener('visibilitychange',()=>setTimeout(start,2000),{once:true});else knicks()},2000)}
