@@ -21,29 +21,29 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 button{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);background:none;padding:0 16px;cursor:pointer}
 :focus-visible{outline:3px solid var(--eu);outline-offset:3px}
 [hidden]{display:none!important}
-#cam{position:relative;height:min(46dvh,460px);min-height:260px;background:#111;color:#fff;overflow:hidden}
+#cam{position:relative;height:min(38dvh,420px);min-height:232px;background:#111;color:#fff;overflow:hidden}
 #cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #guide{position:absolute;left:50%;top:50%;width:min(86%,520px);aspect-ratio:3.4;transform:translate(-50%,-50%);border:3px solid var(--plate);border-radius:12px;box-shadow:0 0 0 2000px #0008}
 #msg{position:absolute;left:16px;right:16px;bottom:14px;margin:0;text-align:center;font-weight:600;text-shadow:0 1px 4px #000}
 #tools{position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top));max-width:calc(100% - 86px);display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
 #tools button{background:#000a;border-color:#fff8}#tools button{width:48px;padding:0;display:grid;place-items:center}#tools svg{width:26px;height:26px}#torch .rays{display:none}#torch[aria-pressed=true]{background:var(--plate)!important;color:#111}#torch[aria-pressed=true] .rays{display:inline}#camera[data-on=true] .cam,#camera[data-on=false] .mic{display:none}
-#bar{background:var(--plate);color:#111;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px 16px}
+#bar{background:var(--plate);color:#111;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:7px 16px}
 #bar button{border-color:#1115}
-#bar #snap{width:76px;height:76px;border-radius:50%;border:4px solid #111;background:#fff;box-shadow:inset 0 0 0 5px var(--plate);padding:0}
+#bar #snap{width:60px;height:60px;border-radius:50%;border:4px solid #111;background:#fff;box-shadow:inset 0 0 0 5px var(--plate);padding:0}
 #snap:disabled{opacity:.45}
 #pick{justify-self:start}
-main{max-width:640px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main{max-width:640px;margin:auto;padding:12px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
 form{display:grid;grid-template-columns:1fr auto;gap:10px}
-.plate{display:flex;background:var(--plate);border:2px solid #111;border-radius:8px;overflow:hidden;height:60px}
+.plate{display:flex;background:var(--plate);border:2px solid #111;border-radius:8px;overflow:hidden;height:50px}
 .plate span{background:var(--eu);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:end;padding:5px 7px}
 .plate input{width:100%;border:0;background:none;color:#111;text-align:center;font:700 clamp(25px,8vw,36px)/1 "Arial Narrow",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase}
 .plate input::placeholder{color:#1117}
 .plate:focus-within{outline:3px solid var(--eu);outline-offset:2px}.plate input:focus{outline:0}
-form button{height:60px;background:var(--ink);color:var(--bg);font-weight:600}
+form button{height:50px;background:var(--ink);color:var(--bg);font-weight:600}
 #voice{position:absolute;inset:calc(62px + env(safe-area-inset-top)) 16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
 #mic{flex:none;width:92px;height:92px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--plate);color:#111;border:0}#mic svg{width:46px;height:46px}#mic[aria-pressed=true]{background:#d8392a;color:#fff;animation:mic 1.2s ease-in-out infinite alternate}
 @media(max-height:640px){#mic{width:68px;height:68px}#voice{gap:8px}}
-#heard{margin:0;max-width:34em;font-weight:600;line-height:1.4}#heard b{display:inline-block;background:var(--plate);color:#111;border-radius:8px;padding:4px 14px;font:700 28px/1.2 Arial,sans-serif;letter-spacing:.04em}
+#heard{margin:0;max-width:34em;font-weight:600;line-height:1.4}#heard span{display:block;margin-top:8px;font-size:14px;font-weight:400}#heard b{display:inline-block;background:var(--plate);color:#111;border-radius:8px;padding:4px 14px;font:700 28px/1.2 Arial,sans-serif;letter-spacing:.04em}
 @keyframes mic{to{box-shadow:0 0 0 14px #d8392a55}}@media(prefers-reduced-motion:reduce){#mic{animation:none!important}}
 #pics{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
 #thumb{flex:none;width:84px;height:64px;padding:0;overflow:hidden;background:#111}
@@ -55,25 +55,24 @@ form button{height:60px;background:var(--ink);color:var(--bg);font-weight:600}
 #alts{margin:14px 0 0}#alts div,#none{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 #alts p{margin:0;color:var(--soft)}
 #note{margin:18px 0 0;font-weight:600}
-h1{font-size:28px;line-height:1.1;margin:24px 0 4px;overflow-wrap:anywhere}
-h1+p{margin:0 0 16px;color:var(--soft)}
+h1{font-size:25px;line-height:1.1;margin:14px 0 4px;overflow-wrap:anywhere}
+h1+p{margin:0 0 10px;color:var(--soft)}
 ul{list-style:none;margin:0;padding:0}
 li,dl div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
 li b{text-align:right}.good{color:var(--good)}.bad{color:var(--bad)}
 dl{margin:0 0 8px}dt{color:var(--soft)}dd{margin:0;text-align:right}
-h2{font-size:18px;margin:26px 0 6px}
-small{display:block;font-size:13px;color:var(--soft);margin-top:20px}
+h2{font-size:18px;margin:18px 0 4px}
 #scan{justify-self:end;font-weight:700;background:#111;color:#fff}
 #side{max-width:640px;margin:auto;padding:0 16px calc(28px + env(safe-area-inset-bottom))}
-#side header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:6px 0}
+#side header{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;background:var(--bg);padding:2px 0}
 #side h2{margin:0}
-#gap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;color:var(--soft);margin:2px 0 10px}#gap select{font:16px system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
+#gap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;color:var(--soft);margin:2px 0 8px}#gap select{font:16px system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px;max-width:100%}
 #log li{display:block;padding:0}
 #log .row>button:first-child{display:block;width:100%;border:0;border-radius:0;padding:9px 0;text-align:left;line-height:1.3}
 #log mark{display:inline-block;background:var(--plate);color:#111;border-radius:4px;padding:2px 7px;font:700 17px/1.2 "Arial Narrow",Arial,sans-serif;letter-spacing:.03em;white-space:nowrap}
 #log time{float:right;font-size:13px;color:var(--soft);padding-top:4px}
 #log em{display:inline-block;background:var(--c);color:#fff;border-radius:4px;padding:1px 7px;margin-right:5px;font:600 13px/1.5 system-ui,sans-serif;margin-top:5px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.tags button{min-height:40px;padding:0 12px;font-size:15px}.tags [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tags [data-c]::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}.tags [aria-pressed=true]::before{background:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.tags button{min-height:40px;padding:0 12px;font-size:15px}.tags [aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}.tags [data-c]::before{content:'';display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--c);margin-right:7px}.tags [aria-pressed=true]::before{background:#fff}
 .scan #msg.warn{border-radius:8px;padding:8px}
 #tagbox{border:0;border-radius:14px;padding:20px;width:min(94vw,400px);max-height:90dvh;overflow:auto;background:var(--bg);color:var(--ink)}#tagbox::backdrop{background:#000a}
 #tagbox h2{margin:0 0 12px;font-size:20px}#tagbox form{display:block}#tagbox form button{height:auto;min-height:44px}#tagname{width:100%;min-height:46px;font:16px system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:none;color:var(--ink)}
@@ -90,7 +89,7 @@ small{display:block;font-size:13px;color:var(--soft);margin-top:20px}
   #cam,#bar,main{grid-column:1}
   #side{margin:0;grid-column:2;grid-row:1/span 4;position:sticky;top:0;height:100dvh;overflow-y:auto;width:100%;border-left:1px solid var(--line)}
 }
-#backup{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #backup p{margin:12px 0;color:var(--soft)}#about #backup h2{font-size:20px;margin:0 0 10px}#backup h3{font-size:16px;margin:0 0 4px}
+#backup{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #backup p{margin:12px 0;color:var(--soft)}#info{border-top:1px solid var(--line);margin-top:20px;padding-top:16px;font-size:14px}#about #info p{color:var(--soft)}#about #info h2,#about #backup h2{font-size:20px;margin:0 0 10px}#backup h3{font-size:16px;margin:0 0 4px}
 #backup label{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}#backup select{font:16px system-ui,sans-serif;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
 #backup .acts{display:flex;flex-wrap:wrap;gap:8px}#backup button{font-size:16px}#bsave{background:var(--ink);color:var(--bg);font-weight:600}#about #backup #bnote{color:var(--ink);font-weight:600}
 #backup summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;text-decoration:underline}#backup ul{list-style:none;margin:0;padding:0}#backup li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding:6px 0}
@@ -164,11 +163,10 @@ body.scan{display:block;overflow:hidden}
     <div id="carnav"><button id="back" type="button">Terug naar historie</button><button id="enlarge" type="button">Foto vergroten</button></div>
     <h1></h1><p></p><p id="times"></p><div id="cartags" class="tags"></div><ul></ul><h2>Gegevens</h2><dl></dl>
   </article>
-  <small>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Bij inspreken kan het geluid naar de spraakdienst van je browser gaan, zoals Apple of Google. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</small>
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
 <dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
-  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.006</b> <span class="soft">van 2 januari 2027, 07:33</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.007</b> <span class="soft">van 2 januari 2027, 07:41</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
   <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
   <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
     <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
@@ -180,6 +178,7 @@ body.scan{display:block;overflow:hidden}
     <p id="btip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld autoTag. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups. <b>Maak altijd eerst een backup voordat je autoTag van je beginscherm haalt:</b> je iPhone wist dan je historie.</p>
     <details id="blist" hidden><summary>Automatische backups</summary><ul></ul><p>Alles wissen bij Historie laat deze backups staan.</p><button id="bclear" type="button">Automatische backups wissen</button></details>
   </section>
+  <section id="info"><h2>Over de gegevens</h2><p>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Bij inspreken kan het geluid naar de spraakdienst van je browser gaan, zoals Apple of Google. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</p></section>
 </dialog>
 <dialog id="tagbox" aria-labelledby="tagtitle"><h2 id="tagtitle"></h2><div id="taglist" class="tags"></div>
   <form id="tagform"><input id="tagname" aria-label="Naam van de tag" placeholder="Naam, bijvoorbeeld Mooie oldtimer" maxlength="24" autocomplete="off"><fieldset id="tagcolors" aria-label="Kleur"></fieldset>
@@ -189,7 +188,7 @@ body.scan{display:block;overflow:hidden}
 </dialog>
 <aside id="side" aria-label="Historie">
   <header><h2>Historie <span id="count"></span></h2><button id="wipe" type="button">Alles wissen</button></header>
-  <label id="gap">Zelfde kenteken pas opnieuw scannen na <select id="pauze"><option value="1">1 minuut</option><option value="5">5 minuten</option><option value="15">15 minuten</option><option value="30">30 minuten</option><option value="60">1 uur</option><option value="240">4 uur</option><option value="1440">24 uur</option><option value="n2" selected>2 andere kentekens</option><option value="n5">5 andere kentekens</option><option value="n10">10 andere kentekens</option></select></label>
+  <label id="gap">Opnieuw scannen na <select id="pauze"><option value="1">1 minuut</option><option value="5">5 minuten</option><option value="15">15 minuten</option><option value="30">30 minuten</option><option value="60">1 uur</option><option value="240">4 uur</option><option value="1440">24 uur</option><option value="n2" selected>2 andere kentekens</option><option value="n5">5 andere kentekens</option><option value="n10">10 andere kentekens</option></select></label>
   <div id="filter" class="tags"></div>
   <p id="empty">Nog geen kentekens. Maak een foto of druk op Scannen.</p>
   <ul id="log"></ul>
@@ -999,40 +998,58 @@ function endSession(r,ended){
   const c=closing=new Promise(ok=>{if(ended) return ok(); r.onend=ok; try{r.stop()}catch{} setTimeout(()=>{try{r.abort()}catch{}},700); setTimeout(ok,2500)}).then(()=>new Promise(ok=>setTimeout(ok,250))).then(()=>{if(closing===c) closing=null});
 }
 function micOff(){const s=talk; if(!s) return; talk=null; clearTimeout(s.timer); clearTimeout(s.dog); $('mic').setAttribute('aria-pressed',false); endSession(s.r); s.r=null}
+// Net als in vogelVlug blijft hij luisteren tot je tikt. Elke uitspraak eindigt vanzelf en daarna begint de volgende.
+// Niet zelf afbreken na een kenteken: een iPhone hoort daarna vaak niets meer
 function listen(){
   if(!Rec){tell(KEYS);input.focus();return}
-  const s=talk={before:'',got:'',best:null,until:Date.now()+20000}; $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); session(s);
+  const s=talk={part:'',partAt:0,last:'',lastAt:0,heard:false,active:Date.now(),quick:0}; $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); session(s);
 }
-function finish(s){
-  if(talk!==s) return; micOff(); const all=(s.before+' '+s.got).trim();
-  if(s.best){const k=s.best.k; tell('',dashed(k)); input.value=dashed(k); lookup([{k}])}
-  else tell(all?`Ik hoorde “${all}”, maar herken daarin geen kenteken. Spreek de letters en cijfers los uit.`:'Ik hoorde niets. Tik op de microfoon en probeer het nog eens.'+(navigator.standalone?' Lukt het niet? '+KEYS:''));
+// Kenteken gevonden: opzoeken en doorluisteren
+function found(s,k){
+  s.part=''; if(k===s.last&&Date.now()-s.lastAt<5000) return; s.last=k; s.lastAt=Date.now();
+  tell('',dashed(k)); const p=document.createElement('span'); p.textContent='Zeg het volgende kenteken, of tik om te stoppen'; $('heard').append(p);
+  input.value=dashed(k); try{navigator.vibrate?.(40)}catch{} lookup([{k}]);
 }
 async function session(s){
   while(closing) await closing; if(talk!==s) return;
-  const r=s.r=new Rec(); let fail=''; r.lang='nl-NL'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
-  const again=ended=>{if(talk!==s) return; clearTimeout(s.dog); s.before=(s.before+' '+s.got).trim().slice(-80); s.got=''; if(Date.now()>s.until){if(ended) s.r=null; return finish(s)} s.r=null; endSession(r,ended); session(s)};
-  // Komt er niets binnen, dan is de sessie waarschijnlijk vastgelopen: begin vanzelf opnieuw
-  const watch=ms=>{clearTimeout(s.dog);s.dog=setTimeout(()=>again(false),ms)}, wait=ms=>{clearTimeout(s.timer);s.timer=setTimeout(()=>finish(s),ms)};
+  const r=s.r=new Rec(), born=Date.now(); let fail='', got='', tries=[], best=null, done=''; r.lang='nl-NL'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
+  const live=()=>talk===s&&s.r===r, pick=list=>list.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.03}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
+  const use=k=>{clearTimeout(s.timer); if(done!==k){done=k;found(s,k)}};
+  const next=()=>{clearTimeout(s.dog); clearTimeout(s.timer); s.r=null; setTimeout(()=>{if(talk===s&&!s.r) session(s)},Date.now()-born<400?600:120)};
+  // Alleen als er echt niets meer gebeurt: deze sessie afsluiten en een nieuwe beginnen
+  const watch=ms=>{clearTimeout(s.dog);s.dog=setTimeout(()=>{if(!live()) return; settle(); if(talk!==s) return; s.r=null; endSession(r); session(s)},ms)};
+  // De uitspraak is klaar: kijk wat het was
+  const settle=()=>{
+    clearTimeout(s.timer); if(!got||done) {got='';return}
+    if(best){use(best.k);got='';return}
+    // Half kenteken? Plak het achter het vorige stuk, behalve als je opnieuw begint
+    const raw=t=>(t.toUpperCase().match(/[A-Z0-9]/g)||[]).join('').slice(0,2), fresh=s.part&&Date.now()-s.partAt<9000&&raw(s.part)!==raw(got), b=fresh&&pick(tries.map(t=>s.part+' '+t));
+    if(b&&b.c<1.5){use(b.k);got='';return}
+    s.part=fresh?(s.part+' '+got).slice(-80):got; s.partAt=Date.now(); tell(`Ik hoorde “${s.part}”. Maak het af, of zeg het hele kenteken opnieuw.`); got='';
+  };
   r.onresult=e=>{
-    if(talk!==s||s.r!==r) return; const R=[...e.results], last=R[R.length-1]; s.got=R.map(x=>x[0].transcript.trim()).join(' ');
-    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, naar de andere mogelijkheden en naar wat eerder is gezegd
-    const head=R.slice(0,-1).map(x=>x[0].transcript).join(' '), now=[s.got,...[...last].flatMap(a=>[head+' '+a.transcript,a.transcript])], tries=[...now,...(s.before?now.map(t=>s.before+' '+t):[])];
-    s.best=tries.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.03}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
-    s.best?tell('',dashed(s.best.k)):tell('… '+(s.before+' '+s.got).trim()); s.until=Math.max(s.until,Date.now()+8000);
-    // Zes duidelijke tekens: meteen opzoeken. Bij twijfel (overgeslagen woorden, vreemde letters) heel even wachten op een betere versie
-    if(s.best&&s.best.c<1) return finish(s); clearTimeout(s.timer); if(s.best) wait(1000); watch(5000);
+    if(!live()) return; s.heard=true; s.active=Date.now();
+    const R=[...e.results], last=R[R.length-1], head=R.slice(0,-1).map(x=>x[0].transcript).join(' '); got=R.map(x=>x[0].transcript.trim()).join(' ');
+    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, en naar de andere mogelijkheden
+    tries=[got,...[...last].flatMap(a=>[head+' '+a.transcript,a.transcript])]; best=pick(tries);
+    clearTimeout(s.timer); watch(4000);
+    if(best&&best.k===done) return;
+    if(best) tell('',dashed(best.k)); else if(!done) tell('… '+got);
+    // Zes duidelijke tekens: bijna meteen opzoeken. Bij twijfel wachten tot de uitspraak klaar is
+    if(best&&best.c<1){if(last.isFinal) use(best.k); else s.timer=setTimeout(()=>{if(live()&&best) use(best.k)},400)}
   };
   r.onerror=e=>{fail=e.error};
   r.onend=()=>{
-    if(talk!==s||s.r!==r) return; if(s.best){s.r=null;endSession(r,true);return finish(s)}
-    const no=fail==='not-allowed'||fail==='service-not-allowed';
+    if(!live()) return; settle(); if(talk!==s) return; const no=fail==='not-allowed'||fail==='service-not-allowed';
     if(no||fail==='audio-capture'||fail==='network'||fail==='language-not-supported'){
-      micOff(); tell(no?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':KEYS); return;
+      s.r=null; micOff();
+      if(no&&s.heard){if(!$('heard').querySelector('b')) tell('Tik op de microfoon voor het volgende kenteken.'); else $('heard').querySelector('span').textContent='Tik op de microfoon voor het volgende kenteken'; return}
+      tell(no?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':KEYS); return;
     }
-    again(true);
+    if(Date.now()-s.active>40000){s.r=null;micOff();tell('Ik hoorde een tijdje niets. Tik op de microfoon om verder te gaan.'+(!s.heard&&navigator.standalone?' Lukt het niet? '+KEYS:''));return}
+    next();
   };
-  try{r.start(); watch(5000)}catch{s.r=null;if(Date.now()>s.until){finish(s);return} setTimeout(()=>{if(talk===s) session(s)},500)}
+  try{r.start(); watch(15000)}catch{s.r=null; if(++s.quick>5){micOff();tell(KEYS);return} setTimeout(()=>{if(talk===s&&!s.r) session(s)},500)}
 }
 $('mic').onclick=()=>{if(talk){micOff();tell(TAP)} else listen()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&talk){micOff();tell(TAP)}});
