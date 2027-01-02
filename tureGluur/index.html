@@ -105,7 +105,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.063</b> <span class="s">van 2 januari 2027, 04:00</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.064</b> <span class="s">van 2 januari 2027, 04:04</span></p>
 <p class="s">Je vrienden van waarneming.nl op één plek. Je lijst staat alleen in deze browser, niet op internet. Alleen de nummers en soortnamen gaan naar GBIF, om waarnemingen op te zoeken, en soortnamen naar Wikipedia voor de foto’s.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -119,7 +119,7 @@ dialog::backdrop{background:#021a19b0}dialog form{display:grid;gap:14px}dialog h
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 #cf{display:flex;align-items:end;gap:12px}#cf label{flex:1}
 #nw{display:flex;gap:16px;align-items:center;margin-block:18px}#nw>div{flex:1}#ovV .s{display:block}#nwTxt{min-height:4.5em;margin-top:6px}
-#nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn.bezig svg{animation:zoek .8s ease-in-out infinite alternate}@keyframes zoek{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+#nwBtn{flex:none;width:112px;height:112px;padding:0;border-radius:22px;background:#006062;border:0;overflow:hidden}#nwBtn svg{width:100%;height:100%}#nwBtn:disabled{opacity:1;cursor:default}
 summary{cursor:pointer;min-height:44px;display:list-item;padding-block:10px;font-weight:600}
 .ch:empty{display:none}.ch button{padding:8px 14px;border-radius:22px}.ch [aria-pressed=true]{background:var(--teal);color:var(--on)}.ch [aria-pressed=true]::before{content:"✓";margin-right:6px}
 #d-pr{margin-top:14px}#note{white-space:pre-wrap;overflow-wrap:anywhere}
@@ -461,15 +461,21 @@ function knicks(){if(knikt||matchMedia('(prefers-reduced-motion:reduce)').matche
   // Na het herladen kan de pagina nog naar beneden staan; zorg dat de tureluur in beeld is
   if($('vogel').getBoundingClientRect().top<0)scrollTo(0,0);knicks();setTimeout(zet,2000)},2000);else zet()}
 $('naam').onclick=()=>{$('ovV').innerHTML=document.querySelector('#over p').innerHTML;nwZeg('Tik op de tureluur om bij te werken.');$('ov').showModal()};
-async function werkBij(){if(nwKlok)return location.reload();if(nwBezig)return;nwBezig=true;$('nwBtn').classList.add('bezig');nwZeg('Zoeken naar een nieuwe versie…');
+// Bij het indrukken verstelt de tureluur op de knop zijn verrekijker. Zolang dat duurt is de knop uit.
+const stelKnop=()=>{const v=$('nwBtn').firstElementChild;v.classList.remove('stel');v.getBoundingClientRect();v.classList.add('stel');return new Promise(ok=>setTimeout(ok,v.getAnimations({subtree:true}).length?1500:0))};
+async function werkBij(){const b=$('nwBtn');if(b.disabled)return;
+ if(nwKlok){clearInterval(nwKlok);b.disabled=true;nwZeg('Herladen…');await stelKnop();b.disabled=false;if($('ov').open)location.reload();return}
+ if(nwBezig)return;nwBezig=b.disabled=true;nwZeg('Zoeken naar een nieuwe versie…');
+ // Duurt het zoeken langer, dan blijft hij verstellen; een ronde wordt altijd afgemaakt
+ let zoekt=true;const kijkt=(async()=>{do await stelKnop();while(zoekt&&!matchMedia('(prefers-reduced-motion:reduce)').matches)})();let n,nu,fout=false;
  try{const a=await fetch(location.pathname,{cache:'reload',signal:AbortSignal.timeout(20000)});if(!a.ok)throw 0;
-  const n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1],nu=document.querySelector('#over b').textContent.replace('Versie ','');if(!n)throw 0;
-  if(n!==nu){$('nwBtn').classList.remove('bezig');if(!$('ov').open)return nwStop();
-   // Tien tellen wachten, of meteen bij een tik. Venster dicht: niet herladen.
-   let over=10;const toon=()=>nwZeg(`Versie ${n} is klaar. Herlaadt over ${over} s of tik.`);toon();nwKlok=setInterval(()=>{if(--over>0)toon();else{clearInterval(nwKlok);location.reload()}},1000);return}
-  nwZeg('Je hebt de nieuwste versie.')}
- catch{nwZeg('Bijwerken lukt nu niet. Heb je internet?')}
- $('nwBtn').classList.remove('bezig');nwBezig=false}
+  n=(await a.text()).match(/<b>Versie ([\d.]+)<\/b>/)?.[1];nu=document.querySelector('#over b').textContent.replace('Versie ','');if(!n)throw 0}
+ catch{fout=true}
+ zoekt=false;await kijkt;b.disabled=false;
+ if(!fout&&n!==nu){if(!$('ov').open)return nwStop();
+  // Tien tellen wachten, of meteen bij een tik. Venster dicht: niet herladen.
+  let over=10;const toon=()=>nwZeg(`Versie ${n} is klaar. Herlaadt over ${over} s of tik.`);toon();nwKlok=setInterval(()=>{if(--over>0)toon();else{clearInterval(nwKlok);location.reload()}},1000);return}
+ nwZeg(fout?'Bijwerken lukt nu niet. Heb je internet?':'Je hebt de nieuwste versie.');nwBezig=false}
 $('nwBtn').onclick=werkBij;$('nwTxt').onclick=()=>{if(nwKlok)werkBij()};$('ov').addEventListener('close',()=>{if(nwKlok)nwStop()});
 $('bA').onchange=()=>{set.elke=+$('bA').value;bewaarSet();if(set.elke&&!autos.length&&F.length){gewijzigd();autoBackup()}bkToon()};
 $('bSave').onclick=async()=>{if(!F.length)return toast('Je lijst is nog leeg, er is niets om te bewaren.');
