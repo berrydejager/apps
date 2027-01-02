@@ -2,12 +2,12 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<title>AutoTag</title>
+<title>autoTag</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AutoTag">
+<meta name="apple-mobile-web-app-title" content="autoTag">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#171717);--ink:light-dark(#111,#f4f4f1);--soft:light-dark(#5c5c58,#b0b0aa);--line:light-dark(#dcdcd6,#383836);--good:light-dark(#0b6b3a,#6fd89f);--bad:light-dark(#b3201a,#ff8d84);--plate:#f9c900;--eu:#0b3ea8}
 *{box-sizing:border-box;min-width:0}
@@ -644,7 +644,7 @@ const told=t=>{$('filenote').textContent=t;$('filenote').hidden=!t};
 $('export').onclick=async()=>{
   if(!log.length){told('Er is nog geen historie om te bewaren.');return}
   const iso=a=>/^\d{8}$/.test(a||'')?`${a.slice(0,4)}-${a.slice(4,6)}-${a.slice(6)}`:null, d=new Date(), two=n=>String(n).padStart(2,'0');
-  const data={app:'AutoTag',versie:1,gemaakt:d.toISOString(),aantal:log.length,tags:tags.map(t=>({naam:t.name,kleur:t.color,waarschuwen:t.alert})),historie:log.map(x=>({kenteken:dashed(x.k),laatst_gezien:x.t?new Date(x.t).toISOString():null,aantal_keer:x.n,voertuig:x.m||null,soort:x.s||null,kleur:x.c||null,bouwjaar:x.y||null,apk_tot:iso(x.a),wa_verzekerd:x.w||null,taxi:!!x.x,tags:tagsOf(x).map(t=>t.name)}))};
+  const data={app:'autoTag',versie:1,gemaakt:d.toISOString(),aantal:log.length,tags:tags.map(t=>({naam:t.name,kleur:t.color,waarschuwen:t.alert})),historie:log.map(x=>({kenteken:dashed(x.k),laatst_gezien:x.t?new Date(x.t).toISOString():null,aantal_keer:x.n,voertuig:x.m||null,soort:x.s||null,kleur:x.c||null,bouwjaar:x.y||null,apk_tot:iso(x.a),wa_verzekerd:x.w||null,taxi:!!x.x,tags:tagsOf(x).map(t=>t.name)}))};
   const name=`autotag-${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}.json`, file=new File([JSON.stringify(data,null,2)],name,{type:'application/json'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})) try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError') return}
   const a=document.createElement('a'), url=URL.createObjectURL(file); a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
@@ -667,7 +667,7 @@ $('json').onchange=async e=>{
       log.push({k,t,n:+q.aantal_keer||1,m:str(q.voertuig),s:str(q.soort),c:str(q.kleur),y:str(q.bouwjaar),a:str(q.apk_tot).replace(/-/g,''),w:str(q.wa_verzekerd),x:q.taxi?1:0,g}); added++;
     }
     log.sort((a,b)=>b.t-a.t); save(); told(`${added} kentekens toegevoegd uit ${f.name}.`);
-  }catch{told('Dit is geen historiebestand van AutoTag.')}
+  }catch{told('Dit is geen historiebestand van autoTag.')}
 };
 let wiping=0;
 $('wipe').onclick=()=>{const b=$('wipe'); if(Date.now()-wiping<4000){log=[];wiping=0;b.textContent='Wis';save();return} wiping=Date.now();b.textContent='Alles wissen?';setTimeout(()=>{b.textContent='Wis'},4000)};

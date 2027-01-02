@@ -6,7 +6,7 @@ Drie gratis web-apps die je direct in je browser gebruikt, zonder account of ins
 | --- | --- | --- | --- |
 | **vogelVlug** | Vogels snel invoeren en uploaden naar waarneming.nl | [Open vogelVlug](https://apps.berrydejager.com/vogelVlug/) | [vogelVlug/](vogelVlug/) |
 | **tureGluur** | Je vrienden van waarneming.nl op één plek | [Open tureGluur](https://apps.berrydejager.com/tureGluur/) | [tureGluur/](tureGluur/) |
-| **AutoTag** | Nederlandse kentekens scannen en opzoeken bij de RDW | [Open AutoTag](https://apps.berrydejager.com/autoTag/) | [autoTag/](autoTag/) |
+| **autoTag** | Nederlandse kentekens scannen en opzoeken bij de RDW | [Open autoTag](https://apps.berrydejager.com/autoTag/) | [autoTag/](autoTag/) |
 
 ## vogelVlug
 
@@ -37,7 +37,7 @@ De waarnemingen komen van Observation.org via [GBIF](https://www.gbif.org/datase
 
 **[Open tureGluur](https://apps.berrydejager.com/tureGluur/)**
 
-## AutoTag
+## autoTag
 
 Lees een Nederlands kenteken met je camera en bekijk de voertuiggegevens van de RDW.
 
@@ -49,7 +49,7 @@ Lees een Nederlands kenteken met je camera en bekijk de voertuiggegevens van de 
 
 De voertuiggegevens komen uit [RDW Open Data](https://opendata.rdw.nl/). Je ziet er niet in wie de eigenaar is en ook niet of een auto gestolen is.
 
-**[Open AutoTag](https://apps.berrydejager.com/autoTag/)**
+**[Open autoTag](https://apps.berrydejager.com/autoTag/)**
 
 ## Op je beginscherm
 
@@ -64,7 +64,7 @@ Voor sommige functies vraagt een app iets op bij een andere dienst:
 
 - **vogelVlug:** je coördinaten gaan naar OpenStreetMap voor de plaatsnaam. Foto's komen van Wikipedia.
 - **tureGluur:** het gebruikersnummer van je vriend gaat naar GBIF. Foto's komen van Wikipedia.
-- **AutoTag:** het kenteken gaat naar de RDW. De foto blijft op je toestel.
+- **autoTag:** het kenteken gaat naar de RDW. De foto blijft op je toestel.
 
 ## Probleem of idee?
 
