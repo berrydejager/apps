@@ -168,7 +168,7 @@ body.scan{display:block;overflow:hidden}
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
 <dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
-  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.005</b> <span class="soft">van 2 januari 2027, 07:24</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.006</b> <span class="soft">van 2 januari 2027, 07:33</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
   <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
   <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
     <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
@@ -981,42 +981,61 @@ function heard(text){
     const l=w.toLowerCase(); if(/^dubbele?$/.test(l)){twice=true;continue}
     const say=SAY.get(l)||[], opts=say.map(c=>[c,0]);
     if(/\d/.test(w)||l.length<=3||w===w.toUpperCase()) if(w.length<=6&&!say.includes(w.toUpperCase())) opts.push([w.toUpperCase(),say.length?(w===w.toUpperCase()?.6:1.4):FILL.has(l)?1:0]);
-    opts.push(['',FILL.has(l)?0:say.length?2.5:1.5]);
+    opts.push(['',FILL.has(l)?0:say.length?4:1.5]);
     const next=new Map(); for(const [s,c] of beam) for(const [o,d] of opts){const t=s+(twice&&o.length===1?o+o:o), cost=c+d; if(t.length<=6&&!(next.get(t)<=cost)) next.set(t,cost)}
     beam=[...next].sort((a,b)=>a[1]-b[1]).slice(0,400); twice=false;
   }
-  return beam.filter(([s])=>s.length===6&&codeOf(s)>=0).map(([s,c])=>({k:s,c:c+(issued(s)?0:2)})).filter(x=>x.c<=6).sort((a,b)=>a.c-b.c)[0]||null;
+  return beam.filter(([s])=>s.length===6&&codeOf(s)>=0).map(([s,c])=>({k:s,c:c+(issued(s)?0:2)})).filter(x=>x.c<=5).sort((a,b)=>a.c-b.c)[0]||null;
 }
 const Rec=window.SpeechRecognition||window.webkitSpeechRecognition, KEYS='Tik in het gele vak en daarna op de microfoon van je toetsenbord. Spreek het kenteken in en tik op Zoek.', TAP='Tik op de microfoon en zeg het kenteken';
-let rec=null, quietTimer=0;
+// talk = de lopende inspreekbeurt. Die kan uit meer luistersessies bestaan: een browser stopt vaak na een korte stilte
+let talk=null, closing=null;
 const tell=(t,plate)=>{$('heard').textContent=t; if(plate){const b=document.createElement('b');b.textContent=plate;$('heard').replaceChildren(b)}};
 // Inspreekscherm: staat op de plek van het camerabeeld, alleen als de camera uit is
 function voice(on){if(on===!$('voice').hidden) return; $('voice').hidden=!on; if(on) tell(TAP); else micOff()}
-function micOff(){const r=rec; if(!r) return; rec=null; clearTimeout(quietTimer); $('mic').setAttribute('aria-pressed',false); try{r.abort()}catch{}
+// Sluit een luistersessie netjes af. Een iPhone hoort niets meer als de volgende begint voordat deze echt klaar is
+function endSession(r,ended){
+  if(!r) return; r.onresult=r.onerror=null;
+  const c=closing=new Promise(ok=>{if(ended) return ok(); r.onend=ok; try{r.stop()}catch{} setTimeout(()=>{try{r.abort()}catch{}},700); setTimeout(ok,2500)}).then(()=>new Promise(ok=>setTimeout(ok,250))).then(()=>{if(closing===c) closing=null});
 }
+function micOff(){const s=talk; if(!s) return; talk=null; clearTimeout(s.timer); clearTimeout(s.dog); $('mic').setAttribute('aria-pressed',false); endSession(s.r); s.r=null}
 function listen(){
   if(!Rec){tell(KEYS);input.focus();return}
-  const r=rec=new Rec(); let got='', fail='', best=null; r.lang='nl-NL'; r.continuous=true; r.interimResults=true; r.maxAlternatives=5;
-  const done=()=>{if(rec!==r) return; micOff(); if(best){tell('',dashed(best.k));input.value=dashed(best.k);lookup([{k:best.k}])} else if(got) tell(`Ik hoorde “${got}”, maar herken daarin geen kenteken. Spreek de letters en cijfers los uit.`); else tell('Ik hoorde niets. Tik op de microfoon en probeer het nog eens.')};
-  const wait=ms=>{clearTimeout(quietTimer);quietTimer=setTimeout(done,ms)};
+  const s=talk={before:'',got:'',best:null,until:Date.now()+20000}; $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); session(s);
+}
+function finish(s){
+  if(talk!==s) return; micOff(); const all=(s.before+' '+s.got).trim();
+  if(s.best){const k=s.best.k; tell('',dashed(k)); input.value=dashed(k); lookup([{k}])}
+  else tell(all?`Ik hoorde “${all}”, maar herken daarin geen kenteken. Spreek de letters en cijfers los uit.`:'Ik hoorde niets. Tik op de microfoon en probeer het nog eens.'+(navigator.standalone?' Lukt het niet? '+KEYS:''));
+}
+async function session(s){
+  while(closing) await closing; if(talk!==s) return;
+  const r=s.r=new Rec(); let fail=''; r.lang='nl-NL'; r.continuous=false; r.interimResults=true; r.maxAlternatives=5;
+  const again=ended=>{if(talk!==s) return; clearTimeout(s.dog); s.before=(s.before+' '+s.got).trim().slice(-80); s.got=''; if(Date.now()>s.until){if(ended) s.r=null; return finish(s)} s.r=null; endSession(r,ended); session(s)};
+  // Komt er niets binnen, dan is de sessie waarschijnlijk vastgelopen: begin vanzelf opnieuw
+  const watch=ms=>{clearTimeout(s.dog);s.dog=setTimeout(()=>again(false),ms)}, wait=ms=>{clearTimeout(s.timer);s.timer=setTimeout(()=>finish(s),ms)};
   r.onresult=e=>{
-    if(rec!==r) return; const R=[...e.results], last=R[R.length-1]; got=R.map(x=>x[0].transcript.trim()).join(' ');
-    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, en naar de andere mogelijkheden
-    const before=R.slice(0,-1).map(x=>x[0].transcript).join(' '), tries=[got,...[...last].flatMap(a=>[before+' '+a.transcript,a.transcript])];
-    best=tries.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.05}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
-    best?tell('',dashed(best.k)):tell('… '+got); 
+    if(talk!==s||s.r!==r) return; const R=[...e.results], last=R[R.length-1]; s.got=R.map(x=>x[0].transcript.trim()).join(' ');
+    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, naar de andere mogelijkheden en naar wat eerder is gezegd
+    const head=R.slice(0,-1).map(x=>x[0].transcript).join(' '), now=[s.got,...[...last].flatMap(a=>[head+' '+a.transcript,a.transcript])], tries=[...now,...(s.before?now.map(t=>s.before+' '+t):[])];
+    s.best=tries.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.03}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
+    s.best?tell('',dashed(s.best.k)):tell('… '+(s.before+' '+s.got).trim()); s.until=Math.max(s.until,Date.now()+8000);
     // Zes duidelijke tekens: meteen opzoeken. Bij twijfel (overgeslagen woorden, vreemde letters) heel even wachten op een betere versie
-    if(best&&best.c<1) done(); else wait(best?700:last.isFinal?3000:5000);
+    if(s.best&&s.best.c<1) return finish(s); clearTimeout(s.timer); if(s.best) wait(1000); watch(5000);
   };
   r.onerror=e=>{fail=e.error};
   r.onend=()=>{
-    if(rec!==r) return; if(best||got) return done(); micOff();
-    tell(fail==='not-allowed'||fail==='service-not-allowed'?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':navigator.standalone?'Ik hoorde niets. Lukt het niet vanaf het beginscherm? '+KEYS:'Ik hoorde niets. Tik op de microfoon en probeer het nog eens.');
+    if(talk!==s||s.r!==r) return; if(s.best){s.r=null;endSession(r,true);return finish(s)}
+    const no=fail==='not-allowed'||fail==='service-not-allowed';
+    if(no||fail==='audio-capture'||fail==='network'||fail==='language-not-supported'){
+      micOff(); tell(no?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':KEYS); return;
+    }
+    again(true);
   };
-  try{r.start(); $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); wait(10000)}catch{rec=null;tell(KEYS)}
+  try{r.start(); watch(5000)}catch{s.r=null;if(Date.now()>s.until){finish(s);return} setTimeout(()=>{if(talk===s) session(s)},500)}
 }
-$('mic').onclick=()=>{if(rec){micOff();tell(TAP)} else listen()};
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){micOff();tell(TAP)}});
+$('mic').onclick=()=>{if(talk){micOff();tell(TAP)} else listen()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&talk){micOff();tell(TAP)}});
 $('form').onsubmit=e=>{
   e.preventDefault(); micOff(); let k=clean(input.value); const text=input.value; input.blur();
   if(k.length!==6||codeOf(k)<0) k=heard(text)?.k||k;
