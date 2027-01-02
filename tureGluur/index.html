@@ -100,12 +100,12 @@ article h2{font-size:20px}
 <p id="bIn"></p>
 <p class="s">Een backup bestaat uit twee bestanden: <b>tureGluur-backup</b> met je vrienden en notities, en <b>tureGluur-statistieken</b> met hun waarnemingen. Bij het terugzetten kun je ze allebei tegelijk kiezen, of maar één. Zet ze niet openbaar online.</p>
 <details id="bLijst" hidden><summary>Automatische backups</summary><ul id="bRij"></ul></details></section>
-<section class="sec"><h3>Statistieken</h3><p class="s">Opnieuw vullen gooit de opgeslagen waarnemingen weg en haalt het afgelopen jaar opnieuw op, of verder terug als je al meer had. Lukt dat bij een vriend niet, dan blijven de oude gegevens staan. Je vrienden, notities en interesses veranderen niet.</p>
-<div class="r"><button class="p" id="sVul">Legen en opnieuw vullen</button><button id="sLeeg">Alleen legen</button></div><p class="s">Na alleen legen haalt de app het afgelopen jaar later vanzelf weer op.</p></section>
+<section class="sec"><h3>Statistieken</h3><p class="s">Opnieuw vullen gooit de opgeslagen waarnemingen weg en haalt de vogels van het afgelopen jaar opnieuw op, of verder terug als je al meer had. Lukt dat bij een vriend niet, dan blijven de oude gegevens staan. Je vrienden, notities en interesses veranderen niet.</p>
+<div class="r"><button class="p" id="sVul">Legen en opnieuw vullen</button><button id="sLeeg">Alleen legen</button></div><p class="s">Na alleen legen haalt de app de vogels van het afgelopen jaar later vanzelf weer op.</p></section>
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.068</b> <span class="s">van 2 januari 2027, 04:21</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.072</b> <span class="s">van 2 januari 2027, 04:38</span></p>
 <p class="s">Al je vrienden van waarneming.nl op één plek. Je lijst blijft in deze browser: namen en notities worden nooit verstuurd. De app zoekt waarnemingen op bij GBIF, met het gebruikersnummer, en foto’s bij Wikipedia, met de soortnaam.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -211,7 +211,8 @@ const sleutel=x=>String(x.occurrenceID||'').match(/^https:\/\/observation\.org\/
 const obsRij=f=>Object.entries(f?.obs||{}).map(([k,o])=>({k,...o})).sort((a,b)=>b.d.localeCompare(a.d)||b.k-a.k);
 // Haalt totalen en de nieuwste waarnemingen op. Gaat zo ver terug dat er geen gat ontstaat met wat al is opgeslagen.
 // heel: de eerste keer het hele afgelopen jaar (366 dagen), daarna alleen wat er nieuw kan zijn
-async function gbInfo(id,nieuwste,heel){const wie=`occurrence/search?datasetKey=${SET}&recordedBy=${encodeURIComponent('User '+id)}`,t=await gbHaal(wie+'&limit=0&facet=speciesKey&facetLimit=1000');
+// Alleen vogels: bij GBIF is dat klasse 212
+async function gbInfo(id,nieuwste,heel){const wie=`occurrence/search?datasetKey=${SET}&recordedBy=${encodeURIComponent('User '+id)}&classKey=212`,t=await gbHaal(wie+'&limit=0&facet=speciesKey&facetLimit=1000');
  const uit={aantal:t.count,soorten:(t.facets||[]).find(f=>f.field==='SPECIES_KEY')?.counts.length||0,obs:{}};if(!uit.aantal)return uit;
  const nodig=nieuwste?Math.ceil((Date.now()-new Date(nieuwste+'T12:00'))/DAY)+14:0;let R=[];
  const V=heel?[Math.max(366,nodig)]:[10,20,40,120,400].filter(d=>d>=nodig);if(!V.length)V.push(nodig);if(uit.aantal<=900)V.push(0);
@@ -225,7 +226,7 @@ async function gbInfo(id,nieuwste,heel){const wie=`occurrence/search?datasetKey=
 // Namen die door drukte bij GBIF niet lukten, later alsnog opzoeken
 async function herstelNamen(){const K=[...new Set(F.flatMap(f=>Object.values(f.obs||{}).map(o=>o.t)).filter(Boolean))];if(!K.length)return;for(const k of K){await nlNaam(k);if(!(k in namen))break}try{localStorage.setItem(NK,JSON.stringify(namen))}catch{}
  for(const f of[...F]){let w=false;const obs=Object.fromEntries(Object.entries(f.obs||{}).map(([k,o])=>{if(!o.t||!(o.t in namen))return[k,o];w=true;const{t,...x}=o;return[k,{...x,s:namen[t]||o.s}]}));if(w)save({...f,obs},1)}}
-const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTotaal=i=>`${getal(i.aantal,'waarneming','waarnemingen')}, ${i.soorten>=1000?'1.000 of meer soorten':getal(i.soorten,'soort','soorten')}`;
+const getal=(n,een,meer)=>`${n.toLocaleString('nl-NL')} ${n===1?een:meer}`,gbTotaal=i=>`${getal(i.aantal,'vogelwaarneming','vogelwaarnemingen')}, ${i.soorten>=1000?'1.000 of meer soorten':getal(i.soorten,'soort','soorten')}`;
 // Uitklaplijst op de kaart, onder de knop Waarnemingen
 const open=new Set,uitk=new Map;
 // Nog eens ophalen overschrijft dezelfde nummers en voegt alleen nieuwe toe
@@ -233,9 +234,9 @@ function gbLaad(id,vanaf){const h=uitk.get(id);if(h&&(h.bezig||h.op>Date.now()-3
  const klaar=(t,op)=>{uitk.set(id,{t,op});draw()};
  const rij=obsRij(by(id)),zonder=rij.filter(onvol);
  const heel=!by(id).jaar;
- return gbInfo(id,vanaf||(zonder.at(-1)||rij[0])?.d,heel).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,onvol(o)?{l:'',z:'',...o}:o])),...i.obs}),nw=Object.keys(obs).length-Object.keys(oud).length,tot={a:i.aantal,s:i.soorten};
+ return gbInfo(id,vanaf||(zonder.at(-1)||rij[0])?.d,heel).then(i=>{const f=by(id);if(!f)return;const oud=f.obs||{},obs=obsSchoon({...Object.fromEntries(Object.entries(oud).map(([k,o])=>[k,onvol(o)?{l:'',z:'',...o}:o])),...i.obs}),nw=Object.keys(obs).filter(k=>!(k in oud)).length,tot={a:i.aantal,s:i.soorten};
   if(heel||JSON.stringify([obs,tot])!==JSON.stringify([oud,f.tot]))save({...f,obs,tot,jaar:1},1);
-  klaar(i.aantal?`Bijgewerkt, ${nw?getal(nw,'nieuwe waarneming','nieuwe waarnemingen')+' opgeslagen':'niets nieuws'}.`:'Bij GBIF staan geen waarnemingen van dit nummer.',Date.now());gehaald[id]=Date.now();try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}return nw})
+  klaar(i.aantal?`Bijgewerkt, ${nw?getal(nw,'nieuwe waarneming','nieuwe waarnemingen')+' opgeslagen':'niets nieuws'}.`:'Bij GBIF staan geen vogels van dit nummer.',Date.now());gehaald[id]=Date.now();try{localStorage.setItem(HK,JSON.stringify(gehaald))}catch{}return nw})
  .catch(()=>{klaar('Ophalen lukt nu niet. Controleer je internet of probeer het zo nog eens.');return-1})}
 // Tot welke dag de gegevens bij GBIF lopen, over alle gebruikers. Losse uitschieters (een paar op een latere dag) tellen niet.
 const TK='turegluur-tot';let totDag='';try{totDag=localStorage.getItem(TK)||''}catch{}if(!/^\d{4}-\d\d-\d\d$/.test(totDag))totDag='';
@@ -251,7 +252,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)ronde()});
 // Naar de foto zelf, of naar de waarneming als het fotonummer niet bekend is
 const fotoLink=(o,id)=>o.f?`, <a class="fl"${o.f>1?` data-foto="${E(id)}|${E(o.k)}" aria-haspopup="dialog"`:''} href="${o.f>1?`https://observation.org/photos/${E(o.f)}.jpg`:`https://waarneming.nl/observation/${E(o.k)}/`}" target="_blank" rel="noopener noreferrer" aria-label="Eigen foto: ${E(o.s)}">eigen foto</a>`:'';
 const obsLink=(k,t)=>`<a href="https://waarneming.nl/observation/${E(k)}/" target="_blank" rel="noopener">${E(t)}</a>`;
-function gbHtml(id,u){const f=by(id),m=new Map();for(const o of obsRij(f)){if(m.size>=5)break;if(!m.has(o.s+o.d))m.set(o.s+o.d,o)}
+function gbHtml(id,u){const f=by(id),m=new Map();for(const o of vogelRij(f)){if(m.size>=5)break;if(!m.has(o.s+o.d))m.set(o.s+o.d,o)}
  return`<section class="wn" id="w-${E(id)}"><h3>Laatste waarnemingen</h3><ul>${[...m.values()].map(o=>`<li>${obsLink(o.k,o.s)}${o.n>1?` <b>${E(o.n.toLocaleString('nl-NL'))} ×</b>`:''}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${E([nice(o.d),plekT(o)].filter(Boolean).join(', '))}${fotoLink(o,id)}</span></li>`).join('')}</ul><p class="s" role="status">${f.tot?.a?E(`Bij GBIF: ${gbTotaal({aantal:f.tot.a,soorten:f.tot.s})}. `):''}${E(uitk.get(id)?.t||'')}</p>
  <a class="al" data-v="${E(id)}" href="${u}observations/" target="_blank" rel="noopener">Alle waarnemingen op waarneming.nl</a><p class="s">Bron: <a href="https://www.gbif.org/dataset/${SET}" target="_blank" rel="noopener">Observation.org via GBIF</a>, CC BY-NC 4.0. ${E(totTekst())} Niet alle waarnemingen staan erin.</p></section>`}
 // Foto's: van de waarneming zelf, en anders een voorbeeld van de soort via Wikipedia (onthouden in de browser)
@@ -273,6 +274,7 @@ const soortPlaat=a=>`<span class="ft tk" data-w="${E(a.wet)}" data-s="${E(a.s)}"
 // Statistieken gaan alleen over vogels. Van eerder opgeslagen waarnemingen zoekt de app één keer op of het een vogel is.
 const VK='turegluur-vogel';let isV={},vBezig=false;try{isV=JSON.parse(localStorage.getItem(VK)||'{}')||{}}catch{}
 const vogel=o=>(o.c||isV[o.w])===1,vogelRij=f=>obsRij(f).filter(vogel);
+const telTekst=()=>getal(F.reduce((a,f)=>a+vogelRij(f).length,0),'vogelwaarneming','vogelwaarnemingen');
 async function zoekVogels(){if(vBezig)return;const K=[...new Set(F.flatMap(f=>Object.values(f.obs||{})).filter(o=>!o.c&&o.w&&!(o.w in isV)).map(o=>o.w))];if(!K.length)return;vBezig=true;
  await Promise.all([0,1,2].map(async()=>{while(K.length){const w=K.shift();try{const j=await gbHaal('species/match?name='+encodeURIComponent(w));isV[w]=j.class==='Aves'?1:2}catch{K.length=0}}}));
  vBezig=false;try{localStorage.setItem(VK,JSON.stringify(isV))}catch{}if(tab==='s')draw()}
@@ -330,7 +332,7 @@ $('t-v').onclick=()=>naarTab('v');$('t-s').onclick=()=>naarTab('s');$('t-i').onc
 $('tabs').onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const T='vsi';naarTab(T[(T.indexOf(tab)+(e.key==='ArrowRight'?1:2))%3]);$('t-'+tab).focus()}};
 // Details: alle soorten uit de opgeslagen waarnemingen
 let alles=false;
-function soortLijst(f){const R=obsRij(f),m=new Map();for(const o of R){const k=o.w||o.s,h=m.get(k);if(h)h.x++;else m.set(k,{...o,x:1})}const S=[...m.values()],st=uitk.get(f.id)?.t||'';
+function soortLijst(f){const R=vogelRij(f),m=new Map();for(const o of R){const k=o.w||o.s,h=m.get(k);if(h)h.x++;else m.set(k,{...o,x:1})}const S=[...m.values()],st=uitk.get(f.id)?.t||'';
  $('o-t').textContent=(R.length?`${getal(S.length,'soort','soorten')} uit ${getal(R.length,'opgeslagen waarneming','opgeslagen waarnemingen')}, vanaf ${nice(R.at(-1).d)}. `:'Nog geen waarnemingen opgeslagen. ')+st;
  $('o-l').innerHTML=S.slice(0,alles?S.length:10).map(o=>`<li><span>${obsLink(o.k,o.s)}${o.w?`<br><i>${E(o.w)}</i>`:''}<br><span class="s">${o.x>1?`${o.x} keer, laatst `:''}${E(nice(o.d))}</span></span></li>`).join('');
  $('o-m').hidden=alles||S.length<=10;$('o-m').textContent=`Toon alle ${S.length} soorten`;$('o-h').disabled=!!uitk.get(f.id)?.bezig}
@@ -385,7 +387,7 @@ const maakStat=()=>JSON.stringify({app:'tureGluur',soort:'statistieken',versie:1
 const heeftStat=()=>F.some(f=>Object.keys(f.obs||{}).length);
 // Waarnemingen: { nummer: {s:soort, w:wetenschappelijk, d:datum, n:aantal, p:provincie, f:fotonummer, of 1 als dat onbekend is, c:1 vogel of 2 iets anders, l:gebied, z:landcode, leeg voor Nederland, t:soortnummer zolang de Nederlandse naam nog ontbreekt} }. Het nummer is de sleutel, dus nooit dubbel.
 function obsSchoon(o){const u={};if(!o||typeof o!=='object'||Array.isArray(o))return u;const t=(v,n)=>typeof v==='string'?v.slice(0,n):'';
- for(const[k,v]of Object.entries(o).slice(0,40000))if(/^\d{1,15}$/.test(k)&&v&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0,...(v.c===1||v.c===2?{c:v.c}:{}),...(typeof v.l==='string'?{l:v.l.slice(0,80)}:{}),...(/^([A-Z]{2})?$/.test(v.z??'-')?{z:v.z}:{}),...(Number.isSafeInteger(v.t)&&v.t>0?{t:v.t}:{})};return u}
+ for(const[k,v]of Object.entries(o).slice(0,40000))if(/^\d{1,15}$/.test(k)&&v&&v.c!==2&&t(v.s,120)&&/^\d{4}-\d\d-\d\d$/.test(v.d))u[k]={s:t(v.s,120),w:t(v.w,120),d:v.d,n:Number.isInteger(v.n)&&v.n>0?v.n:1,p:t(v.p,60),f:Number.isSafeInteger(v.f)&&v.f>0?v.f:0,...(v.c===1||v.c===2?{c:v.c}:{}),...(typeof v.l==='string'?{l:v.l.slice(0,80)}:{}),...(/^([A-Z]{2})?$/.test(v.z??'-')?{z:v.z}:{}),...(Number.isSafeInteger(v.t)&&v.t>0?{t:v.t}:{})};return u}
 // Alleen gegevens in de verwachte vorm overnemen
 function schoon(o){if(!o||typeof o!=='object'||!/^\d{1,12}$/.test(o.id))return null;
  const t=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'',g=v=>Number.isFinite(v)&&v>0&&v<1e14?v:0,L=v=>Array.isArray(v)?v.slice(0,5000):[],dag=d=>/^\d{4}-\d\d-\d\d$/.test(d),name=t(o.name,80);if(!name)return null;
@@ -441,7 +443,7 @@ function bkTekst(){const a=autos[0],om=bkOm();let t='Automatische backup staat u
  if(set.elke)t=a?`Laatste automatische backup: ${wanneer(a.op)}. `+(!F.length?'':bkMis?'De laatste poging lukte niet, de app probeert het zo opnieuw. ':!vuil?'Sindsdien is er niets gewijzigd. ':om>Date.now()+15e3?`Er zijn wijzigingen, de volgende is om ${om<Date.now()+DAY?new Date(om).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'}):nice(ymd(om))}. `:'Er zijn wijzigingen, de volgende komt zo. ')
   :!F.length?'Je lijst is nog leeg. Voeg eerst een vriend toe. ':bkMis?'De automatische backup lukte niet, de app probeert het zo opnieuw. ':`De eerste automatische backup volgt binnen ${set.elke===1?'1 minuut':'5 minuten'} na een wijziging. `;
  $('bTxt').textContent=t+(set.bestand?`Laatste bestand: ${set.bestN}, ${wanneer(set.bestand)}.`:F.length?'Je hebt nog geen backupbestand.':'')}
-function bkToon(){const w=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);$('bIn').textContent=F.length?`In je backup: ${vr(F.length)} en ${getal(w,'opgeslagen waarneming','opgeslagen waarnemingen')}.`:'';$('bA').value=set.elke;bkTekst();
+function bkToon(){$('bIn').textContent=F.length?`In je backup: ${vr(F.length)}, ${telTekst()}.`:'';$('bA').value=set.elke;bkTekst();
  $('bMap').hidden=!mapKan;$('bMap').textContent=map?'Andere map kiezen':'Map kiezen';$('bToe').hidden=!map||mapOk;$('bTip').hidden=!iOS;
  $('bLijst').hidden=!autos.length;$('bRij').innerHTML=autos.map((x,i)=>`<li><span>${E(wanneer(x.op))}, ${vr(+x.n)}</span><button data-i="${i}">Zet terug</button></li>`).join('')}
 // ---------- Versie en bijwerken, net als in vogelVlug: haalt de pagina vers op en herlaadt als daar een andere versie staat
@@ -503,8 +505,8 @@ $('sVul').onclick=async()=>{if(rondeBezig)return toast('De app haalt nu waarnemi
  rondeBezig=true;$('sVul').disabled=$('sLeeg').disabled=true;const O=[...F].sort((a,b)=>a.name.localeCompare(b.name));let mis=0;
  for(const[i,o]of O.entries()){if(!by(o.id))continue;$('st').hidden=false;$('sVul').textContent=`Ophalen, ${i+1} van ${O.length}…`;$('st').textContent=`Statistieken opnieuw vullen, ${i+1} van ${O.length}…`;const vanaf=obsRij(o).at(-1)?.d;uitk.delete(o.id);save(stWeg(by(o.id)),1);
   if(await gbLaad(o.id,vanaf)===-1){mis++;stTerug([o])()}}
- rondeBezig=false;$('sVul').disabled=$('sLeeg').disabled=false;$('sVul').textContent='Legen en opnieuw vullen';$('st').hidden=true;stKlaar();const n=F.reduce((a,f)=>a+Object.keys(f.obs||{}).length,0);
- toast(mis?`Bij ${vr(mis)} lukte het niet, daar staan de oude gegevens nog`:`Opnieuw gevuld met ${getal(n,'waarneming','waarnemingen')}`,stTerug(O))};
+ rondeBezig=false;$('sVul').disabled=$('sLeeg').disabled=false;$('sVul').textContent='Legen en opnieuw vullen';$('st').hidden=true;stKlaar();
+ toast(mis?`Bij ${vr(mis)} lukte het niet, daar staan de oude gegevens nog`:`Opnieuw gevuld met ${telTekst()}`,stTerug(O))};
 $('bOpen').onclick=()=>$('bFile').click();
 $('bFile').onchange=async e=>{const B=[...e.target.files];if(!B.length)return;const T=await Promise.all(B.map(f=>f.text().catch(()=>'')));e.target.value='';const R=T.map(lees),L=R.filter(Boolean).flat();if(!L.length)return toast(B.length>1?'Dit zijn geen backups van tureGluur':'Dit is geen backup van tureGluur');zetTerug(bijeen(L))};
 $('bRij').onclick=e=>{const b=e.target.closest('[data-i]');if(b)zetTerug(autos[b.dataset.i].vrienden.map(schoon).filter(Boolean))};
