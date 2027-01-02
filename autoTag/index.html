@@ -40,6 +40,11 @@ form{display:grid;grid-template-columns:1fr auto;gap:10px}
 .plate input::placeholder{color:#1117}
 .plate:focus-within{outline:3px solid var(--eu);outline-offset:2px}.plate input:focus{outline:0}
 form button{height:60px;background:var(--ink);color:var(--bg);font-weight:600}
+#voice{position:absolute;inset:calc(62px + env(safe-area-inset-top)) 16px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+#mic{flex:none;width:92px;height:92px;border-radius:50%;padding:0;display:grid;place-items:center;background:var(--plate);color:#111;border:0}#mic svg{width:46px;height:46px}#mic[aria-pressed=true]{background:#d8392a;color:#fff;animation:mic 1.2s ease-in-out infinite alternate}
+@media(max-height:640px){#mic{width:68px;height:68px}#voice{gap:8px}}
+#heard{margin:0;max-width:34em;font-weight:600;line-height:1.4}#heard b{display:inline-block;background:var(--plate);color:#111;border-radius:8px;padding:4px 14px;font:700 28px/1.2 Arial,sans-serif;letter-spacing:.04em}
+@keyframes mic{to{box-shadow:0 0 0 14px #d8392a55}}@media(prefers-reduced-motion:reduce){#mic{animation:none!important}}
 #pics{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
 #thumb{flex:none;width:84px;height:64px;padding:0;overflow:hidden;background:#111}
 #thumb canvas{display:block;width:100%;height:100%;object-fit:cover}
@@ -132,6 +137,7 @@ body.scan{display:block;overflow:hidden}
   <button id="brand" type="button" aria-haspopup="dialog" aria-label="autoTag, versie en instellingen"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112"><defs><clipPath id="ic"><rect width="112" height="112" rx="24"/></clipPath></defs><g clip-path="url(#ic)"><rect width="112" height="112" fill="#f9c900"/><circle cx="56" cy="50" r="46" fill="#ffdd4d"/><path d="M0 93h112v19H0z" fill="#2b2b2b"/><path d="M15 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4zM81 84h16v16a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#111"/><path d="M32 18h48a4 4 0 0 1 3.800 2.800L92 48H20l8.200-27.200A4 4 0 0 1 32 18z" fill="#0f5f59"/><path d="M34 24h44l6.500 22h-57z" fill="#bfe6f5"/><path d="M50 24h13L54 46H40z" fill="#e6f7fd"/><path d="M7 38h11v9H7zM94 38h11v9H94z" fill="#1d2b2b"/><path d="M14 45h84a6 6 0 0 1 6 6v36a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5V51a6 6 0 0 1 6-6z" fill="#16877e"/><path d="M12 53h88v14H12z" fill="#1d2b2b"/><path d="M14 55h17v10H14zM81 55h17v10H81z" fill="#cfc79c"/><path d="M14 55h5v10h-5zM93 55h5v10h-5z" fill="#f08a24"/><path d="M35 57.500h42M35 62.500h42" stroke="#5d6f6f" stroke-width="2"/><path d="M5 74h102v12a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="#344545"/><rect x="22" y="69" width="68" height="22" rx="4" fill="#f9c900" stroke="#111" stroke-width="3"/><path d="M25 70.500h8v19h-8a1.500 1.500 0 0 1-1.500-1.500V72a1.500 1.500 0 0 1 1.500-1.500z" fill="#0b3ea8"/><path d="M39 86l4.500-12 4.500 12M41 82h5M66 74.500h10M71 74.500V86M54 80.500h6" fill="none" stroke="#111" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><g class="glow"><g fill="#fff7b0"><g opacity=".3"><ellipse cx="25" cy="60" rx="25" ry="20"/><ellipse cx="87" cy="60" rx="25" ry="20"/></g><g opacity=".5"><ellipse cx="25" cy="60" rx="17" ry="12"/><ellipse cx="87" cy="60" rx="17" ry="12"/></g></g><path d="M19 55h12v10H19zM81 55h12v10H81z" fill="#fff"/></g></g></svg><span>autoTag</span></button>
   <div id="tools"><button id="torch" type="button" aria-pressed="false" aria-label="Lamp" title="Lamp aan of uit" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v3l-2.500 3.500V22h-5v-8.500L7 10zM12 15.500v2"/><path class="rays" d="M12 1v2.500M6 1.500l1.200 2M18 1.500l-1.200 2"/></svg></button><button id="camera" type="button" aria-pressed="true" aria-label="Camera" title="Camera aan of uit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 11l7-4v10l-7-4z"/><path class="slash" d="M3 2l18 20"/></svg></button></div>
   <span id="dot" hidden>Scant</span>
+  <div id="voice" hidden><button id="mic" type="button" aria-pressed="false" aria-label="Kenteken inspreken" title="Kenteken inspreken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><p id="heard" role="status"></p></div>
   <p id="msg" role="status">Camera starten…</p>
 </section>
 <div id="bar">
@@ -143,8 +149,8 @@ body.scan{display:block;overflow:hidden}
 
 <main>
   <form id="form">
-    <label class="plate"><span>NL</span><input id="kenteken" aria-label="Kenteken" placeholder="XX-000-X" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"></label>
-    <button>Zoek</button>
+    <label class="plate"><span>NL</span><input id="kenteken" aria-label="Kenteken" placeholder="XX-000-X" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="120"></label>
+    <button id="go">Zoek</button>
   </form>
   <div id="pics" hidden>
     <button id="thumb" type="button" aria-label="RDW-gegevens tonen" aria-expanded="false"><canvas id="mini"></canvas></button>
@@ -158,11 +164,11 @@ body.scan{display:block;overflow:hidden}
     <div id="carnav"><button id="back" type="button">Terug naar historie</button><button id="enlarge" type="button">Foto vergroten</button></div>
     <h1></h1><p></p><p id="times"></p><div id="cartags" class="tags"></div><ul></ul><h2>Gegevens</h2><dl></dl>
   </article>
-  <small>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</small>
+  <small>Voertuiggegevens: RDW Open Data. De foto blijft op je toestel; alleen het kenteken gaat naar de RDW. Bij inspreken kan het geluid naar de spraakdienst van je browser gaan, zoals Apple of Google. Ook de historie staat alleen op dit toestel. Of een auto gestolen is of van wie hij is, staat niet in deze gegevens.</small>
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
 <dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
-  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.002</b> <span class="soft">van 2 januari 2027, 07:03</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.003</b> <span class="soft">van 2 januari 2027, 07:16</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
   <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
   <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
     <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
@@ -171,7 +177,7 @@ body.scan{display:block;overflow:hidden}
     <input id="bfile" type="file" hidden>
     <p id="bnote" role="status" hidden><span></span> <button type="button" hidden></button></p>
     <p>In een backup zitten je historie en je tags. Automatische backups staan in deze browser. Een bestand blijft ook bewaard als je browsergegevens worden gewist of je een andere telefoon krijgt.</p>
-    <p id="btip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld autoTag. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups.</p>
+    <p id="btip" hidden><b>Op iPhone:</b> tik op Backup maken, kies Bewaar in Bestanden en wijs een map aan, bijvoorbeeld autoTag. Safari kan gegevens van een website wissen als je die een week niet gebruikt, ook de automatische backups. <b>Maak altijd eerst een backup voordat je autoTag van je beginscherm haalt:</b> je iPhone wist dan je historie.</p>
     <details id="blist" hidden><summary>Automatische backups</summary><ul></ul><p>Alles wissen bij Historie laat deze backups staan.</p><button id="bclear" type="button">Automatische backups wissen</button></details>
   </section>
 </dialog>
@@ -616,12 +622,15 @@ async function lookup(list,fromPhoto,quiet){
 /* ---------- Historie ---------- */
 const KEY='kentekencheck', MAX=3000;
 let shown=150, open='', fresh='';
+// lost: er is geen leesbare historie in de browser gevonden. Dan komt die hieronder uit de kopie terug
+let lost=false; try{lost=!Array.isArray(JSON.parse(localStorage.getItem(KEY)))}catch{lost=true}
 let log=(()=>{try{const r=JSON.parse(localStorage.getItem(KEY)); return Array.isArray(r)?r.map(x=>typeof x==='string'?{k:x,t:0,n:1}:x).filter(x=>x&&x.k):[]}catch{return[]}})();
 // Alleen een echte wijziging telt voor de automatische backup. Staat ook in de browser, zodat een gemiste backup later alsnog volgt
-const DUE='autotag-backup-nodig'; let dirty=0, restored=null;
-function changed(since){restored=null; if(!dirty){dirty=since||Date.now();try{localStorage.setItem(DUE,dirty)}catch{}}}
-function keep(key,value){const t=JSON.stringify(value); let old=null; try{old=localStorage.getItem(key)}catch{} if(t===old) return; changed(); localStorage.setItem(key,t)}
-function save(){log=log.filter((x,i)=>i<MAX||x.g?.length); try{keep(KEY,log)}catch{log=log.slice(0,log.length>>1);try{keep(KEY,log)}catch{}} draw()}
+const DUE='autotag-backup-nodig', STAMP='autotag-stempel'; let dirty=0, restored=null, stamp=0, copyTimer=0;
+try{stamp=+localStorage.getItem(STAMP)||0}catch{}
+function changed(since){restored=null; stamp=Math.max(Date.now(),stamp+1); clearTimeout(copyTimer); copyTimer=setTimeout(copy,250); if(!dirty){dirty=since||Date.now();try{localStorage.setItem(DUE,dirty)}catch{}}}
+function keep(key,value){const t=JSON.stringify(value); let old=null; try{old=localStorage.getItem(key)}catch{} if(t===old) return; changed(); localStorage.setItem(key,t); localStorage.setItem(STAMP,stamp)}
+function save(){log=log.filter((x,i)=>i<MAX||x.g?.length); try{keep(KEY,log)}catch{/* opslag vol: de kopie in IndexedDB heeft wel alles */} draw()}
 const nameOf=v=>{const b=v.merk||'',m=(v.handelsbenaming||'').replace(new RegExp('^'+(v.merk||'').replace(/[^\w ]/g,'.')+'\\s+','i'),'');return (b+' '+m).trim()};
 // Voegt toe of zet bovenaan; binnen een minuut telt het als dezelfde keer
 function record(v,k=v.kenteken,count=false){
@@ -733,6 +742,20 @@ function restore(file){
     tags=was.tags; log=was.log; saveTags(); save(); carTags(); showBackup(); told('Terugzetten ongedaan gemaakt.');
   },'Ongedaan'); showBackup(); complete();
 }
+// Tweede kopie van historie en tags in IndexedDB, bij elke wijziging. Raakt de gewone opslag leeg of vol, dan vult de app zichzelf hieruit aan
+let recovered=false, recovering=null;
+const recover=()=>recovering||=(async()=>{
+  const c=await dbGet('live').catch(()=>{idb=null;return dbGet('live')}); let data=null;
+  if(c&&(lost||c.stamp>stampAtStart)) data=c.data; else if(!c&&lost) data=(await dbGet('autos'))?.[0]?.data;
+  if(data){const r=merge(data); if(r.n||r.newTags){tags=r.T;log=r.L;saveTags();save();carTags();complete()}}
+  recovered=true; lost=false;
+})().finally(()=>{recovering=null});
+const stampAtStart=stamp;
+async function copy(){
+  clearTimeout(copyTimer);
+  // Eerst terughalen, pas dan overschrijven
+  try{if(!recovered) await recover(); const c={stamp,data:pack()}; await dbPut('live',c).catch(()=>{idb=null;return dbPut('live',c)}); return true}catch{return false}
+}
 // Kalenderweek, bijvoorbeeld 2027-week03
 function week(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+3-(d.getDay()+6)%7);const y=d.getFullYear(),e=new Date(y,0,4,12);e.setDate(e.getDate()+3-(e.getDay()+6)%7);return y+'-week'+two(1+Math.round((d-e)/6048e5))}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1), RW={mode:'readwrite'};
@@ -805,6 +828,8 @@ $('bclear').onclick=async()=>{
   clearing=0; b.textContent='Automatische backups wissen'; try{await dbPut('autos',[]);autos=[];lastAuto=0;told('Automatische backups gewist.')}catch{told('Wissen lukt nu niet.')} showBackup();
 };
 (async()=>{
+  if(!await copy()) setTimeout(copy,3000);
+  if(!/Firefox/.test(navigator.userAgent)) navigator.storage?.persist?.().catch(()=>{});
   try{autos=await dbGet('autos')||[]; if(window.showDirectoryPicker){folder=await dbGet('folder')||null; if(folder) folderOk=await folder.queryPermission(RW)==='granted'}}catch{}
   ready=true; let due=null; try{due=localStorage.getItem(DUE)}catch{} if(log.length&&(due===null||+due)) dirty||=+due||Date.now(); showBackup();
 })();
@@ -914,7 +939,10 @@ $('thumb').onclick=()=>{if($('car').hidden) $('big').showModal(); else details(!
 $('enlarge').onclick=()=>$('big').showModal();
 $('back').onclick=()=>details(false);
 $('big').onclick=e=>{if(e.target!==shot) $('big').close()};
-function live(){$('guide').hidden=!track;$('camera').setAttribute('aria-pressed',camOn&&!!(track||starting));msg.textContent=track?'Zet het kenteken in het kader':!camOn?'Camera staat uit':starting?'Camera starten…':'Druk op de knop om een foto te maken'}
+function live(){
+  const off=!track&&!(camOn&&starting); $('guide').hidden=!track; $('camera').setAttribute('aria-pressed',!off); voice(off);
+  msg.textContent=track?'Zet het kenteken in het kader':!off?'Camera starten…':camOn?'Druk op de ronde knop voor een foto':''; msg.hidden=!msg.textContent;
+}
 
 snap.onclick=()=>{
   if(!camOn){camera(true);return}
@@ -936,8 +964,60 @@ $('file').onchange=async e=>{
   const z=Math.min(1,2000/Math.max(img.naturalWidth,img.naturalHeight)), c=canvas(img.naturalWidth*z,img.naturalHeight*z);
   c.getContext('2d').drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); freeze(c); process(c);
 };
+// ---------- Inspreken: maakt van gesproken of gedicteerde tekst een kenteken
+const SAY=(()=>{
+  const m=new Map(), add=(c,w)=>{for(const x of w.split(' ')) m.set(x,[...(m.get(x)||[]),c])};
+  // Hoe letters klinken, en de gangbare spelalfabetten
+  Object.entries({A:'a aa ah anton alfa alpha',B:'b bee be bernard bernhard bravo',C:'c cee ce see cornelis charlie',D:'d dee de dirk delta',E:'e ee eduard echo',F:'f ef eff ferdinand foxtrot',G:'g gee ge gerard golf',H:'h ha haa hendrik hotel',I:'i ie izaak isaac isaak india',J:'j jee je johan juliet juliett',K:'k ka kaa karel kilo',L:'l el ell lodewijk lima',M:'m em maria mike',N:'n en nico november',O:'o oo oh otto oscar',P:'p pee pe pieter papa',Q:'q ku kuu cue quotient quebec',R:'r er err rudolf romeo',S:'s es simon sierra',T:'t tee te thee theodor tango',U:'u uu utrecht uniform',V:'v vee ve victor',W:'w wee we willem whiskey whisky',X:'x iks ix xantippe xray',Y:'y ij griek ypsilon yankee igrec',Z:'z zet zed zee zaandam zulu'}).forEach(([c,w])=>add(c,w));
+  const one=['nul','een','twee','drie','vier','vijf','zes','zeven','acht','negen','tien','elf','twaalf','dertien','veertien','vijftien','zestien','zeventien','achttien','negentien'], ten=['','','twintig','dertig','veertig','vijftig','zestig','zeventig','tachtig','negentig'], low=[...one];
+  for(let n=20;n<100;n++) low[n]=(n%10?one[n%10]+'en':'')+ten[n/10|0];
+  low.forEach((w,n)=>add(String(n),w)); for(let h=1;h<10;h++) low.forEach((w,n)=>{const b=(h>1?one[h]:'')+'honderd'; if(n) {add(String(h*100+n),b+w);add(String(h*100+n),b+'en'+w)} else add(String(h*100),b)});
+  add('0','null'); add('1','eén één'); add('2','twe'); add('5','vijv'); return m;
+})(), FILL=new Set('kenteken zoek op streepje streep min nummer is het met uh eh ehm graag van dan'.split(' '));
+function heard(text){
+  const words=text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,' ').trim().split(' ').filter(Boolean).slice(0,40);
+  let beam=[['',0]], twice=false;
+  for(const w of words){
+    const l=w.toLowerCase(); if(/^dubbele?$/.test(l)){twice=true;continue}
+    const say=SAY.get(l)||[], opts=say.map(c=>[c,0]);
+    if(/\d/.test(w)||l.length<=3||w===w.toUpperCase()) if(w.length<=6&&!say.includes(w.toUpperCase())) opts.push([w.toUpperCase(),say.length?.6:FILL.has(l)?1:0]);
+    opts.push(['',FILL.has(l)?0:say.length?2.5:1.5]);
+    const next=new Map(); for(const [s,c] of beam) for(const [o,d] of opts){const t=s+(twice&&o.length===1?o+o:o), cost=c+d; if(t.length<=6&&!(next.get(t)<=cost)) next.set(t,cost)}
+    beam=[...next].sort((a,b)=>a[1]-b[1]).slice(0,400); twice=false;
+  }
+  return beam.filter(([s])=>s.length===6&&codeOf(s)>=0).map(([s,c])=>({k:s,c:c+(issued(s)?0:2)})).filter(x=>x.c<=6).sort((a,b)=>a.c-b.c)[0]||null;
+}
+const Rec=window.SpeechRecognition||window.webkitSpeechRecognition, KEYS='Tik in het gele vak en daarna op de microfoon van je toetsenbord. Spreek het kenteken in en tik op Zoek.', TAP='Tik op de microfoon en zeg het kenteken';
+let rec=null, quietTimer=0;
+const tell=(t,plate)=>{$('heard').textContent=t; if(plate){const b=document.createElement('b');b.textContent=plate;$('heard').replaceChildren(b)}};
+// Inspreekscherm: staat op de plek van het camerabeeld, alleen als de camera uit is
+function voice(on){if(on===!$('voice').hidden) return; $('voice').hidden=!on; if(on) tell(TAP); else micOff()}
+function micOff(){const r=rec; if(!r) return; rec=null; clearTimeout(quietTimer); $('mic').setAttribute('aria-pressed',false); try{r.abort()}catch{}
+}
+function listen(){
+  if(!Rec){tell(KEYS);input.focus();return}
+  const r=rec=new Rec(); let got='', fail='', best=null; r.lang='nl-NL'; r.continuous=true; r.interimResults=true; r.maxAlternatives=5;
+  const done=()=>{if(rec!==r) return; micOff(); if(best){tell('',dashed(best.k));input.value=dashed(best.k);lookup([{k:best.k}])} else if(got) tell(`Ik hoorde “${got}”, maar herken daarin geen kenteken. Spreek de letters en cijfers los uit.`); else tell('Ik hoorde niets. Tik op de microfoon en probeer het nog eens.')};
+  const wait=ms=>{clearTimeout(quietTimer);quietTimer=setTimeout(done,ms)};
+  r.onresult=e=>{
+    if(rec!==r) return; const R=[...e.results], last=R[R.length-1]; got=R.map(x=>x[0].transcript.trim()).join(' ');
+    // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, en naar de andere mogelijkheden
+    const before=R.slice(0,-1).map(x=>x[0].transcript).join(' '), tries=[got,...[...last].flatMap(a=>[before+' '+a.transcript,a.transcript])];
+    best=tries.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.05}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
+    best?tell('',dashed(best.k)):tell('… '+got); wait(best?(last.isFinal?500:1200):5000);
+  };
+  r.onerror=e=>{fail=e.error};
+  r.onend=()=>{
+    if(rec!==r) return; if(best||got) return done(); micOff();
+    tell(fail==='not-allowed'||fail==='service-not-allowed'?(navigator.standalone?'Inspreken lukt hier niet altijd als je autoTag vanaf het beginscherm opent. ':'De microfoon mag hier niet gebruikt worden. ')+KEYS:fail==='audio-capture'?'Geen microfoon gevonden.':fail==='network'?'Spraakherkenning heeft internet nodig. Typen kan altijd.':navigator.standalone?'Ik hoorde niets. Lukt het niet vanaf het beginscherm? '+KEYS:'Ik hoorde niets. Tik op de microfoon en probeer het nog eens.');
+  };
+  try{r.start(); $('mic').setAttribute('aria-pressed',true); tell('Ik luister. Zeg bijvoorbeeld “vijf, zet, tee, jee, nul, acht”.'); wait(10000)}catch{rec=null;tell(KEYS)}
+}
+$('mic').onclick=()=>{if(rec){micOff();tell(TAP)} else listen()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&rec){micOff();tell(TAP)}});
 $('form').onsubmit=e=>{
-  e.preventDefault(); const k=clean(input.value); input.blur();
+  e.preventDefault(); micOff(); let k=clean(input.value); const text=input.value; input.blur();
+  if(k.length!==6||codeOf(k)<0) k=heard(text)?.k||k;
   if(k.length!==6){note('Een Nederlands kenteken heeft 6 letters en cijfers.');return}
   lookup([{k}]);
 };
@@ -963,7 +1043,7 @@ function camera(on){
   camOn=on;
   if(on){if(starting) again=true; else if(!track) start()}
   else{stopScan(); again=false; track?.stop(); track=null; video.srcObject=null; $('torch').hidden=true}
-  if(!busy) live(); else $('camera').setAttribute('aria-pressed',on);
+  live();
 }
 $('camera').onclick=()=>camera($('camera').getAttribute('aria-pressed')!=='true');
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(camOn&&(!track||track.readyState==='ended')) start(); if(scanning) keepAwake()}});
@@ -978,8 +1058,10 @@ const upSay=t=>{$('newtxt').textContent=t}, upStop=()=>{clearInterval(upClock);u
 function lights(){for(const b of [$('brand'),$('newbtn')]){b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),1800)}}
 (function lightsLater(){setTimeout(()=>{if(!document.hidden) lights(); lightsLater()},6e4+Math.random()*12e4)})();
 $('brand').onclick=()=>{if(!upBusy) upSay('Tik op de auto om bij te werken.'); told(''); showBackup(); $('about').showModal(); $('about').scrollTop=0};
+// Nooit herladen voordat historie en tags veilig zijn weggeschreven
+async function reload(){upSay('Herladen…'); await Promise.race([(async()=>{await copy(); if(dirty&&log.length) await autoBackup()})(),new Promise(ok=>setTimeout(ok,3000))]); location.reload()}
 async function update(){
-  const b=$('newbtn'); if(upClock){location.reload();return}
+  const b=$('newbtn'); if(upClock){clearInterval(upClock);reload();return}
   if(upBusy) return; upBusy=b.disabled=true; b.classList.add('busy'); upSay('Zoeken naar een nieuwe versie…');
   let n, bad=false; const now=$('version').querySelector('b').textContent.replace('Versie ','');
   try{
@@ -991,7 +1073,7 @@ async function update(){
     if(!$('about').open) return upStop();
     // Tien tellen wachten, of meteen bij een tik. Venster dicht: niet herladen.
     let left=10; const show=()=>upSay(`Versie ${n} is klaar. Herlaadt over ${left} s of tik.`); show();
-    upClock=setInterval(()=>{if(--left>0) show(); else{clearInterval(upClock);location.reload()}},1000); return;
+    upClock=setInterval(()=>{if(--left>0) show(); else{clearInterval(upClock);reload()}},1000); return;
   }
   upSay(bad?'Bijwerken lukt nu niet. Heb je internet?':'Je hebt de nieuwste versie.'); upBusy=false;
 }

@@ -48,10 +48,13 @@ Want samen vogels kijken is veel leuker! Houd bij wat je vrienden op waarneming.
 
 ## autoTag
 
+<a href="https://apps.berrydejager.com/autoTag/"><img src="autoTag/icon-192.png" alt="autoTag openen" width="72"></a>
+
 Lees een Nederlands kenteken met je camera en bekijk de voertuiggegevens van de RDW.
 
 - Maak of kies een foto, of scan doorlopend zoals een dashcam
 - Leest gele, blauwe, zwarte en witte platen, ook vierkante van motoren en brommers
+- Spreek een kenteken in met de camera uit
 - Historie met hoe vaak je een kenteken hebt gezien
 - Eigen tags, met een waarschuwing tijdens het scannen als je dat wilt
 - Automatische backups van je historie en tags

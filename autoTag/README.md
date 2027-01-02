@@ -1,11 +1,16 @@
 # autoTag
 
+<a href="https://apps.berrydejager.com/autoTag/"><img src="icon-192.png" alt="autoTag openen" width="72"></a>
+
 Webapp die Nederlandse kentekens leest met de camera en de voertuiggegevens opzoekt bij de RDW.
+
+**[Open autoTag](https://apps.berrydejager.com/autoTag/)**
 
 ## Functies
 
 - Kenteken lezen van een foto, of continu scannen
 - Gele en donkerblauwe platen, taxi's, motoren en brommers
+- Kenteken typen, of inspreken met de camera uit
 - RDW-gegevens, zoals APK, verzekering en brandstof
 - Historie met datum, tijd en aantal keer gespot
 - Eigen tags, met waarschuwing tijdens het scannen
@@ -14,13 +19,20 @@ Webapp die Nederlandse kentekens leest met de camera en de voertuiggegevens opzo
 
 ## Gebruik
 
-Geef toestemming voor de camera, zet het kenteken in het kader en druk op de ronde knop. Of kies **Scannen**.
+- **Foto:** zet het kenteken in het kader en druk op de ronde knop.
+- **Scannen:** leest kentekens achter elkaar, zoals een dashcam.
+- **Inspreken:** zet rechtsboven de camera uit en tik op de microfoon.
+- **Bijwerken en backup:** tik linksboven op het logo.
 
 Controleer het resultaat altijd: schuine, donkere of verre platen worden soms verkeerd gelezen.
 
+Maak eerst een backup voordat je autoTag van het beginscherm van je iPhone haalt. Anders ben je je historie kwijt.
+
 ## Privacy
 
-Foto's, historie en tags blijven op je toestel. Alleen kentekens gaan naar de RDW. Een kenteken kan een persoonsgegeven zijn, dus deel je historie niet zomaar.
+Foto's, historie en tags blijven op je toestel. Alleen kentekens gaan naar de RDW. Bij inspreken kan het geluid naar de spraakdienst van je browser gaan, zoals Apple of Google.
+
+Een kenteken kan een persoonsgegeven zijn, dus deel je historie en backups niet zomaar.
 
 ## Bron
 
