@@ -123,7 +123,7 @@ body.scan{display:block;overflow:hidden}
 #newer{display:flex;gap:16px;align-items:center;margin:18px 0}#newer>div{flex:1}#newer b+.soft{display:block}
 #newbtn{flex:none;width:112px;height:112px;padding:0;border:0;border-radius:22px;overflow:hidden}#newbtn svg{display:block;width:100%;height:100%}#newbtn:disabled{opacity:1;cursor:default}
 #newtxt{min-height:4.5em;margin-top:6px!important}
-.glow{opacity:0}.lit .glow{animation:licht 1.8s ease-in-out}#newbtn.busy .glow{animation:licht 1.8s ease-in-out infinite}
+.glow{opacity:0}.lit .glow{animation:licht 1.8s ease-in-out var(--keer,1)}#newbtn.busy .glow{animation:licht 1.8s ease-in-out infinite}
 @keyframes licht{0%,50%,100%{opacity:0}18%,32%,68%,84%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.lit .glow,#newbtn.busy .glow{animation:none;opacity:1}}
 #dot{position:absolute;left:14px;top:calc(14px + env(safe-area-inset-top));background:#000a;border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600}
@@ -168,7 +168,7 @@ body.scan{display:block;overflow:hidden}
 </main>
 <div id="undo" role="status" hidden><span></span><button type="button">Zet terug</button></div>
 <dialog id="about" aria-labelledby="abouth"><div class="top"><h2 id="abouth">autoTag</h2><button id="aboutclose" type="button">Sluiten</button></div>
-  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.003</b> <span class="soft">van 2 januari 2027, 07:16</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
+  <div id="newer"><button id="newbtn" type="button" aria-label="Zoek naar een nieuwe versie"></button><div><p id="version"><b>Versie 2027.01.004</b> <span class="soft">van 2 januari 2027, 07:21</span></p><p class="soft" id="newtxt" role="status"></p></div></div>
   <p class="soft">Nederlandse kentekens scannen en opzoeken bij de RDW. Je historie en tags blijven op dit toestel, ook na een update.</p>
   <section id="backup"><h2>Instellingen</h2><h3>Backup</h3>
     <label>Automatische backup <select id="bevery"><option value="1">Elke minuut</option><option value="5">Elke 5 minuten</option><option value="60">Elk uur</option><option value="1440">Elke dag</option><option value="10080">Elke week</option><option value="0">Uit</option></select></label>
@@ -980,7 +980,7 @@ function heard(text){
   for(const w of words){
     const l=w.toLowerCase(); if(/^dubbele?$/.test(l)){twice=true;continue}
     const say=SAY.get(l)||[], opts=say.map(c=>[c,0]);
-    if(/\d/.test(w)||l.length<=3||w===w.toUpperCase()) if(w.length<=6&&!say.includes(w.toUpperCase())) opts.push([w.toUpperCase(),say.length?.6:FILL.has(l)?1:0]);
+    if(/\d/.test(w)||l.length<=3||w===w.toUpperCase()) if(w.length<=6&&!say.includes(w.toUpperCase())) opts.push([w.toUpperCase(),say.length?(w===w.toUpperCase()?.6:1.4):FILL.has(l)?1:0]);
     opts.push(['',FILL.has(l)?0:say.length?2.5:1.5]);
     const next=new Map(); for(const [s,c] of beam) for(const [o,d] of opts){const t=s+(twice&&o.length===1?o+o:o), cost=c+d; if(t.length<=6&&!(next.get(t)<=cost)) next.set(t,cost)}
     beam=[...next].sort((a,b)=>a[1]-b[1]).slice(0,400); twice=false;
@@ -1004,7 +1004,9 @@ function listen(){
     // Android herhaalt soms alles in het laatste deel: kijk daarom ook naar dat deel apart, en naar de andere mogelijkheden
     const before=R.slice(0,-1).map(x=>x[0].transcript).join(' '), tries=[got,...[...last].flatMap(a=>[before+' '+a.transcript,a.transcript])];
     best=tries.map((t,i)=>{const h=heard(t);return h&&{k:h.k,c:h.c+i*.05}}).filter(Boolean).sort((a,b)=>a.c-b.c)[0]||null;
-    best?tell('',dashed(best.k)):tell('… '+got); wait(best?(last.isFinal?500:1200):5000);
+    best?tell('',dashed(best.k)):tell('… '+got); 
+    // Zes duidelijke tekens: meteen opzoeken. Bij twijfel (overgeslagen woorden, vreemde letters) heel even wachten op een betere versie
+    if(best&&best.c<1) done(); else wait(best?700:last.isFinal?3000:5000);
   };
   r.onerror=e=>{fail=e.error};
   r.onend=()=>{
@@ -1055,7 +1057,26 @@ let upBusy=false, upClock=null;
 const upSay=t=>{$('newtxt').textContent=t}, upStop=()=>{clearInterval(upClock);upClock=null;upBusy=false};
 {const v=$('brand').querySelector('svg').cloneNode(true); v.innerHTML=v.innerHTML.replaceAll('ic"','ic2"').replaceAll('#ic)','#ic2)'); $('newbtn').append(v)}
 // De koplampen lichten vanzelf op, telkens 1 tot 3 minuten na de vorige keer
-function lights(){for(const b of [$('brand'),$('newbtn')]){b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),1800)}}
+function lights(times=1){
+  for(const b of [$('brand'),$('newbtn')]){b.style.setProperty('--keer',times);b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),1800*times)}
+  tabLights(times);
+}
+// Het icoontje in het browsertabblad knippert mee, als de browser dat kan
+const tabIcon=document.querySelector('link[rel=icon][type="image/svg+xml"]'), tabOff=tabIcon.href;
+const tabOn=(()=>{const v=$('brand').querySelector('svg').cloneNode(true); v.querySelector('.glow').style.opacity=1; return 'data:image/svg+xml,'+encodeURIComponent(new XMLSerializer().serializeToString(v))})();
+function tabLights(times){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  for(let i=0;i<times*2;i++){setTimeout(()=>{tabIcon.href=tabOn},i*900+250);setTimeout(()=>{tabIcon.href=tabOff},i*900+700)}
+}
+// Na een gelukte update knipperen de lampen, 2 seconden na het openen. Pas als dat klaar is, geldt de versie als gezien
+{
+  const SEEN='autotag-versie', now=$('version').querySelector('b').textContent, done=()=>{try{localStorage.setItem(SEEN,now)}catch{}}; let was=null, known=false;
+  try{was=localStorage.getItem(SEEN);known=!!localStorage.getItem(KEY)}catch{}
+  if(was?was!==now:known) setTimeout(function go(){
+    if(document.hidden) return document.addEventListener('visibilitychange',()=>setTimeout(go,2000),{once:true});
+    if($('brand').getBoundingClientRect().top<0) scrollTo(0,0); lights(2); setTimeout(done,3600);
+  },2000); else done();
+}
 (function lightsLater(){setTimeout(()=>{if(!document.hidden) lights(); lightsLater()},6e4+Math.random()*12e4)})();
 $('brand').onclick=()=>{if(!upBusy) upSay('Tik op de auto om bij te werken.'); told(''); showBackup(); $('about').showModal(); $('about').scrollTop=0};
 // Nooit herladen voordat historie en tags veilig zijn weggeschreven
