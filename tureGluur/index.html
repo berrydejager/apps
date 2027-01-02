@@ -105,7 +105,7 @@ article h2{font-size:20px}
 <section class="sec"><h3>Ophaalknop</h3><p class="s">Met deze bladwijzer neem je vanaf een profiel op waarneming.nl met één klik de naam en het nummer over in tureGluur.</p>
 <div class="r"><a class="b" id="bm" href="#">Naar tureGluur</a><button id="bmK">Code kopiëren</button></div>
 <p class="s"><b>Computer:</b> sleep “Naar tureGluur” naar je bladwijzerbalk. Klik erop als je op een profiel bent.</p></section>
-<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.067</b> <span class="s">van 2 januari 2027, 04:19</span></p>
+<section class="sec" id="over"><h3>Over tureGluur</h3><p><b>Versie 2027.01.068</b> <span class="s">van 2 januari 2027, 04:21</span></p>
 <p class="s">Al je vrienden van waarneming.nl op één plek. Je lijst blijft in deze browser: namen en notities worden nooit verstuurd. De app zoekt waarnemingen op bij GBIF, met het gebruikersnummer, en foto’s bij Wikipedia, met de soortnaam.</p>
 <p class="s">Nieuwe versie ophalen? Tik bovenaan op tureGluur en dan op de tureluur. Je lijst blijft staan.</p></section></div>
 </main>
@@ -451,7 +451,7 @@ let nwBezig=false,nwKlok=null;const nwZeg=t=>{$('nwTxt').textContent=t},nwStop=(
 const stel=()=>{const v=$('vogel');if(v.getAnimations({subtree:true}).length)return straks();v.classList.remove('stel');v.getBoundingClientRect();v.classList.add('stel');straks()};
 // En vanzelf, op een willekeurig moment tussen 30 en 60 seconden
 let stelT;function straks(){clearTimeout(stelT);stelT=setTimeout(()=>document.hidden?straks():stel(),30000+Math.random()*30000)}straks();
-$('vogel').addEventListener('click',stel);$('vogel').addEventListener('animationend',e=>{if(e.animationName==='kj')$('vogel').classList.remove('stel')});
+$('vogel').addEventListener('animationend',e=>{if(e.animationName==='kj')$('vogel').classList.remove('stel')});
 // Bedankje: na een gelukte update (2 seconden na het opstarten) en na het toevoegen van een vriend zakt de tureluur even door zijn knietjes
 // en verder vanzelf, telkens 2 tot 3 minuten na de vorige keer
 let knikt=false,knikT;function knikStraks(){clearTimeout(knikT);knikT=setTimeout(()=>document.hidden?knikStraks():knicks(),120000+Math.random()*60000)}knikStraks();
@@ -469,6 +469,8 @@ function knicks(){if(knikt||matchMedia('(prefers-reduced-motion:reduce)').matche
   // Na het herladen kan de pagina nog naar beneden staan; zorg dat de tureluur in beeld is
   if($('vogel').getBoundingClientRect().top<0)scrollTo(0,0);knicks();setTimeout(zet,2000)},2000);else zet()}
 $('naam').onclick=()=>{$('ovV').innerHTML=document.querySelector('#over p').innerHTML;nwZeg('Tik op de tureluur om bij te werken.');$('ov').showModal()};
+// Tik op de tureluur: eerst zie je hem zijn verrekijker bijstellen, dan gaat hetzelfde venster open
+let ovT=0;$('vogel').addEventListener('click',()=>{if(ovT)return;stel();ovT=setTimeout(()=>{ovT=0;if(!document.querySelector('dialog[open]'))$('naam').onclick()},matchMedia('(prefers-reduced-motion:reduce)').matches?0:800)});
 // Bij het indrukken verstelt de tureluur op de knop zijn verrekijker. Zolang dat duurt is de knop uit.
 const stelKnop=()=>{const v=$('nwBtn').firstElementChild;v.classList.remove('stel');v.getBoundingClientRect();v.classList.add('stel');return new Promise(ok=>setTimeout(ok,v.getAnimations({subtree:true}).length?1500:0))};
 async function werkBij(){const b=$('nwBtn');if(b.disabled)return;
